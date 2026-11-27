@@ -152,10 +152,42 @@ function setStatus(html){
   $('status').hidden=!html; $('status-text').innerHTML=html||'';
 }
 function filterLabel(){const f=filters().find(x=>x[0]===state);return f?f[1]:'All'}
+const MON3={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
+// Next-2-weeks events carry day/month only; work out the year from today.
+function evISO(e){
+  if(e.date) return e.date;
+  const m=MON3[String(e.mon).toUpperCase()]; if(m==null) return '';
+  const now=new Date(); let y=now.getFullYear(); if(m<now.getMonth()-1) y++;
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(e.d).padStart(2,'0')}`;
+}
+function isoAdd(iso,days){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function renderSaved(){
+  const today=todayISO();
+  const items=[
+    ...EVENTS.filter(e=>saved.has(e.id)).map(e=>({...e,date:evISO(e)})),
+    ...LATER.filter(e=>saved.has(e.id)),
+    ...GAMES.filter(g=>saved.has(g.id)).map(g=>{const t=TEAMS[g.team]||{name:g.team};return {id:g.id,cat:'sports',title:`${t.name} vs. ${g.opp}`,date:g.date,when:g.time,venue:g.venue,why:g.note||'',url:g.url||TEAMS_URL[g.team],booknow:g.booknow,ok:true}})
+  ].filter(e=>e.date&&(e.end||e.date)>=today).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  setStatus(`<b>♥ Saved</b> · ${items.length} thing${items.length===1?'':'s'} you’ve hearted, soonest first`);
+  if(!items.length){
+    $('view-saved').innerHTML=`<div class="empty" style="margin-top:20px"><b>Nothing saved yet.</b> Tap the ♡ on any event or game, in either tab, and it lands here, sorted by date. It’s your “things we want to do” list.</div>`;
+    return;
+  }
+  // This week ends Sunday; next week is the following Mon–Sun; then one header per month.
+  const dow=new Date(today+'T12:00:00').getDay();
+  const thisEnd=isoAdd(today,(7-dow)%7), nextEnd=isoAdd(thisEnd,7);
+  const groups=new Map();
+  items.forEach(e=>{
+    const k=e.date<=thisEnd?'This week':e.date<=nextEnd?'Next week':`${MONTHS[+e.date.slice(5,7)-1]} ${e.date.slice(0,4)}`;
+    if(!groups.has(k))groups.set(k,[]); groups.get(k).push(e);
+  });
+  $('view-saved').innerHTML=[...groups].map(([k,list])=>`<section class="sres"><h2>${esc(k)}</h2><div class="lgrid">${list.map(e=>lcard(e).replace(/id="heart-([^"]+)-l"/,'id="heart-$1-sv"')).join('')}</div></section>`).join('');
+}
 function render(){
   renderChips();
   renderTabs();
   const searching=!!query.trim();
+  $('view-saved').hidden=true;
   setStatus('');
   // Curated picks only show on the unfiltered home view.
   document.querySelector('.curated').hidden=state!=='all';
@@ -169,6 +201,7 @@ function render(){
   $('view-search').hidden=!searching;
   $('chips').hidden=searching;
   if(searching){$('view-now').hidden=true;$('view-later').hidden=true;renderSearch();return}
+  if(state==='saved'){$('view-now').hidden=true;$('view-later').hidden=true;$('view-saved').hidden=false;renderSaved();return}
   if(tab==='later'){renderLater();return}
   const today=todayISO(), end=windowEnd();
   const gNow=GAMES.filter(g=>g.date>=today&&g.date<=end&&gameMatches(g));
