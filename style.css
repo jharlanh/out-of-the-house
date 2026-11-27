@@ -188,3 +188,33 @@ a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-
 .status button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .status + #view-now section.wk:first-of-type,.status ~ #view-search .sres:first-child h2{margin-top:20px}
 #status-text{flex:1;min-width:0}
+
+/* Team home-game lists */
+.teams{display:grid;gap:10px;margin-bottom:16px}
+details.team{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+details.team summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px}
+details.team summary::-webkit-details-marker{display:none}
+details.team summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s}
+details.team[open] summary::after{transform:rotate(180deg)}
+details.team summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tb{flex:0 0 10px;height:28px;border-radius:4px}
+.tn{min-width:0}
+.ts{font:600 12px var(--body);padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.tnote{margin:0;padding:0 14px 6px;font-size:13px;color:var(--muted)}
+.glist{list-style:none;margin:0;padding:0 6px 6px}
+.glist.solo{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:6px}
+.grow{position:relative;display:grid;grid-template-columns:92px 1fr auto 40px;gap:10px;align-items:center;padding:10px 8px;border-top:1px solid var(--line)}
+.glist li:first-child{border-top:0}
+.grow.star{background:var(--match-bg);border-radius:10px;border-top-color:transparent}
+.gd b{display:block;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.02em}
+.gd span{font-size:12.5px;color:var(--muted)}
+.gm{min-width:0;font-size:14px}
+.go2{font-weight:600}
+.gt{font-weight:700;color:var(--accent)}
+.gn{font-size:13px;margin-top:2px}
+.gv{font-size:12px;color:var(--muted)}
+.mw2{font:700 10px var(--body);padding:2px 6px;border-radius:999px;background:#ffd23f;color:#16171d;vertical-align:1px}
+.gtix{font:600 13px var(--body);color:var(--accent);text-decoration:none;padding:6px 4px}
+.grow .heart{position:static;width:34px;height:34px;background:var(--chip);color:var(--fg);box-shadow:none}
+.grow .heart svg{width:16px;height:16px}
+@media (max-width:380px){.grow{grid-template-columns:78px 1fr 36px}.gtix{display:none}}

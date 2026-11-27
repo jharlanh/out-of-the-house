@@ -40,7 +40,7 @@ const safeUrl=u=>/^https:\/\//i.test(u||'')?esc(u):'#';
 const $=id=>document.getElementById(id);
 
 let DATA={events:[],weeks:[],curated:[],panels:[]};
-let EVENTS=[], LATER=[], IDS=new Set();
+let EVENTS=[], LATER=[], GAMES=[], IDS=new Set();
 let tab='now';
 try{tab=localStorage.getItem('latab')==='later'?'later':'now'}catch(_){}
 let saved=new Set();
@@ -89,7 +89,7 @@ function card(e){
 }
 
 function filters(){
-  const used=new Set([...EVENTS,...LATER].map(e=>e.cat));
+  const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports');
   return [['saved','♥ Shortlist'],['taste','♪ Music match'],['all','All'],['valley','Valley only'],['midweek','Midweek'],['sep'],
     ...Object.entries(CATS).filter(([k])=>used.has(k))];
 }
@@ -110,8 +110,10 @@ function lev(a,b){
 }
 function haystack(e){
   if(!e._hay){
-    const text=norm([e.title,e.venue,e.hood,CATS[e.cat],e.cat,e.why,e.when,e.match&&e.match.why,e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
-    e._hay={text,words:[...new Set(text.split(' '))],title:norm(e.title+' '+e.venue)};
+    const team=e.team&&TEAMS[e.team];
+    const title=e.title||(team?`${team.name} ${team.short} vs ${e.opp}`:'');
+    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
+    e._hay={text,words:[...new Set(text.split(' '))],title:norm(title+' '+(e.venue||''))};
   }
   return e._hay;
 }
@@ -137,10 +139,12 @@ function renderSearch(){
   const hits=list=>list.map(e=>[e,score(e,toks)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const today=todayISO();
   const now=hits(EVENTS), later=hits(LATER.filter(e=>(e.end||e.date)>=today));
-  const n=now.length+later.length;
+  const games=hits(GAMES.filter(g=>g.date>=today)).sort((a,b)=>a.date<b.date?-1:1);
+  const n=now.length+later.length+games.length;
   setStatus(`${n} match${n===1?'':'es'} for “${esc(query)}” in both tabs`);
   $('view-search').innerHTML=n?`
     ${now.length?`<section class="sres"><h2>Next 2 weeks</h2><div class="grid">${now.map(card).join('')}</div></section>`:''}
+    ${games.length?`<section class="sres"><h2>Home games</h2><ul class="glist solo">${games.slice(0,60).map(g=>gameRow(g,'-s')).join('')}</ul>${games.length>60?`<p class="note">Showing the first 60. Add a team or opponent to narrow it.</p>`:''}</section>`:''}
     ${later.length?`<section class="sres"><h2>Further out</h2><div class="lgrid">${later.map(lcard).join('')}</div></section>`:''}`
     :`<div class="empty" style="margin-top:24px">Nothing matches “${esc(query)}”. Try a team, artist, venue or neighborhood, like “Kings”, “Wiltern” or “comedy”.</div>`;
 }
@@ -157,14 +161,19 @@ function render(){
   document.querySelector('.curated').hidden=state!=='all';
   if(!searching&&state!=='all'){
     const today=todayISO();
-    const n=tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(matches).length;
+    const end=windowEnd();
+    const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
+    const n=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(matches).length)+gn;
     setStatus(`<b>${esc(filterLabel())}</b> · ${n} event${n===1?'':'s'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   $('view-search').hidden=!searching;
   $('chips').hidden=searching;
   if(searching){$('view-now').hidden=true;$('view-later').hidden=true;renderSearch();return}
   if(tab==='later'){renderLater();return}
-  $('sections').innerHTML=DATA.weeks.map(w=>{
+  const today=todayISO(), end=windowEnd();
+  const gNow=GAMES.filter(g=>g.date>=today&&g.date<=end&&gameMatches(g));
+  const gHtml=gNow.length?`<section class="wk" aria-labelledby="h-games"><div class="wkhead"><h2 id="h-games">Your teams at home</h2><span>Next 2 weeks · ${gNow.length} game${gNow.length===1?'':'s'}</span></div><div class="teams">${teamBlocks(gNow,'in the next 2 weeks')}</div></section>`:'';
+  $('sections').innerHTML=gHtml+DATA.weeks.map(w=>{
     const list=EVENTS.filter(e=>e.wk===w.id&&matches(e));
     return `<section class="wk" aria-labelledby="h-${esc(w.id)}">
       <div class="wkhead"><h2 id="h-${esc(w.id)}">${esc(w.name)}</h2><span>${esc(w.range)} · ${list.length} pick${list.length===1?'':'s'}</span></div>
@@ -211,6 +220,60 @@ function renderFeature(){
     </article>`;
   }).join('');
 }
+const TEAMS={
+  kings:{name:'LA Kings',short:'Kings',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
+  ducks:{name:'Anaheim Ducks',short:'Ducks',bg:'linear-gradient(135deg,#111 0%,#f47a38 100%)'},
+  lakers:{name:'Lakers',short:'Lakers',bg:'linear-gradient(135deg,#552583 0%,#fdb927 100%)'},
+  lafc:{name:'LAFC',short:'LAFC',bg:'linear-gradient(135deg,#111 0%,#c39e6d 100%)'},
+  galaxy:{name:'LA Galaxy',short:'Galaxy',bg:'linear-gradient(135deg,#00245d 0%,#3d7fd6 100%)'},
+  dodgers:{name:'Dodgers',short:'Dodgers',bg:'linear-gradient(135deg,#005a9c 0%,#5aa0e0 100%)'}
+};
+const TEAM_ORDER=Object.keys(TEAMS);
+function windowEnd(){
+  if(DATA.windowEnd) return DATA.windowEnd;
+  const d=new Date(); d.setDate(d.getDate()+14);
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function gameDow(g){return new Date(g.date+'T12:00:00').getDay()}
+function gameMatches(g){
+  if(state==='all'||state==='sports') return true;
+  if(state==='saved') return saved.has(g.id);
+  if(state==='midweek'){const d=gameDow(g);return d>=1&&d<=4}
+  return false;
+}
+function gameRow(g,suffix){
+  const dt=new Date(g.date+'T12:00:00'), on=saved.has(g.id), t=TEAMS[g.team]||{short:g.team};
+  const d=dt.getDay(), mid=d>=1&&d<=4;
+  return `<li class="grow${g.note?' star':''}">
+    <div class="gd"><b>${DOW[d]} ${MONTHS[dt.getMonth()].slice(0,3).toUpperCase()} ${dt.getDate()}</b><span>${esc(g.time||'TBD')}</span></div>
+    <div class="gm">
+      <div class="go2">${suffix?`<span class="gt">${esc(t.short)}</span> `:''}${g.away?'at':'vs.'} ${esc(g.opp)}${mid?' <span class="mw2">Midweek</span>':''}${g.booknow?' <span class="pill book">Book now</span>':''}</div>
+      ${g.note?`<div class="gn">★ ${esc(g.note)}</div>`:''}
+      ${suffix&&g.venue?`<div class="gv">${esc(g.venue)}</div>`:''}
+    </div>
+    <a class="gtix" href="${safeUrl(g.url||TEAMS_URL[g.team])}" target="_blank" rel="noopener noreferrer" aria-label="Tickets: ${esc(t.short)} vs ${esc(g.opp)}">Tix</a>
+    <button class="heart" id="heart-${esc(g.id)}${suffix||''}" data-id="${esc(g.id)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} shortlist: ${esc(t.short)} vs ${esc(g.opp)}">${heartSvg}</button>
+  </li>`;
+}
+const TEAMS_URL={kings:'https://www.nhl.com/kings/tickets',ducks:'https://www.nhl.com/ducks/schedule',lakers:'https://www.nba.com/lakers/schedule',lafc:'https://www.lafc.com/schedule/',galaxy:'https://www.lagalaxy.com/schedule',dodgers:'https://www.mlb.com/dodgers/schedule'};
+// One collapsible card per team: "Kings · 8 home games in December".
+const OPEN=new Set();
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d.matches&&d.matches('details.team')){d.open?OPEN.add(d.dataset.key):OPEN.delete(d.dataset.key)}},true);
+function teamBlocks(games,label,openAll){
+  const by={};
+  games.forEach(g=>{(by[g.team]=by[g.team]||[]).push(g)});
+  return TEAM_ORDER.filter(k=>by[k]).map(k=>{
+    const list=by[k].sort((a,b)=>a.date<b.date?-1:1), t=TEAMS[k];
+    const stars=list.filter(g=>g.note).length, liked=list.filter(g=>saved.has(g.id)).length;
+    const key=k+'|'+label;
+    const open=OPEN.has(key)||openAll||state==='saved'||state==='sports'&&list.length<=3;
+    return `<details class="team" data-key="${esc(key)}"${open?' open':''}>
+      <summary><span class="tb" style="background:${t.bg}"></span><span class="tn"><b>${esc(t.name)}</b> · ${list.length} home game${list.length===1?'':'s'} ${esc(label)}</span>${stars?`<span class="ts">★ ${stars}</span>`:''}${liked?`<span class="ts">♥ ${liked}</span>`:''}</summary>
+      ${(DATA.teamNotes||{})[k]?`<p class="tnote">${esc(DATA.teamNotes[k])}</p>`:''}
+      <ul class="glist">${list.map(g=>gameRow(g)).join('')}</ul>
+    </details>`;
+  }).join('');
+}
 function renderTabs(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   $('view-now').hidden=tab!=='now'; $('view-later').hidden=tab!=='later';
@@ -244,12 +307,18 @@ function renderLater(){
   $('later-intro').textContent=DATA.laterIntro||'The longer view: things worth planning around, grouped by month. Anything marked Book now tends to sell out.';
   const today=todayISO();
   const list=LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-  if(!list.length){$('later').innerHTML=`<div class="empty" style="margin-top:24px">${state==='saved'?'Nothing further out on your shortlist yet.':'Nothing further out in this filter. Try All.'}</div>`;return}
-  const groups=new Map();
+  const end=windowEnd();
+  const glist=GAMES.filter(g=>g.date>end&&g.date>=today&&gameMatches(g));
+  if(!list.length&&!glist.length){$('later').innerHTML=`<div class="empty" style="margin-top:24px">${state==='saved'?'Nothing further out on your shortlist yet.':'Nothing further out in this filter. Try All.'}</div>`;return}
+  const groups=new Map(), ggroups=new Map();
   list.forEach(e=>{const k=e.date.slice(0,7);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
-  $('later').innerHTML=[...groups].map(([k,evs])=>{
-    const [y,m]=k.split('-');
-    return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} ${y}</h2><div class="lgrid">${evs.map(lcard).join('')}</div></section>`;
+  glist.forEach(g=>{const k=g.date.slice(0,7);if(!ggroups.has(k))ggroups.set(k,[]);ggroups.get(k).push(g)});
+  const keys=[...new Set([...groups.keys(),...ggroups.keys()])].sort();
+  $('later').innerHTML=keys.map(k=>{
+    const [y,m]=k.split('-'), evs=groups.get(k)||[], gs=ggroups.get(k)||[];
+    return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} ${y}</h2>
+      ${gs.length?`<div class="teams">${teamBlocks(gs,'in '+MONTHS[+m-1])}</div>`:''}
+      ${evs.length?`<div class="lgrid">${evs.map(lcard).join('')}</div>`:''}</section>`;
   }).join('');
 }
 function renderStatic(){
@@ -346,12 +415,17 @@ function updateAuthUI(){
 $('signin').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const email=$('email').value.trim().toLowerCase(); if(!email) return;
+  let last=0; try{last=+localStorage.getItem('ooth-sent-'+email)||0}catch(_){}
+  const wait=Math.ceil((last+60000-Date.now())/1000);
+  if(wait>0){note(`We already sent a sign-in link to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
   note('Sending…');
   const redirect=location.origin+location.pathname;
   try{
     // create_user:false means the link only goes to accounts that already exist.
     const r=await fetch(`${SB}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:false})});
-    note(r.ok?'Check your email for a sign-in link, and open it on this device.':(r.status===429?'Too many tries. Wait a minute and try again.':'That email can’t sign in here.'));
+    if(r.ok){try{localStorage.setItem('ooth-sent-'+email,String(Date.now()))}catch(_){}}
+    note(r.ok?'Sent. Check your email (and spam) for a sign-in link, and open it on this device.':
+      (r.status===429?'A sign-in link was already sent recently, so check your inbox and spam first. The free email service only sends a few links an hour, so if nothing arrived, try again in about an hour.':'That email can’t sign in here.'));
   }catch(_){note('Couldn’t send the link. Check your connection.')}
 });
 $('signout').addEventListener('click',async()=>{
@@ -422,7 +496,9 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   EVENTS=DATA.events||[]; LATER=(DATA.later||[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||''));
   EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title)});
   LATER.forEach(e=>{if(!e.id)e.id=slug('later-'+e.date+'-'+e.title)});
-  IDS=new Set([...EVENTS,...LATER].map(e=>e.id));
+  GAMES=(DATA.games||[]).filter(g=>/^\d{4}-\d{2}-\d{2}$/.test(g.date||'')&&g.team&&g.opp);
+  GAMES.forEach(g=>{if(!g.id)g.id=slug('g-'+g.team+'-'+g.date)});
+  IDS=new Set([...EVENTS,...LATER,...GAMES].map(e=>e.id));
   try{(JSON.parse(localStorage.getItem(LS)||'[]')).forEach(id=>IDS.has(id)&&saved.add(id))}catch(_){}
   if(!filters().some(f=>f[0]===state)) state='all';
   renderStatic(); render();

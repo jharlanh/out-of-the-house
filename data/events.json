@@ -874,47 +874,6 @@
    "drive": ""
   },
   {
-   "cat": "sports",
-   "title": "Kings vs. Canucks",
-   "date": "2026-12-12",
-   "when": "Sat · 7 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "A Saturday-night hockey game to kick off the holidays. Ask about club seats for the premium version.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "ok": true,
-   "drive": ""
-  },
-  {
-   "cat": "sports",
-   "title": "Lakers vs. 76ers: LeBron’s return",
-   "date": "2026-12-25",
-   "when": "Christmas Day · 2 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "LeBron’s first game back in LA as a Sixer, on Christmas, on national TV. The most in-demand ticket in town this winter.",
-   "url": "https://www.nba.com/lakers/schedule",
-   "onsale": "On sale now",
-   "booknow": true,
-   "ok": true,
-   "price": "Pricey",
-   "drive": ""
-  },
-  {
-   "cat": "sports",
-   "title": "Kings vs. Utah Mammoth",
-   "date": "2026-12-26",
-   "when": "Sat · 7 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "Day-after-Christmas hockey. An easy way to get out of the house during the holiday lull.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "ok": true,
-   "drive": ""
-  },
-  {
    "cat": "comedy",
    "title": "John Mulaney",
    "date": "2026-12-29",
@@ -927,33 +886,6 @@
    "booknow": true,
    "midweek": true,
    "ok": false,
-   "drive": ""
-  },
-  {
-   "cat": "sports",
-   "title": "Ducks vs. Devils, New Year’s Day",
-   "date": "2027-01-01",
-   "when": "Fri · 1 PM",
-   "venue": "Honda Center",
-   "hood": "Anaheim",
-   "drive": "~50 min",
-   "why": "An afternoon hockey game on New Year’s Day, then dinner in Orange County on the way home.",
-   "url": "https://www.nhl.com/ducks/schedule",
-   "onsale": "On sale now",
-   "ok": true
-  },
-  {
-   "cat": "sports",
-   "title": "Kings vs. Capitals (Ovechkin)",
-   "date": "2027-01-06",
-   "when": "Wed · 7 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "Possibly one of your last chances to see Alex Ovechkin, the NHL’s all-time goal leader, in LA.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "midweek": true,
-   "ok": true,
    "drive": ""
   },
   {
@@ -1011,20 +943,6 @@
    "drive": ""
   },
   {
-   "cat": "sports",
-   "title": "Kings vs. Oilers",
-   "date": "2027-01-21",
-   "when": "Thu · 7 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "The Kings’ playoff rival and Connor McDavid. The best-hockey-on-the-ice night of the winter.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "midweek": true,
-   "ok": true,
-   "drive": ""
-  },
-  {
    "cat": "music",
    "title": "Portugal. The Man",
    "date": "2027-01-21",
@@ -1057,19 +975,6 @@
    "drive": ""
   },
   {
-   "cat": "sports",
-   "title": "Kings vs. Blackhawks matinee",
-   "date": "2027-02-13",
-   "when": "Sat · 3 PM",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "An afternoon game on Valentine’s weekend, with time for dinner after.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "ok": true,
-   "drive": ""
-  },
-  {
    "cat": "music",
    "title": "Fink",
    "date": "2027-02-17",
@@ -1088,32 +993,6 @@
    "drive": ""
   },
   {
-   "cat": "sports",
-   "title": "LA Galaxy home opener",
-   "date": "2027-02-20",
-   "when": "Sat · 7 PM",
-   "venue": "Dignity Health Sports Park",
-   "hood": "Carson",
-   "drive": "~40 min",
-   "why": "The first match of MLS’s new short “Sprint Season.” Openers sell out (2026’s did).",
-   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule",
-   "onsale": "On sale now",
-   "ok": true
-  },
-  {
-   "cat": "sports",
-   "title": "LAFC home opener",
-   "date": "2027-02-21",
-   "when": "Sun · 4 PM",
-   "venue": "BMO Stadium",
-   "hood": "Exposition Park",
-   "drive": "~30 min",
-   "why": "LAFC’s season opener, with the best supporters’ section in American soccer. Single tickets go on sale on Ticketmaster in 2027.",
-   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule",
-   "onsale": "Singles on sale in 2027",
-   "ok": true
-  },
-  {
    "cat": "music",
    "title": "The Flaming Lips (two nights)",
    "date": "2027-02-23",
@@ -1130,35 +1009,6 @@
     "t": "like",
     "why": "Psychedelic indie elders in the same family tree as Modest Mouse and Radiohead."
    },
-   "drive": ""
-  },
-  {
-   "cat": "sports",
-   "title": "Kopitar jersey retirement",
-   "date": "2027-02-24",
-   "when": "Wed · 7 PM (vs. Canadiens)",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "The Kings retire Anze Kopitar’s number and unveil his statue. A once-ever night for the franchise.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "booknow": true,
-   "midweek": true,
-   "ok": true,
-   "drive": ""
-  },
-  {
-   "cat": "sports",
-   "title": "Freeway Faceoff: Kings vs. Ducks",
-   "date": "2027-03-01",
-   "when": "Mon · 7 PM (Ducks list 7:30)",
-   "venue": "Crypto.com Arena",
-   "hood": "DTLA",
-   "why": "The local rivalry, with the loudest crowd of the year.",
-   "url": "https://www.nhl.com/kings/tickets",
-   "onsale": "On sale now",
-   "midweek": true,
-   "ok": true,
    "drive": ""
   },
   {
@@ -1196,34 +1046,6 @@
    "drive": ""
   },
   {
-   "cat": "sports",
-   "title": "Ducks vs. Golden Knights",
-   "date": "2027-03-20",
-   "when": "Sat · 7:30 PM",
-   "venue": "Honda Center",
-   "hood": "Anaheim",
-   "drive": "~50 min",
-   "why": "A Saturday Vegas game, a matchup with real edge.",
-   "url": "https://www.nhl.com/ducks/schedule",
-   "onsale": "On sale now",
-   "ok": true
-  },
-  {
-   "cat": "sports",
-   "title": "Dodgers Opening Day vs. Braves",
-   "date": "2027-03-25",
-   "when": "Thu · time TBA",
-   "venue": "Dodger Stadium",
-   "hood": "Elysian Park",
-   "drive": "~25 min",
-   "why": "The start of the 70th LA season. Single-game tickets aren’t on sale yet. Watch for the announcement, and go for club seats.",
-   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule",
-   "onsale": "Singles TBA",
-   "booknow": true,
-   "midweek": true,
-   "ok": true
-  },
-  {
    "cat": "music",
    "title": "Nothing But Thieves",
    "date": "2027-04-04",
@@ -1242,20 +1064,6 @@
   },
   {
    "cat": "sports",
-   "title": "El Tráfico: Galaxy vs. LAFC",
-   "date": "2027-04-10",
-   "when": "Sat · 7 PM",
-   "venue": "Dignity Health Sports Park",
-   "hood": "Carson",
-   "drive": "~40 min",
-   "why": "LA’s soccer derby, and the only one in the spring season. It sells out every time.",
-   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule",
-   "onsale": "On sale now",
-   "booknow": true,
-   "ok": true
-  },
-  {
-   "cat": "sports",
    "title": "Savannah Bananas at Dodger Stadium",
    "date": "2027-04-23",
    "when": "Fri Apr 23 + Sat Apr 24 · times TBA",
@@ -1270,5 +1078,762 @@
    "price": "from $35 (lottery)"
   }
  ],
- "laterIntro": "The longer view, about 5 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page."
+ "laterIntro": "The longer view, about 5 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
+ "games": [
+  {
+   "team": "kings",
+   "date": "2026-11-28",
+   "opp": "Anaheim Ducks",
+   "time": "6 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Freeway Faceoff, the local rivalry, on a Saturday night."
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-01",
+   "opp": "Vegas Golden Knights",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Vegas, the reigning Western Conference champs."
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-03",
+   "opp": "Minnesota Wild",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-05",
+   "opp": "Utah Mammoth",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-09",
+   "opp": "San Jose Sharks",
+   "time": "6:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-12",
+   "opp": "Vancouver Canucks",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "A Saturday-night game to kick off the holidays. Ask about club seats."
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-26",
+   "opp": "Utah Mammoth",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Day-after-Christmas hockey."
+  },
+  {
+   "team": "kings",
+   "date": "2026-12-30",
+   "opp": "Toronto Maple Leafs",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-02",
+   "opp": "New Jersey Devils",
+   "time": "6 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-04",
+   "opp": "Philadelphia Flyers",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-06",
+   "opp": "Washington Capitals",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Alex Ovechkin, the NHL’s all-time goal leader, maybe on his last LA visit."
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-09",
+   "opp": "Dallas Stars",
+   "time": "6 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-11",
+   "opp": "New York Rangers",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-13",
+   "opp": "St. Louis Blues",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-19",
+   "opp": "Seattle Kraken",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-01-21",
+   "opp": "Edmonton Oilers",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Connor McDavid and the Oilers, the Kings’ playoff rival."
+  },
+  {
+   "team": "kings",
+   "date": "2027-02-11",
+   "opp": "Detroit Red Wings",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-02-13",
+   "opp": "Chicago Blackhawks",
+   "time": "3 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Valentine’s weekend matinee, with time for dinner after."
+  },
+  {
+   "team": "kings",
+   "date": "2027-02-15",
+   "opp": "Calgary Flames",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-02-20",
+   "opp": "Seattle Kraken",
+   "time": "7:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-02-24",
+   "opp": "Montreal Canadiens",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Anze Kopitar jersey retirement and statue unveiling. A once-ever night.",
+   "booknow": true
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-01",
+   "opp": "Anaheim Ducks",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "Freeway Faceoff rivalry. (The Ducks list 7:30 PM.)"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-03",
+   "opp": "Tampa Bay Lightning",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-05",
+   "opp": "Columbus Blue Jackets",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-07",
+   "opp": "Colorado Avalanche",
+   "time": "12:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-13",
+   "opp": "Dallas Stars",
+   "time": "6 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-16",
+   "opp": "Winnipeg Jets",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-18",
+   "opp": "Carolina Hurricanes",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets",
+   "note": "The defending Stanley Cup champion Hurricanes."
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-29",
+   "opp": "Vancouver Canucks",
+   "time": "6:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-03-31",
+   "opp": "Winnipeg Jets",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-04-03",
+   "opp": "St. Louis Blues",
+   "time": "7:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "kings",
+   "date": "2027-04-08",
+   "opp": "Vegas Golden Knights",
+   "time": "7 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-11-27",
+   "opp": "Los Angeles Kings",
+   "time": "1 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule",
+   "note": "Freeway Faceoff, the Ducks’ annual day-after-Thanksgiving game."
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-01",
+   "opp": "Minnesota Wild",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-04",
+   "opp": "Seattle Kraken",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-06",
+   "opp": "Winnipeg Jets",
+   "time": "5 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-16",
+   "opp": "Vancouver Canucks",
+   "time": "6 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-22",
+   "opp": "Vegas Golden Knights",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-27",
+   "opp": "Colorado Avalanche",
+   "time": "5 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2026-12-29",
+   "opp": "Toronto Maple Leafs",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-01",
+   "opp": "New Jersey Devils",
+   "time": "1 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule",
+   "note": "New Year’s Day matinee."
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-03",
+   "opp": "Philadelphia Flyers",
+   "time": "5 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-05",
+   "opp": "Minnesota Wild",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-08",
+   "opp": "Dallas Stars",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-10",
+   "opp": "Washington Capitals",
+   "time": "5 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-12",
+   "opp": "New York Rangers",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-01-14",
+   "opp": "St. Louis Blues",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-02-09",
+   "opp": "Detroit Red Wings",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-02-11",
+   "opp": "Chicago Blackhawks",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-02-24",
+   "opp": "Seattle Kraken",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-02-27",
+   "opp": "Montreal Canadiens",
+   "time": "4 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-05",
+   "opp": "Tampa Bay Lightning",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-07",
+   "opp": "Columbus Blue Jackets",
+   "time": "5 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-16",
+   "opp": "Carolina Hurricanes",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule",
+   "note": "The defending Stanley Cup champion Hurricanes."
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-18",
+   "opp": "Utah Mammoth",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-20",
+   "opp": "Vegas Golden Knights",
+   "time": "7:30 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule",
+   "note": "Saturday Vegas game with real edge."
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-22",
+   "opp": "San Jose Sharks",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-03-30",
+   "opp": "Colorado Avalanche",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-04-03",
+   "opp": "Edmonton Oilers",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "ducks",
+   "date": "2027-04-06",
+   "opp": "Los Angeles Kings",
+   "time": "7 PM",
+   "venue": "Honda Center, Anaheim",
+   "url": "https://www.nhl.com/ducks/schedule",
+   "note": "Freeway Faceoff, the Ducks’ last home game of the season."
+  },
+  {
+   "team": "lakers",
+   "date": "2026-12-25",
+   "opp": "Philadelphia 76ers",
+   "time": "2 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "note": "LeBron’s first game back in LA, as a Sixer, on Christmas Day.",
+   "booknow": true
+  },
+  {
+   "team": "lakers",
+   "date": "2027-01-07",
+   "opp": "Boston Celtics",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "note": "Celtics rivalry, on national TV."
+  },
+  {
+   "team": "lakers",
+   "date": "2027-03-11",
+   "opp": "Knicks or Cavaliers",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-03-12",
+   "opp": "Cavaliers or Knicks",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-03-14",
+   "opp": "Golden State Warriors",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "note": "Warriors and Steph Curry."
+  },
+  {
+   "team": "lakers",
+   "date": "2027-03-17",
+   "opp": "Phoenix Suns",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-04-11",
+   "opp": "Phoenix Suns",
+   "time": "TBD",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
+  },
+  {
+   "team": "lafc",
+   "date": "2027-02-21",
+   "opp": "San Diego FC",
+   "time": "4 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule",
+   "note": "LAFC’s season opener and the best supporters’ section in US soccer. Single tickets go on sale in 2027."
+  },
+  {
+   "team": "lafc",
+   "date": "2027-03-06",
+   "opp": "Vancouver Whitecaps",
+   "time": "7 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+  },
+  {
+   "team": "lafc",
+   "date": "2027-03-17",
+   "opp": "Sporting Kansas City",
+   "time": "7 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+  },
+  {
+   "team": "lafc",
+   "date": "2027-04-03",
+   "opp": "FC Dallas",
+   "time": "7 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+  },
+  {
+   "team": "lafc",
+   "date": "2027-04-18",
+   "opp": "Houston Dynamo",
+   "time": "6 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+  },
+  {
+   "team": "lafc",
+   "date": "2027-04-21",
+   "opp": "Real Salt Lake",
+   "time": "7 PM",
+   "venue": "BMO Stadium, Exposition Park",
+   "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-02-20",
+   "opp": "St. Louis CITY SC",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule",
+   "note": "Galaxy season opener. Openers sell out."
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-03-06",
+   "opp": "San Jose Earthquakes",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-03-20",
+   "opp": "Portland Timbers",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-04-03",
+   "opp": "Minnesota United",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-04-10",
+   "opp": "LAFC",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule",
+   "note": "El Tráfico, the LA derby. Sells out every time.",
+   "booknow": true
+  },
+  {
+   "team": "galaxy",
+   "date": "2027-04-21",
+   "opp": "Seattle Sounders",
+   "time": "7 PM",
+   "venue": "Dignity Health Sports Park, Carson",
+   "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-25",
+   "opp": "Atlanta Braves",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule",
+   "note": "Opening Day of the 70th LA season. Single tickets not on sale yet. Aim for club seats.",
+   "booknow": true
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-27",
+   "opp": "Atlanta Braves",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-28",
+   "opp": "Atlanta Braves",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule",
+   "note": "Easter Sunday at the ballpark."
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-29",
+   "opp": "Minnesota Twins",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-30",
+   "opp": "Minnesota Twins",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-03-31",
+   "opp": "Minnesota Twins",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-04-15",
+   "opp": "Colorado Rockies",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule",
+   "note": "Jackie Robinson Day."
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-04-26",
+   "opp": "Chicago White Sox",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-04-27",
+   "opp": "Chicago White Sox",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-04-28",
+   "opp": "Chicago White Sox",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  },
+  {
+   "team": "dodgers",
+   "date": "2027-04-30",
+   "opp": "Detroit Tigers",
+   "time": "TBD",
+   "venue": "Dodger Stadium",
+   "url": "https://www.mlb.com/dodgers/news/dodgers-announce-2027-schedule"
+  }
+ ],
+ "windowEnd": "2026-12-06",
+ "teamNotes": {
+  "lakers": "Partial list: these are the home games named in team and press announcements. The full schedule is on the Lakers site.",
+  "dodgers": "Preliminary 2027 dates; times and promos aren’t out yet. More April home dates will be added when the Dodgers itemize them.",
+  "lafc": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8.",
+  "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
+ }
 }

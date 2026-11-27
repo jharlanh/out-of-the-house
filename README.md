@@ -31,3 +31,8 @@ When an event moves into the next-2-weeks list, copy its `id` onto the new event
 ## Caching
 
 GitHub Pages caches files for about 10 minutes. When you change `app.js`, `style.css` or `config.js`, bump the `?v=` number on them in `index.html` so browsers pick up the new code. (`data/events.json` is fetched fresh every time, so event updates don't need this.)
+
+## Team home games
+
+`games` lists EVERY home game for kings, ducks, lakers, lafc, galaxy, dodgers: `team`, `date`, `opp`, `time`, `venue`, `url`, optional `note` (a standout "why"), `booknow`, `id` (default `g-<team>-<date>`).
+Games on or before `windowEnd` show on "Next 2 weeks"; later ones show on "Further out", one collapsible card per team per month. `teamNotes` adds a caveat line per team (for example a partial schedule).
