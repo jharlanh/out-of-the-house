@@ -161,6 +161,12 @@ function render(){
   }).join('');
   renderFeature();
 }
+// "SAT DEC 5 · 8 PM": weekday and date first, then the time if the "when" text has one.
+function bigDate(e){
+  const parts=String(e.when||'').split(' · ');
+  const time=parts.length>1?parts.slice(1).join(' · '):'';
+  return `${esc(e.day)} ${esc(e.mon)} ${esc(e.d)}${time?` <span>· ${esc(time)}</span>`:''}`;
+}
 function renderFeature(){
   const first=DATA.curated[0], t=first&&EVENTS.find(e=>e.title===first.title);
   if(!t){$('feature').hidden=true}else{
@@ -168,8 +174,9 @@ function renderFeature(){
     $('feature').innerHTML=`${poster(t,true)}
     <div class="txt">
       <div class="eyebrow">#1 · If you only do one thing</div>
+      <div class="bigdate">${bigDate(t)}</div>
       <h2>${esc(t.title)}</h2>
-      <p>${esc(t.when)} · ${esc(t.venue)}, ${esc(t.hood)} · ${esc(t.price)}</p>
+      <p>${esc(t.venue)}, ${esc(t.hood)} · ${esc(t.price)}</p>
       <p>${esc(first.why)}</p>
       <a class="cta" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">Event page →</a>
     </div>`;
@@ -182,8 +189,9 @@ function renderFeature(){
       <button class="heart" id="heart-${esc(e.id)}-c" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} shortlist: ${esc(e.title)}">${heartSvg}</button>
       <div class="in">
         <div class="rank">#${i+2} · ${esc(c.tag)}</div>
+        <div class="bigdate">${bigDate(e)}</div>
         <h3>${esc(e.title)}</h3>
-        <div class="w">${esc(e.when)} · ${esc(e.venue)}</div>
+        <div class="w">${esc(e.venue)}${e.hood?', '+esc(e.hood):''}</div>
         <p>${esc(c.why)}</p>
         <a class="go" href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">Event page →</a>
       </div>

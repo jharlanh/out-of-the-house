@@ -173,3 +173,8 @@ img{max-width:100%}
 .search #qclear{position:absolute;right:max(24px,calc(env(safe-area-inset-right,0px) + 8px));width:32px;height:32px;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font-size:14px;cursor:pointer}
 .sres h2{font-size:20px;font-weight:800;margin:28px 0 12px}
 .shead{margin-top:20px;color:var(--muted);font-size:14px}
+
+/* Prominent dates on curated picks */
+.bigdate{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15;letter-spacing:.01em;text-transform:uppercase;color:var(--fg)}
+.bigdate span{font-weight:700;color:var(--muted);text-transform:none}
+.feature .bigdate{font-size:24px}
