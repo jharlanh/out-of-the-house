@@ -49,12 +49,15 @@ let state='all';
 try{state=localStorage.getItem('lafilter')||'all'}catch(_){}
 
 function midweek(e){return e.midweek===true||e.wk==='w0'}
+const RD='<svg class="rd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+function redditLabel(e){const s=String(e.reddit||'').trim();return /^r\/[A-Za-z0-9_]+$/.test(s)?'Reddit tip · '+s:'Reddit tip'}
 function poster(e,big){
   const tags=[];
   if(e.valley) tags.push('<span class="tag">Valley</span>');
   if(midweek(e)) tags.push('<span class="tag mw">Midweek</span>');
   if(e.find) tags.push('<span class="tag">Hidden find</span>');
   if(e.match) tags.push(`<span class="tag mt">♪ ${e.match.t==='liked'?'Liked':'Your sound'}</span>`);
+  if(e.reddit) tags.push(`<span class="tag rdt" title="Found via a Reddit tip, confirmed on the official page">${RD}${esc(redditLabel(e))}</span>`);
   const on=saved.has(e.id);
   return `<div class="poster" style="background:${POSTER[e.cat]||POSTER.stage}">
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.cat]||ICONS.stage}</svg>
@@ -112,7 +115,7 @@ function haystack(e){
   if(!e._hay){
     const team=e.team&&TEAMS[e.team];
     const title=e.title||(team?`${team.name} ${team.short} vs ${e.opp}`:'');
-    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
+    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.reddit?'reddit '+e.reddit:'',e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
     e._hay={text,words:[...new Set(text.split(' '))],title:norm(title+' '+(e.venue||''))};
   }
   return e._hay;
@@ -320,6 +323,7 @@ function lcard(e){
   if(e.booknow) pills.push('<span class="pill book">Book now</span>');
   if(e.onsale) pills.push(`<span class="pill sale">${esc(e.onsale)}</span>`);
   if(e.match) pills.push(`<span class="pill mt">♪ ${e.match.t==='liked'?'Liked':'You might like'}</span>`);
+  if(e.reddit) pills.push(`<span class="pill rdt" title="Found via a Reddit tip">${RD}${esc(redditLabel(e))}</span>`);
   if(midweek(e)) pills.push('<span class="pill" style="background:#ffd23f;color:#16171d">Midweek</span>');
   if(e.valley) pills.push('<span class="pill sale">Valley</span>');
   pills.push(e.ok?'<span class="pill ok">Confirmed</span>':'<span class="pill radar">On the radar</span>');

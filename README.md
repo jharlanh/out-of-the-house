@@ -12,7 +12,7 @@ A small static site of vetted LA picks for two, with a heart shortlist that sync
 
 Replace `data/events.json` and push. Keep each event's `id` stable (it is derived from week + title) so hearts carry over.
 Each event: `wk`, `cat`, `title`, `day`, `d`, `mon`, `when`, `venue`, `hood`, `drive`, `price`, `ok`, `why`, `url`, `valley`,
-optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`.
+optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`, `reddit` (the subreddit the tip came from, e.g. "r/SFV"; shows an orange "Reddit tip" tag. Only set it when the pick came from a Reddit tip, and still confirm it on the official page).
 Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, market.
 Events in week `w0`, or with `midweek: true`, get the Midweek tag.
 
@@ -25,7 +25,7 @@ New sign-ups are turned off in Supabase, and the sign-in request never creates a
 
 `later` in `data/events.json` feeds the "Further out" tab, grouped by month. Each entry: `cat`, `title`, `date` (YYYY-MM-DD, first date),
 `when`, `venue`, `hood`, `why`, `url`, `onsale`, `ok` (false shows "On the radar"), optional `id`, `drive`, `price`, `booknow`,
-`midweek`, `valley`, `match`, `end` (last date for multi-day runs). Past entries hide themselves automatically.
+`midweek`, `valley`, `match`, `reddit`, `end` (last date for multi-day runs). Past entries hide themselves automatically.
 When an event moves into the next-2-weeks list, copy its `id` onto the new event so hearts carry over.
 
 ## Caching
