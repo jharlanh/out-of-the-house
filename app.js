@@ -100,9 +100,56 @@ function renderChips(){
 function matches(e){
   return state==='all'||(state==='saved'?saved.has(e.id):state==='taste'?!!e.match:state==='valley'?!!e.valley:state==='midweek'?midweek(e):e.cat===state);
 }
+let query='';
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function lev(a,b){
+  if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}
+  return prev[n];
+}
+function haystack(e){
+  if(!e._hay){
+    const text=norm([e.title,e.venue,e.hood,CATS[e.cat],e.cat,e.why,e.when,e.match&&e.match.why,e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
+    e._hay={text,words:[...new Set(text.split(' '))],title:norm(e.title+' '+e.venue)};
+  }
+  return e._hay;
+}
+// Score an event against the query: every word must match (exact, prefix, or a near-miss spelling).
+function score(e,toks){
+  const h=haystack(e); let total=0;
+  for(const t of toks){
+    if(h.title.includes(t)){total+=5;continue}
+    if(h.text.includes(t)){total+=3;continue}
+    const tol=t.length<4?0:t.length<6?1:2; let best=99;
+    for(const w of h.words){
+      if(Math.abs(w.length-t.length)>tol+2&&w.length<t.length) continue;
+      best=Math.min(best,lev(t,w),lev(t,w.slice(0,t.length)));
+      if(!best) break;
+    }
+    if(best>tol) return 0;
+    total+=2-best*0.5;
+  }
+  return total;
+}
+function renderSearch(){
+  const toks=norm(query).split(' ').filter(Boolean);
+  const hits=list=>list.map(e=>[e,score(e,toks)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const today=todayISO();
+  const now=hits(EVENTS), later=hits(LATER.filter(e=>(e.end||e.date)>=today));
+  const n=now.length+later.length;
+  $('view-search').innerHTML=n?`<p class="shead">${n} match${n===1?'':'es'} for “${esc(query)}” across both tabs.</p>
+    ${now.length?`<section class="sres"><h2>Next 2 weeks</h2><div class="grid">${now.map(card).join('')}</div></section>`:''}
+    ${later.length?`<section class="sres"><h2>Further out</h2><div class="lgrid">${later.map(lcard).join('')}</div></section>`:''}`
+    :`<div class="empty" style="margin-top:24px">Nothing matches “${esc(query)}”. Try a team, artist, venue or neighborhood, like “Kings”, “Wiltern” or “comedy”.</div>`;
+}
 function render(){
   renderChips();
   renderTabs();
+  const searching=!!query.trim();
+  $('view-search').hidden=!searching;
+  $('chips').hidden=searching;
+  if(searching){$('view-now').hidden=true;$('view-later').hidden=true;renderSearch();return}
   if(tab==='later'){renderLater();return}
   $('sections').innerHTML=DATA.weeks.map(w=>{
     const list=EVENTS.filter(e=>e.wk===w.id&&matches(e));
@@ -296,6 +343,7 @@ $('signout').addEventListener('click',async()=>{
 document.querySelector('.tabs').addEventListener('click',ev=>{
   const b=ev.target.closest('.tab'); if(!b) return;
   tab=b.dataset.tab; try{localStorage.setItem('latab',tab)}catch(_){}
+  if(query){$('q').value='';query='';$('qclear').hidden=true}
   render(); window.scrollTo({top:0});
 });
 document.querySelector('.tabs').addEventListener('keydown',ev=>{
@@ -303,6 +351,13 @@ document.querySelector('.tabs').addEventListener('keydown',ev=>{
   tab=tab==='now'?'later':'now'; try{localStorage.setItem('latab',tab)}catch(_){}
   render(); $('tab-'+tab).focus();
 });
+let qTimer;
+$('q').addEventListener('input',()=>{
+  clearTimeout(qTimer);
+  qTimer=setTimeout(()=>{query=$('q').value;$('qclear').hidden=!query;render()},80);
+});
+$('q').addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('q').value='';query='';$('qclear').hidden=true;render()}});
+$('qclear').addEventListener('click',()=>{$('q').value='';query='';$('qclear').hidden=true;render();$('q').focus()});
 $('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('.chip'); if(!b) return;
   state=b.dataset.f; try{localStorage.setItem('lafilter',state)}catch(_){}

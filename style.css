@@ -163,3 +163,13 @@ img{max-width:100%}
 .pill.sale{background:var(--chip);color:var(--fg)}
 .pill.radar{background:var(--warn-bg);color:var(--warn-fg)}
 .pill.mt{background:var(--match-bg);color:var(--match-fg)}
+
+/* Search */
+.bar .wrap.search{position:relative;display:flex;align-items:center;padding-block:12px 2px;overflow:visible}
+.search svg{position:absolute;left:max(28px,calc(env(safe-area-inset-left,0px) + 12px));color:var(--muted);pointer-events:none}
+.search input{flex:1;min-width:0;font:16px var(--body);padding:10px 40px 10px 38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search #qclear{position:absolute;right:max(24px,calc(env(safe-area-inset-right,0px) + 8px));width:32px;height:32px;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font-size:14px;cursor:pointer}
+.sres h2{font-size:20px;font-weight:800;margin:28px 0 12px}
+.shead{margin-top:20px;color:var(--muted);font-size:14px}
