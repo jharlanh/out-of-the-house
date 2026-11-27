@@ -27,11 +27,16 @@
   </div>
 </header>
 
-<nav class="bar" aria-label="Filters">
+<nav class="bar" aria-label="Views and filters">
+  <div class="wrap tabs" role="tablist" aria-label="Time range">
+    <button class="tab" role="tab" id="tab-now" data-tab="now" aria-selected="true" aria-controls="view-now">Next 2 weeks</button>
+    <button class="tab" role="tab" id="tab-later" data-tab="later" aria-selected="false" aria-controls="view-later">Further out</button>
+  </div>
   <div class="wrap" id="chips"></div>
 </nav>
 
 <main class="wrap">
+  <div id="view-now" role="tabpanel" aria-labelledby="tab-now">
   <section class="curated" aria-labelledby="h-cur">
     <div class="wkhead"><h2 id="h-cur">Curated for you two</h2><span>The top of the top, picked from everything below</span></div>
     <article class="feature" id="feature"></article>
@@ -39,6 +44,11 @@
   </section>
   <div id="sections"></div>
   <div class="panels" id="panels"></div>
+  </div>
+  <div id="view-later" role="tabpanel" aria-labelledby="tab-later" hidden>
+    <p class="note later-intro" id="later-intro"></p>
+    <div id="later"></div>
+  </div>
 </main>
 <footer class="wrap" id="footer"></footer>
 

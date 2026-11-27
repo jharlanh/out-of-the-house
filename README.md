@@ -20,3 +20,10 @@ Events in week `w0`, or with `midweek: true`, get the Midweek tag.
 
 Anyone can view the events. Only accounts created in Supabase whose email is in `allowed_users` can read or change hearts.
 New sign-ups are turned off in Supabase, and the sign-in request never creates accounts.
+
+## Further out tab
+
+`later` in `data/events.json` feeds the "Further out" tab, grouped by month. Each entry: `cat`, `title`, `date` (YYYY-MM-DD, first date),
+`when`, `venue`, `hood`, `why`, `url`, `onsale`, `ok` (false shows "On the radar"), optional `id`, `drive`, `price`, `booknow`,
+`midweek`, `valley`, `match`, `end` (last date for multi-day runs). Past entries hide themselves automatically.
+When an event moves into the next-2-weeks list, copy its `id` onto the new event so hearts carry over.

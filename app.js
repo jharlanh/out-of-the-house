@@ -40,7 +40,9 @@ const safeUrl=u=>/^https:\/\//i.test(u||'')?esc(u):'#';
 const $=id=>document.getElementById(id);
 
 let DATA={events:[],weeks:[],curated:[],panels:[]};
-let EVENTS=[], IDS=new Set();
+let EVENTS=[], LATER=[], IDS=new Set();
+let tab='now';
+try{tab=localStorage.getItem('latab')==='later'?'later':'now'}catch(_){}
 let saved=new Set();
 const LS='la-shortlist';
 let state='all';
@@ -87,7 +89,7 @@ function card(e){
 }
 
 function filters(){
-  const used=new Set(EVENTS.map(e=>e.cat));
+  const used=new Set([...EVENTS,...LATER].map(e=>e.cat));
   return [['saved','♥ Shortlist'],['taste','♪ Music match'],['all','All'],['valley','Valley only'],['midweek','Midweek'],['sep'],
     ...Object.entries(CATS).filter(([k])=>used.has(k))];
 }
@@ -100,6 +102,8 @@ function matches(e){
 }
 function render(){
   renderChips();
+  renderTabs();
+  if(tab==='later'){renderLater();return}
   $('sections').innerHTML=DATA.weeks.map(w=>{
     const list=EVENTS.filter(e=>e.wk===w.id&&matches(e));
     return `<section class="wk" aria-labelledby="h-${esc(w.id)}">
@@ -137,6 +141,47 @@ function renderFeature(){
         <a class="go" href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">Event page →</a>
       </div>
     </article>`;
+  }).join('');
+}
+function renderTabs(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  $('view-now').hidden=tab!=='now'; $('view-later').hidden=tab!=='later';
+}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function todayISO(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function lcard(e){
+  const dt=new Date(e.date+'T12:00:00'), on=saved.has(e.id);
+  const pills=[];
+  if(e.booknow) pills.push('<span class="pill book">Book now</span>');
+  if(e.onsale) pills.push(`<span class="pill sale">${esc(e.onsale)}</span>`);
+  if(e.match) pills.push(`<span class="pill mt">♪ ${e.match.t==='liked'?'Liked':'You might like'}</span>`);
+  if(midweek(e)) pills.push('<span class="pill" style="background:#ffd23f;color:#16171d">Midweek</span>');
+  if(e.valley) pills.push('<span class="pill sale">Valley</span>');
+  pills.push(e.ok?'<span class="pill ok">Confirmed</span>':'<span class="pill radar">On the radar</span>');
+  return `<article class="lcard">
+    <div class="ld" style="background:${POSTER[e.cat]||POSTER.stage}"><small>${DOW[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${MONTHS[dt.getMonth()].slice(0,3)}</small></div>
+    <div class="lb">
+      <div class="cat">${esc(CATS[e.cat]||e.cat)}</div>
+      <h3>${esc(e.title)}</h3>
+      <div class="lm">${esc(e.when||'')}${e.when?' · ':''}${esc(e.venue)}${e.hood?', '+esc(e.hood):''}${e.price?' · '+esc(e.price==='TBC'?'Price TBC':e.price):''}${e.drive?' · '+esc(e.drive)+' drive':''}</div>
+      <p>${esc(e.why)}</p>
+      ${e.match&&e.match.why?`<p class="lm">♪ ${esc(e.match.why)}</p>`:''}
+      <div class="lf">${pills.join('')}<a href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">Tickets →</a></div>
+    </div>
+    <button class="heart" id="heart-${esc(e.id)}-l" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} shortlist: ${esc(e.title)}">${heartSvg}</button>
+  </article>`;
+}
+function renderLater(){
+  $('later-intro').textContent=DATA.laterIntro||'The longer view: things worth planning around, grouped by month. Anything marked Book now tends to sell out.';
+  const today=todayISO();
+  const list=LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  if(!list.length){$('later').innerHTML=`<div class="empty" style="margin-top:24px">${state==='saved'?'Nothing further out on your shortlist yet.':'Nothing further out in this filter. Try All.'}</div>`;return}
+  const groups=new Map();
+  list.forEach(e=>{const k=e.date.slice(0,7);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
+  $('later').innerHTML=[...groups].map(([k,evs])=>{
+    const [y,m]=k.split('-');
+    return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} ${y}</h2><div class="lgrid">${evs.map(lcard).join('')}</div></section>`;
   }).join('');
 }
 function renderStatic(){
@@ -248,6 +293,16 @@ $('signout').addEventListener('click',async()=>{
 });
 
 // ---------- Events ----------
+document.querySelector('.tabs').addEventListener('click',ev=>{
+  const b=ev.target.closest('.tab'); if(!b) return;
+  tab=b.dataset.tab; try{localStorage.setItem('latab',tab)}catch(_){}
+  render(); window.scrollTo({top:0});
+});
+document.querySelector('.tabs').addEventListener('keydown',ev=>{
+  if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight') return;
+  tab=tab==='now'?'later':'now'; try{localStorage.setItem('latab',tab)}catch(_){}
+  render(); $('tab-'+tab).focus();
+});
 $('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('.chip'); if(!b) return;
   state=b.dataset.f; try{localStorage.setItem('lafilter',state)}catch(_){}
@@ -270,7 +325,11 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
     const r=await fetch('data/events.json',{cache:'no-cache'});
     DATA=await r.json();
   }catch(_){ $('headline').textContent='Couldn’t load events. Try refreshing.'; return }
-  EVENTS=DATA.events||[]; IDS=new Set(EVENTS.map(e=>e.id));
+  const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+  EVENTS=DATA.events||[]; LATER=(DATA.later||[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||''));
+  EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title)});
+  LATER.forEach(e=>{if(!e.id)e.id=slug('later-'+e.date+'-'+e.title)});
+  IDS=new Set([...EVENTS,...LATER].map(e=>e.id));
   try{(JSON.parse(localStorage.getItem(LS)||'[]')).forEach(id=>IDS.has(id)&&saved.add(id))}catch(_){}
   if(!filters().some(f=>f[0]===state)) state='all';
   renderStatic(); render();
