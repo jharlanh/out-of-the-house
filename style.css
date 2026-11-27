@@ -218,3 +218,8 @@ details.team summary:focus-visible{outline:2px solid var(--accent);outline-offse
 .grow .heart{position:static;width:34px;height:34px;background:var(--chip);color:var(--fg);box-shadow:none}
 .grow .heart svg{width:16px;height:16px}
 @media (max-width:380px){.grow{grid-template-columns:78px 1fr 36px}.gtix{display:none}}
+.tdates{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tdates i{font:500 11.5px var(--body);font-style:normal;padding:2px 6px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.tdates i.we{color:var(--fg);font-weight:700}
+.tdates i.st{box-shadow:inset 0 0 0 1.5px var(--match-fg)}
+.hg{font-size:16px;font-weight:700;margin:18px 0 10px;color:var(--muted)}

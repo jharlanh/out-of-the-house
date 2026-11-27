@@ -268,7 +268,7 @@ function teamBlocks(games,label,openAll){
     const key=k+'|'+label;
     const open=OPEN.has(key)||openAll||state==='saved'||state==='sports'&&list.length<=3;
     return `<details class="team" data-key="${esc(key)}"${open?' open':''}>
-      <summary><span class="tb" style="background:${t.bg}"></span><span class="tn"><b>${esc(t.name)}</b> · ${list.length} home game${list.length===1?'':'s'} ${esc(label)}</span>${stars?`<span class="ts">★ ${stars}</span>`:''}${liked?`<span class="ts">♥ ${liked}</span>`:''}</summary>
+      <summary><span class="tb" style="background:${t.bg}"></span><span class="tn"><b>${esc(t.name)}</b> · ${list.length} home game${list.length===1?'':'s'} ${esc(label)}<span class="tdates">${list.map(g=>{const dt=new Date(g.date+'T12:00:00'),we=[0,5,6].includes(dt.getDay());return `<i class="${we?'we':''}${g.note?' st':''}">${DOW[dt.getDay()].slice(0,2)} ${dt.getDate()}</i>`}).join('')}</span></span>${stars?`<span class="ts">★ ${stars}</span>`:''}${liked?`<span class="ts">♥ ${liked}</span>`:''}</summary>
       ${(DATA.teamNotes||{})[k]?`<p class="tnote">${esc(DATA.teamNotes[k])}</p>`:''}
       <ul class="glist">${list.map(g=>gameRow(g)).join('')}</ul>
     </details>`;
@@ -317,8 +317,8 @@ function renderLater(){
   $('later').innerHTML=keys.map(k=>{
     const [y,m]=k.split('-'), evs=groups.get(k)||[], gs=ggroups.get(k)||[];
     return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} ${y}</h2>
-      ${gs.length?`<div class="teams">${teamBlocks(gs,'in '+MONTHS[+m-1])}</div>`:''}
-      ${evs.length?`<div class="lgrid">${evs.map(lcard).join('')}</div>`:''}</section>`;
+      ${evs.length?`<div class="lgrid">${evs.map(lcard).join('')}</div>`:''}
+      ${gs.length?`<h3 class="hg">Home games</h3><div class="teams">${teamBlocks(gs,'in '+MONTHS[+m-1])}</div>`:''}</section>`;
   }).join('');
 }
 function renderStatic(){
