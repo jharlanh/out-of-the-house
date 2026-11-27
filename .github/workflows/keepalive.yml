@@ -1,0 +1,22 @@
+# Free Supabase projects pause after about a week with no activity.
+# This makes one harmless read twice a week so the shortlist stays awake.
+# It uses only the public URL and anon key already in config.js.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 16 * * 1,4"   # Mon and Thu, 8:17 AM Pacific (16:17 UTC)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o 'SUPABASE_URL: *"[^"]*"' config.js | sed 's/.*"\(.*\)"/\1/')
+          KEY=$(grep -o 'SUPABASE_ANON_KEY: *"[^"]*"' config.js | sed 's/.*"\(.*\)"/\1/')
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured yet"; exit 0; fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/shortlist?select=event_id&limit=1" -H "apikey: $KEY")
+          echo "Supabase answered $code"

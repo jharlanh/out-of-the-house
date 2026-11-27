@@ -1,0 +1,22 @@
+# Out of the House · LA
+
+A small static site of vetted LA picks for two, with a heart shortlist that syncs between two people.
+
+- `index.html`, `style.css`, `app.js`: the page. No third-party scripts.
+- `data/events.json`: everything that changes each week (headline, weeks, events, curated picks, side panels).
+- `config.js`: the Supabase project URL and public anon key. Never put the service_role key here.
+- `supabase/setup.sql`: tables, allowlist and row-level security. Real emails go in Supabase only, not in this repo.
+- `.github/workflows/keepalive.yml`: pings Supabase twice a week so the free project doesn't pause.
+
+## Updating events
+
+Replace `data/events.json` and push. Keep each event's `id` stable (it is derived from week + title) so hearts carry over.
+Each event: `wk`, `cat`, `title`, `day`, `d`, `mon`, `when`, `venue`, `hood`, `drive`, `price`, `ok`, `why`, `url`, `valley`,
+optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`.
+Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, market.
+Events in week `w0`, or with `midweek: true`, get the Midweek tag.
+
+## Security model
+
+Anyone can view the events. Only accounts created in Supabase whose email is in `allowed_users` can read or change hearts.
+New sign-ups are turned off in Supabase, and the sign-in request never creates accounts.

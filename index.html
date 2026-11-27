@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Out of the House</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand"><i>★</i>OUT OF THE HOUSE · LA</div>
+  <h1 id="headline">Loading…</h1>
+  <p id="intro"></p>
+  <div class="auth" id="auth" hidden>
+    <form id="signin" class="auth" style="margin:0">
+      <input type="email" id="email" placeholder="Your email" autocomplete="email" required aria-label="Email">
+      <button type="submit">Sign in to sync hearts</button>
+    </form>
+    <span id="who" hidden></span>
+    <button class="ghost" id="signout" type="button" hidden>Sign out</button>
+    <span class="msg" id="syncnote"></span>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filters">
+  <div class="wrap" id="chips"></div>
+</nav>
+
+<main class="wrap">
+  <section class="curated" aria-labelledby="h-cur">
+    <div class="wkhead"><h2 id="h-cur">Curated for you two</h2><span>The top of the top, picked from everything below</span></div>
+    <article class="feature" id="feature"></article>
+    <div class="cgrid" id="curated"></div>
+  </section>
+  <div id="sections"></div>
+  <div class="panels" id="panels"></div>
+</main>
+<footer class="wrap" id="footer"></footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
