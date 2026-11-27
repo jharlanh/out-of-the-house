@@ -178,3 +178,13 @@ img{max-width:100%}
 .bigdate{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15;letter-spacing:.01em;text-transform:uppercase;color:var(--fg)}
 .bigdate span{font-weight:700;color:var(--muted);text-transform:none}
 .feature .bigdate{font-size:24px}
+
+/* Home link + active filter status */
+a.brand{text-decoration:none;color:inherit;width:max-content}
+a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.status{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-size:14px}
+.status b{font-weight:700}
+.status button{margin-left:auto;border:0;background:var(--chip);color:var(--fg);font:600 14px var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+.status button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status + #view-now section.wk:first-of-type,.status ~ #view-search .sres:first-child h2{margin-top:20px}
+#status-text{flex:1;min-width:0}

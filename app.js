@@ -138,15 +138,28 @@ function renderSearch(){
   const today=todayISO();
   const now=hits(EVENTS), later=hits(LATER.filter(e=>(e.end||e.date)>=today));
   const n=now.length+later.length;
-  $('view-search').innerHTML=n?`<p class="shead">${n} match${n===1?'':'es'} for “${esc(query)}” across both tabs.</p>
+  setStatus(`${n} match${n===1?'':'es'} for “${esc(query)}” in both tabs`);
+  $('view-search').innerHTML=n?`
     ${now.length?`<section class="sres"><h2>Next 2 weeks</h2><div class="grid">${now.map(card).join('')}</div></section>`:''}
     ${later.length?`<section class="sres"><h2>Further out</h2><div class="lgrid">${later.map(lcard).join('')}</div></section>`:''}`
     :`<div class="empty" style="margin-top:24px">Nothing matches “${esc(query)}”. Try a team, artist, venue or neighborhood, like “Kings”, “Wiltern” or “comedy”.</div>`;
 }
+function setStatus(html){
+  $('status').hidden=!html; $('status-text').innerHTML=html||'';
+}
+function filterLabel(){const f=filters().find(x=>x[0]===state);return f?f[1]:'All'}
 function render(){
   renderChips();
   renderTabs();
   const searching=!!query.trim();
+  setStatus('');
+  // Curated picks only show on the unfiltered home view.
+  document.querySelector('.curated').hidden=state!=='all';
+  if(!searching&&state!=='all'){
+    const today=todayISO();
+    const n=tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(matches).length;
+    setStatus(`<b>${esc(filterLabel())}</b> · ${n} event${n===1?'':'s'}${tab==='later'?' further out':' in the next 2 weeks'}`);
+  }
   $('view-search').hidden=!searching;
   $('chips').hidden=searching;
   if(searching){$('view-now').hidden=true;$('view-later').hidden=true;renderSearch();return}
@@ -359,17 +372,34 @@ document.querySelector('.tabs').addEventListener('keydown',ev=>{
   tab=tab==='now'?'later':'now'; try{localStorage.setItem('latab',tab)}catch(_){}
   render(); $('tab-'+tab).focus();
 });
+// Bring the top of the results just under the sticky bar, so a change is visible right away.
+function toResults(){
+  const bar=document.querySelector('.bar'), main=document.querySelector('main');
+  const y=main.getBoundingClientRect().top+window.scrollY-bar.offsetHeight+8;
+  if(Math.abs(window.scrollY-y)>4) window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function resetAll(){
+  state='all'; query=''; tab='now'; $('q').value=''; $('qclear').hidden=true;
+  try{localStorage.setItem('lafilter','all');localStorage.setItem('latab','now')}catch(_){}
+  render();
+}
+$('status-clear').addEventListener('click',()=>{
+  state='all'; query=''; $('q').value=''; $('qclear').hidden=true;
+  try{localStorage.setItem('lafilter','all')}catch(_){}
+  render(); toResults();
+});
+$('home').addEventListener('click',ev=>{ev.preventDefault();resetAll();window.scrollTo({top:0})});
 let qTimer;
 $('q').addEventListener('input',()=>{
   clearTimeout(qTimer);
-  qTimer=setTimeout(()=>{query=$('q').value;$('qclear').hidden=!query;render()},80);
+  qTimer=setTimeout(()=>{const was=!!query.trim();query=$('q').value;$('qclear').hidden=!query;render();if(!was&&query.trim())toResults()},80);
 });
 $('q').addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('q').value='';query='';$('qclear').hidden=true;render()}});
 $('qclear').addEventListener('click',()=>{$('q').value='';query='';$('qclear').hidden=true;render();$('q').focus()});
 $('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('.chip'); if(!b) return;
   state=b.dataset.f; try{localStorage.setItem('lafilter',state)}catch(_){}
-  render();
+  render(); toResults();
 });
 document.addEventListener('click',ev=>{
   const h=ev.target.closest('.heart'); if(!h) return;
