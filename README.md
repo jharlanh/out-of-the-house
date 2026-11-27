@@ -27,3 +27,7 @@ New sign-ups are turned off in Supabase, and the sign-in request never creates a
 `when`, `venue`, `hood`, `why`, `url`, `onsale`, `ok` (false shows "On the radar"), optional `id`, `drive`, `price`, `booknow`,
 `midweek`, `valley`, `match`, `end` (last date for multi-day runs). Past entries hide themselves automatically.
 When an event moves into the next-2-weeks list, copy its `id` onto the new event so hearts carry over.
+
+## Caching
+
+GitHub Pages caches files for about 10 minutes. When you change `app.js`, `style.css` or `config.js`, bump the `?v=` number on them in `index.html` so browsers pick up the new code. (`data/events.json` is fetched fresh every time, so event updates don't need this.)
