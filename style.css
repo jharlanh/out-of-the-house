@@ -182,6 +182,8 @@ section.wk{margin-top:30px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 4px;border:0;border-radius:12px;background:var(--chip);color:var(--fg);font:600 11px var(--body);text-decoration:none;cursor:pointer;min-width:0}
 .act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .act.go{background:var(--accent);color:var(--accent-ink)}
+.card .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card .act.go{grid-column:1/-1;flex-direction:row;gap:8px;min-height:44px;font-size:14px;padding:0 16px}
 .heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease}
 .heart svg{width:21px;height:21px}
 .heart:active{transform:scale(.9)}
@@ -352,7 +354,9 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .match{display:block}
   .foot{display:flex;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
   .card .acts{margin-left:0;margin-right:0;margin-top:12px}
-  .card .act{flex-direction:column;gap:3px;min-height:52px;font-size:11.5px;padding:4px}
+  .card .acts{gap:8px}
+  .card .act{flex-direction:column;gap:3px;min-height:52px;font-size:12px;padding:4px}
+  .card .act.go{flex-direction:row;gap:8px;min-height:46px;font-size:14.5px;padding:0 16px}
   .card .heart{top:10px;right:10px;background:rgba(255,255,255,.95);color:#16171d;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .card .heart[aria-pressed="true"]{background:var(--accent);color:#fff}
   .card .heart[aria-pressed="true"] svg{fill:currentColor}
