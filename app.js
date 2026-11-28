@@ -254,11 +254,12 @@ function renderCurated(){
 }
 
 // ---------- Filters ----------
-const CORE=['all','taste','valley','comedy','music'];
+const CORE=['all','taste','valley','comedy','music','pets'];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports');
   return [['all','All'],['taste','♪ For you'],['valley','Valley'],
     ...['comedy','music'].filter(k=>used.has(k)).map(k=>[k,CATS[k]]),
+    ...(used.has('pets')?[['pets','🐾 Dogs']]:[]),
     ['midweek','Midweek'],
     ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k))];
 }
@@ -277,6 +278,7 @@ function renderChips(){
   $('mfgrid').innerHTML=fs.filter(f=>!CORE.includes(f[0])).map(f=>chip(f)).join('');
 }
 function matches(e){
+  if(e.cat==='pets') return state==='pets';
   if(state==='all') return true;
   if(state==='taste') return !!e.match;
   if(state==='valley') return !!e.valley;
@@ -382,12 +384,12 @@ function viewHead(){
   if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
-    const n=EVENTS.filter(e=>(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
+    const n=EVENTS.filter(e=>e.cat!=='pets'&&(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
-    const L=LATER.filter(e=>(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
+    const L=LATER.filter(e=>e.cat!=='pets'&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
     const last=[...L.map(e=>e.date),...G.map(g=>g.date)].sort().pop();
     const range=last?`Through ${MONTHS[+last.slice(5,7)-1]}`:'';
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
