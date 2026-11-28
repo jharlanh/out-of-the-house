@@ -299,14 +299,13 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .tab:hover{color:var(--fg)}
   .search{display:flex;order:0;flex:1 1 auto;max-width:420px;margin-left:auto}
   #qopen{display:none}
-  .chip.x{display:inline-block}
-  .chips{flex-wrap:wrap;overflow:visible;row-gap:8px}
+  .days{display:none}
+  .chips{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-top:2px}
   .chip{min-height:40px}
   .vhead .upd{flex-basis:auto}
   .vhead .dot.u{display:inline}
   .when{display:block}
   .act{flex-direction:row;gap:6px;min-height:44px;font-size:13px;padding:0 10px}
-  .morebtn{display:none}
   .vhead{padding-block:30px 6px}
   .toast{bottom:24px}
   dialog.sheet{margin:auto;border-radius:22px;max-width:460px;padding-top:22px}
