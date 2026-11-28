@@ -1,18 +1,22 @@
 /* Pull to refresh (home screen app only; see ptr.js). The top row stays put; everything below it
-   slides down and the Out'n'about pin appears in the gap. */
+   slides down and the Out'n'about pin rides along in the gap. */
 html.standalone,html.standalone body{overscroll-behavior-y:none}
 html.standalone .tuckable,html.standalone main{translate:0 var(--ptr,0px)}
-html.ptr-back .tuckable,html.ptr-back main{transition:translate .38s cubic-bezier(.2,.8,.3,1)}
+html.ptr-back .tuckable,html.ptr-back main{transition:translate .45s cubic-bezier(.2,.8,.3,1)}
 /* Sits under the sticky bar (z 20), so it slides out from beneath the top row. */
 .ptr{position:fixed;left:50%;top:0;z-index:15;width:30px;height:39px;
   transform:translate(-50%,-45px);opacity:0;pointer-events:none;will-change:transform;
   filter:drop-shadow(0 2px 3px rgba(20,30,40,.22)) drop-shadow(0 6px 12px rgba(20,30,40,.12))}
+.ptr-rot{display:block;transform-origin:50% 50%;transition:transform .32s cubic-bezier(.5,0,.3,1.3)}
 .ptr svg{display:block;transform-origin:50% 100%}
 .ptr.back{transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .25s ease}
-/* Pulled far enough: a quick bounce says "let go to refresh". Still blue. */
+/* Pulled far enough: a quick bounce says "you can let go now" (you can keep pulling if you like). */
 .ptr.ready svg{animation:ptr-pop .32s ease-out}
-/* Let go: it rises and fills yellow from the tip up (wipe in ptr.js), then breathes gently until the page reloads. */
-.ptr.loading svg{animation:ptr-breathe .7s ease-in-out .4s infinite alternate}
+/* Let go: half turn so the point faces up... */
+.ptr.flip .ptr-rot{transform:rotate(180deg)}
+/* ...then it turns yellow (wipe in ptr.js) and lifts off over the top row and out of sight. */
+.ptr.launch{z-index:50;transition:transform .55s cubic-bezier(.6,0,.9,.3)}
+.ptr.launch svg{animation:ptr-shake .08s linear 3}
 @keyframes ptr-pop{0%{transform:scale(1)}45%{transform:scale(1.18,.9)}75%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
-@keyframes ptr-breathe{from{transform:scale(1)}to{transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){html.ptr-back .tuckable,html.ptr-back main,.ptr.back{transition:opacity .25s ease}.ptr.ready svg,.ptr.loading svg{animation:none}}
+@keyframes ptr-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+@media (prefers-reduced-motion:reduce){html.ptr-back .tuckable,html.ptr-back main,.ptr.back,.ptr-rot{transition:none}.ptr.ready svg,.ptr.launch svg{animation:none}.ptr.launch{transition:opacity .3s;opacity:0!important}}
