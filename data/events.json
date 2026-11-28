@@ -179,7 +179,7 @@
    "valley": false,
    "match": {
     "t": "like",
-    "why": "Moody, widescreen pop in the Lana Del Rey vein. You’ve liked three Lana songs."
+    "why": "Moody, widescreen pop in the Lana Del Rey vein. Lana is one of your most-played artists this past year, and you’ve played a couple of Alexandra’s songs too."
    },
    "id": "w1-alexandra-savior"
   },
@@ -202,7 +202,7 @@
    "valley": false,
    "match": {
     "t": "like",
-    "why": "Friday’s melodic side (Gerd Janson, HAAi) is the closest you’ll get to a DJ Koze or Four Tet night this month."
+    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet."
    },
    "id": "w1-time-warp-la-techno-festival"
   },
@@ -663,8 +663,8 @@
    "valley": false,
    "find": true,
    "match": {
-    "t": "like",
-    "why": "The War on Drugs’ big, wistful indie rock sits right next to The National and Bon Iver."
+    "t": "liked",
+    "why": "Adam Granduciel is The War on Drugs, whose “Up All Night” and “Red Eyes” you’ve played over a dozen times each, and Jenny O’s “Lazy Jane” is in your history too."
    },
    "id": "w2-ronboy-s-rockin-disco-benefit"
   },
@@ -685,8 +685,8 @@
    "url": "https://www.ticketmaster.com/thundercat-distracted-af-tour-hollywood-california-12-05-2026/event/090064E88ABF42B0",
    "valley": false,
    "match": {
-    "t": "like",
-    "why": "He played bass on Mac Miller’s Swimming and Circles, and you’ve liked three Mac Miller songs, including \"Ladders\" and \"Blue World\"."
+    "t": "liked",
+    "why": "You’ve played “Heartbreaks + Setbacks” and “Them Changes”, and he’s the bassist on Mac Miller’s Swimming and Circles (you’ve played “Blue World” 18 times)."
    },
    "id": "w2-thundercat-distracted-af-tour"
   },
@@ -945,7 +945,7 @@
  "panels": [
   {
    "title": "Book now",
-   "html": "<ol>\n        <li><b>The Bad Plus farewell (Thu Dec 3).</b> Already marked limited availability on the Soraya's site.</li>\n        <li><b>Elfton weekend shows.</b> Online-only, non-refundable tickets, and the run ends Dec 20.</li>\n        <li><b>The Hellp at the Fonda (Dec 4–6).</b> Roundups expect all three nights to sell out. Not vetted as a pick.</li>\n        <li><b>♪ Lord Huron, Wiltern, Jan 10–11.</b> \"An Evening With\" format, $100–400. A close cousin of Bon Iver and Fleet Foxes, and a small room for them. <a href=\"https://www.ticketmaster.com/an-evening-with-lord-huron-los-angeles-california-01-10-2027/event/090064FDB5118E0D\" target=\"_blank\" rel=\"noopener\">Tickets</a></li>\n        <li><b>♪ Helado Negro, UCLA Nimoy Theater, Feb 10.</b> He records for Asthmatic Kitty, Sufjan Stevens's label, and has the same warm, bilingual hush. Seen on a listings site only, so unconfirmed.</li>\n        <li><b>♪ WHY?, Masonic Lodge at Hollywood Forever, Dec 9.</b> Off-kilter indie in the cemetery's lodge. If you like The Books and Menomena, this is your lane. Unconfirmed.</li>\n      </ol>"
+   "html": "<ol>\n        <li><b>The Bad Plus farewell (Thu Dec 3).</b> Already marked limited availability on the Soraya's site.</li>\n        <li><b>Elfton weekend shows.</b> Online-only, non-refundable tickets, and the run ends Dec 20.</li>\n        <li><b>The Hellp at the Fonda (Dec 4–6).</b> Roundups expect all three nights to sell out. Not vetted as a pick.</li>\n        <li><b>♪ Lord Huron, Wiltern, Jan 10–11.</b> \"An Evening With\" format, $100–400. A close cousin of Bon Iver and Fleet Foxes, and a small room for them. <a href=\"https://www.ticketmaster.com/an-evening-with-lord-huron-los-angeles-california-01-10-2027/event/090064FDB5118E0D\" target=\"_blank\" rel=\"noopener\">Tickets</a></li>\n        <li><b>♪ Helado Negro, UCLA Nimoy Theater, Feb 10.</b> He records for Asthmatic Kitty, Sufjan Stevens's label, and has the same warm, bilingual hush. Seen on a listings site only, so unconfirmed.</li>\n        <li><b>♪ WHY?, Masonic Lodge at Hollywood Forever, Dec 9.</b> Off-kilter indie in the cemetery's lodge. If you like The Books and Menomena, this is your lane. Unconfirmed.</li>\n      <li><b>♪ Sylvan Esso, Wiltern, Fri Feb 26.</b> One of your most-played artists ever, in a 1,850-cap room. Date from the band's tour list; check the time on <a href=\"https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194\" target=\"_blank\" rel=\"noopener\">Ticketmaster</a>.</li>\n      </ol>"
   },
   {
    "title": "Good to know",
@@ -970,8 +970,8 @@
    "midweek": true,
    "ok": false,
    "match": {
-    "t": "like",
-    "why": "Shares the quiet, odd-pop corner of Pinback and Modest Mouse."
+    "t": "liked",
+    "why": "You’ve played “This Ole King” 35 times. Same quiet, odd-pop corner as Pinback."
    },
    "drive": ""
   },
@@ -1045,8 +1045,8 @@
    "booknow": true,
    "ok": true,
    "match": {
-    "t": "like",
-    "why": "Close cousin of Bon Iver and Fleet Foxes: big, wistful, reverb-soaked folk-rock."
+    "t": "liked",
+    "why": "“Fool for Love” and “Vide Noir” are in your history, and the sound is a close cousin of Bon Iver and Fleet Foxes."
    },
    "drive": ""
   },
@@ -1063,7 +1063,7 @@
    "ok": false,
    "match": {
     "t": "liked",
-    "why": "Grace Ives is one of your favorites."
+    "why": "Grace Ives is your second most-played artist of 2026 (“Mirror” alone, 79 plays). You’ve played some Olivia Rodrigo too, so the headliner isn’t a chore."
    },
    "drive": ""
   },
@@ -1081,7 +1081,7 @@
    "ok": false,
    "match": {
     "t": "liked",
-    "why": "Modest Mouse is one of your favorites."
+    "why": "Modest Mouse is a core favorite (“Dramamine”, 68 plays), and Death Cab for Cutie, also on the bill, is one you’ve been playing this past year."
    },
    "drive": ""
   },
@@ -1097,7 +1097,11 @@
    "onsale": "Check venue",
    "midweek": true,
    "ok": false,
-   "drive": ""
+   "drive": "",
+   "match": {
+    "t": "liked",
+    "why": "“Feel It Still” and “Steal My Sunshine” are in your history, about 2½ hours of them."
+   }
   },
   {
    "cat": "music",
@@ -1112,8 +1116,8 @@
    "midweek": true,
    "ok": false,
    "match": {
-    "t": "like",
-    "why": "He records for Sufjan Stevens’s label, Asthmatic Kitty, and has the same gentle sound."
+    "t": "liked",
+    "why": "You’ve played “Transmission Listen” nine times. He records for Asthmatic Kitty, Sufjan Stevens’s label."
    },
    "drive": ""
   },
@@ -1131,7 +1135,7 @@
    "ok": false,
    "match": {
     "t": "like",
-    "why": "Same quiet, fingerpicked intensity as José González."
+    "why": "Same quiet, fingerpicked intensity as José González. You’ve dipped into Fink a few times."
    },
    "drive": ""
   },
@@ -1149,10 +1153,29 @@
    "midweek": true,
    "ok": false,
    "match": {
-    "t": "like",
-    "why": "Psychedelic indie elders in the same family tree as Modest Mouse and Radiohead."
+    "t": "liked",
+    "why": "You’ve played “The Castle” a dozen times. Psychedelic elders in the Modest Mouse and Radiohead family tree."
    },
    "drive": ""
+  },
+  {
+   "id": "later-sylvan-esso-wiltern",
+   "cat": "music",
+   "title": "Sylvan Esso",
+   "date": "2027-02-26",
+   "when": "Fri · time TBC",
+   "venue": "The Wiltern",
+   "hood": "Koreatown",
+   "drive": "~25 min",
+   "why": "Their full-band “Hot Slob” tour in a beautiful Art Deco room. On a Friday, so no weeknight juggling.",
+   "url": "https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194",
+   "onsale": "On sale now",
+   "booknow": true,
+   "ok": false,
+   "match": {
+    "t": "liked",
+    "why": "One of your all-time top five: about 50 hours, with “Hey Mami” at 112 plays. The date is from the band’s tour announcement, so check Ticketmaster for the time."
+   }
   },
   {
    "cat": "music",
@@ -1166,8 +1189,8 @@
    "onsale": "On sale now",
    "ok": false,
    "match": {
-    "t": "like",
-    "why": "Shimmering electronic pop in the same lane as Vök and Washed Out."
+    "t": "liked",
+    "why": "Over seven hours of CHVRCHES in your history, mostly “The Mother We Share” and their “Do I Wanna Know?” cover."
    },
    "drive": ""
   },
@@ -1220,8 +1243,8 @@
    "ok": true,
    "booknow": true,
    "match": {
-    "t": "like",
-    "why": "Tame Impala's dreamy psych-pop sits right next to Washed Out, and Phoebe Bridgers is in the hushed Bon Iver and Sufjan Stevens corner."
+    "t": "liked",
+    "why": "Tame Impala headlines: “End of Summer” and “List of People” are in your history, eight hours of Tame in all. Phoebe Bridgers (“Scott Street”) is on it too."
    }
   },
   {
@@ -1264,7 +1287,11 @@
    "why": "One of the biggest stadium shows of the year, in a stadium you can almost see from the 134. Seen on a ticket-listing site; check the official tour page.",
    "url": "https://hollywoodconcerts.com/concerts/",
    "onsale": "Check official tour page",
-   "ok": false
+   "ok": false,
+   "match": {
+    "t": "like",
+    "why": "You’ve played “Cherry” and “Adore You”, but this is a stadium pop show, so it’s a maybe rather than a must."
+   }
   },
   {
    "cat": "beach",
@@ -1292,7 +1319,11 @@
    "url": "https://www.grimygoods.com/2026/10/05/how-to-get-lola-young-presale-code-tickets-2027-tour/",
    "onsale": "On sale since Oct 9",
    "ok": true,
-   "midweek": true
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "why": "You’ve played “Conceited” a handful of times. Big-voiced pop, so more “nice night out” than favorite-band territory."
+   }
   },
   {
    "cat": "music",
@@ -1322,8 +1353,27 @@
    "ok": false,
    "midweek": true,
    "match": {
-    "t": "like",
-    "why": "Quiet, hypnotic Nordic songwriting, close to Vök and José González."
+    "t": "liked",
+    "why": "You’ve played “Familiar” 24 times. Quiet, hypnotic Nordic songwriting, close to Vök and José González."
+   }
+  },
+  {
+   "id": "later-silversun-pickups-wiltern",
+   "cat": "music",
+   "title": "Silversun Pickups: Tenterhooks Tour",
+   "date": "2027-05-22",
+   "when": "Sat · 6:30 PM",
+   "venue": "The Wiltern",
+   "hood": "Koreatown",
+   "drive": "~25 min",
+   "price": "from $48",
+   "why": "LA’s own Silver Lake band, home-town show on a Saturday, with Hannah Cole opening.",
+   "url": "https://www.ticketmaster.com/silversun-pickups-tenterhooks-tour-los-angeles-california-05-22-2027/event/0900656312A043CA",
+   "onsale": "On sale now",
+   "ok": true,
+   "match": {
+    "t": "liked",
+    "why": "You’ve played “Lazy Eye” 53 times (plus 47 for the remix), and they’ve been in steady rotation this past year."
    }
   },
   {
@@ -1339,7 +1389,11 @@
    "url": "https://www.laphil.com/posts/the-la-phil-reveals-initial-details-of-hollywood-bowl-2027-summer-season",
    "onsale": "Subscriptions Feb 17; single tickets May 4",
    "ok": true,
-   "booknow": true
+   "booknow": true,
+   "match": {
+    "t": "like",
+    "why": "“Love Shack” shows up in your plays, and it’s really about the fireworks and the Bowl."
+   }
   },
   {
    "cat": "music",
@@ -1352,7 +1406,11 @@
    "why": "Big arena rock on a Saturday night, with Dexter and The Moonrocks opening.",
    "url": "https://www.ticketnews.com/2026/11/kings-of-leon-2027-north-american-tour/",
    "onsale": "On sale since Nov 13",
-   "ok": true
+   "ok": true,
+   "match": {
+    "t": "like",
+    "why": "You’ve played “The Bucket” and “Nowhere to Run” a few times. Big arena rock rather than a core favorite."
+   }
   },
   {
    "cat": "music",
