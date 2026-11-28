@@ -1,4 +1,4 @@
-/* Out of the House. One structure for every screen:
+/* Out’n’about. One structure for every screen:
    phone (<760px): bottom tab bar, compact cards, a sticky bar that tucks away while you scroll down;
    laptop (>=760px): tabs and search in a sticky top bar, poster cards, editorial #1 feature;
    wide (>=1280px): a Saved rail beside the list. */
@@ -7,7 +7,7 @@
   --accent:#ff5a1f; --accent-ink:#16171d; --accent-text:#c2410c; --accent-soft:#fff0e8;
   --chip:#ececf1; --chip-on:#16171d; --chip-on-fg:#ffffff;
   --warn-bg:#fff1d6; --warn-fg:#7a4a00; --ok-bg:#dff5e8; --ok-fg:#0f5a32;
-  --match-bg:#e9f8ee; --match-fg:#11703a; --mid:#ffd23f; --mid-fg:#16171d;
+  --match-bg:#e9f8ee; --match-fg:#11703a; --em-bg:#f0eaff; --em-fg:#6a3fd0; --mid:#ffd23f; --mid-fg:#16171d;
   --shadow:0 1px 2px rgba(20,20,40,.06),0 6px 20px rgba(20,20,40,.06);
   --shadow-lg:0 2px 4px rgba(20,20,40,.06),0 16px 40px rgba(20,20,40,.10);
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
@@ -19,14 +19,14 @@
   --accent:#ff7140; --accent-ink:#16171d; --accent-text:#ff8a5c; --accent-soft:#3a1d12;
   --chip:#23242e; --chip-on:#f1f1f5; --chip-on-fg:#16171d;
   --warn-bg:#3a2c10; --warn-fg:#ffd27a; --ok-bg:#12321f; --ok-fg:#8fe0b0;
-  --match-bg:#13301f; --match-fg:#4fd07f;
+  --match-bg:#13301f; --match-fg:#4fd07f; --em-bg:#2a2045; --em-fg:#b79cff;
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0f1015; --surface:#191a22; --fg:#f1f1f5; --muted:#a3a5b3; --line:#2a2c37;
   --accent:#ff7140; --accent-ink:#16171d; --accent-text:#ff8a5c; --accent-soft:#3a1d12;
   --chip:#23242e; --chip-on:#f1f1f5; --chip-on-fg:#16171d;
   --warn-bg:#3a2c10; --warn-fg:#ffd27a; --ok-bg:#12321f; --ok-fg:#8fe0b0;
-  --match-bg:#13301f; --match-fg:#4fd07f;
+  --match-bg:#13301f; --match-fg:#4fd07f; --em-bg:#2a2045; --em-fg:#b79cff;
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45); color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -164,6 +164,17 @@ section.wk{margin-top:30px}
 .badge{display:inline-flex;align-items:center;font:600 11.5px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
 .badge.book{background:var(--accent);color:var(--accent-ink)}
 .badge.mt{background:var(--match-bg);color:var(--match-fg)}
+.badge.mt.em{background:var(--em-bg);color:var(--em-fg)}
+.badge.mt.both{background:linear-gradient(90deg,var(--match-bg),var(--em-bg));color:var(--fg);font-weight:700}
+/* Plan state: ♥ interested, ✓✓ both in, 🎟 booked */
+.plan:empty{display:none}
+.plan{display:inline-flex}
+.pl{display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pl.int{background:var(--accent-soft);color:var(--accent-text)}
+.pl.both{background:var(--accent);color:var(--accent-ink)}
+.pl.bk{background:var(--fg);color:var(--bg)}
+.feature .plan,.tile .plan{margin:2px 0}
+.tile .plan{position:relative;z-index:2;pointer-events:none}
 .badge.mw{background:var(--mid);color:var(--mid-fg)}
 .badge.un{background:var(--warn-bg);color:var(--warn-fg)}
 .why{margin:6px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -174,6 +185,9 @@ section.wk{margin-top:30px}
 .match{margin:6px 0 0;font-size:13.5px;line-height:1.4;padding:8px 10px;border-radius:10px;background:var(--match-bg);display:none}
 .card.open .match{display:block}
 .match b{color:var(--match-fg)}
+.match b.e{color:var(--em-fg)}
+.match span{display:block}
+.match span+span{margin-top:6px}
 .foot{flex-wrap:wrap;align-items:baseline;gap:0;margin-top:6px;font-size:13px;color:var(--muted)}
 .price{font-family:var(--display);font-weight:700;font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}
 .price small{font:500 12px var(--body);color:var(--muted)}
@@ -182,13 +196,22 @@ section.wk{margin-top:30px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 4px;border:0;border-radius:12px;background:var(--chip);color:var(--fg);font:600 11px var(--body);text-decoration:none;cursor:pointer;min-width:0}
 .act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .act.go{background:var(--accent);color:var(--accent-ink)}
-.card .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feature .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feature .act.go{grid-column:1/-1;flex-direction:row;gap:8px;min-height:44px;font-size:14px}
+.feature .act.bk[aria-pressed="true"]{background:#fff;color:#16171d}
 .card .act.go{grid-column:1/-1;flex-direction:row;gap:8px;min-height:44px;font-size:14px;padding:0 16px}
 .heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease}
 .heart svg{width:21px;height:21px}
 .heart:active{transform:scale(.9)}
 .heart[aria-pressed="true"]{color:var(--accent)}
 .heart[aria-pressed="true"] svg{fill:currentColor}
+/* The other person's initial sits on the heart when they've hearted it */
+.heart .pi{position:absolute;right:3px;bottom:3px;min-width:17px;height:17px;padding:0 3px;border-radius:999px;background:var(--em-fg);color:#fff;font:800 10px/17px var(--body);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--surface)}
+.heart.theirs:not([aria-pressed="true"]){color:var(--accent-text)}
+.act.bk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.pgroup h2 span{color:var(--muted);font-weight:700}
+.psub{margin:-4px 0 12px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){.heart{transition:none}}
 
 /* ---------- Games and team cards ---------- */
@@ -211,7 +234,7 @@ details.team[open] summary::after{transform:rotate(180deg)}
 .grow{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:8px;border-top:1px solid var(--line);border-radius:0}
 .glist li:first-child{border-top:0}
 .grow.we{background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.grow .heart{position:static}
+.grow .heart{position:relative}
 .gd b{display:block;font-family:var(--display);font-weight:800;font-size:13.5px;letter-spacing:.02em}
 .gd span{font-size:12.5px;color:var(--muted)}
 .gm{min-width:0;font-size:14px}
@@ -325,7 +348,9 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .feature .fwhy{font-size:16px;max-width:60ch}
   .feature .heart{top:16px;right:16px;background:var(--chip);color:var(--fg)}
   .feature .heart[aria-pressed="true"]{color:var(--accent)}
-  .feature .acts{grid-template-columns:repeat(4,max-content);gap:8px;margin-right:0}
+  .feature .acts{grid-template-columns:repeat(5,max-content);gap:8px;margin-right:0}
+  .feature .act.go{grid-column:auto}
+  .feature .act.bk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
   .feature .act{background:var(--chip);color:var(--fg);padding:0 16px}
   .feature .act.go{background:var(--accent);color:var(--accent-ink)}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -379,7 +404,7 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .railbox li a{display:grid;gap:1px;padding:8px 0;text-decoration:none;font-size:13.5px;min-width:0}
   .railbox li a b{font:800 11.5px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   .railbox li a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .railbox .heart{position:static}
+  .railbox .heart{position:relative}
   .railbox .muted{font-size:13.5px;margin:8px 0 0}
   body[data-tab="saved"] .rail{visibility:hidden}
 }

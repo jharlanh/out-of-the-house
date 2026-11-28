@@ -1,4 +1,4 @@
-// Out of the House: event cards, filters and a shortlist shared through Supabase.
+// Out’n’about: event cards, filters and a shortlist shared through Supabase.
 // No third-party scripts: Supabase is called directly over its REST and Auth APIs.
 // One information model for every screen size: three views (Next 2 weeks, Further out, Saved).
 // Phones get a bottom tab bar and compact cards; laptops keep poster cards and a Saved rail.
@@ -74,18 +74,22 @@ const isPhone=()=>matchMedia('(max-width: 759px)').matches;
 
 let DATA={events:[],weeks:[],curated:[],panels:[]};
 let EVENTS=[], LATER=[], GAMES=[], IDS=new Set(), BYID=new Map(), CUR=new Map();
-let saved=new Set();
-const LS='la-shortlist';
+// Plans: my hearts, the other person's hearts (by first name), and what's booked.
+// Interested = either of you hearted it. Both in = you both did (automatic). Booked = one tap, no heart needed.
+let mine=new Set(), others=new Map(), booked=new Set(), me='';
+const LS='la-shortlist', LSB='la-booked';
+const inPlans=id=>mine.has(id)||others.has(id)||booked.has(id);
+const ini=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 
 // The tab is remembered between visits. A filter is only remembered for 4 hours, so next week starts on "All".
 let tab=['now','later','saved'].includes(store.get('latab'))?store.get('latab'):'now';
 // Filters are multi-select toggles. Empty set = All.
 // Attributes (For you, Valley, Midweek) narrow the list; categories combine with OR.
-let sel=new Set(), teamF='';
+let sel=new Set(), teamF='', tasteF='';
 const ATTR=['taste','valley','midweek'];
 const isAll=()=>!sel.size;
-try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){sel=new Set([].concat(f.s||[]).filter(k=>k&&k!=='all'));teamF=f.team||''}}catch(_){}
-const saveFilter=()=>store.set('lafilter2',JSON.stringify({s:[...sel],team:teamF,t:Date.now()}));
+try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){sel=new Set([].concat(f.s||[]).filter(k=>k&&k!=='all'));teamF=f.team||'';tasteF=['both','h','e'].includes(f.taste)?f.taste:''}}catch(_){}
+const saveFilter=()=>store.set('lafilter2',JSON.stringify({s:[...sel],team:teamF,taste:tasteF,t:Date.now()}));
 let query='';
 
 // ---------- Dates ----------
@@ -143,25 +147,65 @@ function midweek(e){
 function badges(e){
   const all=[];
   if(e.booknow||e.limited) all.push(['book',e.limited&&!e.booknow?'Going fast':'Book now']);
-  if(e.match) all.push(['mt','♪ '+(e.match.t==='liked'?'Liked':'You might like')]);
+  const tb=tasteBadge(e); if(tb) all.push(tb);
   if(midweek(e)) all.push(['mw','Midweek']);
   if(!e.ok) all.push(['un',e.date?'On the radar':'Unconfirmed']);
   const shown=all.slice(0,2), dropped=all.slice(2).map(b=>b[0]);
   return {html:shown.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:dropped.includes('un')};
 }
+// Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
+const likeLabel=m=>m.t==='liked'?'Liked':'Might like';
+function tasteBadge(e){
+  if(e.match&&e.ematch) return ['mt both','♪ EH! · Both of you'];
+  if(e.match) return ['mt','♪ H · '+likeLabel(e.match)];
+  if(e.ematch) return ['mt em','♪ E · '+likeLabel(e.ematch)];
+  return null;
+}
+function matchBox(e){
+  const rows=[];
+  if(e.match&&e.match.why) rows.push(`<span><b class="h">♪ H · Harlan · ${likeLabel(e.match)}</b> ${esc(e.match.why)}</span>`);
+  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">♪ E · Emily · ${likeLabel(e.ematch)}</b> ${esc(e.ematch.why)}</span>`);
+  return rows.length?`<p class="match">${rows.join('')}</p>`:'';
+}
 function redditLabel(e){const s=String(e.reddit||'').trim();return /^r\/[A-Za-z0-9_]+$/.test(s)?'Reddit tip · '+s:'Reddit tip'}
 
 // ---------- Hearts ----------
+function plan(id){
+  const o=[...(others.get(id)||[])], n=(mine.has(id)?1:0)+o.length;
+  return {mine:mine.has(id),others:o,any:n>0,both:n>=2,booked:booked.has(id)};
+}
+function planState(id){const p=plan(id);return p.booked?'booked':p.both?'both':p.any?'int':''}
+// The small state pill: 🎟 Booked, ✓✓ Both in, or ♥ <initial> interested.
+function planPill(id){
+  const p=plan(id);
+  if(p.booked) return '<span class="pl bk">🎟 Booked</span>';
+  if(p.both) return '<span class="pl both">✓✓ Both in</span>';
+  if(!p.any) return '';
+  const who=p.mine?(me?ini(me):''):p.others.map(ini).join('');
+  return `<span class="pl int">♥ ${who?esc(who)+' ':''}interested</span>`;
+}
+const planSlot=id=>`<span class="plan" data-plan="${esc(id)}">${planPill(id)}</span>`;
+function heartLabel(id){
+  const p=plan(id), name=(BYID.get(id)||{}).title||'this event';
+  const o=p.others.length?` (${p.others.join(' and ')} hearted it)`:'';
+  return `${p.mine?'Remove your heart from':'Heart'} ${name}${o}`;
+}
+function heartInner(id){
+  const o=others.get(id);
+  return heartSvg+(o&&o.size?`<i class="pi" aria-hidden="true">${esc([...o].map(ini).join(''))}</i>`:'');
+}
 function heart(e,ctx){
-  const on=saved.has(e.id), name=e.title||'this event';
-  return `<button class="heart" type="button" id="heart-${esc(e.id)}-${ctx}" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(name)}">${heartSvg}</button>`;
+  return `<button class="heart${others.has(e.id)?' theirs':''}" type="button" id="heart-${esc(e.id)}-${ctx}" data-id="${esc(e.id)}" aria-pressed="${mine.has(e.id)}" aria-label="${esc(heartLabel(e.id))}">${heartInner(e.id)}</button>`;
 }
 function syncHearts(){
   document.querySelectorAll('.heart[data-id]').forEach(b=>{
-    const on=saved.has(b.dataset.id), name=(BYID.get(b.dataset.id)||{}).title||'this event';
-    b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',`${on?'Remove':'Save'} ${name}`);
+    const id=b.dataset.id;
+    b.setAttribute('aria-pressed',String(mine.has(id))); b.setAttribute('aria-label',heartLabel(id));
+    b.classList.toggle('theirs',others.has(id)); b.innerHTML=heartInner(id);
   });
-  const n=[...saved].filter(id=>{const e=BYID.get(id);return e&&(e.end||e.iso)>=todayISO()}).length;
+  document.querySelectorAll('[data-plan]').forEach(s=>{s.innerHTML=planPill(s.dataset.plan)});
+  document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
+  const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
   renderRail();
 }
@@ -197,9 +241,9 @@ function card(e,ctx='c'){
       <h3>${esc(e.title)}</h3>
       <div class="when">${esc(whenTxt)}</div>
       <div class="meta">${meta}</div>
-      ${b.html?`<div class="badges">${b.html}</div>`:''}
+      <div class="badges">${planSlot(e.id)}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
-      ${e.match&&e.match.why?`<p class="match"><b>♪ ${e.match.t==='liked'?'Liked':'You might like'}</b> ${esc(e.match.why)}</p>`:''}
+      ${matchBox(e)}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
     </div>
@@ -213,6 +257,7 @@ function actions(e){
     <button type="button" class="act" data-act="cal" data-id="${id}">${I.cal}<span>Calendar</span></button>
     <button type="button" class="act" data-act="map" data-id="${id}">${I.map}<span>Directions</span></button>
     <button type="button" class="act" data-act="share" data-id="${id}">${I.share}<span>Share</span></button>
+    <button type="button" class="act bk" data-act="book" data-id="${id}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked">${I.ticket}<span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button>
   </div>`;
 }
 
@@ -238,6 +283,7 @@ function renderCurated(){
       <div class="txt">
         <div class="eyebrow fe">#1 · If you only do one thing · ${esc(first.c.tag||'')}</div>
         <div class="bigdate">${bigDate(t)}</div>
+        ${planSlot(t.id)}
         <h2>${esc(t.title)}</h2>
         <p class="fmeta">${esc(t.venue)}${t.hood?', '+esc(t.hood):''}${t.drive?' · '+esc(t.drive)+' drive':''}${t.price?' · '+esc(t.price==='TBC'?'Price TBC':t.price):''}</p>
         <p class="fwhy">${esc(first.c.why||t.why)}</p>
@@ -250,6 +296,7 @@ function renderCurated(){
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
         <div class="rank">#${i+2} · ${esc(x.c.tag||'')}</div>
         <div class="bigdate">${bigDate(x.e)}</div>
+        ${planSlot(x.e.id)}
         <h3>${esc(x.e.title)}</h3>
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
@@ -267,12 +314,14 @@ function filters(){
     ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k)&&k!=='pets'),
     ...(used.has('pets')?[['pets','🐾 Dogs']]:[])];
 }
-function filterLabel(keys=[...sel]){const l=filters().filter(f=>keys.includes(f[0])).map(f=>f[1]);return l.length?l.join(' + '):'All'}
+function filterLabel(keys=[...sel]){const l=filters().filter(f=>keys.includes(f[0])).map(f=>f[0]==='taste'&&tasteF?f[1]+' · '+({both:'EH! Both',h:'Harlan',e:'Emily'})[tasteF]:f[1]);return l.length?l.join(' + '):'All'}
 function renderChips(){
   const fs=filters();
   const chip=(f,extra='')=>`<button type="button" class="chip${extra}" data-f="${f[0]}" aria-pressed="${f[0]==='all'?isAll():sel.has(f[0])}">${esc(f[1])}</button>`;
   const extra=[...sel].filter(k=>!CORE.includes(k)), moreActive=extra.length>0;
-  let html=fs.map(f=>chip(f,CORE.includes(f[0])?'':' x'+(sel.has(f[0])?' on':''))).join('')+
+  // Music sub-chips sit right after "For you", so they're visible without scrolling the row.
+  const tasteSub=sel.has('taste')?[['','Any'],['both','EH! Both'],['h','H · Harlan'],['e','E · Emily']].map(([k,l])=>`<button type="button" class="chip team${tasteF===k?' on':''}" data-taste="${k}" aria-pressed="${tasteF===k}">${esc(l)}</button>`).join('')+`<span class="sep" aria-hidden="true"></span>`:'';
+  let html=fs.map(f=>chip(f,CORE.includes(f[0])?'':' x'+(sel.has(f[0])?' on':''))+(f[0]==='taste'?tasteSub:'')).join('')+
     `<button type="button" class="chip morebtn${moreActive?' active':''}" id="morebtn" aria-haspopup="dialog">${moreActive?esc(filterLabel(extra))+' ▾':'More ▾'}</button>`;
   if(sel.has('sports')){
     const teams=TEAM_ORDER.filter(k=>GAMES.some(g=>g.team===k));
@@ -284,7 +333,10 @@ function renderChips(){
 function matches(e){
   if(e.cat==='pets'&&!sel.has('pets')) return false; // dog adoption only shows under its own filter
   if(isAll()) return true;
-  if(sel.has('taste')&&!e.match) return false;
+  if(sel.has('taste')){
+    const h=!!e.match, m=!!e.ematch;
+    if(tasteF==='both'?!(h&&m):tasteF==='h'?!h:tasteF==='e'?!m:!(h||m)) return false;
+  }
   if(sel.has('valley')&&!e.valley) return false;
   if(sel.has('midweek')&&!midweek(e)) return false;
   const cats=[...sel].filter(k=>!ATTR.includes(k));
@@ -312,7 +364,7 @@ function haystack(e){
   if(!e._hay){
     const team=e.team&&TEAMS[e.team];
     const title=e.title||(team?`${team.name} ${team.short} vs ${e.opp}`:'');
-    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.reddit?'reddit '+e.reddit:'',e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
+    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.ematch&&e.ematch.why,e.match&&'harlan',e.ematch&&'emily',e.reddit?'reddit '+e.reddit:'',e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
     e._hay={text,words:[...new Set(text.split(' '))],title:norm(title+' '+(e.venue||''))};
   }
   return e._hay;
@@ -356,7 +408,7 @@ function gameRow(g,ctx){
   return `<li class="grow${we?' we':''}${g.note?' star':''}">
     <div class="gd"><b>${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}</b><span>${esc(g.time||'TBD')}</span></div>
     <div class="gm">
-      <div class="go2">${ctx?`<span class="gt">${esc(t.short)}</span> `:''}${g.away?'at':'vs.'} ${esc(g.opp)}${g.note?' <span class="star-i" title="Top pick">★</span>':''}${g.booknow?' <span class="badge book">Book now</span>':''}</div>
+      <div class="go2">${ctx?`<span class="gt">${esc(t.short)}</span> `:''}${g.away?'at':'vs.'} ${esc(g.opp)}${g.note?' <span class="star-i" title="Top pick">★</span>':''}${g.booknow?' <span class="badge book">Book now</span>':''} ${planSlot(g.id)}</div>
       ${g.note?`<div class="gn">${esc(g.note)}</div>`:''}
       ${ctx&&g.venue?`<div class="gv">${esc(g.venue)}</div>`:''}
       <a class="gtix2" href="${safeUrl(g.url||TEAMS_URL[g.team])}" target="_blank" rel="noopener noreferrer">Tickets →</a>
@@ -372,7 +424,7 @@ function teamBlocks(games,label){
   games.forEach(g=>{(by[g.team]=by[g.team]||[]).push(g)});
   return TEAM_ORDER.filter(k=>by[k]).map(k=>{
     const list=by[k].sort((a,b)=>a.date<b.date?-1:1), t=TEAMS[k];
-    const stars=list.filter(g=>g.note).length, liked=list.filter(g=>saved.has(g.id)).length;
+    const stars=list.filter(g=>g.note).length, liked=list.filter(g=>inPlans(g.id)).length;
     const wkd=list.filter(g=>[0,5,6].includes(dt(g.date).getDay())).length;
     const key=k+'|'+label;
     const open=OPEN.has(key)||(sel.has('sports')&&(teamF===k||list.length<=3));
@@ -402,8 +454,8 @@ function viewHead(){
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
   }else{
     $('vtitle').textContent='Saved';
-    const n=savedItems().length;
-    $('vsub').innerHTML=n?`${n} thing${n===1?'':'s'} you’ve hearted, soonest first${session?' · shared with your wife':''}`:'Your “things we want to do” list';
+    const it=savedItems(), c={booked:0,both:0,int:0}; it.forEach(e=>c[planState(e.id)]++);
+    $('vsub').innerHTML=it.length?[c.booked&&`🎟 ${c.booked} booked`,c.both&&`✓✓ ${c.both} both in`,c.int&&`♥ ${c.int} interested`].filter(Boolean).join(' · ')+`${session?' · shared between you two':''}`:'Your “things we want to do” list';
   }
 }
 function render(){
@@ -502,30 +554,29 @@ function renderLater(){
 }
 function savedItems(){
   const today=todayISO();
-  return [...saved].map(id=>BYID.get(id)).filter(e=>e&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
+  return [...new Set([...mine,...others.keys(),...booked])].map(id=>BYID.get(id)).filter(e=>e&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
 }
 function renderSaved(){
   const items=savedItems();
   if(!items.length){
-    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. ${session?'Your wife sees the same list.':'Sign in and your wife sees the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>`;
+    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>`;
     return;
   }
-  const today=todayISO(), dow=dt(today).getDay();
-  const thisEnd=isoAdd(today,(7-dow)%7), nextEnd=isoAdd(thisEnd,7);
-  const groups=new Map();
-  items.forEach(e=>{const k=e.iso<=thisEnd?'This week':e.iso<=nextEnd?'Next week':`${MONTHS[+e.iso.slice(5,7)-1]} ${e.iso.slice(0,4)}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
-  $('view-saved').innerHTML=[...groups].map(([k,list])=>`<section class="sres"><h2>${esc(k)}</h2><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`).join('');
+  // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
+  const G=[['booked','🎟 Booked','Tickets in hand.'],['both','✓✓ Both in','You both hearted it. Next step: book it.'],['int','♥ Interested','One of you hearted it.']];
+  $('view-saved').innerHTML=G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
+    return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('');
 }
 function renderRail(){
   const items=savedItems();
   $('rail').innerHTML=`<div class="railbox"><h2>♥ Saved <span>${items.length||''}</span></h2>
-    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(e.iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
+    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(e.iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${{booked:' · 🎟',both:' · ✓✓'}[planState(e.id)]||''}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
     ${items.length>12?`<p class="muted">+ ${items.length-12} more</p>`:''}<button type="button" class="pbtn ghost wide" data-do="saved">Open Saved</button>`
     :`<p class="muted">Heart anything and it lands here, so you can plan with your picks beside the list.</p>`}</div>`;
 }
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
-  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ Liked</span> an artist you already like</li><li><span class="badge mt">♪ You might like</span> close to your music taste</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s five</li></ol>`;
+  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s five</li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -601,7 +652,7 @@ function icsDate(iso,[h,m]){return iso.replace(/-/g,'')+'T'+String(h).padStart(2
 function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}
 function addToCalendar(e){
   const iso=e.iso, t=e.start?{start:[+e.start.slice(11,13),+e.start.slice(14,16)],end:e.end&&e.end.length>10?[+e.end.slice(11,13),+e.end.slice(14,16)]:null}:parseTimes(timeLabel(e));
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Out of the House//EN','BEGIN:VEVENT',
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Outnabout//EN','BEGIN:VEVENT',
     'UID:'+e.id+'@out-of-the-house','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'];
   if(t){
     let end=t.end; if(!end){end=[t.start[0]+(e.team?3:2),t.start[1]+30];if(end[1]>=60){end[0]++;end[1]-=60}}
@@ -644,7 +695,9 @@ function hideToast(){$('toast').classList.remove('in');setTimeout(()=>$('toast')
 // ---------- Supabase (REST + Auth, no SDK) ----------
 const CFG=window.OOTH_CONFIG||{};
 const SB=(CFG.SUPABASE_URL||'').replace(/\/$/,''), KEY=CFG.SUPABASE_ANON_KEY||'';
-const enabled=!!(SB&&KEY);
+// DEMO is only set in the preview build: hearts stay local and a pretend partner has hearted a few things.
+const DEMO=CFG.DEMO||null;
+const enabled=!!(SB&&KEY)&&!DEMO;
 const SKEY='ooth-session';
 let session=null;
 try{session=JSON.parse(store.get(SKEY)||'null')}catch(_){}
@@ -683,14 +736,21 @@ async function api(path,opts={}){
   if(!r.ok) throw new Error('http-'+r.status);
   return r.status===204?null:r.json().catch(()=>null);
 }
+const planSig=()=>JSON.stringify([[...mine].sort(),[...others].map(([k,v])=>[k,[...v].sort()]).sort(),[...booked].sort(),me]);
+function saveLocal(){store.set(LS,JSON.stringify([...mine]));store.set(LSB,JSON.stringify([...booked]))}
 async function pull(){
   if(!enabled||!session) return;
   try{
-    const rows=await api('shortlist?select=event_id');
-    const next=new Set(rows.map(r=>r.event_id).filter(id=>IDS.has(id)));
-    const changed=next.size!==saved.size||[...next].some(id=>!saved.has(id));
-    saved=next; store.set(LS,JSON.stringify([...saved]));
-    note('Hearts are shared between the two of you.');
+    const r=await api('rpc/get_plans',{method:'POST',body:'{}'});
+    if(!r) throw new Error('http-403');
+    const before=planSig(), nm=new Set(), no=new Map();
+    (r.hearts||[]).forEach(h=>{
+      if(!IDS.has(h.id)) return;
+      if(h.mine) nm.add(h.id); else {if(!no.has(h.id))no.set(h.id,new Set());no.get(h.id).add(h.who||'?')}
+    });
+    mine=nm; others=no; booked=new Set((r.booked||[]).filter(id=>IDS.has(id))); me=r.me||'';
+    const changed=planSig()!==before; saveLocal();
+    note('Hearts and bookings are shared between the two of you.');
     // Only redraw what a change affects, so focus and scroll stay put.
     if(changed){tab==='saved'&&!query.trim()?render():syncHearts()}
   }catch(e){
@@ -698,12 +758,13 @@ async function pull(){
     else if(e.message!=='signed-out') note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');
   }
 }
-async function push(id,on){
+// table is 'hearts' (yours only: the database won't let you add or remove someone else's) or 'booked' (shared).
+async function push(table,id,on){
   if(!enabled||!session) return;
   try{
-    if(on) await api('shortlist',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({event_id:id})});
-    else await api('shortlist?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
-  }catch(e){note('That heart is saved in this browser only. The shared shortlist couldn’t be updated.')}
+    if(on) await api(table,{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({event_id:id})});
+    else await api(table+'?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+  }catch(e){note('That change is saved in this browser only. The shared list couldn’t be updated.')}
 }
 function updateAuthUI(){
   const inn=!!session;
@@ -737,7 +798,7 @@ $('signin').addEventListener('submit',async ev=>{
 });
 $('signout').addEventListener('click',async()=>{
   const t=session?.access_token;
-  saveSession(null); updateAuthUI(); note('Signed out. Hearts stay on this device.');
+  saveSession(null); me=''; others=new Map(); updateAuthUI(); note('Signed out. Your hearts stay on this device.'); render();
   if(t) fetch(`${SB}/auth/v1/logout`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});
 });
 
@@ -778,11 +839,13 @@ function pickFilter(f){
   else if(sel.has(f)) sel.delete(f);
   else sel.add(f);
   if(!sel.has('sports')) teamF='';
+  if(!sel.has('taste')) tasteF='';
   saveFilter(); render(); scrollToEl($('content'));
 }
 $('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('.chip'); if(!b) return;
   if(b.id==='morebtn'){$('morefilters').showModal();return}
+  if(b.dataset.taste!=null){tasteF=tasteF===b.dataset.taste?'':b.dataset.taste;saveFilter();render();return}
   if(b.dataset.team!=null){teamF=teamF===b.dataset.team?'':b.dataset.team;saveFilter();render();return}
   pickFilter(b.dataset.f);
 });
@@ -790,16 +853,25 @@ $('mfgrid').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(
 document.addEventListener('click',ev=>{
   const h=ev.target.closest('.heart');
   if(h){
-    const id=h.dataset.id, on=!saved.has(id);
-    on?saved.add(id):saved.delete(id);
-    store.set(LS,JSON.stringify([...saved]));
-    if(tab==='saved'&&!query.trim()&&!on){render();}else syncHearts();
-    if(tab==='saved') viewHead();
-    if(on&&enabled&&!session&&!sessionStorage.getItem('ooth-nudged')){
+    const id=h.dataset.id, on=!mine.has(id);
+    on?mine.add(id):mine.delete(id);
+    saveLocal(); refreshPlans();
+    const o=[...(others.get(id)||[])];
+    let nudged=false; try{nudged=!!sessionStorage.getItem('ooth-nudged')}catch(_){}
+    if(on&&o.length) toast(`✓✓ Both in! ${o.join(' and ')} hearted this too.`);
+    else if(on&&enabled&&!session&&!nudged){
       try{sessionStorage.setItem('ooth-nudged','1')}catch(_){}
       toast('Saved on this device.','Share with your wife',openSheet);
-    }else if(on) toast('Saved.');
-    push(id,on); return;
+    }else if(on) toast('Saved as interested.');
+    push('hearts',id,on); return;
+  }
+  const bk=ev.target.closest('[data-act="book"]');
+  if(bk){
+    const id=bk.dataset.id, on=!booked.has(id);
+    on?booked.add(id):booked.delete(id);
+    saveLocal(); refreshPlans();
+    toast(on?'🎟 Marked as booked. It’s at the top of Saved.':'Unmarked as booked.');
+    push('booked',id,on); return;
   }
   const more=ev.target.closest('.more');
   if(more){const c=more.closest('.card');const open=!c.classList.contains('open');c.classList.toggle('open',open);more.setAttribute('aria-expanded',String(open));more.textContent=open?'Less':'More';return}
@@ -817,6 +889,8 @@ document.addEventListener('click',ev=>{
   const d=ev.target.closest('[data-do]');
   if(d){const v=d.dataset.do;if(v==='clear'){clearAll();render()}else go(v);return}
 });
+// Saved regroups when a plan changes; elsewhere only the hearts, pills and counts update, so scroll stays put.
+function refreshPlans(){if(tab==='saved'&&!query.trim()){const y=scrollY;render();window.scrollTo({top:y})}else syncHearts()}
 // Open a card from a tile or the Saved rail: switch to its tab if needed, expand it, and scroll to it.
 function openCard(id){
   const e=BYID.get(id); if(!e) return;
@@ -847,7 +921,13 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   [...EVENTS,...LATER,...GAMES].forEach(e=>BYID.set(e.id,e));
   IDS=new Set(BYID.keys());
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
-  try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&saved.add(id))}catch(_){}
+  try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
+  try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
+  if(DEMO){
+    me=DEMO.me||'Harlan';
+    Object.entries(DEMO.others||{}).forEach(([id,names])=>IDS.has(id)&&others.set(id,new Set(names)));
+    if(!store.get('ooth-demo-seeded')){(DEMO.mine||[]).forEach(id=>IDS.has(id)&&mine.add(id));(DEMO.booked||[]).forEach(id=>IDS.has(id)&&booked.add(id));saveLocal();store.set('ooth-demo-seeded','1')}
+  }
   {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
   renderStatic(); updateAuthUI(); render();
   if(enabled) readHash();

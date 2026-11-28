@@ -466,7 +466,11 @@
    "why": "Hot-jazz holiday revue with a mariachi opener. A one-off kind of night.",
    "url": "https://thebellwetherla.com/events/squirrel-nut-zippers-261203",
    "valley": false,
-   "id": "w0-squirrel-nut-zippers-christmas-caravan"
+   "id": "w0-squirrel-nut-zippers-christmas-caravan",
+   "ematch": {
+    "t": "like",
+    "why": "an old-time swing revue with a mariachi opener, so oldies energy and Latin music in one night."
+   }
   },
   {
    "wk": "w0",
@@ -1101,6 +1105,10 @@
    "match": {
     "t": "liked",
     "why": "“Feel It Still” and “Steal My Sunshine” are in your history, about 2½ hours of them."
+   },
+   "ematch": {
+    "t": "like",
+    "why": "“Feel It Still” is built on a 60s Motown groove, close to the oldies she loves."
    }
   },
   {
@@ -1119,7 +1127,11 @@
     "t": "liked",
     "why": "You’ve played “Transmission Listen” nine times. He records for Asthmatic Kitty, Sufjan Stevens’s label."
    },
-   "drive": ""
+   "drive": "",
+   "ematch": {
+    "t": "like",
+    "why": "soft, bilingual songs in Spanish and English. Latin, and nowhere near reggaeton."
+   }
   },
   {
    "cat": "music",
@@ -1192,7 +1204,11 @@
     "t": "liked",
     "why": "Over seven hours of CHVRCHES in your history, mostly “The Mother We Share” and their “Do I Wanna Know?” cover."
    },
-   "drive": ""
+   "drive": "",
+   "ematch": {
+    "t": "like",
+    "why": "glossy, dark-edged synth-pop with a lot of Depeche Mode in its DNA."
+   }
   },
   {
    "cat": "music",
@@ -1393,6 +1409,10 @@
    "match": {
     "t": "like",
     "why": "“Love Shack” shows up in your plays, and it’s really about the fireworks and the Bowl."
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "“Love Shack” and “Roam” are K-Earth 101 staples, and this is a singalong-with-fireworks kind of night."
    }
   },
   {

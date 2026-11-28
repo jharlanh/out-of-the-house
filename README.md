@@ -1,4 +1,4 @@
-# Out of the House · LA
+# Out’n’about · LA
 
 A small static site of vetted LA picks for two, with a heart shortlist that syncs between two people.
 
