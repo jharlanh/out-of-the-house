@@ -10,7 +10,8 @@
   const TRIGGER=72, MAX=120;            // px of (damped) pull needed, and the most it moves
   const el=document.createElement('div');
   el.className='ptr'; el.setAttribute('aria-hidden','true');
-  el.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="ptr-arrow" d="M12 5v12M6.5 11.5 12 17l5.5-5.5"/><circle class="ptr-spin" cx="12" cy="12" r="8" stroke-dasharray="36 60"/></svg>';
+  // The Out'n'about pin (no tile): blue while you pull, yellow as it rises after you let go.
+  el.innerHTML='<svg class="ptr-pin" viewBox="12 5 40 52" width="30" height="39"><defs><linearGradient id="ptr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80D8F5"/><stop offset="1" stop-color="#00ACD0"/></linearGradient><linearGradient id="ptr-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE742"/><stop offset="1" stop-color="#FFAD46"/></linearGradient></defs><path class="ptr-blue" d="M17.78 35.21 A17.5 17.5 0 1 1 46.22 35.21 L32 55 Z" fill="url(#ptr-sky)" stroke="url(#ptr-sky)" stroke-width="3" stroke-linejoin="round"/><path class="ptr-yellow" d="M17.78 35.21 A17.5 17.5 0 1 1 46.22 35.21 L32 55 Z" fill="url(#ptr-sun)" stroke="url(#ptr-sun)" stroke-width="3" stroke-linejoin="round"/><path d="M27.6 33.5 A4.4 4.4 0 0 1 36.4 33.5 Z" fill="#fff"/><path d="M24 33.5 V25 A8 8 0 0 1 40 25 V33.5" fill="none" stroke="#333" stroke-width="5.8"/></svg>';
   document.body.appendChild(el);
 
   let y0=null, dist=0, busy=false;
@@ -37,9 +38,9 @@
   const end=()=>{
     if(y0===null) return; y0=null;
     if(dist<TRIGGER){reset();return}
-    busy=true; el.classList.add('back','loading'); show(TRIGGER*.8);
+    busy=true; el.classList.add('back','loading'); show(TRIGGER*.85);
     // A full reload fetches fresh events.json (no-cache) and re-syncs hearts from the shared shortlist.
-    setTimeout(()=>location.reload(),450);
+    setTimeout(()=>location.reload(),900);
   };
   addEventListener('touchend',end); addEventListener('touchcancel',end);
 })();

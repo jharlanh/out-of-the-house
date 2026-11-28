@@ -1,14 +1,16 @@
-/* Pull to refresh (home screen app only; see ptr.js). */
+/* Pull to refresh (home screen app only; see ptr.js). The Out'n'about pin drops in from the top. */
 html.standalone,html.standalone body{overscroll-behavior-y:none}
-.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) - 44px);z-index:35;width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;background:var(--surface);color:var(--accent-2);border:1px solid var(--line);box-shadow:var(--shadow-lg);
-  transform:translate(-50%,0);opacity:0;pointer-events:none;will-change:transform}
-.ptr.back{transition:transform .25s ease,opacity .25s ease}
-.ptr .ptr-arrow{transform-origin:12px 12px;transition:transform .18s ease}
-.ptr.ready .ptr-arrow{transform:rotate(180deg)}  /* flips up: let go to refresh */
-.ptr .ptr-spin{display:none}
-.ptr.ready{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.ptr.loading .ptr-arrow{display:none}
-.ptr.loading .ptr-spin{display:block;transform-origin:12px 12px;animation:ptr-spin .8s linear infinite}
-@keyframes ptr-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.ptr.back,.ptr .ptr-arrow{transition:none}.ptr.loading .ptr-spin{animation-duration:2s}}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) - 46px);z-index:35;width:30px;height:39px;
+  transform:translate(-50%,0);opacity:0;pointer-events:none;will-change:transform;
+  filter:drop-shadow(0 2px 3px rgba(20,30,40,.25)) drop-shadow(0 6px 12px rgba(20,30,40,.15))}
+.ptr svg{display:block;transform-origin:50% 100%}
+.ptr.back{transition:transform .35s cubic-bezier(.3,1.4,.6,1),opacity .25s ease}
+.ptr .ptr-yellow{opacity:0;transition:opacity .3s ease}
+/* Pulled far enough: a quick bounce says "let go to refresh". */
+.ptr.ready svg{animation:ptr-pop .32s ease-out}
+/* Let go: it floats up, turns yellow, and bobs like a pin landing on a map until the page reloads. */
+.ptr.loading .ptr-yellow{opacity:1}
+.ptr.loading svg{animation:ptr-bob .6s ease-in-out .1s infinite alternate}
+@keyframes ptr-pop{0%{transform:scale(1)}45%{transform:scale(1.18,.9)}75%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+@keyframes ptr-bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.ptr.back{transition:opacity .25s ease}.ptr.ready svg,.ptr.loading svg{animation:none}}
