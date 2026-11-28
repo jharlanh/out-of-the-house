@@ -165,7 +165,19 @@ function matchBox(e){
   const rows=[];
   if(e.match&&e.match.why) rows.push(`<span><b class="h">♪ H · Harlan · ${likeLabel(e.match)}</b> ${esc(e.match.why)}</span>`);
   if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">♪ E · Emily · ${likeLabel(e.ematch)}</b> ${esc(e.ematch.why)}</span>`);
-  return rows.length?`<p class="match">${rows.join('')}</p>`:'';
+  const sp=spotifyLink(e);
+  return rows.length||sp?`<div class="match">${rows.join('')}${sp}</div>`:'';
+}
+// One song to sample the act: the track you've played most, else their most popular.
+function spotifyLink(e){
+  const s=e.spotify;
+  if(!s||!/^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]+$/.test(s.url||'')||!s.song) return '';
+  const sub=s.note?s.note:s.src==='played'?`Your most-played${s.plays?` · ${s.plays} plays`:''}`:'Their most popular song';
+  return `<a class="spot" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(s.song)} by ${esc(s.artist||'')} on Spotify">
+    <i class="spot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i>
+    <span class="spot-txt"><b>${esc(s.song)}</b>${s.artist?`<em>${esc(s.artist)}</em>`:''}<small>${esc(sub)} · Spotify</small></span>
+    <svg class="spot-go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>`;
 }
 function redditLabel(e){const s=String(e.reddit||'').trim();return /^r\/[A-Za-z0-9_]+$/.test(s)?'Reddit tip · '+s:'Reddit tip'}
 
