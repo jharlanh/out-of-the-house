@@ -11,6 +11,7 @@ const ICONS={
   outdoors:'<path d="m3 20 6-11 4 7 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
   food:'<path d="M3 11h18l-2 9H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   holiday:'<path d="M12 2 6 10h3l-4 6h4l-3 5h12l-3-5h4l-4-6h3z"/>',
+  pets:'<ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="5.5" cy="10.5" r="1.8"/><circle cx="9" cy="6.5" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/>',
   stage:'<circle cx="11" cy="11" r="8.5"/><circle cx="11" cy="11" r="1.3"/><circle cx="11" cy="6.3" r="2"/><circle cx="15.5" cy="9.6" r="2"/><circle cx="13.8" cy="14.9" r="2"/><circle cx="8.2" cy="14.9" r="2"/><circle cx="6.5" cy="9.6" r="2"/><path d="M11 19.5h11"/>',
   market:'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',
   comedy:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8 22h8"/>',
@@ -24,6 +25,7 @@ const POSTER={
   outdoors:'linear-gradient(135deg,#1f4d1a 0%,#c2a83e 100%)',
   food:'linear-gradient(135deg,#7a1f05 0%,#ff8a3d 100%)',
   holiday:'linear-gradient(135deg,#0d2b52 0%,#b33951 100%)',
+  pets:'linear-gradient(135deg,#7a3e12 0%,#e0a050 100%)',
   stage:'linear-gradient(135deg,#1b1b2f 0%,#5d6bd8 100%)',
   market:'linear-gradient(135deg,#4a2a0c 0%,#d9a441 100%)',
   museum:'linear-gradient(135deg,#202a33 0%,#8aa1ad 100%)',
@@ -31,7 +33,7 @@ const POSTER={
   beach:'linear-gradient(135deg,#0a4a6b 0%,#3fc1c9 100%)',
   sports:'linear-gradient(135deg,#0b2a5b 0%,#2f6fd6 100%)'
 };
-const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors',food:'Food',holiday:'Holiday',stage:'Stage & film',market:'Markets & art'};
+const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors',food:'Food',holiday:'Holiday',stage:'Stage & film',market:'Markets & art',pets:'Dogs & adoption'};
 const TEAMS={
   kings:{name:'LA Kings',short:'Kings',ab:'LAK',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
   ducks:{name:'Anaheim Ducks',short:'Ducks',ab:'ANA',bg:'linear-gradient(135deg,#111 0%,#f47a38 100%)'},

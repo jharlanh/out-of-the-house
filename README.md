@@ -13,7 +13,7 @@ A small static site of vetted LA picks for two, with a heart shortlist that sync
 Replace `data/events.json` and push. Keep each event's `id` stable (it is derived from week + title) so hearts carry over.
 Each event: `wk`, `cat`, `title`, `day`, `d`, `mon`, `when`, `venue`, `hood`, `drive`, `price`, `ok`, `why`, `url`, `valley`,
 optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`, `reddit` (the subreddit the tip came from, e.g. "r/SFV"; shows an orange "Reddit tip" tag. Only set it when the pick came from a Reddit tip, and still confirm it on the official page).
-Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, market.
+Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, market, pets (dog adoption).
 Events in week `w0`, or with `midweek: true`, get the Midweek tag.
 
 ## Security model
