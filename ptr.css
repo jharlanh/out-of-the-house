@@ -1,16 +1,18 @@
-/* Pull to refresh (home screen app only; see ptr.js). The Out'n'about pin drops in from the top. */
+/* Pull to refresh (home screen app only; see ptr.js). The top row stays put; everything below it
+   slides down and the Out'n'about pin appears in the gap. */
 html.standalone,html.standalone body{overscroll-behavior-y:none}
-.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) - 46px);z-index:35;width:30px;height:39px;
-  transform:translate(-50%,0);opacity:0;pointer-events:none;will-change:transform;
-  filter:drop-shadow(0 2px 3px rgba(20,30,40,.25)) drop-shadow(0 6px 12px rgba(20,30,40,.15))}
+html.standalone .tuckable,html.standalone main{translate:0 var(--ptr,0px)}
+html.ptr-back .tuckable,html.ptr-back main{transition:translate .38s cubic-bezier(.2,.8,.3,1)}
+/* Sits under the sticky bar (z 20), so it slides out from beneath the top row. */
+.ptr{position:fixed;left:50%;top:0;z-index:15;width:30px;height:39px;
+  transform:translate(-50%,-45px);opacity:0;pointer-events:none;will-change:transform;
+  filter:drop-shadow(0 2px 3px rgba(20,30,40,.22)) drop-shadow(0 6px 12px rgba(20,30,40,.12))}
 .ptr svg{display:block;transform-origin:50% 100%}
-.ptr.back{transition:transform .35s cubic-bezier(.3,1.4,.6,1),opacity .25s ease}
-.ptr .ptr-yellow{opacity:0;transition:opacity .3s ease}
-/* Pulled far enough: a quick bounce says "let go to refresh". */
+.ptr.back{transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .25s ease}
+/* Pulled far enough: a quick bounce says "let go to refresh". Still blue. */
 .ptr.ready svg{animation:ptr-pop .32s ease-out}
-/* Let go: it floats up, turns yellow, and bobs like a pin landing on a map until the page reloads. */
-.ptr.loading .ptr-yellow{opacity:1}
-.ptr.loading svg{animation:ptr-bob .6s ease-in-out .1s infinite alternate}
+/* Let go: it rises and fills yellow from the tip up (wipe in ptr.js), then breathes gently until the page reloads. */
+.ptr.loading svg{animation:ptr-breathe .7s ease-in-out .4s infinite alternate}
 @keyframes ptr-pop{0%{transform:scale(1)}45%{transform:scale(1.18,.9)}75%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
-@keyframes ptr-bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-@media (prefers-reduced-motion:reduce){.ptr.back{transition:opacity .25s ease}.ptr.ready svg,.ptr.loading svg{animation:none}}
+@keyframes ptr-breathe{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){html.ptr-back .tuckable,html.ptr-back main,.ptr.back{transition:opacity .25s ease}.ptr.ready svg,.ptr.loading svg{animation:none}}
