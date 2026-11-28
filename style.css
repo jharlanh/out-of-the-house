@@ -231,6 +231,37 @@ section.wk{margin-top:30px}
 .pgroup h2 span{color:var(--muted);font-weight:700}
 .psub{margin:-4px 0 12px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){.heart{transition:none}}
+/* Not for me: a quiet ✕, smaller and softer than the heart, so it never competes with it */
+.nope{position:absolute;top:56px;right:12px;width:36px;height:36px;border-radius:999px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s,transform .12s}
+.nope:hover{opacity:1;background:var(--chip)}
+.nope:active{transform:scale(.9)}
+.nope:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;opacity:1}
+.feature .nope{top:12px;right:64px;width:44px;height:44px;background:rgba(255,255,255,.18);color:#fff;opacity:1}
+.feature .nope:hover{background:rgba(255,255,255,.3)}
+.feature .eyebrow.fe{padding-right:104px}
+.tile .nope{z-index:2;top:auto;bottom:4px;right:6px;width:36px;height:36px}
+.tile{padding-bottom:40px}
+.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
+.card.going,.tile.going,.feature.going{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+@media (prefers-reduced-motion:reduce){.nope{transition:none}}
+/* Where hidden picks go: a quiet link under each list, and a section at the bottom of Saved */
+.hidlink{margin:28px 0 8px;text-align:center}
+.hidlink button{border:0;background:none;color:var(--muted);font:500 13.5px var(--body);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px;cursor:pointer}
+.hidlink button:hover{color:var(--fg)}
+.hidbox{margin:32px 0 12px;border-top:1px solid var(--line);padding-top:14px}
+.hidbox summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
+.hidbox summary::-webkit-details-marker{display:none}
+.hidbox summary h2{font-size:18px;font-weight:800;color:var(--muted)}
+.hidbox summary h2::after{content:' ▾';font-size:13px}
+.hidbox[open] summary h2::after{content:' ▴'}
+.hidbox summary h2 span{font-weight:700}
+.hidbox summary small{color:var(--muted);font-size:13px}
+.hidbox ul{list-style:none;margin:8px 0 0;padding:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow)}
+.hidbox li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-top:1px solid var(--line)}
+.hidbox li:first-child{border-top:0}
+.hidbox .hd{font:800 11.5px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hidbox .ht{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.pbtn.sm{min-height:40px;padding:0 14px;font-size:13.5px}
 
 /* ---------- Games and team cards ---------- */
 .teams{display:grid;gap:10px}
@@ -371,8 +402,9 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .feature .act.bk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
   .feature .act{background:var(--chip);color:var(--fg);padding:0 16px}
   .feature .act.go{background:var(--accent);color:var(--accent-ink)}
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .tile{padding:16px 16px 18px;gap:5px;border-radius:16px;transition:transform .15s ease,box-shadow .15s}
+  .tiles{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px}
+  .tiles .tile:last-child:nth-child(odd){grid-column:auto}
+  .tile{padding:16px 16px 44px;gap:5px;border-radius:16px;transition:transform .15s ease,box-shadow .15s}
   .tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
   .tile .bigdate{font-size:16px}
   .tile h3{font-size:17px}
@@ -403,6 +435,10 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .card .heart{top:10px;right:10px;background:rgba(255,255,255,.95);color:#333333;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .card .heart[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
   .card .heart[aria-pressed="true"] svg{fill:currentColor}
+  .card .nope{top:14px;right:62px;background:rgba(255,255,255,.9);color:#333333;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .card .nope:hover{background:#fff;opacity:1}
+  .feature .nope{top:16px;right:68px;background:var(--chip);color:var(--muted)}
+  .feature .nope:hover{background:var(--chip);color:var(--fg)}
   .dayhead{margin:0 0 12px;padding:10px 0;font-size:18px}
   .grow{grid-template-columns:110px minmax(0,1fr) auto 44px;padding:10px 12px}
   .gtix{display:grid}

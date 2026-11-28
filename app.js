@@ -79,6 +79,16 @@ let EVENTS=[], LATER=[], GAMES=[], IDS=new Set(), BYID=new Map(), CUR=new Map();
 let mine=new Set(), others=new Map(), booked=new Set(), me='';
 const LS='la-shortlist', LSB='la-booked';
 const inPlans=id=>mine.has(id)||others.has(id)||booked.has(id);
+// Not for me: per person. Stored as id -> title, and matched by title too, so an event that moves
+// from Further out into the next 2 weeks (and gets a new id) stays hidden.
+let hidden=new Map();
+const LSH='la-hidden';
+const tnorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,' ').trim();
+let hiddenT=new Set();
+const reindexHidden=()=>{hiddenT=new Set([...hidden.values()].map(tnorm).filter(Boolean))};
+// Your own heart or a booking wins over a hide, so nothing you planned ever vanishes.
+const isHidden=e=>!!e&&e.kind!=='game'&&!mine.has(e.id)&&!booked.has(e.id)&&(hidden.has(e.id)||hiddenT.has(tnorm(e.title)));
+const saveHidden=()=>store.set(LSH,JSON.stringify([...hidden]));
 const ini=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 
 // The tab is remembered between visits. A filter is only remembered for 4 hours, so next week starts on "All".
@@ -206,6 +216,10 @@ function heartInner(id){
   const o=others.get(id);
   return heartSvg+(o&&o.size?`<i class="pi" aria-hidden="true">${esc([...o].map(ini).join(''))}</i>`:'');
 }
+function nope(e){
+  if(e.kind==='game') return '';
+  return `<button class="nope" type="button" data-nope="${esc(e.id)}" aria-label="Not for me: hide ${esc(e.title||'this')}" title="Not for me">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
+}
 function heart(e,ctx){
   return `<button class="heart${others.has(e.id)?' theirs':''}" type="button" id="heart-${esc(e.id)}-${ctx}" data-id="${esc(e.id)}" aria-pressed="${mine.has(e.id)}" aria-label="${esc(heartLabel(e.id))}">${heartInner(e.id)}</button>`;
 }
@@ -264,7 +278,7 @@ function card(e,ctx='c'){
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
     </div>
-    ${heart(e,ctx)}
+    ${ctx==='sv'?'':nope(e)}${heart(e,ctx)}
   </article>`;
 }
 function actions(e){
@@ -281,7 +295,7 @@ function actions(e){
 // ---------- Curated: #1 hero plus four tiles ----------
 function curatedList(){
   const today=todayISO();
-  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.iso>=today);
+  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.iso>=today&&!isHidden(x.e));
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -306,9 +320,9 @@ function renderCurated(){
         <p class="fwhy">${esc(first.c.why||t.why)}</p>
         ${actions(t)}
       </div>
-      ${heart(t,'f')}
+      ${nope(t)}${heart(t,'f')}
     </article>
-    ${rest.length?`<div class="tiles">${rest.map((x,i)=>`
+    ${rest.length?`<div class="tiles" style="--n:${Math.min(rest.length,4)}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
         <div class="rank">#${i+2} · ${esc(x.c.tag||'')}</div>
@@ -317,7 +331,7 @@ function renderCurated(){
         <h3>${esc(x.e.title)}</h3>
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
-        ${heart(x.e,'t')}
+        ${nope(x.e)}${heart(x.e,'t')}
       </article>`).join('')}</div>`:''}`;
 }
 
@@ -348,6 +362,7 @@ function renderChips(){
   $('mfgrid').innerHTML=fs.filter(f=>!CORE.includes(f[0])).map(f=>chip(f)).join('');
 }
 function matches(e){
+  if(isHidden(e)) return false;
   if(e.cat==='pets'&&!sel.has('pets')) return false; // dog adoption only shows under its own filter
   if(isAll()) return true;
   if(sel.has('taste')){
@@ -407,7 +422,7 @@ function renderSearch(){
   const toks=norm(query).split(' ').filter(Boolean);
   const hits=list=>list.map(e=>[e,score(e,toks)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const today=todayISO();
-  const now=hits(EVENTS.filter(e=>(e.end||e.iso)>=today)), later=hits(LATER.filter(e=>(e.end||e.date)>=today));
+  const now=hits(EVENTS.filter(e=>(e.end||e.iso)>=today&&!isHidden(e))), later=hits(LATER.filter(e=>(e.end||e.date)>=today&&!isHidden(e)));
   const games=hits(GAMES.filter(g=>g.date>=today)).sort((a,b)=>a.date<b.date?-1:1);
   const n=now.length+later.length+games.length;
   setStatus(n?`${n} match${n===1?'':'es'} for “${esc(query)}” across all dates`:'','Clear search');
@@ -460,12 +475,12 @@ function viewHead(){
   if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
-    const n=EVENTS.filter(e=>e.cat!=='pets'&&(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
+    const n=EVENTS.filter(e=>e.cat!=='pets'&&!isHidden(e)&&(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
-    const L=LATER.filter(e=>e.cat!=='pets'&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
+    const L=LATER.filter(e=>e.cat!=='pets'&&!isHidden(e)&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
     const last=[...L.map(e=>e.date),...G.map(g=>g.date)].sort().pop();
     const range=last?`Through ${MONTHS[+last.slice(5,7)-1]}`:'';
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
@@ -476,6 +491,7 @@ function viewHead(){
   }
 }
 function render(){
+  CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   renderChips(); renderTabs(); viewHead();
   const searching=!!query.trim();
   document.body.dataset.tab=searching?'search':tab;
@@ -539,7 +555,7 @@ function renderNow(){
   }).join('');
   $('days').innerHTML=keys.map(k=>{const d=dt(k);return `<a class="daypill" href="#day-${k}" data-day="${k}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b></a>`}).join('');
   const gt=(DATA.panels||[]).find(p=>/good to know/i.test(p.title));
-  $('extras').innerHTML=gt&&isAll()?`<details class="panel"><summary><h2>${esc(gt.title)}</h2></summary>${sanitize(gt.html)}</details>`:'';
+  $('extras').innerHTML=(gt&&isAll()?`<details class="panel"><summary><h2>${esc(gt.title)}</h2></summary>${sanitize(gt.html)}</details>`:'')+hiddenLink();
   spy();
 }
 function emptyFilter(where){
@@ -567,22 +583,36 @@ function renderLater(){
     return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} <span>${y}</span></h2>
       ${evs.length?`<h3 class="hg">Picks</h3><div class="grid">${evs.map(e=>card(e,'l')).join('')}</div>`:''}
       ${gs.length?`<h3 class="hg">Home games</h3><div class="teams">${teamBlocks(gs,'in '+MONTHS[+m-1])}</div>`:''}</section>`;
-  }).join('');
+  }).join('')+hiddenLink();
 }
 function savedItems(){
   const today=todayISO();
   return [...new Set([...mine,...others.keys(),...booked])].map(id=>BYID.get(id)).filter(e=>e&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
 }
+// Hidden items that are still upcoming. Past ones simply drop off.
+function hiddenItems(){
+  const today=todayISO();
+  return [...EVENTS,...LATER].filter(e=>isHidden(e)&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
+}
+function hiddenLink(){
+  const n=hiddenItems().length;
+  return n&&isAll()?`<p class="hidlink"><button type="button" data-do="hidden">${n} hidden as not for you · See or restore</button></p>`:'';
+}
+function hiddenBox(){
+  const list=hiddenItems(); if(!list.length) return '';
+  return `<details class="hidbox" id="hidbox"><summary><h2>Hidden <span>${list.length}</span></h2><small>Only you see this list. Hiding something never changes anyone else’s view.</small></summary>
+    <ul>${list.map(e=>{const d=dt(e.iso);return `<li><span class="hd">${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><span class="ht">${esc(e.title)}</span><button type="button" class="pbtn ghost sm" data-unhide="${esc(e.id)}" aria-label="Restore ${esc(e.title)}">Restore</button></li>`}).join('')}</ul></details>`;
+}
 function renderSaved(){
   const items=savedItems();
   if(!items.length){
-    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>`;
+    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
     return;
   }
   // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
   const G=[['booked','🎟 Booked','Tickets in hand.'],['both','✓✓ Both in','You both hearted it. Next step: book it.'],['int','♥ Interested','One of you hearted it.']];
   $('view-saved').innerHTML=G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
-    return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('');
+    return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
 function renderRail(){
   const items=savedItems();
@@ -766,7 +796,17 @@ async function pull(){
       if(h.mine) nm.add(h.id); else {if(!no.has(h.id))no.set(h.id,new Set());no.get(h.id).add(h.who||'?')}
     });
     mine=nm; others=no; booked=new Set((r.booked||[]).filter(id=>IDS.has(id))); me=r.me||'';
+    let hchanged=false;
+    try{
+      const hs=await api('hidden?select=event_id,title');
+      const nh=new Map((hs||[]).map(h=>[h.event_id,h.title||'']));
+      // Keep hides made on this device before signing in, and send them up.
+      [...hidden].forEach(([id,t])=>{if(!nh.has(id)){nh.set(id,t);pushHidden(id,t,true)}});
+      hchanged=JSON.stringify([...nh].sort())!==JSON.stringify([...hidden].sort());
+      hidden=nh; reindexHidden(); saveHidden();
+    }catch(_){/* hidden table not set up yet: hides stay on this device */}
     const changed=planSig()!==before; saveLocal();
+    if(hchanged&&!query.trim()){const y=scrollY;render();window.scrollTo({top:y})}
     note('Hearts and bookings are shared between the two of you.');
     // Only redraw what a change affects, so focus and scroll stay put.
     if(changed){tab==='saved'&&!query.trim()?render():syncHearts()}
@@ -774,6 +814,13 @@ async function pull(){
     if(e.message==='http-401'||e.message==='http-403') note('This email isn’t on the shortlist’s allowlist, so hearts stay in this browser.');
     else if(e.message!=='signed-out') note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');
   }
+}
+async function pushHidden(id,title,on){
+  if(!enabled||!session) return;
+  try{
+    if(on) await api('hidden',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({event_id:id,title:String(title||'').slice(0,200)})});
+    else await api('hidden?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+  }catch(e){note('That hide is saved in this browser only. The shared database couldn’t be updated.')}
 }
 // table is 'hearts' (yours only: the database won't let you add or remove someone else's) or 'booked' (shared).
 async function push(table,id,on){
@@ -882,6 +929,10 @@ document.addEventListener('click',ev=>{
     }else if(on) toast('Saved as interested.');
     push('hearts',id,on); return;
   }
+  const no=ev.target.closest('[data-nope]');
+  if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'));return}
+  const un=ev.target.closest('[data-unhide]');
+  if(un){unhide(un.dataset.unhide);return}
   const bk=ev.target.closest('[data-act="book"]');
   if(bk){
     const id=bk.dataset.id, on=!booked.has(id);
@@ -904,8 +955,24 @@ document.addEventListener('click',ev=>{
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}
   const d=ev.target.closest('[data-do]');
-  if(d){const v=d.dataset.do;if(v==='clear'){clearAll();render()}else go(v);return}
+  if(d){const v=d.dataset.do;if(v==='clear'){clearAll();render()}else if(v==='hidden'){go('saved');const b=$('hidbox');if(b){b.open=true;setTimeout(()=>scrollToEl(b),50)}}else go(v);return}
 });
+// Not for me: the card fades out, the list closes up, and Undo brings it straight back.
+function rerender(){const y=scrollY;render();window.scrollTo({top:y})}
+function hideEvent(id,el){
+  const e=BYID.get(id); if(!e) return;
+  if(mine.has(id)||booked.has(id)){toast(booked.has(id)?'This one’s booked, so it stays. Unmark it as booked first.':'You hearted this one, so it stays. Tap the heart to remove it first.');return}
+  hidden.set(id,e.title||''); reindexHidden(); saveHidden(); pushHidden(id,e.title,true);
+  const done=()=>{rerender();toast('Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
+  if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
+}
+function unhide(id){
+  const e=BYID.get(id), t=tnorm(e&&e.title);
+  // Clear the id and any other entry with the same title (the same event under an older id).
+  [...hidden].forEach(([k,v])=>{if(k===id||(t&&tnorm(v)===t)){hidden.delete(k);pushHidden(k,v,false)}});
+  reindexHidden(); saveHidden(); rerender();
+  toast(`Back in your list${e?': '+e.title:''}.`);
+}
 // Saved regroups when a plan changes; elsewhere only the hearts, pills and counts update, so scroll stays put.
 function refreshPlans(){if(tab==='saved'&&!query.trim()){const y=scrollY;render();window.scrollTo({top:y})}else syncHearts()}
 // Open a card from a tile or the Saved rail: switch to its tab if needed, expand it, and scroll to it.
@@ -940,6 +1007,7 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
+  try{const h=JSON.parse(store.get(LSH)||'[]');if(Array.isArray(h))hidden=new Map(h.filter(x=>Array.isArray(x)&&typeof x[0]==='string').slice(-300));reindexHidden()}catch(_){}
   if(DEMO){
     me=DEMO.me||'Harlan';
     Object.entries(DEMO.others||{}).forEach(([id,names])=>IDS.has(id)&&others.set(id,new Set(names)));
