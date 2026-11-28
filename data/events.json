@@ -923,6 +923,23 @@
    "why": "A low-key way to meet a few adoptable dogs from Pasadena Humane without a shelter visit.",
    "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-the-post-climbing-gym-pasadena/",
    "valley": false
+  },
+  {
+   "wk": "w1",
+   "cat": "pets",
+   "title": "Amazing Dogs Rescue adoption day",
+   "day": "SAT",
+   "d": "28",
+   "mon": "NOV",
+   "when": "Sat Nov 28 · 11 AM–1 PM",
+   "venue": "Petco, W Victory Blvd",
+   "hood": "Burbank",
+   "drive": "~10 min",
+   "price": "Free to visit · adoption fees vary",
+   "ok": true,
+   "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
+   "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
+   "valley": true
   }
  ],
  "panels": [
@@ -1174,6 +1191,34 @@
    "onsale": "Free",
    "ok": true,
    "drive": "~30 min"
+  },
+  {
+   "cat": "pets",
+   "title": "Amazing Dogs Rescue adoption day",
+   "date": "2026-12-12",
+   "when": "Sat · 11 AM–1 PM",
+   "venue": "Petco, W Victory Blvd",
+   "hood": "Burbank",
+   "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
+   "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
+   "onsale": "Free to visit",
+   "ok": true,
+   "drive": "~10 min",
+   "valley": true
+  },
+  {
+   "cat": "pets",
+   "title": "Amazing Dogs Rescue adoption day",
+   "date": "2026-12-26",
+   "when": "Sat · 11 AM–1 PM",
+   "venue": "Petco, W Victory Blvd",
+   "hood": "Burbank",
+   "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
+   "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
+   "onsale": "Free to visit",
+   "ok": true,
+   "drive": "~10 min",
+   "valley": true
   }
  ],
  "laterIntro": "The longer view, about 5 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
