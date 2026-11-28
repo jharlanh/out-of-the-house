@@ -258,14 +258,14 @@ function renderCurated(){
 }
 
 // ---------- Filters ----------
-const CORE=['all','taste','valley','comedy','music','pets'];
+const CORE=['all','taste','valley','comedy','music'];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports');
   return [['all','All'],['taste','♪ For you'],['valley','Valley'],
     ...['comedy','music'].filter(k=>used.has(k)).map(k=>[k,CATS[k]]),
-    ...(used.has('pets')?[['pets','🐾 Dogs']]:[]),
     ['midweek','Midweek'],
-    ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k))];
+    ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k)&&k!=='pets'),
+    ...(used.has('pets')?[['pets','🐾 Dogs']]:[])];
 }
 function filterLabel(keys=[...sel]){const l=filters().filter(f=>keys.includes(f[0])).map(f=>f[1]);return l.length?l.join(' + '):'All'}
 function renderChips(){
