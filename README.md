@@ -6,6 +6,8 @@ A small static site of vetted LA picks for two, with a heart shortlist that sync
 - `data/events.json`: everything that changes each week (headline, weeks, events, curated picks, side panels).
 - `config.js`: the Supabase project URL and public anon key. Never put the service_role key here.
 - `supabase/setup.sql`: tables, allowlist and row-level security. Real emails go in Supabase only, not in this repo.
+- `supabase/plans.sql`: per-person hearts and the shared Booked flag.
+- `supabase/hidden.sql`: per-person "Not for me" hides (only you see your own).
 - `.github/workflows/keepalive.yml`: pings Supabase twice a week so the free project doesn't pause.
 
 ## Updating events
