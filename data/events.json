@@ -181,7 +181,14 @@
     "t": "like",
     "why": "Moody, widescreen pop in the Lana Del Rey vein. Lana is one of your most-played artists this past year, and you’ve played a couple of Alexandra’s songs too."
    },
-   "id": "w1-alexandra-savior"
+   "id": "w1-alexandra-savior",
+   "spotify": {
+    "song": "Can't Help Myself",
+    "artist": "Alexandra Savior",
+    "url": "https://open.spotify.com/track/4deGKv9FPq1G0JDsXhqQPe",
+    "src": "played",
+    "plays": 3
+   }
   },
   {
    "wk": "w1",
@@ -204,7 +211,14 @@
     "t": "like",
     "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet."
    },
-   "id": "w1-time-warp-la-techno-festival"
+   "id": "w1-time-warp-la-techno-festival",
+   "spotify": {
+    "song": "Baby, We're Ascending",
+    "artist": "HAAi",
+    "url": "https://open.spotify.com/track/3Nn6tQg6gYqCMZR0IpiiFJ",
+    "src": "played",
+    "plays": 8
+   }
   },
   {
    "wk": "w1",
@@ -470,6 +484,12 @@
    "ematch": {
     "t": "like",
     "why": "an old-time swing revue with a mariachi opener, so oldies energy and Latin music in one night."
+   },
+   "spotify": {
+    "song": "Hell",
+    "artist": "Squirrel Nut Zippers",
+    "url": "https://open.spotify.com/track/0E73ISUCEMZaxOR2xhe2DK",
+    "src": "top"
    }
   },
   {
@@ -512,7 +532,14 @@
     "t": "like",
     "why": "They famously covered Radiohead’s \"Karma Police\", and Radiohead is one of your favorites."
    },
-   "id": "w0-the-bad-plus-farewell-concert"
+   "id": "w0-the-bad-plus-farewell-concert",
+   "spotify": {
+    "song": "Karma Police",
+    "artist": "The Bad Plus",
+    "url": "https://open.spotify.com/track/3dUVL0Kz4NrTxv6PsS3ZwN",
+    "src": "pick",
+    "note": "Their Radiohead cover"
+   }
   },
   {
    "wk": "w2",
@@ -646,7 +673,13 @@
     "t": "like",
     "why": "Intricate, looping guitar-and-drums interplay, in the same family as Pinback and Minus the Bear."
    },
-   "id": "w2-angine-de-poitrine"
+   "id": "w2-angine-de-poitrine",
+   "spotify": {
+    "song": "Fabienk",
+    "artist": "Angine de Poitrine",
+    "url": "https://open.spotify.com/track/1KVkzkmFBx4A8bCma6ruKA",
+    "src": "top"
+   }
   },
   {
    "wk": "w2",
@@ -670,7 +703,14 @@
     "t": "liked",
     "why": "Adam Granduciel is The War on Drugs, whose “Up All Night” and “Red Eyes” you’ve played over a dozen times each, and Jenny O’s “Lazy Jane” is in your history too."
    },
-   "id": "w2-ronboy-s-rockin-disco-benefit"
+   "id": "w2-ronboy-s-rockin-disco-benefit",
+   "spotify": {
+    "song": "Up All Night",
+    "artist": "The War on Drugs",
+    "url": "https://open.spotify.com/track/3U9HrZM2sAZhqdSvZMj2oq",
+    "src": "played",
+    "plays": 17
+   }
   },
   {
    "wk": "w2",
@@ -692,7 +732,14 @@
     "t": "liked",
     "why": "You’ve played “Heartbreaks + Setbacks” and “Them Changes”, and he’s the bassist on Mac Miller’s Swimming and Circles (you’ve played “Blue World” 18 times)."
    },
-   "id": "w2-thundercat-distracted-af-tour"
+   "id": "w2-thundercat-distracted-af-tour",
+   "spotify": {
+    "song": "Heartbreaks + Setbacks",
+    "artist": "Thundercat",
+    "url": "https://open.spotify.com/track/59vdk9s7bqJ7LJFuDpvmG7",
+    "src": "played",
+    "plays": 6
+   }
   },
   {
    "wk": "w2",
@@ -977,7 +1024,14 @@
     "t": "liked",
     "why": "You’ve played “This Ole King” 35 times. Same quiet, odd-pop corner as Pinback."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "This Ole King",
+    "artist": "WHY?",
+    "url": "https://open.spotify.com/track/0ziwLF4VclAgOuwyJbk4eX",
+    "src": "played",
+    "plays": 35
+   }
   },
   {
    "cat": "pets",
@@ -1052,7 +1106,14 @@
     "t": "liked",
     "why": "“Fool for Love” and “Vide Noir” are in your history, and the sound is a close cousin of Bon Iver and Fleet Foxes."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "Fool for Love",
+    "artist": "Lord Huron",
+    "url": "https://open.spotify.com/track/77x96TdWdkIia82QqU35SD",
+    "src": "played",
+    "plays": 5
+   }
   },
   {
    "cat": "music",
@@ -1069,7 +1130,14 @@
     "t": "liked",
     "why": "Grace Ives is your second most-played artist of 2026 (“Mirror” alone, 79 plays). You’ve played some Olivia Rodrigo too, so the headliner isn’t a chore."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "Mirror",
+    "artist": "Grace Ives",
+    "url": "https://open.spotify.com/track/4WTWDVzmzugCDdIOLhwjQS",
+    "src": "played",
+    "plays": 79
+   }
   },
   {
    "cat": "music",
@@ -1087,7 +1155,14 @@
     "t": "liked",
     "why": "Modest Mouse is a core favorite (“Dramamine”, 68 plays), and Death Cab for Cutie, also on the bill, is one you’ve been playing this past year."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "Dramamine",
+    "artist": "Modest Mouse",
+    "url": "https://open.spotify.com/track/5vtRk4rYxiy4cj95cmJ5Ma",
+    "src": "played",
+    "plays": 68
+   }
   },
   {
    "cat": "music",
@@ -1109,6 +1184,13 @@
    "ematch": {
     "t": "like",
     "why": "“Feel It Still” is built on a 60s Motown groove, close to the oldies she loves."
+   },
+   "spotify": {
+    "song": "Feel It Still",
+    "artist": "Portugal. The Man",
+    "url": "https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK",
+    "src": "played",
+    "plays": 9
    }
   },
   {
@@ -1131,6 +1213,13 @@
    "ematch": {
     "t": "like",
     "why": "soft, bilingual songs in Spanish and English. Latin, and nowhere near reggaeton."
+   },
+   "spotify": {
+    "song": "Transmission Listen",
+    "artist": "Helado Negro",
+    "url": "https://open.spotify.com/track/1BSze5vcgLwWdUuJ3idGZo",
+    "src": "played",
+    "plays": 9
    }
   },
   {
@@ -1149,7 +1238,13 @@
     "t": "like",
     "why": "Same quiet, fingerpicked intensity as José González. You’ve dipped into Fink a few times."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "Looking Too Closely",
+    "artist": "Fink",
+    "url": "https://open.spotify.com/track/7bhI6rnvaVw8qgZPn32qE0",
+    "src": "top"
+   }
   },
   {
    "cat": "music",
@@ -1168,7 +1263,14 @@
     "t": "liked",
     "why": "You’ve played “The Castle” a dozen times. Psychedelic elders in the Modest Mouse and Radiohead family tree."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "The Castle",
+    "artist": "The Flaming Lips",
+    "url": "https://open.spotify.com/track/2pjQqdF9iPTYQYM2T0Cufa",
+    "src": "played",
+    "plays": 12
+   }
   },
   {
    "id": "later-sylvan-esso-wiltern",
@@ -1187,6 +1289,13 @@
    "match": {
     "t": "liked",
     "why": "One of your all-time top five: about 50 hours, with “Hey Mami” at 112 plays. The date is from the band’s tour announcement, so check Ticketmaster for the time."
+   },
+   "spotify": {
+    "song": "Hey Mami",
+    "artist": "Sylvan Esso",
+    "url": "https://open.spotify.com/track/4gB5Idv1iw8jgxyEvuwPVA",
+    "src": "played",
+    "plays": 112
    }
   },
   {
@@ -1208,6 +1317,13 @@
    "ematch": {
     "t": "like",
     "why": "glossy, dark-edged synth-pop with a lot of Depeche Mode in its DNA."
+   },
+   "spotify": {
+    "song": "Do I Wanna Know?",
+    "artist": "CHVRCHES",
+    "url": "https://open.spotify.com/track/1bcwdP9RcRJ0RBEsy8k3a1",
+    "src": "played",
+    "plays": 28
    }
   },
   {
@@ -1225,7 +1341,13 @@
     "t": "like",
     "why": "Dreamy guitar pop for a Washed Out fan."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "Telephones",
+    "artist": "Vacations",
+    "url": "https://open.spotify.com/track/0JIMT9gzLIIz0esKLyjbKf",
+    "src": "top"
+   }
   },
   {
    "cat": "music",
@@ -1242,7 +1364,13 @@
     "t": "like",
     "why": "Falsetto-heavy alt rock with a Radiohead streak."
    },
-   "drive": ""
+   "drive": "",
+   "spotify": {
+    "song": "If I Get High",
+    "artist": "Nothing But Thieves",
+    "url": "https://open.spotify.com/track/15I2gq8Nill5zwxabTFD6f",
+    "src": "top"
+   }
   },
   {
    "cat": "music",
@@ -1261,6 +1389,13 @@
    "match": {
     "t": "liked",
     "why": "Tame Impala headlines: “End of Summer” and “List of People” are in your history, eight hours of Tame in all. Phoebe Bridgers (“Scott Street”) is on it too."
+   },
+   "spotify": {
+    "song": "End Of Summer",
+    "artist": "Tame Impala",
+    "url": "https://open.spotify.com/track/3McBKxKZLXbE4czUezk5QG",
+    "src": "played",
+    "plays": 18
    }
   },
   {
@@ -1307,6 +1442,13 @@
    "match": {
     "t": "like",
     "why": "You’ve played “Cherry” and “Adore You”, but this is a stadium pop show, so it’s a maybe rather than a must."
+   },
+   "spotify": {
+    "song": "Cherry",
+    "artist": "Harry Styles",
+    "url": "https://open.spotify.com/track/2IOFZdYYkFxEHVz1w34PoL",
+    "src": "played",
+    "plays": 3
    }
   },
   {
@@ -1339,6 +1481,13 @@
    "match": {
     "t": "like",
     "why": "You’ve played “Conceited” a handful of times. Big-voiced pop, so more “nice night out” than favorite-band territory."
+   },
+   "spotify": {
+    "song": "Conceited",
+    "artist": "Lola Young",
+    "url": "https://open.spotify.com/track/2Iv1yhxAH7m9SpohnJMs9B",
+    "src": "played",
+    "plays": 8
    }
   },
   {
@@ -1371,6 +1520,13 @@
    "match": {
     "t": "liked",
     "why": "You’ve played “Familiar” 24 times. Quiet, hypnotic Nordic songwriting, close to Vök and José González."
+   },
+   "spotify": {
+    "song": "Familiar",
+    "artist": "Agnes Obel",
+    "url": "https://open.spotify.com/track/2EWnKuspetOzgfBtmaNZvJ",
+    "src": "played",
+    "plays": 24
    }
   },
   {
@@ -1390,6 +1546,13 @@
    "match": {
     "t": "liked",
     "why": "You’ve played “Lazy Eye” 53 times (plus 47 for the remix), and they’ve been in steady rotation this past year."
+   },
+   "spotify": {
+    "song": "Lazy Eye",
+    "artist": "Silversun Pickups",
+    "url": "https://open.spotify.com/track/1aDLUzCyYpRXgrjwUWzV2X",
+    "src": "played",
+    "plays": 53
    }
   },
   {
@@ -1413,6 +1576,13 @@
    "ematch": {
     "t": "liked",
     "why": "“Love Shack” and “Roam” are K-Earth 101 staples, and this is a singalong-with-fireworks kind of night."
+   },
+   "spotify": {
+    "song": "Love Shack",
+    "artist": "The B-52's",
+    "url": "https://open.spotify.com/track/4W4wYHtsrgDiivRASVOINL",
+    "src": "played",
+    "plays": 6
    }
   },
   {
@@ -1430,6 +1600,13 @@
    "match": {
     "t": "like",
     "why": "You’ve played “The Bucket” and “Nowhere to Run” a few times. Big arena rock rather than a core favorite."
+   },
+   "spotify": {
+    "song": "Nowhere To Run",
+    "artist": "Kings of Leon",
+    "url": "https://open.spotify.com/track/44R1ZALac20AijYr5TtPgr",
+    "src": "played",
+    "plays": 3
    }
   },
   {
@@ -1447,6 +1624,12 @@
    "match": {
     "t": "like",
     "why": "Brooding, literate rock with a baritone frontman, a cousin of The National."
+   },
+   "spotify": {
+    "song": "Starburster",
+    "artist": "Fontaines D.C.",
+    "url": "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0",
+    "src": "top"
    }
   }
  ],
