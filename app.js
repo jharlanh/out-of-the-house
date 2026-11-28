@@ -79,9 +79,13 @@ const LS='la-shortlist';
 
 // The tab is remembered between visits. A filter is only remembered for 4 hours, so next week starts on "All".
 let tab=['now','later','saved'].includes(store.get('latab'))?store.get('latab'):'now';
-let state='all', teamF='';
-try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){state=f.s||'all';teamF=f.team||''}}catch(_){}
-const saveFilter=()=>store.set('lafilter2',JSON.stringify({s:state,team:teamF,t:Date.now()}));
+// Filters are multi-select toggles. Empty set = All.
+// Attributes (For you, Valley, Midweek) narrow the list; categories combine with OR.
+let sel=new Set(), teamF='';
+const ATTR=['taste','valley','midweek'];
+const isAll=()=>!sel.size;
+try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){sel=new Set([].concat(f.s||[]).filter(k=>k&&k!=='all'));teamF=f.team||''}}catch(_){}
+const saveFilter=()=>store.set('lafilter2',JSON.stringify({s:[...sel],team:teamF,t:Date.now()}));
 let query='';
 
 // ---------- Dates ----------
@@ -223,7 +227,7 @@ function bigDate(e){
 }
 function renderCurated(){
   const list=curatedList();
-  if(!list.length||state!=='all'){$('curated').hidden=true;return}
+  if(!list.length||!isAll()){$('curated').hidden=true;return}
   $('curated').hidden=false;
   const [first,...rest]=list, t=first.e;
   $('curated').innerHTML=`
@@ -263,14 +267,14 @@ function filters(){
     ['midweek','Midweek'],
     ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k))];
 }
-function filterLabel(){const f=filters().find(x=>x[0]===state);return f?f[1]:'All'}
+function filterLabel(keys=[...sel]){const l=filters().filter(f=>keys.includes(f[0])).map(f=>f[1]);return l.length?l.join(' + '):'All'}
 function renderChips(){
   const fs=filters();
-  const chip=(f,extra='')=>`<button type="button" class="chip${extra}" data-f="${f[0]}" aria-pressed="${state===f[0]}">${esc(f[1])}</button>`;
-  const moreActive=!CORE.includes(state);
-  let html=fs.map(f=>chip(f,CORE.includes(f[0])?'':' x'+(state===f[0]?' on':''))).join('')+
-    `<button type="button" class="chip morebtn${moreActive?' active':''}" id="morebtn" aria-haspopup="dialog">${moreActive?esc(filterLabel())+' ▾':'More ▾'}</button>`;
-  if(state==='sports'){
+  const chip=(f,extra='')=>`<button type="button" class="chip${extra}" data-f="${f[0]}" aria-pressed="${f[0]==='all'?isAll():sel.has(f[0])}">${esc(f[1])}</button>`;
+  const extra=[...sel].filter(k=>!CORE.includes(k)), moreActive=extra.length>0;
+  let html=fs.map(f=>chip(f,CORE.includes(f[0])?'':' x'+(sel.has(f[0])?' on':''))).join('')+
+    `<button type="button" class="chip morebtn${moreActive?' active':''}" id="morebtn" aria-haspopup="dialog">${moreActive?esc(filterLabel(extra))+' ▾':'More ▾'}</button>`;
+  if(sel.has('sports')){
     const teams=TEAM_ORDER.filter(k=>GAMES.some(g=>g.team===k));
     html+=`<span class="sep" aria-hidden="true"></span>`+[['','All teams'],...teams.map(k=>[k,TEAMS[k].short])].map(([k,l])=>`<button type="button" class="chip team${teamF===k?' on':''}" data-team="${k}" aria-pressed="${teamF===k}">${esc(l)}</button>`).join('');
   }
@@ -278,19 +282,22 @@ function renderChips(){
   $('mfgrid').innerHTML=fs.filter(f=>!CORE.includes(f[0])).map(f=>chip(f)).join('');
 }
 function matches(e){
-  if(e.cat==='pets') return state==='pets';
-  if(state==='all') return true;
-  if(state==='taste') return !!e.match;
-  if(state==='valley') return !!e.valley;
-  if(state==='midweek') return midweek(e);
-  if(state==='sports'&&teamF) return e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title);
-  return e.cat===state;
+  if(e.cat==='pets'&&!sel.has('pets')) return false; // dog adoption only shows under its own filter
+  if(isAll()) return true;
+  if(sel.has('taste')&&!e.match) return false;
+  if(sel.has('valley')&&!e.valley) return false;
+  if(sel.has('midweek')&&!midweek(e)) return false;
+  const cats=[...sel].filter(k=>!ATTR.includes(k));
+  if(!cats.length) return true;
+  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k);
 }
 function gameMatches(g){
-  if(state==='all') return true;
-  if(state==='sports') return !teamF||g.team===teamF;
-  if(state==='midweek'){const d=dt(g.date).getDay();return d>=1&&d<=4}
-  return false;
+  if(isAll()) return true;
+  if(sel.has('taste')||sel.has('valley')) return false;
+  if(sel.has('midweek')){const d=dt(g.date).getDay();if(d<1||d>4) return false}
+  const cats=[...sel].filter(k=>!ATTR.includes(k));
+  if(!cats.length) return true;
+  return cats.includes('sports')&&(!teamF||g.team===teamF);
 }
 
 // ---------- Search ----------
@@ -368,7 +375,7 @@ function teamBlocks(games,label){
     const stars=list.filter(g=>g.note).length, liked=list.filter(g=>saved.has(g.id)).length;
     const wkd=list.filter(g=>[0,5,6].includes(dt(g.date).getDay())).length;
     const key=k+'|'+label;
-    const open=OPEN.has(key)||(state==='sports'&&(teamF===k||list.length<=3));
+    const open=OPEN.has(key)||(sel.has('sports')&&(teamF===k||list.length<=3));
     return `<details class="team" data-key="${esc(key)}"${open?' open':''}>
       <summary><span class="tlogo" style="background:${t.bg}" aria-hidden="true">${esc(t.ab)}</span><span class="tn"><b>${esc(t.name)}</b> · ${list.length} home game${list.length===1?'':'s'} ${esc(label)}<span class="tsub">${wkd?`${wkd} on weekends`:'All midweek'}${stars?` · ★ ${stars} top pick${stars===1?'':'s'}`:''}${liked?` · ♥ ${liked} saved`:''}</span><span class="tdates">${list.map(g=>{const d=dt(g.date),we=[0,5,6].includes(d.getDay());return `<i class="${we?'we':''}${g.note?' st':''}">${DOW[d.getDay()].slice(0,2)} ${d.getDate()}</i>`}).join('')}</span></span></summary>
       ${(DATA.teamNotes||{})[k]?`<p class="tnote">${esc(DATA.teamNotes[k])}</p>`:''}
@@ -408,11 +415,11 @@ function render(){
   $('days').hidden=searching||tab!=='now';
   $('chips').hidden=searching||tab==='saved';
   if(searching){$('view-search').hidden=false;renderSearch();measureBar();return}
-  if(tab!=='saved'&&state!=='all'){
+  if(tab!=='saved'&&!isAll()){
     const today=todayISO(), end=windowEnd();
     const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
     const n=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length)+gn;
-    setStatus(`<b>${esc(filterLabel())}${state==='sports'&&teamF?' · '+esc(TEAMS[teamF].short):''}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
+    setStatus(`<b>${esc(filterLabel())}${sel.has('sports')&&teamF?' · '+esc(TEAMS[teamF].short):''}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   if(tab==='saved'){$('view-saved').hidden=false;renderSaved()}
   else if(tab==='later'){$('view-later').hidden=false;renderLater()}
@@ -441,7 +448,7 @@ function renderNow(){
   // Bookable count for the link to Further out.
   const bp=(DATA.panels||[]).find(p=>/book now/i.test(p.title));
   const bn=bp?(bp.html.match(/<li/gi)||[]).length:0;
-  $('booklink').hidden=!(bn&&state==='all');
+  $('booklink').hidden=!(bn&&isAll());
   $('booklink').innerHTML=`<span class="bl-ico" aria-hidden="true">!</span><span><b>${bn} thing${bn===1?'':'s'} to book</b> before they sell out</span><span aria-hidden="true">→</span>`;
   if(!keys.length){
     $('sections').innerHTML=emptyFilter('in the next 2 weeks');
@@ -463,7 +470,7 @@ function renderNow(){
   }).join('');
   $('days').innerHTML=keys.map(k=>{const d=dt(k);return `<a class="daypill" href="#day-${k}" data-day="${k}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b></a>`}).join('');
   const gt=(DATA.panels||[]).find(p=>/good to know/i.test(p.title));
-  $('extras').innerHTML=gt&&state==='all'?`<details class="panel"><summary><h2>${esc(gt.title)}</h2></summary>${sanitize(gt.html)}</details>`:'';
+  $('extras').innerHTML=gt&&isAll()?`<details class="panel"><summary><h2>${esc(gt.title)}</h2></summary>${sanitize(gt.html)}</details>`:'';
   spy();
 }
 function emptyFilter(where){
@@ -477,7 +484,7 @@ function emptyFilter(where){
 function renderLater(){
   const today=todayISO(), end=windowEnd();
   const bp=(DATA.panels||[]).find(p=>/book now/i.test(p.title));
-  $('booknow').hidden=!(bp&&state==='all');
+  $('booknow').hidden=!(bp&&isAll());
   if(bp){const n=(bp.html.match(/<li/gi)||[]).length;$('booknow').innerHTML=`<h2 id="h-book"><span class="bl-ico" aria-hidden="true">!</span>${esc(bp.title)}<small>These tend to sell out</small></h2>${sanitize(bp.html)}${n>3?`<button type="button" class="pbtn ghost" id="bookmore" aria-expanded="false">Show all ${n}</button>`:''}`;$('booknow').classList.toggle('clamp',n>3)}
   const list=LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const glist=GAMES.filter(g=>g.date>end&&g.date>=today&&gameMatches(g));
@@ -748,7 +755,7 @@ $('toptabs').addEventListener('keydown',ev=>{
   go(order[i]); $('tab-'+order[i]).focus(); ev.preventDefault();
 });
 $('tabbar').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();go(a.dataset.tab)});
-function clearAll(){state='all';teamF='';query='';$('q').value='';$('qclear').hidden=true;saveFilter()}
+function clearAll(){sel.clear();teamF='';query='';$('q').value='';$('qclear').hidden=true;saveFilter()}
 $('status-clear').addEventListener('click',()=>{clearAll();render();scrollToEl($('content'))});
 $('home').addEventListener('click',ev=>{ev.preventDefault();clearAll();tab='now';store.set('latab','now');closeSearch();render();window.scrollTo({top:0});setTuck(false)});
 let qTimer;
@@ -766,12 +773,17 @@ $('qopen').addEventListener('click',()=>{
   measureBar();
 });
 function pickFilter(f){
-  state=f; if(f!=='sports') teamF=''; saveFilter(); render(); scrollToEl($('content'));
+  // Tap toggles a filter on or off; All clears everything. Turning the last one off falls back to All.
+  if(!f||f==='all') sel.clear();
+  else if(sel.has(f)) sel.delete(f);
+  else sel.add(f);
+  if(!sel.has('sports')) teamF='';
+  saveFilter(); render(); scrollToEl($('content'));
 }
 $('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('.chip'); if(!b) return;
   if(b.id==='morebtn'){$('morefilters').showModal();return}
-  if(b.dataset.team!=null){teamF=b.dataset.team;saveFilter();render();return}
+  if(b.dataset.team!=null){teamF=teamF===b.dataset.team?'':b.dataset.team;saveFilter();render();return}
   pickFilter(b.dataset.f);
 });
 $('mfgrid').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$('morefilters').close();pickFilter(b.dataset.f)});
@@ -810,7 +822,7 @@ function openCard(id){
   const e=BYID.get(id); if(!e) return;
   const want=e.kind==='now'?'now':'later';
   if(e.kind==='game'){go(e.iso<=windowEnd()?'now':'later');}
-  else if(tab!==want||state!=='all'||query){clearAll();tab=want;store.set('latab',tab);render()}
+  else if(tab!==want||!isAll()||query){clearAll();tab=want;store.set('latab',tab);render()}
   const el=document.querySelector(`.card[data-ev="${CSS.escape(id)}"]:not(.feature)`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li,details');
   if(el){const det=el.closest('details');if(det)det.open=true;if(el.classList.contains('card')){el.classList.add('open','flash');const m=el.querySelector('.more');if(m){m.setAttribute('aria-expanded','true');m.textContent='Less'}setTimeout(()=>el.classList.remove('flash'),1600)}scrollToEl(el,true)}
 }
@@ -836,7 +848,7 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   IDS=new Set(BYID.keys());
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&saved.add(id))}catch(_){}
-  if(!filters().some(f=>f[0]===state)) state='all';
+  {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
   renderStatic(); updateAuthUI(); render();
   if(enabled) readHash();
   updateAuthUI();
