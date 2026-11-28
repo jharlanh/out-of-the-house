@@ -920,11 +920,9 @@ function openCard(id){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) pull()});
 setInterval(()=>{if(!document.hidden) pull()},60000);
 
-(async()=>{
-  try{
-    const r=await fetch('data/events.json',{cache:'no-cache'});
-    DATA=await r.json();
-  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
+// Turn events.json into the lists the page draws from. Used on first load and on pull-to-refresh.
+function ingest(data){
+  DATA=data; BYID=new Map(); CUR=new Map();
   const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
   EVENTS=DATA.events||[]; LATER=(DATA.later||[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||''));
   EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title);e.iso=evISO(e);e.kind='now'});
@@ -938,6 +936,24 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   [...EVENTS,...LATER,...GAMES].forEach(e=>BYID.set(e.id,e));
   IDS=new Set(BYID.keys());
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
+}
+// Pull-to-refresh (ptr.js) calls this: fresh events and hearts, redrawn in place, so the page
+// doesn't blank out and reload. Your tab, filters and search stay as they were.
+window.ootRefresh=async()=>{
+  const r=await fetch('data/events.json',{cache:'no-store'});
+  if(!r.ok) throw new Error('http-'+r.status);
+  ingest(await r.json());
+  [mine,booked].forEach(set=>[...set].forEach(id=>IDS.has(id)||set.delete(id)));
+  {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
+  renderStatic(); render();
+  await pull();
+};
+
+(async()=>{
+  try{
+    const r=await fetch('data/events.json',{cache:'no-cache'});
+    ingest(await r.json());
+  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
   if(DEMO){

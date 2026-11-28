@@ -57,18 +57,27 @@
     if(dist<TRIGGER){reset();return}
     busy=true;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Fetch fresh events and hearts right away, while the pin does its thing. The page is redrawn
+    // in place (no full reload), so nothing blanks out or jumps at the end.
+    const fresh=(window.ootRefresh?window.ootRefresh():Promise.reject()).then(()=>true,()=>false);
     // 1. Half turn: the pin flips so its point faces up, like a rocket on the pad.
     el.classList.add('flip');
     // 2. Then it turns yellow.
     setTimeout(()=>fill(260),reduce?0:320);
     // 3. Lift-off: it accelerates up and off the screen while the page eases back into place.
+    const launch=reduce?300:640, gone=launch+(reduce?300:560);
     setTimeout(()=>{
       el.classList.add('launch');
       el.style.transform=`translate(-50%,${-(top+PIN+60)}px)`;
       settle(true); root.style.setProperty('--ptr','0px');
-    },reduce?300:640);
-    // A full reload fetches fresh events.json (no-cache) and re-syncs hearts from the shared shortlist.
-    setTimeout(()=>location.reload(),reduce?700:1200);
+    },launch);
+    // 4. Once it's gone and the new data is in, tidy up quietly. Only if the refresh failed
+    // (offline, say) do we fall back to a full reload.
+    setTimeout(async()=>{
+      if(!await fresh){location.reload();return}
+      settle(false); el.className='ptr'; el.style.opacity=0; el.style.transform='';
+      wipe.setAttribute('y','-59'); dist=0; busy=false;
+    },gone);
   };
   addEventListener('touchend',end); addEventListener('touchcancel',end);
 })();
