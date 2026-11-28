@@ -341,11 +341,11 @@ function renderCurated(){
 }
 
 // ---------- Filters ----------
-const CORE=['all','taste','valley','comedy','music'];
+const CORE=['all','taste','valley','comedy','music','film'];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports'); if(FILMS.length) used.add('film');
   return [['all','All'],['taste','♪ For you'],['valley','Valley'],
-    ...['comedy','music'].filter(k=>used.has(k)).map(k=>[k,CATS[k]]),
+    ...['comedy','music','film'].filter(k=>used.has(k)).map(k=>[k,k==='film'?'🎬 Movies':CATS[k]]),
     ['midweek','Midweek'],
     ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k)&&k!=='pets'),
     ...(used.has('pets')?[['pets','🐾 Dogs']]:[])];
@@ -479,6 +479,10 @@ function teamBlocks(games,label){
 // Showtimes come from each theater's own page on refresh days (Mon and Thu). Chains and Laemmle
 // load their times live, so those rows say what's playing and link out ("Times →") instead.
 let MOV={theaters:[],films:[],shows:[]}, FILMS=[];
+// Your theaters: each person picks up to 3 in the app. Saved on this device only (no account needed).
+const LST='la-theaters', MAXTH=3;
+let myTh=[], thSkip=store.get(LST+'-skip')==='1', thEdit=false, thDraft=null, thAll=false;
+try{const v=JSON.parse(store.get(LST)||'[]');if(Array.isArray(v))myTh=v.filter(x=>typeof x==='string').slice(0,MAXTH)}catch(_){}
 const THEATERS=new Map();
 const FPOST=['linear-gradient(160deg,#2a0b10 0%,#b8323c 100%)','linear-gradient(160deg,#0d1b2a 0%,#3a6ea5 100%)','linear-gradient(160deg,#241c03 0%,#c9a227 100%)','linear-gradient(160deg,#0f241b 0%,#3f8f6b 100%)','linear-gradient(160deg,#21103a 0%,#8e5bd6 100%)'];
 const hashN=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -516,7 +520,7 @@ function tasteOK(e){
   return tasteF==='both'?h&&m:tasteF==='h'?h:tasteF==='e'?m:h||m;
 }
 function filmPick(f,i){
-  const tb=tasteBadge(f), ths=groupByTheater(showsOf(f));
+  const tb=tasteBadge(f), ths=groupByTheater(showsOf(f)).sort((a,b)=>(myTh.includes(b[0].id)?1:0)-(myTh.includes(a[0].id)?1:0));
   const rows=[];
   if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 H · Harlan</b> ${esc(f.match.why)}</span>`);
   if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 E · Emily</b> ${esc(f.ematch.why)}</span>`);
@@ -535,7 +539,7 @@ function filmPick(f,i){
     <ul class="where">${(()=>{
       // Theaters with times get their own row. The rest share one line of links, nearest first.
       const live=ths.filter(([,it])=>it.some(x=>x.date)), rest=ths.filter(([,it])=>!it.some(x=>x.date));
-      return live.map(([t,items])=>`<li><div class="wt"><b>${esc(t.name)}</b><span>${esc(t.hood||'')}${t.drive?` · ${esc(t.drive)} drive`:''}</span></div><div class="tchips">${timeChips(items,t,4,true)}</div>${showNotes(items).map(n=>`<p class="snote">${esc(n)}</p>`).join('')}</li>`).join('')+(rest.length?`<li><div class="wt"><b>${live.length?'Also playing this week':'Playing this week'}</b><span>times on each theater’s site</span></div><div class="tchips">${rest.map(([t])=>`<a class="tchip out" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.short||t.name)}${t.drive?` <small>${esc(t.drive)}</small>`:''} →</a>`).join('')}</div></li>`:'');
+      return live.map(([t,items])=>`<li${myTh.includes(t.id)?' class="yours"':''}><div class="wt"><b>${esc(t.name)}</b>${myTh.includes(t.id)?'<em class="ytag">Your theater</em>':''}<span>${esc(t.hood||'')}${t.drive?` · ${esc(t.drive)} drive`:''}</span></div><div class="tchips">${timeChips(items,t,4,true)}</div>${showNotes(items).map(n=>`<p class="snote">${esc(n)}</p>`).join('')}</li>`).join('')+(rest.length?`<li><div class="wt"><b>${live.length?'Also playing this week':'Playing this week'}</b><span>times on each theater’s site</span></div><div class="tchips">${rest.map(([t])=>`<a class="tchip out${myTh.includes(t.id)?' yours':''}" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.short||t.name)}${t.drive?` <small>${esc(t.drive)}</small>`:''} →</a>`).join('')}</div></li>`:'');
     })()}</ul>
     ${nope(f)}${heart(f,'m')}
   </article>`;
@@ -554,6 +558,37 @@ function theaterBlock(t,films){
     <a class="thlink" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${dated?'Full schedule':'Showtimes'} on ${esc(t.site||t.name)} →</a>
   </details>`;
 }
+// Pick your theaters: up to 3. The picks stay (they're the best of the week), but your theaters
+// come first in every "where" list, and the by-theater section shows only yours.
+function theaterSetup(){
+  const d=thDraft||(thDraft=new Set(myTh)), n=d.size;
+  return `<section class="thsetup" aria-labelledby="thsetup-h">
+    <h3 id="thsetup-h">Pick your theaters</h3>
+    <p>Choose up to ${MAXTH} you’d actually go to. Showtimes focus on them, and your picks list them first. Saved on this device.</p>
+    <div class="thgrid">${MOV.theaters.map(t=>{const on=d.has(t.id);return `<button type="button" class="thopt" data-thpick="${esc(t.id)}" aria-pressed="${on}">
+      <span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span>
+      <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&t.drive+' drive'].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
+      <i class="ck" aria-hidden="true">✓</i></button>`}).join('')}</div>
+    <div class="ebtns"><button type="button" class="pbtn" data-thsave${n?'':' disabled'}>${n?`Save ${n} theater${n===1?'':'s'}`:'Pick at least one'}</button><button type="button" class="pbtn ghost" data-thskip>${myTh.length?'Cancel':'Skip, show all'}</button></div>
+  </section>`;
+}
+function moviesRerender(focusSel){const y=scrollY;renderMovies();window.scrollTo({top:y});syncHearts();if(focusSel){const el=document.querySelector(focusSel);if(el)el.focus({preventScroll:true})}}
+document.addEventListener('click',ev=>{
+  const pk=ev.target.closest('[data-thpick]');
+  if(pk){const id=pk.dataset.thpick, d=thDraft||(thDraft=new Set(myTh));
+    if(d.has(id)) d.delete(id); else if(d.size>=MAXTH){toast(`Up to ${MAXTH}. Unpick one first.`);return} else d.add(id);
+    moviesRerender(`[data-thpick="${CSS.escape(id)}"]`);return}
+  if(ev.target.closest('[data-thsave]')){
+    myTh=MOV.theaters.map(t=>t.id).filter(id=>thDraft&&thDraft.has(id)); store.set(LST,JSON.stringify(myTh));
+    thEdit=false; thDraft=null; thAll=false; OPEN.add('movies'); moviesRerender();
+    const h=document.querySelector('details.movies .hg'); if(h) scrollToEl(h);
+    toast(`Saved. Showing your ${myTh.length} theater${myTh.length===1?'':'s'}.`); return}
+  if(ev.target.closest('[data-thskip]')){
+    if(!myTh.length){thSkip=true;store.set(LST+'-skip','1')}
+    thEdit=false; thDraft=null; moviesRerender(); return}
+  if(ev.target.closest('[data-thedit]')){thEdit=true;thDraft=new Set(myTh);OPEN.add('movies');moviesRerender('[data-thpick]');return}
+  if(ev.target.closest('[data-thall]')){thAll=!thAll;moviesRerender('[data-thall]');return}
+});
 // The group sits under the curated picks. "All" shows everything; "Movies" opens it;
 // "For you" shows just the films that match your taste. Other filters hide it.
 function renderMovies(){
@@ -563,22 +598,31 @@ function renderMovies(){
   let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
   if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
   if(!FILMS.length||!(isAll()||sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
-  const ths=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
-  const open=OPEN.has('movies')||sel.has('film')||onlyTaste;
+  myTh=myTh.filter(id=>THEATERS.has(id));
+  const allThs=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
+  const mineThs=myTh.map(id=>allThs.find(([t])=>t.id===id)).filter(Boolean);
+  const ths=myTh.length&&!thAll?mineThs:allThs;
+  const setup=thEdit||(!myTh.length&&!thSkip);
+  const open=OPEN.has('movies')||sel.has('film')||onlyTaste||thEdit;
+  const nMine=new Set(mineThs.flatMap(([,fs])=>fs.map(([f])=>f.id))).size;
   const thru=MOV.through?(d=>`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`)(dt(MOV.through)):'';
   box.hidden=false;
   box.innerHTML=`<details class="movies" data-key="movies"${open?' open':''}>
     <summary>
       <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,26)}</span>
       <span class="tn"><b>At the movies</b>
-        <span class="tsub">${onlyTaste?'':`${live.length} films at ${ths.length} theaters · `}${picks.length} pick${picks.length===1?'':'s'} for you two${thru?`<span class="thru"> · showtimes through ${esc(thru)}</span>`:''}</span>
+        <span class="tsub">${onlyTaste?'':myTh.length?`${nMine} films at your ${myTh.length} theater${myTh.length===1?'':'s'} · `:`${live.length} films at ${allThs.length} theaters · `}${picks.length} pick${picks.length===1?'':'s'} for you two${thru?`<span class="thru"> · showtimes through ${esc(thru)}</span>`:''}</span>
         <span class="mstrip">${picks.map(f=>`<i>★ ${esc(f.short||f.title)}</i>`).join('')}</span>
       </span>
     </summary>
     <div class="mbody">
+      ${setup&&!onlyTaste?theaterSetup():''}
+      ${!setup&&myTh.length&&!onlyTaste?`<div class="ymine"><span>Your theaters</span>${mineThs.map(([t])=>`<i>${esc(t.short||t.name)}</i>`).join('')}<button type="button" class="linkbtn" data-thedit>Change</button></div>`:''}
+      ${!setup&&!myTh.length&&thSkip&&!onlyTaste?`<p class="ymine"><span>Showing every theater.</span><button type="button" class="linkbtn" data-thedit>Pick your theaters</button></p>`:''}
       <h3 class="hg">Picks for you two</h3>
       <div class="fpicks">${picks.map(filmPick).join('')}</div>
-      ${onlyTaste?'':`<h3 class="hg">Everything playing, by theater</h3><div class="teams">${ths.map(([t,f])=>theaterBlock(t,f)).join('')}</div>`}
+      ${onlyTaste?'':`<h3 class="hg">${myTh.length&&!thAll?'Playing at your theaters':'Everything playing, by theater'}</h3><div class="teams">${ths.map(([t,f])=>theaterBlock(t,f)).join('')}</div>
+        ${myTh.length?`<button type="button" class="pbtn ghost wide thall" data-thall>${thAll?'Show only your theaters':`Show all ${allThs.length} theaters`}</button>`:''}`}
       ${MOV.note?`<p class="mnote">${esc(MOV.note)}</p>`:''}
     </div>
   </details>`;
