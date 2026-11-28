@@ -8,7 +8,11 @@
 <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1015" media="(prefers-color-scheme: dark)">
 <title>Out’n’about</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Out’n’about">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
@@ -19,7 +23,7 @@
 
 <header class="bar" id="bar">
   <div class="r1"><div class="wrap row1">
-    <a class="brand" id="home" href="./" aria-label="Out’n’about home: reset filters and search"><i aria-hidden="true">★</i><span>Out’n’about<span class="la"> · LA</span></span></a>
+    <a class="brand" id="home" href="./" aria-label="Out’n’about home: reset filters and search"><svg class="mark" aria-hidden="true" width="28" height="28" viewBox="0 0 64 64" style="flex:none"><rect width="64" height="64" rx="14" fill="#1f5fd6"/><path d="M17.78 35.21 A17.5 17.5 0 1 1 46.22 35.21 L32 55 Z" fill="#ff5a1f" stroke="#ff5a1f" stroke-width="3" stroke-linejoin="round"/><path d="M27.6 33.5 A4.4 4.4 0 0 1 36.4 33.5 Z" fill="#ffd23f"/><path d="M24 33.5 V25 A8 8 0 0 1 40 25 V33.5" fill="none" stroke="#fff" stroke-width="5.8"/></svg><span>Out’n’about<span class="la"> · LA</span></span></a>
     <div class="tabs" role="tablist" aria-label="Views" id="toptabs">
       <button class="tab" role="tab" id="tab-now" data-tab="now" aria-selected="true" aria-controls="view-now">Next 2 weeks</button>
       <button class="tab" role="tab" id="tab-later" data-tab="later" aria-selected="false" aria-controls="view-later" tabindex="-1">Further out</button>
