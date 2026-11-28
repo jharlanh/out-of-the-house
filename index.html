@@ -5,62 +5,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1015" media="(prefers-color-scheme: dark)">
 <title>Out of the House</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
-<header class="top wrap">
-  <a class="brand" id="home" href="./" aria-label="Out of the House home: reset filters and search"><i>★</i>OUT OF THE HOUSE · LA</a>
-  <h1 id="headline">Loading…</h1>
-  <p id="intro"></p>
-  <div class="auth" id="auth" hidden>
-    <form id="signin" class="auth" style="margin:0">
-      <input type="email" id="email" placeholder="Your email" autocomplete="email" required aria-label="Email">
-      <button type="submit">Sign in to sync hearts</button>
-    </form>
-    <span id="who" hidden></span>
-    <button class="ghost" id="signout" type="button" hidden>Sign out</button>
-    <span class="msg" id="syncnote"></span>
+<a class="skip" href="#content">Skip to events</a>
+
+<header class="bar" id="bar">
+  <div class="r1"><div class="wrap row1">
+    <a class="brand" id="home" href="./" aria-label="Out of the House home: reset filters and search"><i aria-hidden="true">★</i><span>OUT OF THE HOUSE<span class="la"> · LA</span></span></a>
+    <div class="tabs" role="tablist" aria-label="Views" id="toptabs">
+      <button class="tab" role="tab" id="tab-now" data-tab="now" aria-selected="true" aria-controls="view-now">Next 2 weeks</button>
+      <button class="tab" role="tab" id="tab-later" data-tab="later" aria-selected="false" aria-controls="view-later" tabindex="-1">Further out</button>
+      <button class="tab" role="tab" id="tab-saved" data-tab="saved" aria-selected="false" aria-controls="view-saved" tabindex="-1">♥ Saved <span class="cnt" data-count></span></button>
+    </div>
+    <div class="search" role="search" id="searchbox">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Search events, teams, venues" aria-label="Search events" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="qclear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <button type="button" class="iconbtn" id="qopen" aria-label="Search" aria-expanded="false" aria-controls="searchbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button type="button" class="avatar" id="acct" aria-haspopup="dialog" aria-label="Account, sign-in and how this works"><span id="acct-ini" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></button>
+  </div></div>
+  <div class="tuckable" id="tuckable">
+    <div class="wrap days" id="days" aria-label="Jump to a day"></div>
+    <div class="wrap chips" id="chips" aria-label="Filters"></div>
   </div>
 </header>
 
-<nav class="bar" aria-label="Views and filters">
-  <div class="wrap search" role="search">
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" id="q" placeholder="Search events, artists, teams, venues" aria-label="Search events" autocomplete="off" enterkeyhint="search">
-    <button type="button" id="qclear" aria-label="Clear search" hidden>✕</button>
+<main class="wrap layout" id="content">
+  <div class="col">
+    <div class="vhead">
+      <h1 id="vtitle">Loading…</h1>
+      <p id="vsub"></p>
+    </div>
+    <div class="status" id="status" hidden><span id="status-text"></span><button type="button" id="status-clear">Show all</button></div>
+
+    <div id="view-now" role="tabpanel" aria-labelledby="tab-now">
+      <section class="curated" id="curated" aria-label="Top picks for you two"></section>
+      <a class="booklink" id="booklink" href="#booknow" hidden></a>
+      <div id="sections"></div>
+      <div id="extras"></div>
+    </div>
+    <div id="view-later" role="tabpanel" aria-labelledby="tab-later" hidden>
+      <section class="booknow" id="booknow" aria-labelledby="h-book" hidden></section>
+      <div id="later"></div>
+    </div>
+    <div id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden></div>
+    <div id="view-search" hidden></div>
+    <footer id="footer"></footer>
   </div>
-  <div class="wrap tabs" role="tablist" aria-label="Time range">
-    <button class="tab" role="tab" id="tab-now" data-tab="now" aria-selected="true" aria-controls="view-now">Next 2 weeks</button>
-    <button class="tab" role="tab" id="tab-later" data-tab="later" aria-selected="false" aria-controls="view-later">Further out</button>
-  </div>
-  <div class="wrap" id="chips"></div>
+  <aside class="rail" id="rail" aria-label="Saved picks"></aside>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Views">
+  <a href="#now" data-tab="now"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Next 2 weeks</span></a>
+  <a href="#later" data-tab="later"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Further out</span></a>
+  <a href="#saved" data-tab="saved"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.5 12 20 12 20z"/></svg><span>Saved <b class="cnt" data-count></b></span></a>
 </nav>
 
-<main class="wrap">
-  <div class="status" id="status" hidden aria-live="polite"><span id="status-text"></span><button type="button" id="status-clear">Clear</button></div>
-  <div id="view-now" role="tabpanel" aria-labelledby="tab-now">
-  <section class="curated" aria-labelledby="h-cur">
-    <div class="wkhead"><h2 id="h-cur">Curated for you two</h2><span>The top of the top, picked from everything below</span></div>
-    <article class="feature" id="feature"></article>
-    <div class="cgrid" id="curated"></div>
-  </section>
-  <div id="sections"></div>
-  <div class="panels" id="panels"></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="close" id="sheet-close" aria-label="Close">✕</button>
+  <h2 id="sheet-h">Share your saved picks</h2>
+  <div id="acct-in" hidden>
+    <p class="muted">Signed in as <b id="who"></b>. Hearts are shared between the two of you.</p>
+    <button class="ghost" id="signout" type="button">Sign out</button>
   </div>
-  <div id="view-search" hidden aria-live="polite"></div>
-  <div id="view-saved" hidden></div>
-  <div id="view-later" role="tabpanel" aria-labelledby="tab-later" hidden>
-    <p class="note later-intro" id="later-intro"></p>
-    <div id="later"></div>
-  </div>
-</main>
-<footer class="wrap" id="footer"></footer>
+  <form id="signin" novalidate>
+    <p class="muted">Hearts save on this device right away. Sign in and they’re shared with your wife too. We’ll email you a link. <b>Open it on this same device.</b></p>
+    <label class="vh" for="email">Email</label>
+    <input type="email" id="email" placeholder="Your email" autocomplete="email" required>
+    <button type="submit" class="primary">Email me a sign-in link</button>
+  </form>
+  <p class="msg" id="syncnote" role="status"></p>
+  <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
+  <details class="more-info"><summary>Where these come from</summary><div id="sources"></div></details>
+</dialog>
 
-<script src="config.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<dialog class="sheet" id="morefilters" aria-labelledby="mf-h">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <h2 id="mf-h">More filters</h2>
+  <div class="mfgrid" id="mfgrid"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
+
+<script src="config.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
