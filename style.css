@@ -153,6 +153,10 @@ section.wk{margin-top:30px}
 .body{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:34px}
 .eyebrow{font:600 11px var(--body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .eyebrow .tp{color:var(--accent-text)}
+.eyebrow .cat{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
+.ci{width:18px;height:18px;flex:none;color:var(--c1);margin-top:-1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci{color:var(--c2)}}
+:root[data-theme="dark"] .ci{color:var(--c2)}
 .rdt{display:inline-flex;align-items:center;gap:3px;color:#d23a00}
 .rd{width:11px;height:11px;flex:none}
 .card h3{font-size:16.5px;font-weight:700;line-height:1.22}
@@ -365,6 +369,7 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
   .card{display:flex;flex-direction:column;padding:0;gap:0;overflow:hidden;border-radius:18px;transition:transform .15s ease,box-shadow .15s}
   .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
   .tm{display:none}
+  .card .ci{display:none}
   .poster{display:block;position:relative;aspect-ratio:16/7;max-width:100%;overflow:hidden}
   .poster .ico{position:absolute;right:-12px;top:-14px;width:46%;height:auto;opacity:.24}
   .date{position:absolute;left:14px;bottom:12px;display:grid;gap:2px;background:rgba(255,255,255,.96);color:#16171d;border-radius:12px;padding:7px 11px;text-align:center;font-family:var(--display);line-height:1}

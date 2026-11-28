@@ -215,10 +215,15 @@ function dateBlock(e,cls){
   const iso=e.iso||evISO(e), d=dt(iso), t=shortTime(e);
   return `<div class="${cls}" style="background:${POSTER[e.cat]||POSTER.stage}" aria-hidden="true"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${t?esc(t.replace(' ','\u202f')):MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`;
 }
+// A small icon in the category's own colors, so the type of outing reads at a glance on phones.
+function catIcon(cat){
+  const g=(POSTER[cat]||POSTER.stage).match(/#[0-9a-f]{6}/gi)||['#555','#999'];
+  return `<svg class="ci" style="--c1:${g[0]};--c2:${g[1]}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[cat]||ICONS.stage}</svg>`;
+}
 function eyebrow(e){
   const bits=[];
   const c=CUR.get(e.id); if(c) bits.push(`<span class="tp">★ Top pick #${c.rank}</span>`);
-  bits.push(esc(CATS[e.cat]||e.cat));
+  bits.push(`<span class="cat">${catIcon(e.cat)}${esc(CATS[e.cat]||e.cat)}</span>`);
   if(e.find) bits.push('Hidden find');
   if(e.reddit) bits.push(`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`);
   return `<div class="eyebrow">${bits.join(' · ')}</div>`;
