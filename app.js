@@ -276,16 +276,16 @@ function plan(id){
 }
 function planState(id){const p=plan(id);return p.booked?'booked':p.both?'both':p.any?'int':''}
 // The small state pill: 🎟 Booked, ✓✓ Both in, or ♥ <initial> interested.
-// On cards the pill also holds the edit pencil: it's your plan, so that's where you change it.
-function planPill(id,pen){
-  const p=plan(id), e=pen?penBtn(BYID.get(id)):'';
+// The pill is status only. Changing your plan lives on the card's time line (see whenPen).
+function planPill(id){
+  const p=plan(id), e='';
   if(p.booked) return `<span class="pl bk">🎟 Booked${e}</span>`;
   if(p.both) return `<span class="pl both">✓✓ Both in${e}</span>`;
   if(!p.any) return '';
   const who=p.mine?(me?ini(me):''):p.others.map(ini).join('');
   return `<span class="pl int">♥ ${who?esc(who)+' ':''}interested${e}</span>`;
 }
-const planSlot=(id,pen)=>`<span class="plan" data-plan="${esc(id)}"${pen?' data-pen="1"':''}>${planPill(id,pen)}</span>`;
+const planSlot=id=>`<span class="plan" data-plan="${esc(id)}">${planPill(id)}</span>`;
 function heartLabel(id){
   const p=plan(id), name=(BYID.get(id)||{}).title||'this event';
   const o=p.others.length?` (${p.others.join(' and ')} hearted it)`:'';
@@ -299,12 +299,16 @@ function nope(e){
   if(e.kind==='game') return '';
   return `<button class="nope" type="button" data-nope="${esc(e.id)}" aria-label="Not for me: hide ${esc(e.title||'this')}" title="Not for me">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
 }
-// The edit pencil only shows once something is hearted or booked: it's for your plan, not the listing.
-const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
-function penBtn(e){
-  if(!e||e.kind==='game') return '';
-  return `<button type="button" class="pen" data-edit="${esc(e.id)}" aria-label="Change the date and time for ${esc(e.title||'this')}" title="Change to the date and time you picked">${PEN}</button>`;
+// The edit chip sits at the end of the card's time line, next to what it changes. It only shows once
+// something is hearted or booked: "Set time" until you've picked one, "Edit" after (or once it's booked).
+const PEN='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+function whenPen(id){
+  const e=BYID.get(id), p=plan(id);
+  if(!e||e.kind==='game'||!(p.any||p.booked)) return '';
+  const set=details.has(id)||p.booked;
+  return `<button type="button" class="wpen" data-edit="${esc(id)}" aria-label="${set?'Change':'Set'} the date and time for ${esc(e.title||'this')}" title="Change to the date and time you picked">${PEN}${set?'Edit':'Set time'}</button>`;
 }
+const whenSlot=id=>`<span class="wslot" data-wpen="${esc(id)}">${whenPen(id)}</span>`;
 function heart(e,ctx){
   return `<button class="heart${others.has(e.id)?' theirs':''}" type="button" id="heart-${esc(e.id)}-${ctx}" data-id="${esc(e.id)}" aria-pressed="${mine.has(e.id)}" aria-label="${esc(heartLabel(e.id))}">${heartInner(e.id)}</button>`;
 }
@@ -314,7 +318,8 @@ function syncHearts(){
     b.setAttribute('aria-pressed',String(mine.has(id))); b.setAttribute('aria-label',heartLabel(id));
     b.classList.toggle('theirs',others.has(id)); b.innerHTML=heartInner(id);
   });
-  document.querySelectorAll('[data-plan]').forEach(s=>{s.innerHTML=planPill(s.dataset.plan,!!s.dataset.pen)});
+  document.querySelectorAll('[data-plan]').forEach(s=>{s.innerHTML=planPill(s.dataset.plan)});
+  document.querySelectorAll('[data-wpen]').forEach(s=>{s.innerHTML=whenPen(s.dataset.wpen)});
   document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
   document.querySelectorAll('[data-replay]').forEach(r=>{r.hidden=!booked.has(r.dataset.replay)});
   const n=savedItems().length;
@@ -358,12 +363,12 @@ function card(e0,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${eyebrow(e)}
-      <div class="when${own?' own':''}">${esc(whenTxt)}</div>
+      <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?whenSlot(e0.id):''}</div>
       ${own&&e.listed?`<div class="listed">Venue listing: ${esc(e.listed)}</div>`:''}
       <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
       ${evLinks(e,'sm')}
-      <div class="badges">${planSlot(e.id,ctx!=='r')}${b.html}</div>
+      <div class="badges">${planSlot(e.id)}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
       ${mineX&&mineX.note?noteLine(mineX):''}
       ${matchBox(e)}

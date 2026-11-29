@@ -999,11 +999,11 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 
 /* For you: the sparkle is the logo pin's yellow gradient, edge and all. */
 .chip[data-f="taste"] svg{fill:url(#spark-sun);stroke:url(#spark-sun);opacity:1}
-/* ---------- Your plan: edit pencil (only on saved or booked cards) ---------- */
-.pl .pen{display:inline-grid;place-items:center;width:26px;height:22px;margin:-3px -7px -3px 4px;padding:0;border:0;border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:0 999px 999px 0;background:transparent;color:inherit;cursor:pointer;position:relative}
-.pl .pen::after{content:"";position:absolute;inset:-10px -6px}
-.pl .pen svg{width:13px;height:13px}
-.pl .pen:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+/* ---------- Your plan: the edit chip on the time line (only on saved or booked cards) ---------- */
+.wpen{display:inline-flex;vertical-align:1px;position:relative;align-items:center;gap:4px;margin-left:6px;padding:3px 9px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font:700 11.5px/1.2 var(--body);white-space:nowrap;cursor:pointer}
+.wpen::after{content:"";position:absolute;inset:-13px -6px -12px}
+.wpen:hover{filter:brightness(1.08)}
+.wpen:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .card .when.own{color:var(--fg)}
 .card .when.own::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
 .card .listed{font-size:12px;color:var(--muted)}
@@ -1114,4 +1114,29 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .acts.lite:has(.replay:not([hidden])){gap:2px}
   .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 6px;gap:3px;font-size:12px}
   .acts.lite:has(.replay:not([hidden])) .act.ic{width:30px;height:30px;min-height:30px}
+}
+
+/* ---------- Tap targets: 44px on phones (audit Nov 29). Mostly invisible: a transparent ::after grows the tap area, the drawn control stays put. ---------- */
+.flk,.more,.acts.lite .act,.seg button,.tlike button{position:relative}
+.card .nope{top:56px;right:8px;width:44px;height:44px}
+.flk::after{content:"";position:absolute;inset:-8px -3px}
+.flinks:not(.sm) .flk::after{inset:-5px -3px}
+.more::after{content:"";position:absolute;inset:-8px -8px -4px -8px}
+.acts.lite .act.ic::after{content:"";position:absolute;inset:-6px -3px}
+/* The booked row is packed tight to stay on one line, so its icons grow upward and downward only. */
+.acts.lite:has(.replay:not([hidden])) .act.ic::after{inset:-6px -1.5px}
+.acts.lite .act.go::after,.acts.lite .act.bk::after{content:"";position:absolute;inset:-6px 0}
+.acts.lite .act.replay::before{content:"";position:absolute;inset:-6px 0 -6px -2px}
+.seg{padding:4px}
+.seg button::after{content:"";position:absolute;inset:-4px -1px}
+.tlike button{width:36px;height:36px}
+.tlike button::after{content:"";position:absolute;inset:-4px}
+#qclear{right:0;width:44px;height:44px;font-size:17px;font-weight:600;color:var(--fg)}
+#status-clear{min-height:44px}
+.tile .heart::after,.tile .nope::after{content:"";position:absolute;inset:-4px}
+@media (min-width:760px){
+  .card .nope{top:14px;right:62px;width:36px;height:36px}
+  .acts.lite .act.ic{width:36px;height:36px;min-height:36px}
+  .acts.lite .act.ic svg{width:17px;height:17px}
+  .acts.lite .act.ic::after,.acts.lite:has(.replay:not([hidden])) .act.ic::after{inset:-2px}
 }
