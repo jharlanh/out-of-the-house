@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 <section class="splash" id="splash" aria-labelledby="sp-h" hidden>
@@ -147,9 +147,28 @@
   <p class="fstat ts-msg" id="ts-msg" role="status" aria-live="polite" hidden></p>
 </dialog>
 
+<dialog class="sheet editsheet" id="editsheet" aria-labelledby="ed-h">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <h2 id="ed-h">When are you going?</h2>
+  <p class="muted"><b id="ed-title"></b><br><span id="ed-listed"></span></p>
+  <form id="edform" novalidate>
+    <input type="hidden" id="ed-id">
+    <div class="edrow">
+      <label>Date<input type="date" id="ed-day"></label>
+      <label>Time<input type="time" id="ed-time" step="300"></label>
+    </div>
+    <label><span>Note <small class="muted">(optional)</small></span><input type="text" id="ed-note" maxlength="140" placeholder="Seats, confirmation #, who’s driving"></label>
+    <button type="submit" class="primary">Save</button>
+    <button type="button" class="linkbtn" id="ed-reset" hidden>Go back to the listed date and time</button>
+  </form>
+  <p class="muted small">This only changes your plan. You both see it; the listing stays as the venue posted it.</p>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
 
-<script src="config.js?v=48"></script>
-<script src="app.js?v=48"></script>
+<script src="config.js?v=49"></script>
+<script src="celebrate.js?v=49"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>

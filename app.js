@@ -95,6 +95,20 @@ const reindexHidden=()=>{hiddenT=new Set([...hidden.values()].map(tnorm).filter(
 // Your own heart or a booking wins over a hide, so nothing you planned ever vanishes.
 const isHidden=e=>!!e&&e.kind!=='game'&&!mine.has(e.id)&&!booked.has(e.id)&&(hidden.has(e.id)||hiddenT.has(tnorm(e.title)));
 const saveHidden=()=>store.set(LSH,JSON.stringify([...hidden]));
+// Your own date and time for something saved or booked (the listing stays as it was). Shared between
+// the two of you, like Booked: id -> {day:'2026-12-05', time:'18:45', note:'Row F'}.
+let details=new Map();
+const LSD='la-details';
+const saveDetails=()=>store.set(LSD,JSON.stringify([...details]));
+const hm12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return '';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}${m[2]!=='00'?':'+m[2]:''} ${ap}`};
+// The event as you two will actually do it: your date and time win over the listing's.
+function mineView(e){
+  const x=e&&details.get(e.id); if(!x||(!x.day&&!x.time)) return e;
+  const v=Object.assign({},e,{listed:e.when||'',iso:x.day||e.iso});
+  if(x.time){v.time=hm12(x.time);v.start=''}
+  if(x.day) v.date=x.day;
+  return v;
+}
 const ini=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 
 // The tab is remembered between visits. A filter is only remembered for 4 hours, so next week starts on "All".
@@ -277,6 +291,12 @@ function nope(e){
   if(e.kind==='game') return '';
   return `<button class="nope" type="button" data-nope="${esc(e.id)}" aria-label="Not for me: hide ${esc(e.title||'this')}" title="Not for me">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
 }
+// The edit pencil only shows once something is hearted or booked: it's for your plan, not the listing.
+const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+function penBtn(e){
+  if(!e||e.kind==='game') return '';
+  return `<button type="button" class="pen" data-edit="${esc(e.id)}"${inPlans(e.id)?'':' hidden'} aria-label="Change the date and time for ${esc(e.title||'this')}" title="Change to the date and time you picked">${PEN}</button>`;
+}
 function heart(e,ctx){
   return `<button class="heart${others.has(e.id)?' theirs':''}" type="button" id="heart-${esc(e.id)}-${ctx}" data-id="${esc(e.id)}" aria-pressed="${mine.has(e.id)}" aria-label="${esc(heartLabel(e.id))}">${heartInner(e.id)}</button>`;
 }
@@ -287,6 +307,7 @@ function syncHearts(){
     b.classList.toggle('theirs',others.has(id)); b.innerHTML=heartInner(id);
   });
   document.querySelectorAll('[data-plan]').forEach(s=>{s.innerHTML=planPill(s.dataset.plan)});
+  document.querySelectorAll('[data-edit]').forEach(b=>{b.hidden=!inPlans(b.dataset.edit)});
   document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
   const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
@@ -311,10 +332,13 @@ function eyebrow(e){
   if(e.reddit) bits.push(`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`);
   return `<div class="eyebrow">${bits.join(' · ')}</div>`;
 }
-function card(e,ctx='c'){
+function card(e0,ctx='c'){
+  const e=mineView(e0), mineX=details.get(e0.id);
   const b=badges(e), iso=e.iso||evISO(e), d=dt(iso);
   const price=e.price?(e.price==='TBC'?'Price TBC':esc(e.price)):'';
-  const whenTxt=e.when||`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+  const own=e!==e0;
+  const whenTxt=own?`${booked.has(e.id)?'Your tickets':'Your plan'}: ${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${e.time?' · '+e.time:''}`
+    :(e.when||`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`);
   const meta=[esc(e.venue)+(e.hood?` · ${esc(e.hood)}`:''),e.drive?esc(e.drive.replace(/^~/,'~'))+' drive':'',e.valley?'<span class="vl">Valley</span>':''].filter(Boolean).join(' · ');
   const extra=[price&&`<span class="price">${price}${e.sub?` <small>${esc(e.sub)}</small>`:''}</span>`, e.onsale&&`<span>${esc(e.onsale)}</span>`, b.unconfirmedText&&'<i>not yet confirmed</i>'].filter(Boolean).join('<span class="dot">·</span>');
   const why=e.why||'';
@@ -326,11 +350,13 @@ function card(e,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${eyebrow(e)}
-      <div class="when">${esc(whenTxt)}</div>
+      <div class="when${own?' own':''}">${esc(whenTxt)}${penBtn(e0)}</div>
+      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(e.listed)}</div>`:''}
       <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
       <div class="badges">${planSlot(e.id)}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
+      ${mineX&&mineX.note?`<p class="mynote"><span aria-hidden="true">📝</span> ${esc(mineX.note)}</p>`:''}
       ${matchBox(e)}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
@@ -960,7 +986,8 @@ function renderLater(){
 }
 function savedItems(){
   const today=todayISO();
-  return [...new Set([...mine,...others.keys(),...booked])].map(id=>BYID.get(id)).filter(e=>e&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
+  const k=e=>mineView(e).iso;
+  return [...new Set([...mine,...others.keys(),...booked])].map(id=>BYID.get(id)).filter(e=>e&&(details.get(e.id)?.day||e.end||e.iso)>=today).sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
 }
 // Hidden items that are still upcoming. Past ones simply drop off.
 function hiddenItems(){
@@ -1011,7 +1038,7 @@ $('view-saved').addEventListener('click',ev=>{
 function renderRail(){
   const items=savedItems();
   $('rail').innerHTML=`<div class="railbox"><h2>♥ Saved <span>${items.length||''}</span></h2>
-    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(e.iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${{booked:' · 🎟',both:' · ✓✓'}[planState(e.id)]||''}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
+    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(mineView(e).iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${{booked:' · 🎟',both:' · ✓✓'}[planState(e.id)]||''}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
     ${items.length>12?`<p class="muted">+ ${items.length-12} more</p>`:''}<button type="button" class="pbtn ghost wide" data-do="saved">Open Saved</button>`
     :`<p class="muted">Heart anything and it lands here, so you can plan with your picks beside the list.</p>`}</div>`;
 }
@@ -1199,6 +1226,13 @@ async function pull(){
       hchanged=JSON.stringify([...nh].sort())!==JSON.stringify([...hidden].sort());
       hidden=nh; reindexHidden(); saveHidden();
     }catch(_){/* hidden table not set up yet: hides stay on this device */}
+    try{
+      const ds=await api('plan_details?select=event_id,day,time,note');
+      const nd=new Map((ds||[]).filter(r=>IDS.has(r.event_id)).map(r=>[r.event_id,{day:r.day||'',time:(r.time||'').slice(0,5),note:r.note||''}]));
+      // Edits made on this device before the table existed (or before signing in) go up once.
+      [...details].forEach(([id,x])=>{if(!nd.has(id)){nd.set(id,x);pushDetails(id,x)}});
+      if(JSON.stringify([...nd].sort())!==JSON.stringify([...details].sort())){details=nd;saveDetails();hchanged=true}
+    }catch(_){/* plan_details not set up yet: your edits stay on this device */}
     const changed=planSig()!==before; saveLocal();
     if(hchanged&&!query.trim()){const y=scrollY;render();window.scrollTo({top:y})}
     note('Hearts and bookings are shared between the two of you.');
@@ -1216,6 +1250,45 @@ async function pushHidden(id,title,on){
     else await api('hidden?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
   }catch(e){note('That hide is saved in this browser only. The shared database couldn’t be updated.')}
 }
+async function pushDetails(id,x){
+  if(!enabled||!session) return;
+  try{
+    if(x) await api('plan_details',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({event_id:id,day:x.day||null,time:x.time||null,note:(x.note||'').slice(0,140)||null})});
+    else await api('plan_details?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+  }catch(e){note('That change is saved in this browser only. The shared list couldn’t be updated.')}
+}
+// ---------- Edit your date and time ----------
+// The listing stays true to the venue. This is the showing you two actually picked.
+function openEdit(id){
+  const e=BYID.get(id); if(!e) return;
+  const x=details.get(id)||{}, v=mineView(e), t=parseTimes(timeLabel(v)||'');
+  $('ed-id').value=id;
+  $('ed-title').textContent=e.title;
+  $('ed-listed').textContent=e.when?`Listed: ${e.when}`:'';
+  $('ed-day').value=x.day||v.iso||'';
+  $('ed-time').value=x.time||(t?`${String(t.start[0]).padStart(2,'0')}:${String(t.start[1]).padStart(2,'0')}`:'');
+  $('ed-note').value=x.note||'';
+  $('ed-reset').hidden=!details.has(id);
+  $('ed-h').textContent=booked.has(id)?'When are your tickets for?':'When are you going?';
+  $('editsheet').showModal();
+}
+function saveEdit(clear){
+  const id=$('ed-id').value, e=BYID.get(id); if(!e) return;
+  let x=null;
+  if(!clear){
+    x={day:$('ed-day').value||'',time:$('ed-time').value||'',note:$('ed-note').value.trim().slice(0,140)};
+    // Same as the listing and no note: nothing to remember.
+    const t=parseTimes(timeLabel(e)||''), lt=t?`${String(t.start[0]).padStart(2,'0')}:${String(t.start[1]).padStart(2,'0')}`:'';
+    if((!x.day||x.day===e.iso)&&(!x.time||x.time===lt)&&!x.note) x=null;
+  }
+  x?details.set(id,x):details.delete(id); saveDetails();
+  $('editsheet').close();
+  const y=scrollY; render(); window.scrollTo({top:y});
+  toast(x?'✓ Updated. Only your plan changed; the listing stays as the venue posted it.':'Back to the listed date and time.');
+  pushDetails(id,x);
+}
+$('edform').addEventListener('submit',ev=>{ev.preventDefault();saveEdit(false)});
+$('ed-reset').addEventListener('click',()=>saveEdit(true));
 // table is 'hearts' (yours only: the database won't let you add or remove someone else's) or 'booked' (shared).
 async function push(table,id,on){
   if(!enabled||!session) return;
@@ -1457,13 +1530,21 @@ document.addEventListener('click',ev=>{
     const id=bk.dataset.id, on=!booked.has(id);
     on?booked.add(id):booked.delete(id);
     saveLocal(); refreshPlans();
+    if(on&&window.ootCelebrate){
+      // Saved redraws on a booking, so find the button again: the one that's on screen now.
+      const e=BYID.get(id), v=mineView(e), d=dt(v.iso), partner=[...new Set([...others.values()].flatMap(x=>[...x]))].find(n=>n&&n!==me)||(DEMO&&DEMO.partner)||'';
+      const b2=bk.isConnected?bk:[...document.querySelectorAll(`[data-act="book"][data-id="${CSS.escape(id)}"]`)].find(b=>b.offsetParent);
+      if(b2) window.ootCelebrate(b2.closest('[data-ev]'),b2,{title:e.title,when:`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`,me,partner});
+    }
     toast(on?'🎟 Marked as booked. It’s at the top of Saved.':'Unmarked as booked.');
     push('booked',id,on); return;
   }
   const more=ev.target.closest('.more');
   if(more){const c=more.closest('.card');const open=!c.classList.contains('open');c.classList.toggle('open',open);more.setAttribute('aria-expanded',String(open));more.textContent=open?'Less':'More';return}
   const act=ev.target.closest('[data-act]');
-  if(act){const e=BYID.get(act.dataset.id);if(!e)return;({cal:addToCalendar,map:directions,share})[act.dataset.act](e);return}
+  if(act){const e=mineView(BYID.get(act.dataset.id));if(!e)return;({cal:addToCalendar,map:directions,share})[act.dataset.act](e);return}
+  const pen=ev.target.closest('[data-edit]');
+  if(pen){openEdit(pen.dataset.edit);return}
   const jump=ev.target.closest('[data-jump],[data-open]');
   if(jump){ev.preventDefault();const id=jump.dataset.jump||jump.dataset.open;openCard(id);return}
   const pill=ev.target.closest('.daypill');
@@ -2089,6 +2170,7 @@ function start(){
   if(started){render();return} started=true;
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
+  try{const d=JSON.parse(store.get(LSD)||'[]');if(Array.isArray(d))details=new Map(d.filter(x=>Array.isArray(x)&&IDS.has(x[0])&&x[1]&&typeof x[1]==='object'))}catch(_){}
   try{const h=JSON.parse(store.get(LSH)||'[]');if(Array.isArray(h))hidden=new Map(h.filter(x=>Array.isArray(x)&&typeof x[0]==='string').slice(-300));reindexHidden()}catch(_){}
   if(DEMO){
     me=DEMO.me||'Harlan';
