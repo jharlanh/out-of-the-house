@@ -3911,7 +3911,40 @@
     "th": "amc-citywalk"
    }
   ],
-  "note": "Picks re-ranked Sat Nov 28 evening from Harlan's IMDb ratings (100 films). Times are from each theater's own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead."
+  "note": "Picks re-ranked Sat Nov 28 evening from Harlan's IMDb ratings (100 films). Times are from each theater's own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "imdb": {
+   "Brad Pitt": "nm0000093",
+   "Coco": "tt2380307",
+   "David Fincher": "nm0000399",
+   "Fargo": "tt0116282",
+   "Fight Club": "tt0137523",
+   "Free Solo": "tt7775622",
+   "Full Metal Jacket": "tt0093058",
+   "Gone Girl": "tt2267998",
+   "Kill Bill: Vol. 1": "tt0266697",
+   "Man on Wire": "tt1155592",
+   "Miles Teller": "nm1886602",
+   "Mystic River": "tt0327056",
+   "Once Upon a Time in Hollywood": "tt7131622",
+   "Pulp Fiction": "tt0110912",
+   "Quentin Tarantino": "nm0000233",
+   "Reservoir Dogs": "tt0105236",
+   "Sam Rockwell": "nm0005377",
+   "Samuel L. Jackson": "nm0000168",
+   "Seven": "tt0114369",
+   "Soul": "tt2948372",
+   "Stanley Kubrick": "nm0000040",
+   "Steve Buscemi": "nm0000114",
+   "The Big Lebowski": "tt0118715",
+   "The Departed": "tt0407887",
+   "The Fighter": "tt0964517",
+   "The Green Mile": "tt0120689",
+   "The Shining": "tt0081505",
+   "Up": "tt1049413",
+   "Warrior": "tt1291584",
+   "Whiplash": "tt2582802",
+   "You Can See Everything": "tt45368240"
+  }
  },
  "booknow": [
   {
