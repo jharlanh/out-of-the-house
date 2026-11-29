@@ -974,3 +974,5 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 
 /* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
 .chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
+.flinks.tl{position:relative;z-index:2}
+.feature .flinks{margin:8px 0 4px}
