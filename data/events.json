@@ -53,43 +53,6 @@
  "events": [
   {
    "wk": "w1",
-   "cat": "music",
-   "title": "Strawberry Fuzz x Plague Vendor",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri Nov 27 · 7:30 PM",
-   "venue": "The Regent",
-   "hood": "DTLA",
-   "drive": "~30 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "Garage-punk double bill in a good mid-size room.",
-   "url": "https://regentdtla.com/tm-event/strawberry-fuzz-x-plague-vendor-w-18/",
-   "valley": false,
-   "id": "w1-strawberry-fuzz-x-plague-vendor"
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "The Residents: \"Eskimo Live!\"",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri Nov 27 · time TBC",
-   "venue": "Ricardo Montalbán Theatre",
-   "hood": "Hollywood",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "Masked art-rock legends playing their 1979 album live. The one you wouldn’t have found.",
-   "url": "https://www.themontalban.com/",
-   "valley": false,
-   "find": true,
-   "id": "w1-the-residents-eskimo-live"
-  },
-  {
-   "wk": "w1",
    "cat": "books",
    "title": "Studio City Library book sale",
    "day": "SAT",
@@ -192,36 +155,6 @@
   },
   {
    "wk": "w1",
-   "cat": "music",
-   "title": "Time Warp LA (techno festival)",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri Nov 27 + Sat Nov 28 · 2 PM–2 AM",
-   "venue": "ACE Mission Studios",
-   "hood": "Boyle Heights edge, east of DTLA",
-   "drive": "~30 min",
-   "price": "TBC",
-   "sub": "single or 2-day",
-   "ok": true,
-   "why": "The German techno institution’s first LA edition. Friday has Gerd Janson b2b Julya Karma, HAAi and Tiga.",
-   "url": "https://timewarpla.frontgatetickets.com/",
-   "valley": false,
-   "match": {
-    "t": "like",
-    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet."
-   },
-   "id": "w1-time-warp-la-techno-festival",
-   "spotify": {
-    "song": "Baby, We're Ascending",
-    "artist": "HAAi",
-    "url": "https://open.spotify.com/track/3Nn6tQg6gYqCMZR0IpiiFJ",
-    "src": "played",
-    "plays": 8
-   }
-  },
-  {
-   "wk": "w1",
    "cat": "comedy",
    "title": "Chelsea Handler & Friends",
    "day": "SAT",
@@ -275,43 +208,6 @@
    "url": "https://sfvlocal.com/events/e/wild-creatures-walk-920c10",
    "valley": true,
    "id": "w1-wild-creatures-walk"
-  },
-  {
-   "wk": "w1",
-   "cat": "museum",
-   "title": "Paul R. Williams: Architect for Living",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri Nov 27 · open 11 AM–8 PM, gallery tour 2 PM",
-   "venue": "LACMA",
-   "hood": "Miracle Mile",
-   "drive": "~25 min",
-   "price": "TBC",
-   "sub": "museum admission",
-   "ok": true,
-   "why": "Brand-new show on the LA architect who shaped Hollywood homes and LAX’s Theme Building. Design catnip.",
-   "url": "https://www.lacma.org/art/exhibition/paul-r-williams-architect-living",
-   "valley": false,
-   "id": "w1-paul-r-williams-architect-for-living"
-  },
-  {
-   "wk": "w1",
-   "cat": "museum",
-   "title": "The Horror Show + Studio Ghibli’s Ponyo",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri–Sun · 10 AM–6 PM",
-   "venue": "Academy Museum",
-   "hood": "Miracle Mile",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Two special exhibitions on film craft. Pair with LACMA next door for a full Miracle Mile afternoon.",
-   "url": "https://www.academymuseum.org/exhibitions/the-horror-show",
-   "valley": false,
-   "id": "w1-the-horror-show-studio-ghibli-s-ponyo"
   },
   {
    "wk": "w1",
@@ -1025,7 +921,27 @@
    "midweek": true,
    "why": "A new National Geographic climbing doc, then the filmmakers and climber Jim Morrison take questions. For the hiker in you, and the popcorn and soda are free.",
    "url": "https://www.americancinematheque.com/",
-   "valley": false
+   "valley": false,
+   "match": {
+    "t": "might",
+    "why": "A climbing doc for the guy who rated Free Solo a 9 and Man on Wire an 8.",
+    "because": [
+     {
+      "who": "Climbing and high-wire docs",
+      "role": "Theme",
+      "films": [
+       [
+        "Free Solo",
+        9
+       ],
+       [
+        "Man on Wire",
+        8
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "wk": "w2",
@@ -1042,7 +958,67 @@
    "ok": true,
    "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. Most New Bev shows are already sold out, so this is the realistic way in.",
    "url": "https://ticketing.uswest.veezi.com/purchase/4332?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
-   "valley": false
+   "valley": false,
+   "match": {
+    "t": "liked",
+    "why": "Fincher directing, Tarantino writing and Brad Pitt starring is your top-rated corner of movies in one film: Fight Club (9) and Once Upon a Time in Hollywood (9) meet in a sequel to the second.",
+    "because": [
+     {
+      "who": "David Fincher",
+      "role": "Director",
+      "films": [
+       [
+        "Fight Club",
+        9
+       ],
+       [
+        "Gone Girl",
+        8
+       ],
+       [
+        "Seven",
+        8
+       ]
+      ]
+     },
+     {
+      "who": "Quentin Tarantino",
+      "role": "Writer",
+      "films": [
+       [
+        "Once Upon a Time in Hollywood",
+        9
+       ],
+       [
+        "Pulp Fiction",
+        8
+       ],
+       [
+        "Reservoir Dogs",
+        8
+       ]
+      ]
+     },
+     {
+      "who": "Brad Pitt",
+      "role": "Star",
+      "films": [
+       [
+        "Fight Club",
+        9
+       ],
+       [
+        "Once Upon a Time in Hollywood",
+        9
+       ],
+       [
+        "Seven",
+        8
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "panels": [
@@ -2842,10 +2818,70 @@
     "genre": "drama",
     "cast": "Brad Pitt",
     "fmt": "35mm",
-    "pick": 1,
-    "tag": "Very LA",
-    "why": "Tarantino wrote it, Fincher directed it, and the only place to see it on film is in the two theaters Tarantino owns. Brad Pitt is back as the stuntman from Once Upon a Time in Hollywood. Most New Bev nights are sold out, so the Vista’s Friday or Saturday late show is the move.",
-    "url": "https://vistatheaterhollywood.com/"
+    "tag": "Your top match",
+    "why": "Fincher directing a Tarantino script with Brad Pitt is the most you, on paper, of anything playing: Fight Club (9) meets Once Upon a Time in Hollywood (9). It plays on 35mm only in Tarantino's two theaters, and most New Bev nights are sold out, so the Vista's Friday or Saturday late show is the way in.",
+    "url": "https://vistatheaterhollywood.com/",
+    "match": {
+     "t": "liked",
+     "why": "Fincher directing, Tarantino writing and Brad Pitt starring is your top-rated corner of movies in one film: Fight Club (9) and Once Upon a Time in Hollywood (9) meet in a sequel to the second.",
+     "because": [
+      {
+       "who": "David Fincher",
+       "role": "Director",
+       "films": [
+        [
+         "Fight Club",
+         9
+        ],
+        [
+         "Gone Girl",
+         8
+        ],
+        [
+         "Seven",
+         8
+        ]
+       ]
+      },
+      {
+       "who": "Quentin Tarantino",
+       "role": "Writer",
+       "films": [
+        [
+         "Once Upon a Time in Hollywood",
+         9
+        ],
+        [
+         "Pulp Fiction",
+         8
+        ],
+        [
+         "Reservoir Dogs",
+         8
+        ]
+       ]
+      },
+      {
+       "who": "Brad Pitt",
+       "role": "Star",
+       "films": [
+        [
+         "Fight Club",
+         9
+        ],
+        [
+         "Once Upon a Time in Hollywood",
+         9
+        ],
+        [
+         "Seven",
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    "pick": 1
    },
    {
     "id": "you-can-see-everything",
@@ -2857,10 +2893,26 @@
     "rating": "R",
     "genre": "documentary",
     "cast": "Elizabeth Holmes, Nathan Fielder",
-    "pick": 2,
     "tag": "Tech-world doc",
     "why": "Nathan Fielder follows Elizabeth Holmes through her last 34 days before prison. His deadpan meets Silicon Valley’s biggest flameout, which sits right in your tech-curious lane. It’s nearly three hours, so make it a lazy Sunday matinee 15 minutes away in NoHo.",
-    "url": "https://www.laemmle.com/film/you-can-see-everything"
+    "url": "https://www.laemmle.com/film/you-can-see-everything",
+    "match": {
+     "t": "liked",
+     "why": "You've already seen it and rated it 9.",
+     "because": [
+      {
+       "who": "You rated it",
+       "role": "Seen",
+       "films": [
+        [
+         "You Can See Everything",
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    "seen": 9
    },
    {
     "id": "wild-horse-nine",
@@ -2872,10 +2924,44 @@
     "rating": "R",
     "genre": "dark comedy",
     "cast": "Sam Rockwell, Steve Buscemi, John Malkovich",
-    "pick": 3,
     "tag": "Close to home",
-    "why": "The In Bruges and Banshees of Inisherin director, with Sam Rockwell and Steve Buscemi as two CIA agents falling apart on Easter Island in 1973. Dark and funny, and playing five minutes away at the Galleria or in Encino, so it’s an easy weeknight.",
-    "url": "https://www.laemmle.com/film/wild-horse-nine"
+    "why": "Steve Buscemi (The Big Lebowski, Fargo, Reservoir Dogs) and Sam Rockwell (The Green Mile) as two CIA agents coming apart on Easter Island, from the In Bruges director. Dark and funny, and five minutes away at the Galleria.",
+    "url": "https://www.laemmle.com/film/wild-horse-nine",
+    "match": {
+     "t": "might",
+     "why": "Steve Buscemi is in three films you rated 8 or higher, The Big Lebowski, Fargo and Reservoir Dogs, and Sam Rockwell was the scene-stealer in The Green Mile (9). Same dark, funny streak as the Coens.",
+     "because": [
+      {
+       "who": "Steve Buscemi",
+       "role": "Star",
+       "films": [
+        [
+         "The Big Lebowski",
+         9
+        ],
+        [
+         "Fargo",
+         8
+        ],
+        [
+         "Reservoir Dogs",
+         8
+        ]
+       ]
+      },
+      {
+       "who": "Sam Rockwell",
+       "role": "Star",
+       "films": [
+        [
+         "The Green Mile",
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    "pick": 3
    },
    {
     "id": "stop-making-sense",
@@ -2938,7 +3024,27 @@
     "year": "2026",
     "runtime": "",
     "rating": "",
-    "genre": "documentary"
+    "genre": "documentary",
+    "match": {
+     "t": "might",
+     "why": "A climbing doc for the guy who rated Free Solo a 9 and Man on Wire an 8.",
+     "because": [
+      {
+       "who": "Climbing and high-wire docs",
+       "role": "Theme",
+       "films": [
+        [
+         "Free Solo",
+         9
+        ],
+        [
+         "Man on Wire",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "batman-returns",
@@ -2956,7 +3062,24 @@
     "dir": "Quentin Tarantino",
     "runtime": "2h 41m",
     "rating": "R",
-    "genre": "drama"
+    "genre": "drama",
+    "match": {
+     "t": "liked",
+     "why": "You rated it 9. Seeing it on 35mm in Tarantino's own theater, the same week the sequel opens, is the ideal rewatch.",
+     "because": [
+      {
+       "who": "You rated it",
+       "role": "Seen",
+       "films": [
+        [
+         "Once Upon a Time in Hollywood",
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    "seen": 9
    },
    {
     "id": "eyes-wide-shut",
@@ -2965,7 +3088,27 @@
     "dir": "Stanley Kubrick",
     "runtime": "2h 39m",
     "rating": "R",
-    "genre": "drama"
+    "genre": "drama",
+    "match": {
+     "t": "might",
+     "why": "Kubrick on 35mm. You rated The Shining 9 and Full Metal Jacket 8.",
+     "because": [
+      {
+       "who": "Stanley Kubrick",
+       "role": "Director",
+       "films": [
+        [
+         "The Shining",
+         9
+        ],
+        [
+         "Full Metal Jacket",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "hateful-eight",
@@ -2974,7 +3117,45 @@
     "dir": "Quentin Tarantino",
     "runtime": "2h 48m",
     "rating": "R",
-    "genre": "western"
+    "genre": "western",
+    "match": {
+     "t": "might",
+     "why": "Tarantino, whose films you rate 8 to 9 every time, with Samuel L. Jackson from Pulp Fiction. A rare chance to see it on 35mm.",
+     "because": [
+      {
+       "who": "Quentin Tarantino",
+       "role": "Director",
+       "films": [
+        [
+         "Once Upon a Time in Hollywood",
+         9
+        ],
+        [
+         "Pulp Fiction",
+         8
+        ],
+        [
+         "Reservoir Dogs",
+         8
+        ],
+        [
+         "Kill Bill: Vol. 1",
+         8
+        ]
+       ]
+      },
+      {
+       "who": "Samuel L. Jackson",
+       "role": "Star",
+       "films": [
+        [
+         "Pulp Fiction",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "gremlins",
@@ -2999,7 +3180,31 @@
     "year": "2007",
     "runtime": "3h 11m",
     "rating": "R",
-    "genre": "horror"
+    "genre": "horror",
+    "match": {
+     "t": "might",
+     "why": "Half of it is Tarantino's Death Proof, and you've liked every Tarantino you've rated.",
+     "because": [
+      {
+       "who": "Quentin Tarantino",
+       "role": "Co-director",
+       "films": [
+        [
+         "Once Upon a Time in Hollywood",
+         9
+        ],
+        [
+         "Pulp Fiction",
+         8
+        ],
+        [
+         "Reservoir Dogs",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "hunger-games-sunrise",
@@ -3021,7 +3226,27 @@
     "rating": "PG-13",
     "genre": "drama",
     "cast": "Anthony Ippolito, AnnaSophia Robb",
-    "url": "https://www.laemmle.com/film/i-play-rocky"
+    "url": "https://www.laemmle.com/film/i-play-rocky",
+    "match": {
+     "t": "might",
+     "why": "An underdog boxing story, about Stallone fighting to get Rocky made. You gave Warrior a 10 and The Fighter an 8.",
+     "because": [
+      {
+       "who": "Underdog fight story",
+       "role": "Theme",
+       "films": [
+        [
+         "Warrior",
+         10
+        ],
+        [
+         "The Fighter",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "focker-in-law",
@@ -3043,7 +3268,40 @@
     "rating": "R",
     "genre": "crime drama",
     "cast": "Adam Driver, Scarlett Johansson, Miles Teller",
-    "url": "https://www.laemmle.com/film/paper-tiger"
+    "url": "https://www.laemmle.com/film/paper-tiger",
+    "match": {
+     "t": "might",
+     "why": "Miles Teller from Whiplash, your 10, opposite Adam Driver as brothers in over their heads in a James Gray crime drama. Crime and thriller are two of your top genres, like The Departed (9) and Mystic River (8).",
+     "because": [
+      {
+       "who": "Miles Teller",
+       "role": "Star",
+       "films": [
+        [
+         "Whiplash",
+         10
+        ]
+       ]
+      },
+      {
+       "who": "Crime drama",
+       "role": "Theme",
+       "films": [
+        [
+         "The Departed",
+         9
+        ],
+        [
+         "Mystic River",
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    "pick": 2,
+    "tag": "Whiplash’s Miles Teller",
+    "why": "Miles Teller from Whiplash, your 10, and Adam Driver play brothers pulled into a crime they can't control, from James Gray (The Lost City of Z). It's at Laemmle NoHo, 15 minutes away."
    },
    {
     "id": "club-kid",
@@ -3118,19 +3376,42 @@
     "genre": "drama",
     "lang": "Russian",
     "url": "https://www.laemmle.com/film/minotaur"
+   },
+   {
+    "id": "hexed",
+    "title": "Hexed",
+    "year": "2026",
+    "rating": "PG",
+    "genre": "animation",
+    "cast": "Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins",
+    "why": "Walt Disney Animation's Thanksgiving release, with the short Lilo & Scratch before it.",
+    "match": {
+     "t": "might",
+     "why": "Disney animation over Thanksgiving. You rate the big studio animations high: Soul (9), Up (9), Coco and Inside Out (8).",
+     "because": [
+      {
+       "who": "Studio animation",
+       "role": "Theme",
+       "films": [
+        [
+         "Soul",
+         9
+        ],
+        [
+         "Up",
+         9
+        ],
+        [
+         "Coco",
+         8
+        ]
+       ]
+      }
+     ]
+    }
    }
   ],
   "shows": [
-   {
-    "film": "batman-returns",
-    "th": "newbev",
-    "date": "2026-11-28",
-    "times": [
-     "2 PM"
-    ],
-    "tag": "Family matinee",
-    "fmt": "35mm"
-   },
    {
     "film": "batman-returns",
     "th": "newbev",
@@ -3140,28 +3421,6 @@
     ],
     "tag": "Family matinee",
     "fmt": "35mm"
-   },
-   {
-    "film": "ouatih",
-    "th": "newbev",
-    "date": "2026-11-28",
-    "times": [
-     "11:59 PM"
-    ],
-    "tag": "Midnight",
-    "fmt": "35mm"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-11-28",
-    "times": [
-     "7 PM"
-    ],
-    "fmt": "35mm",
-    "sold": [
-     "7 PM"
-    ]
    },
    {
     "film": "cliff-booth",
@@ -3289,22 +3548,6 @@
     ],
     "tag": "Family matinee",
     "fmt": "35mm"
-   },
-   {
-    "film": "station-west",
-    "th": "vista",
-    "date": "2026-11-28",
-    "times": [
-     "1:30 PM",
-     "6 PM",
-     "10:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4331?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
-    "sold": [
-     "1:30 PM",
-     "6 PM"
-    ]
    },
    {
     "film": "station-west",
@@ -3446,24 +3689,6 @@
     "url": "https://ticketing.uswest.veezi.com/purchase/4385?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "alice-1951",
-    "th": "egyptian",
-    "date": "2026-11-28",
-    "times": [
-     "1 PM"
-    ],
-    "tag": "75th"
-   },
-   {
-    "film": "ishtar",
-    "th": "egyptian",
-    "date": "2026-11-28",
-    "times": [
-     "4:44 PM"
-    ],
-    "note": "“Golden Hour” screening."
-   },
-   {
     "film": "excalibur",
     "th": "egyptian",
     "date": "2026-11-29",
@@ -3471,22 +3696,6 @@
      "10 AM"
     ],
     "tag": "45th"
-   },
-   {
-    "film": "singin-in-the-rain",
-    "th": "aero",
-    "date": "2026-11-28",
-    "times": [
-     "4 PM"
-    ]
-   },
-   {
-    "film": "stop-making-sense",
-    "th": "aero",
-    "date": "2026-11-28",
-    "times": [
-     "7:30 PM"
-    ]
    },
    {
     "film": "virgin-suicides",
@@ -3533,17 +3742,6 @@
    {
     "film": "elsinore",
     "th": "laemmle-noho"
-   },
-   {
-    "film": "no-knock",
-    "th": "laemmle-noho",
-    "date": "2026-11-28",
-    "times": [
-     "7 PM"
-    ],
-    "tag": "Q&A",
-    "url": "https://tickets.laemmle.com/ticketing/41820/146524?fm=30840",
-    "note": "Q&A with director Andrew Tyler."
    },
    {
     "film": "no-knock",
@@ -3663,9 +3861,17 @@
    {
     "film": "focker-in-law",
     "th": "amc-citywalk"
+   },
+   {
+    "film": "hexed",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "hexed",
+    "th": "amc-citywalk"
    }
   ],
-  "note": "Times are from each theater’s own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead. The American Cinematheque calendar was behind a ticket queue, so only its featured screenings are here. The Academy Museum hadn’t posted December screenings yet."
+  "note": "Picks re-ranked Sat Nov 28 evening from Harlan's IMDb ratings (100 films). Times are from each theater's own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead."
  },
  "booknow": [
   {
