@@ -569,6 +569,7 @@ function theaterSetup(){
       <span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span>
       <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&t.drive+' drive'].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
       <i class="ck" aria-hidden="true">✓</i></button>`}).join('')}</div>
+    <p class="tastehint">🎬 Want sharper movie picks? Share your IMDb or Letterboxd export, a few screenshots, or just 3 to 5 favorite films in the project chat. They become the 🎬 H and E badges.</p>
     <div class="ebtns"><button type="button" class="pbtn" data-thsave${n?'':' disabled'}>${n?`Save ${n} theater${n===1?'':'s'}`:'Pick at least one'}</button><button type="button" class="pbtn ghost" data-thskip>${myTh.length?'Cancel':'Skip, show all'}</button></div>
   </section>`;
 }

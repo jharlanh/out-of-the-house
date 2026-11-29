@@ -593,3 +593,4 @@ details.theater .tn>.vl{display:inline-block;margin-left:6px;font:600 11px var(-
   .thopt{align-items:start}
   .thopt .tlogo,.thopt .ck{align-self:center}
 }
+.tastehint{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
