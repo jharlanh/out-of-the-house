@@ -971,3 +971,6 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .tsrc{font-size:13.5px}
 .tsrc a{color:var(--accent-text)}
 @media (min-width:760px){dialog.trailersheet{margin:auto;border-radius:22px}}
+
+/* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
+.chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
