@@ -446,9 +446,25 @@ function actions(e,hero){
 }
 
 // ---------- Curated: #1 hero plus four tiles ----------
-function curatedList(){
-  const today=todayISO();
-  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today)&&!gone(x.e));
+// The refresh writes up to 7 picks plus a few ranked spares ("spare": true) that clear the same bar.
+// A spare only shows when a pick is cleared, hidden or over, and the list never pads past what qualifies.
+const PICKS_MAX=7;
+function curatedAll(){
+  const today=todayISO(), c=DATA.curated||[];
+  return [...c.filter(x=>!x.spare),...c.filter(x=>x.spare)].map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today));
+}
+function curatedList(){return curatedAll().filter(x=>!gone(x.e)).slice(0,+DATA.picksMax||PICKS_MAX)}
+// When you've cleared or hidden more picks than there are spares: say so, instead of showing weaker ones.
+function nextRefresh(){
+  const d=new Date(); d.setHours(0,0,0,0);
+  for(let i=1;i<=7;i++){const x=new Date(d);x.setDate(d.getDate()+i);if([1,4].includes(x.getDay()))return `${DOWL[x.getDay()]} morning`}
+  return 'soon';
+}
+function caughtUp(n){
+  const all=curatedAll(), out=all.filter(x=>gone(x.e));
+  if(n>=(+DATA.picksMax||PICKS_MAX)||!out.length) return '';
+  const cl=out.filter(x=>isCleared(x.e)).length;
+  return `<div class="caughtup"><span class="cu-ico" aria-hidden="true">✓</span><div><p><b>You’re caught up on top picks.</b> No filler here: new picks arrive ${esc(nextRefresh())}.</p>${cl?`<button type="button" class="cu-btn" data-do="saved">${cl===1?'The one':'The '+cl} you cleared ${cl===1?'is':'are'} in Saved<span aria-hidden="true"> →</span></button>`:''}</div></div>`;
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -456,7 +472,8 @@ function bigDate(e){
 }
 function renderCurated(){
   const list=curatedList();
-  if(!list.length||!isAll()){$('curated').hidden=true;return}
+  if(!isAll()){$('curated').hidden=true;return}
+  if(!list.length){const cu=caughtUp(0);$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
   $('curated').hidden=false;
   const [first,...rest]=list, t=first.e;
   $('curated').innerHTML=`
@@ -487,7 +504,7 @@ function renderCurated(){
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
         ${evLinks(x.e,'sm tl')}
         ${nope(x.e,1)}${heart(x.e,'t')}
-      </article>`).join('')}</div>`:''}`;
+      </article>`).join('')}</div>`:''}${caughtUp(list.length)}`;
 }
 
 // ---------- Filters ----------
