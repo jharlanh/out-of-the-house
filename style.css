@@ -954,5 +954,23 @@ a.bec-fl:hover{text-decoration-color:currentColor}
 .month>h2{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-vis));z-index:4;margin:0 -16px 6px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:top .22s ease}
 @media (min-width:760px){.month>h2{margin:0 0 8px;padding:10px 0}}
 @media (max-width:759px){.trl{display:none}.tray{padding:6px}}
+
+/* ---------- Movie links: Trailer (plays in the app when we have the studio's video) and IMDb ---------- */
+.flinks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.flk{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 13.5px var(--body);text-decoration:none;cursor:pointer}
+.flk svg{width:14px;height:14px}
+.flk.tr:hover{border-color:var(--fg)}
+.flk.im b{display:inline-block;background:#f5c518;color:#000;font:900 11.5px/1 var(--body);letter-spacing:-.01em;padding:3px 5px;border-radius:4px}
+.flk.im{padding:0 8px}
+.flinks.sm{margin:4px 0 0}
+.flinks.sm .flk{min-height:30px;font-size:12.5px;padding:0 10px}
+.flinks.sm .flk.im{padding:0 6px}
+dialog.trailersheet{max-width:880px;padding-top:14px}
+.tvid{position:relative;margin-top:12px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.tvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tsrc{font-size:13.5px}
+.tsrc a{color:var(--accent-text)}
+@media (min-width:760px){dialog.trailersheet{margin:auto;border-radius:22px}}
+
 /* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
 .chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
