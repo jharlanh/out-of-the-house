@@ -451,11 +451,10 @@ function renderTray(){
   if(sel.has('taste')){
     const today=todayISO(), pool=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today):EVENTS.filter(e=>upcoming(e,today))).filter(e=>!isHidden(e)&&modsOK(e));
     const n=k=>pool.filter(e=>tasteFor(e,k)).length;
-    // H and E are toggles. Both on is the same thing as EH!, so it shows as EH! alone.
-    const seg=[['','Either of you',''],['both','EH!','eh'],['h','H','h'],['e','E','e']];
+        const seg=[['','Either of you',''],['both','EH!','eh'],['h','H','h'],['e','E','e']];
     parts.push(['taste',`<span class="trl">Matches for</span><div class="seg" role="group" aria-label="Whose taste">${seg.map(([k,l,c])=>{const c0=n(k);
       const lab=c?`<span class="pb ${c}">${l}</span><span class="full">${({both:'Both',h:'Harlan',e:'Emily'})[k]}</span>`:esc(l);
-      return `<button type="button" data-taste="${k}" aria-pressed="${tasteF===k}"${c0||tasteF===k||k==='h'||k==='e'?'':' disabled'}>${lab}<span class="n">${c0}</span></button>`}).join('')}</div>`]);
+      return `<button type="button" data-taste="${k}" aria-pressed="${tasteF===k}"${c0||tasteF===k||!k?'':' disabled'}>${lab}<span class="n">${c0}</span></button>`}).join('')}</div>`]);
   }
   if(sel.has('sports')){
     const teams=TEAM_ORDER.filter(k=>GAMES.some(g=>g.team===k));
@@ -471,14 +470,9 @@ function placeCaret(){
     tr.style.setProperty('--caret',Math.max(14,Math.min(t.width-28,x.left-t.left+x.width/2-7))+'px');
   });
 }
-// Whose-taste toggles: H + E together collapse to EH!; tapping one off EH! leaves the other.
-function pickTaste(k){
-  const has=new Set(tasteF==='both'?['h','e']:tasteF?[tasteF]:[]);
-  if(k===''){has.clear()}
-  else if(k==='both'){if(tasteF==='both')has.clear();else{has.clear();has.add('h');has.add('e')}}
-  else{has.has(k)?has.delete(k):has.add(k)}
-  tasteF=has.size===2?'both':has.size?[...has][0]:'';
-}
+// Whose taste: one choice at a time, like any segmented control. EH! is its own option for "both of you",
+// so H and E are never on together. Tapping the option that's already on does nothing.
+function pickTaste(k){tasteF=['both','h','e'].includes(k)?k:''}
 function matches(e){
   if(isHidden(e)) return false;
   if(isAll()) return true;
@@ -1407,8 +1401,9 @@ $('chips').addEventListener('click',ev=>{
 });
 $('tray').addEventListener('click',ev=>{
   const b=ev.target.closest('button'); if(!b||b.disabled) return;
-  if(b.dataset.taste!=null){pickTaste(b.dataset.taste);saveFilter();render();return}
-  if(b.dataset.team!=null){teamF=b.dataset.team;saveFilter();render();return}
+  // Same as the chips: after the list changes, bring its top under the bar so the page never lands somewhere random.
+  if(b.dataset.taste!=null){if(b.getAttribute('aria-pressed')==='true')return;pickTaste(b.dataset.taste);saveFilter();render();scrollToEl($('content'));return}
+  if(b.dataset.team!=null){if(b.getAttribute('aria-pressed')==='true')return;teamF=b.dataset.team;saveFilter();render();scrollToEl($('content'));return}
 });
 $('chips').addEventListener('scroll',placeCaret,{passive:true});
 window.addEventListener('resize',placeCaret);
