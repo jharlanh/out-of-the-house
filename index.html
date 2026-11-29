@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <a class="skip" href="#content">Skip to events</a>
@@ -87,8 +87,13 @@
       <p class="muted"><b>Set a password</b> to sign in on the home-screen app, or anywhere an email link won’t work.</p>
       <label class="vh" for="newpw">New password</label>
       <input type="password" id="newpw" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
-      <button type="submit" class="ghost">Save password</button>
+      <button type="submit" class="ghost" id="setpw-btn">Save password</button>
+      <p class="fstat" id="setpw-stat" role="status" aria-live="polite" hidden></p>
     </form>
+    <div id="pw-done" class="pwdone" hidden>
+      <p class="fstat ok" role="status" aria-live="polite"><span aria-hidden="true">✓</span> <span><b>Password saved.</b> On the home-screen app, sign in with your email and this password.</span></p>
+      <button type="button" class="linkbtn" id="pw-change">Change password</button>
+    </div>
     <button class="ghost" id="signout" type="button">Sign out</button>
     <button class="ghost" type="button" data-taste-open>🎬 Your movie taste</button>
   </div>
@@ -98,7 +103,8 @@
     <input type="email" id="email" placeholder="Your email" autocomplete="username" required>
     <label class="vh" for="pw">Password</label>
     <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
-    <button type="submit" class="primary">Sign in</button>
+    <button type="submit" class="primary" id="signin-btn">Sign in</button>
+    <p class="fstat" id="signin-stat" role="status" aria-live="polite" hidden></p>
     <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
   <p class="msg" id="syncnote" role="status"></p>
@@ -158,7 +164,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
 
-<script src="config.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="config.js?v=32"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
