@@ -30,6 +30,13 @@ New sign-ups are turned off in Supabase, and the sign-in request never creates a
 `midweek`, `valley`, `match`, `reddit`, `end` (last date for multi-day runs). Past entries hide themselves automatically.
 When an event moves into the next-2-weeks list, copy its `id` onto the new event so hearts carry over.
 
+## Date format (every card)
+
+Every date a person sees names the weekday, the month and the day of the month. The rule lives in `app.js` (`dayLabel`, `withMonth`, `dateBlock`):
+1. Date tiles read WEEKDAY / DAY / MONTH, for example SAT / 5 / DEC. The time never replaces the month.
+2. The blue time line reads `Sat Dec 5 · 8 PM`. Write `when` that way in `data/events.json`. If a `when` has no month ("Sat · 6:30 PM"), the site adds it from `date`/`iso`.
+3. Curated picks use capitals: `SAT DEC 5 · 8 PM`.
+
 ## Caching
 
 GitHub Pages caches files for about 10 minutes. When you change `app.js`, `style.css` or `config.js`, bump the `?v=` number on them in `index.html` so browsers pick up the new code. (`data/events.json` is fetched fresh every time, so event updates don't need this.)

@@ -328,9 +328,27 @@ function syncHearts(){
 }
 
 // ---------- Cards ----------
+// ---------- Date format rule (one rule for every card) ----------
+// Every date a person sees names the weekday, the month and the day of the month: "Sat Dec 5".
+// 1. Date tiles read top to bottom WEEKDAY / DAY / MONTH ("SAT / 5 / DEC"). The time never takes the month's place.
+// 2. The time line under the category reads "Sat Dec 5 · 8 PM". If the listing's text (e.when) has no month,
+//    the month and day are added after its weekday, so "Sat · 6:30 PM" shows as "Sat Dec 5 · 6:30 PM".
+// 3. Big curated dates use capitals: "SAT DEC 5 · 8 PM".
+const MON_RE=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d/i;
+const dayLabel=d=>`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+function withMonth(when,d){
+  const w=String(when||'').trim();
+  if(!w) return dayLabel(d);
+  if(MON_RE.test(w)) return w;
+  // "Sat · 6:30 PM" or "Saturday · 6:30 PM" → "Sat Dec 5 · 6:30 PM"
+  const m=w.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*\.?(?=\s*(·|$))\s*/i);
+  if(m) return dayLabel(d)+w.slice(m[0].length).replace(/^·?\s*/,s=>s?' · ':'');
+  // "Fri 8 PM · Sat 4 PM" (no single weekday on its own) → "Fri Dec 4 · Fri 8 PM · Sat 4 PM"
+  return `${dayLabel(d)} · ${w}`;
+}
 function dateBlock(e,cls){
-  const iso=e.iso||evISO(e), d=dt(iso), t=shortTime(e);
-  return `<div class="${cls}" style="background:${POSTER[e.cat]||POSTER.stage}" aria-hidden="true"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${t?esc(t.replace(' ','\u202f')):MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`;
+  const iso=e.iso||evISO(e), d=dt(iso);
+  return `<div class="${cls}" style="background:${POSTER[e.cat]||POSTER.stage}" aria-hidden="true"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`;
 }
 // A small icon in the category's own colors, so the type of outing reads at a glance on phones.
 function catIcon(cat){
@@ -350,8 +368,8 @@ function card(e0,ctx='c'){
   const b=badges(e), iso=e.iso||evISO(e), d=dt(iso);
   const price=e.price?(e.price==='TBC'?'Price TBC':esc(e.price)):'';
   const own=e!==e0;
-  const whenTxt=own?`${booked.has(e.id)?'Your tickets':'Your plan'}: ${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${e.time?' · '+e.time:''}`
-    :(e.when||`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`);
+  const whenTxt=own?`${booked.has(e.id)?'Your tickets':'Your plan'}: ${dayLabel(d)}${e.time?' · '+e.time:''}`
+    :withMonth(e.when,d);
   const meta=[esc(e.venue)+(e.hood?` · ${esc(e.hood)}`:''),e.drive?esc(e.drive.replace(/^~/,'~'))+' drive':'',e.valley?'<span class="vl">Valley</span>':''].filter(Boolean).join(' · ');
   const extra=[price&&`<span class="price">${price}${e.sub?` <small>${esc(e.sub)}</small>`:''}</span>`, e.onsale&&`<span>${esc(e.onsale)}</span>`, b.unconfirmedText&&'<i>not yet confirmed</i>'].filter(Boolean).join('<span class="dot">·</span>');
   const why=e.why||'';
@@ -363,8 +381,8 @@ function card(e0,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${eyebrow(e)}
-      <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?whenSlot(e0.id):''}</div>
-      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(e.listed)}</div>`:''}
+      <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?' '+whenSlot(e0.id):''}</div>
+      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:''}
       <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
       ${evLinks(e,'sm')}
