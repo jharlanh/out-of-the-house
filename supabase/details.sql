@@ -33,3 +33,23 @@ end $$;
 drop trigger if exists touch_plan_details on public.plan_details;
 create trigger touch_plan_details before insert or update on public.plan_details
   for each row execute function public.touch_plan_details();
+
+-- get_plans() also says who booked each thing (first names only, never emails) and both your first
+-- names, so the other person sees the booking celebration once and the text button knows who to name.
+create or replace function public.get_plans()
+returns json language sql stable security definer set search_path = '' as $$
+  select case when public.is_allowed() then json_build_object(
+    'me', (select coalesce(name, 'You') from public.allowed_users
+           where email = lower(coalesce(auth.jwt() ->> 'email', ''))),
+    'people', coalesce((select json_agg(a.name) from public.allowed_users a where a.name is not null), '[]'::json),
+    'hearts', coalesce((select json_agg(json_build_object(
+                 'id', h.event_id, 'who', coalesce(a.name, '?'),
+                 'mine', h.email = lower(coalesce(auth.jwt() ->> 'email', ''))))
+               from public.hearts h left join public.allowed_users a on a.email = h.email), '[]'::json),
+    'booked', coalesce((select json_agg(b.event_id) from public.booked b), '[]'::json),
+    'booked_by', coalesce((select json_object_agg(b.event_id, coalesce(a.name, '?'))
+               from public.booked b left join public.allowed_users a on a.email = b.booked_by), '{}'::json)
+  ) else null end;
+$$;
+revoke all on function public.get_plans() from public, anon;
+grant execute on function public.get_plans() to authenticated;
