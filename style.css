@@ -230,6 +230,11 @@ section.wk{margin-top:30px}
 .act.bk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .pgroup h2 span{color:var(--muted);font-weight:700}
 .psub{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+.svchips{margin:4px 0 -6px;padding-top:2px}
+.svchips .chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;font-size:13.5px}
+.svchips .chip .n{font-weight:700;font-size:12px;opacity:.6}
+.svchips .chip[aria-pressed="true"] .ci{color:var(--chip-on-fg)}
+.svchips + .sres h2{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.heart{transition:none}}
 /* Not for me: a quiet ✕, smaller and softer than the heart, so it never competes with it */
 .nope{position:absolute;top:56px;right:12px;width:36px;height:36px;border-radius:999px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s,transform .12s}
