@@ -370,6 +370,10 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
 .fstat{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45;background:var(--chip);color:var(--fg)}
 .fstat.ok{background:var(--ok-bg);color:var(--ok-fg)}
 .fstat.err{background:var(--warn-bg);color:var(--warn-fg)}
+.fstat.fading{opacity:0;transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){.fstat.fading{transition:none}}
+.pwline{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--muted);font-size:14px}
+.pwline .linkbtn{padding:4px 2px;min-height:0}
 .fstat .fi{flex:none;margin-top:2px}
 /* While a sheet is open, the page behind it stays put. */
 html:has(dialog[open]),html:has(dialog[open]) body{overflow:hidden}

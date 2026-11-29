@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <section class="splash" id="splash" aria-labelledby="sp-h" hidden>
@@ -104,8 +104,8 @@
       <p class="fstat" id="setpw-stat" role="status" aria-live="polite" hidden></p>
     </form>
     <div id="pw-done" class="pwdone" hidden>
-      <p class="fstat ok" role="status" aria-live="polite"><span aria-hidden="true">✓</span> <span><b>Password saved.</b> On the home-screen app, sign in with your email and this password.</span></p>
-      <button type="button" class="linkbtn" id="pw-change">Change password</button>
+      <p class="fstat ok" id="pw-flash" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span> <span><b>Password saved.</b> On the home-screen app, sign in with your email and this password.</span></p>
+      <p class="pwline"><span>Password is set.</span> <button type="button" class="linkbtn" id="pw-change">Change password</button></p>
     </div>
     <button class="ghost" id="signout" type="button">Sign out</button>
   </div>
@@ -146,7 +146,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
 
-<script src="config.js?v=35"></script>
-<script src="app.js?v=35"></script>
+<script src="config.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>
