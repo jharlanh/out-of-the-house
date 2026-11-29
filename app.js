@@ -1076,8 +1076,8 @@ function updateAuthUI(){
   $('acct').classList.toggle('in',inn);
   $('acct-ini').innerHTML=inn?esc((session.email||'?')[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   $('acct').setAttribute('aria-label',inn?`Signed in as ${session.email}. Account and how this works`:'Sign in, and how this works');
-  $('sheet-h').textContent=inn?'You’re signed in':'Share your saved picks';
-  $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled;
+  $('sheet-h').textContent=inn?'Your profile':'Share your saved picks';
+  $('acct-in').hidden=!inn; $('acct-foot').hidden=!inn; $('signin').hidden=inn||!enabled;
   $('who').textContent=inn?session.email:'';
   if(!enabled) note('Hearts are saved in this browser.');
   showSplash();
@@ -1127,8 +1127,20 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{i
 // Every step shows its status right under its own button, so you can see what happened.
 // A warning triangle for problems, so an amber status never relies on a bare "!".
 const WARN='<svg class="fi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
+// Green "done" messages are a moment's confirmation, not a lasting state: they fade after a
+// few seconds and are gone the next time the sheet opens. Problems (amber) stay until fixed.
+const OK_MS=6000;
+function fadeOk(el,then){
+  clearTimeout(el._fade); el.classList.remove('fading');
+  el._fade=setTimeout(()=>{
+    if(!el.classList.contains('ok')) return;
+    el.classList.add('fading');
+    el._fade=setTimeout(()=>{el.hidden=true;el.classList.remove('fading');if(then)then()},500);
+  },OK_MS);
+}
 function stat(id,kind,text){
-  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:'');
+  const el=$(id); clearTimeout(el._fade); el.hidden=!text; el.className='fstat'+(kind?' '+kind:'');
+  if(kind==='ok'&&text) fadeOk(el);
   if(kind==='err'&&text){el.innerHTML=WARN+'<span></span>';el.lastChild.textContent=text} else el.textContent=text||'';
 }
 function busy(btn,on,label){
@@ -1138,9 +1150,11 @@ function busy(btn,on,label){
 const pwKey=()=>'ooth-pw-set-'+(session?.email||'');
 function showPwState(){
   const done=!!(session&&store.get(pwKey()));
-  $('setpw').hidden=done; $('pw-done').hidden=!done;
+  $('setpw').hidden=done; $('pw-done').hidden=!done; $('pw-flash').hidden=true;
 }
 function clearStats(){['signin-stat','setpw-stat'].forEach(id=>stat(id,'',''))}
+// Closing the sheet clears any green confirmation, so the next open starts calm.
+$('sheet').addEventListener('close',()=>{['signin-stat','setpw-stat'].forEach(id=>{if($(id).classList.contains('ok'))stat(id,'','')});$('pw-flash').hidden=true});
 $('acct').addEventListener('click',()=>{clearStats();showPwState()});
 async function signInPassword(email,password){
   stat('signin-stat','busy','Signing in…'); busy('signin-btn',true,'Signing in…');
@@ -1194,6 +1208,7 @@ $('setpw').addEventListener('submit',async ev=>{
     const r=await fetch(`${SB}/auth/v1/user`,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
     if(r.ok){
       $('newpw').value=''; stat('setpw-stat','',''); store.set(pwKey(),String(Date.now())); showPwState();
+      $('pw-flash').hidden=false; fadeOk($('pw-flash'));
       toast('✓ Password saved');
       return;
     }
@@ -1406,7 +1421,7 @@ function setProfile(k,patch){
   queueSave();
 }
 // Saving is automatic, a moment after each change. No Save button to remember.
-function tsSay(kind,html){const el=$('ts-msg'); el.hidden=!html; el.className='fstat ts-msg'+(kind?' '+kind:''); el.innerHTML=html?(kind==='ok'?'<span aria-hidden="true">✓</span> ':kind==='err'?WARN:'')+`<span>${html}</span>`:''}
+function tsSay(kind,html){const el=$('ts-msg'); clearTimeout(el._fade); el.hidden=!html; el.className='fstat ts-msg'+(kind?' '+kind:''); if(kind==='ok'&&html&&!/data-signin/.test(html)) fadeOk(el); el.innerHTML=html?(kind==='ok'?'<span aria-hidden="true">✓</span> ':kind==='err'?WARN:'')+`<span>${html}</span>`:''}
 function queueSave(){
   clearTimeout(tsTimer); tsSay('busy','Saving…');
   tsTimer=setTimeout(pushTaste,700);
@@ -1564,7 +1579,7 @@ function uploadLog(k){
 }
 function uploadCard(k){
   const c=UPCOPY[k]; if(!c) return '';
-  const log=uploadLog(k), st=tsUp&&tsUp.k===k?tsUp:null;
+  const log=uploadLog(k), st=tsUp&&tsUp.k===k&&!(tsUp.kind==='ok'&&Date.now()-tsUp.at>OK_MS)?tsUp:null;
   const p=tprof(k), top=k==='music'&&p.spotify&&p.spotify.top?p.spotify.top.slice(0,5).map(a=>a[0]):k==='movies'&&p.loved?p.loved.slice(0,4).map(x=>x[0]):[];
   return `<section class="upcard${log.length?' has':''}" data-tsdrop="${k}" aria-labelledby="up-h">
     <div class="up-top"><span class="up-i">${log.length?'<b aria-hidden="true">✓</b>':UPICON}</span>
@@ -1749,17 +1764,21 @@ async function handleUpload(kind,files){
       const have=new Set(likesOf('music').map(x=>x.toLowerCase()));
       const add=(sp.recent.length?sp.recent:sp.top).slice(0,12).map(a=>a[0]).filter(a=>!have.has(a.toLowerCase()));
       setProfile('music',{spotify:sp,likes:[...likesOf('music'),...add],uploads:[...log,{at,what:`Spotify · ${sp.plays.toLocaleString()} plays`,added:add.length?`${add.length} artist${add.length===1?'':'s'}`:''}].slice(-8)});
-      tsUp={k:kind,kind:'ok',text:`<b>Uploaded.</b> Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artist${add.length===1?'':'s'} you play a lot to your list`:''}.`};
+      tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artist${add.length===1?'':'s'} you play a lot to your list`:''}.`};
     } else {
       const pr=buildTaste(await readUploads(files,/\.csv$/i));
       if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
       tsParsed=pr;
       setProfile('movies',Object.assign({},pr,{uploads:[...log,{at,what:`${pr.sources.join(' and ')||'Ratings'} · ${pr.rated} rated films`}].slice(-8)}));
-      tsUp={k:kind,kind:'ok',text:`<b>Uploaded.</b> Read ${pr.rated} rated films${pr.watchlist.length?` and ${pr.watchlist.length} on your watchlist`:''}.`};
+      tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Read ${pr.rated} rated films${pr.watchlist.length?` and ${pr.watchlist.length} on your watchlist`:''}.`};
     }
   }catch(e){
     tsUp={k:kind,kind:'err',text:e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.'};
-  }finally{tsBusy=false; tsRerender()}
+  }finally{
+    tsBusy=false; tsRerender();
+    // Let the "Uploaded" confirmation fade; the upload log below keeps the lasting record.
+    const done=tsUp; if(done&&done.kind==='ok'){const el=$('tastesheet').querySelector(`[data-tsdrop="${kind}"] .fstat.ok`); if(el) fadeOk(el,()=>{if(tsUp===done)tsUp=null})}
+  }
 }
 // Drag a file onto the upload card (laptop).
 $('tastesheet').addEventListener('dragover',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(!z) return; ev.preventDefault(); z.classList.add('over')});
