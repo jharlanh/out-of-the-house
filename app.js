@@ -100,7 +100,8 @@ const reindexHidden=()=>{
   hiddenT=new Set(all.filter(([k])=>!isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
   clearedT=new Set(all.filter(([k])=>isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
 };
-const isCleared=e=>!!e&&e.kind!=='game'&&(hidden.has(PK+e.id)||clearedT.has(tnorm(e.title)));
+// Only while it's still hearted or booked: once it isn't, it's back in the feed as a maybe, never orphaned.
+const isCleared=e=>!!e&&e.kind!=='game'&&(mine.has(e.id)||booked.has(e.id))&&(hidden.has(PK+e.id)||clearedT.has(tnorm(e.title)));
 // Out of the feed, counts and picks: hidden as not for you, or cleared after hearting. Search and Saved still find cleared ones.
 const gone=e=>isHidden(e)||isCleared(e);
 // Your own heart or a booking wins over a hide, so nothing you planned ever vanishes.
@@ -1396,7 +1397,7 @@ $('ed-reset').addEventListener('click',()=>saveEdit(true));
 function setBooked(bk,id,on){
   on?booked.add(id):booked.delete(id);
   if(on){bookedBy.set(id,me);seen.add(id);saveSeen()}
-  saveLocal(); refreshPlans();
+  saveLocal(); refreshPlans(); if(!on) dropClear(id);
   if(on){
     const b2=bk&&bk.isConnected?bk:[...document.querySelectorAll(`[data-act="book"][data-id="${CSS.escape(id)}"]`)].find(b=>b.offsetParent);
     if(b2&&window.ootCelebrate) window.ootCelebrate(b2.closest('[data-ev]'),b2,{me,partner:partnerName()});
@@ -1680,7 +1681,7 @@ document.addEventListener('click',ev=>{
   if(h){
     const id=h.dataset.id, on=!mine.has(id);
     on?mine.add(id):mine.delete(id);
-    saveLocal(); refreshPlans();
+    saveLocal(); refreshPlans(); if(!on) dropClear(id);
     const o=[...(others.get(id)||[])];
     let nudged=false; try{nudged=!!sessionStorage.getItem('ooth-nudged')}catch(_){}
     if(on&&o.length) toast(`✓✓ Both in! ${o.join(' and ')} hearted this too.`);
@@ -1749,6 +1750,14 @@ function hideEvent(id,el,pick){
   hidden.set(id,e.title||''); reindexHidden(); saveHidden(); pushHidden(id,e.title,true);
   const done=()=>{rerender();toast('Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
   if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
+}
+// Un-hearting (or un-booking) something you cleared puts it back in the feed and picks, and forgets the clear,
+// so hearting it again later keeps it in the feed until you ✕ it again.
+function dropClear(id){
+  if(mine.has(id)||booked.has(id)) return;
+  const e=BYID.get(id), t=tnorm(e&&e.title); let n=0;
+  [...hidden].forEach(([k,v])=>{if(isPickKey(k)&&(k===PK+id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false);n++}});
+  if(n){reindexHidden();saveHidden();if(tab!=='saved')rerender()}
 }
 function unclear(id){
   const e=BYID.get(id), t=tnorm(e&&e.title);
