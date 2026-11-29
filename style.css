@@ -594,3 +594,31 @@ details.theater .tn>.vl{display:inline-block;margin-left:6px;font:600 11px var(-
   .thopt .tlogo,.thopt .ck{align-self:center}
 }
 .tastehint{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* Your movie taste */
+.tasterow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:12px 14px;min-height:60px;border:0;border-radius:14px;background:var(--accent-soft);color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+.tasterow .tr-i{font-size:22px;text-align:center}
+.tasterow .tr-t{display:flex;flex-direction:column;min-width:0}
+.tasterow b{font-size:14.5px}
+.tasterow small{font-size:12.5px;color:var(--muted)}
+.tasterow>span:last-child{color:var(--accent-text);font-weight:700}
+.tasterow.has{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.tastesheet{max-width:600px}
+.ts-status{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.ts-status:empty{display:none}
+.ts-sec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.ts-sec h3{font-size:16px;font-weight:800}
+.ts-sec label:not(.filebtn):not(.vh){display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
+.ts-in{width:100%;font:16px var(--body);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.ts-sec .ts-in[type=url]{margin-top:10px}
+textarea.ts-in{resize:vertical;min-height:84px}
+.small{font-size:12.5px}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--chip-on);color:var(--chip-on-fg);font:700 15px var(--body);cursor:pointer;position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.filebtn:focus-within{outline:2px solid var(--accent-2);outline-offset:2px}
+.ts-steps{margin:4px 0 8px;padding-left:22px;display:grid;gap:6px;color:var(--fg)}
+.ts-prev{margin-top:16px;padding:14px;border-radius:14px;background:var(--match-bg)}
+.ts-prev h3{font-size:14px;font-weight:800;color:var(--match-fg)}
+.ts-prev ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:4px}
+.ts-btns{justify-content:stretch}
+.ts-btns .primary{width:100%}
