@@ -1125,6 +1125,48 @@
    "valley": true
   },
   {
+   "id": "later-2026-12-14-sam-wasson-on-frank-capra",
+   "cat": "books",
+   "title": "Sam Wasson on Frank Capra",
+   "date": "2026-12-14",
+   "when": "Mon · 7 PM",
+   "venue": "Book Soup",
+   "hood": "West Hollywood",
+   "why": "The best living writer on Hollywood history talks through his new Capra biography. A film-lover's author night in a small room on Sunset.",
+   "url": "https://booksoup.com/event/2026-12-14/sam-wasson-discusses-signs-frank-capra-life",
+   "onsale": "Check Book Soup",
+   "ok": false,
+   "midweek": true
+  },
+  {
+   "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
+   "cat": "museum",
+   "title": "Paul R. Williams: Architecture Across the Color Line",
+   "date": "2026-12-15",
+   "when": "Dec 15 – Mar 14",
+   "venue": "Getty Center",
+   "hood": "Brentwood",
+   "why": "The architect who shaped the look of mid-century LA, from the LAX Theme Building era to Beverly Hills homes. Pair it with the Getty's gardens and the view at sunset.",
+   "url": "https://www.getty.edu/",
+   "onsale": "Free, timed entry; check the Getty for hours",
+   "ok": false,
+   "end": "2027-03-14"
+  },
+  {
+   "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
+   "cat": "museum",
+   "title": "Roberto Gil de Montes: Water Drops on Burning Rocks",
+   "date": "2026-12-20",
+   "when": "Dec 20 – Jun 20",
+   "venue": "LACMA",
+   "hood": "Miracle Mile",
+   "why": "Dreamlike, color-soaked paintings from a Mexican-born LA artist, in LACMA's first big survey of his work. An easy add before a nice dinner on the Miracle Mile.",
+   "url": "https://www.lacma.org/art/exhibitions/coming-soon",
+   "onsale": "Open through June 20",
+   "ok": true,
+   "end": "2027-06-20"
+  },
+  {
    "cat": "pets",
    "title": "Amazing Dogs Rescue adoption day",
    "date": "2026-12-26",
@@ -1140,18 +1182,44 @@
   },
   {
    "cat": "comedy",
-   "title": "John Mulaney",
-   "date": "2026-12-29",
-   "when": "Tue · 7:30 PM",
+   "title": "John Mulaney: Mister Whatever",
+   "date": "2026-12-28",
+   "when": "Mon–Thu, Dec 28–31",
    "venue": "The Wiltern",
    "hood": "Koreatown",
-   "why": "One night only in a gorgeous Art Deco room. General sale opened Nov 24, so check what’s left.",
+   "why": "Four nights in a gorgeous Art Deco room, ending on New Year’s Eve. On sale since Nov 24, so check what’s left.",
    "url": "https://www.wiltern.com/",
    "onsale": "On sale since Nov 24",
    "booknow": true,
-   "midweek": true,
-   "ok": false,
-   "drive": ""
+   "ok": true,
+   "drive": "",
+   "end": "2026-12-31"
+  },
+  {
+   "id": "later-2027-01-09-gary-gulman",
+   "cat": "comedy",
+   "title": "Gary Gulman",
+   "date": "2027-01-09",
+   "when": "Sat · 7 PM",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "why": "One of the best joke writers working, in LA's most intimate comedy room: 280 seats, no phones, no drink minimum.",
+   "url": "https://largo-la.com/",
+   "onsale": "Seen on ticket listings; check Largo",
+   "ok": false
+  },
+  {
+   "id": "later-2027-01-09-conan-o-brien-the-vigodas",
+   "cat": "comedy",
+   "title": "Conan O’Brien & The Vigodas",
+   "date": "2027-01-09",
+   "when": "Sat · 8 PM",
+   "venue": "The Bellwether",
+   "hood": "Downtown",
+   "why": "Conan fronting his own band in a club. Rare, loose and funny, and nothing like seeing him on a screen.",
+   "url": "https://www.thebellwetherla.com/",
+   "onsale": "Seen on a ticket listing; check the venue",
+   "ok": false
   },
   {
    "id": "w1-lord-huron-wiltern",
@@ -1204,6 +1272,20 @@
    }
   },
   {
+   "id": "later-2027-01-15-dinela-restaurant-week",
+   "cat": "food",
+   "title": "dineLA Restaurant Week",
+   "date": "2027-01-15",
+   "when": "Jan 15 – 29",
+   "venue": "Restaurants across LA",
+   "hood": "Citywide",
+   "why": "Two weeks of prix fixe menus at places that are usually a splurge. A good excuse to book the really nice dinner you both like, on a quiet January night.",
+   "url": "https://www.discoverlosangeles.com/dinela",
+   "onsale": "Menus and booking open closer to the date",
+   "ok": true,
+   "end": "2027-01-29"
+  },
+  {
    "cat": "music",
    "title": "Modest Mouse at iHeartRadio ALTer EGO",
    "date": "2027-01-16",
@@ -1227,6 +1309,21 @@
     "src": "played",
     "plays": 68
    }
+  },
+  {
+   "id": "later-2027-01-20-chuck-palahniuk-with-anthony-jeselnik",
+   "cat": "books",
+   "title": "Chuck Palahniuk with Anthony Jeselnik",
+   "date": "2027-01-20",
+   "when": "Wed · 7 PM",
+   "venue": "Harmony Gold",
+   "hood": "West Hollywood",
+   "why": "The author of Fight Club, your 9, interviewed by a stand-up with the darkest act in comedy. An author talk and a comedy night in one. The ticket includes a signed copy of his new novel.",
+   "url": "https://booksoup.com/event/2027-01-20/chuck-palahniuk-conversation-anthony-jeselnik",
+   "onsale": "Ticketed on Eventbrite, on sale now",
+   "ok": true,
+   "midweek": true,
+   "booknow": true
   },
   {
    "cat": "music",
@@ -1256,6 +1353,76 @@
     "src": "played",
     "plays": 9
    }
+  },
+  {
+   "id": "later-2027-01-23-ali-wong",
+   "cat": "comedy",
+   "title": "Ali Wong",
+   "date": "2027-01-23",
+   "when": "Sat · time TBC",
+   "venue": "Long Beach Terrace Theater",
+   "hood": "Long Beach",
+   "why": "A theater-size night with one of the biggest names in stand-up. It's a drive, so make it dinner in Long Beach first.",
+   "url": "https://www.longbeachcc.com/",
+   "onsale": "Seen on a listings site; check the venue",
+   "ok": false,
+   "drive": "About 45 min from the Valley"
+  },
+  {
+   "id": "later-2027-01-25-patton-oswalt",
+   "cat": "comedy",
+   "title": "Patton Oswalt",
+   "date": "2027-01-25",
+   "when": "Mon · 8 PM",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "why": "Patton working out new material in his home room. Largo nights with him sell out fast and feel like a secret.",
+   "url": "https://largo-la.com/",
+   "onsale": "Seen on ticket listings; check Largo",
+   "ok": false,
+   "midweek": true
+  },
+  {
+   "id": "later-2027-01-27-jeff-garlin-best-seat-in-the-house",
+   "cat": "books",
+   "title": "Jeff Garlin: Best Seat in the House",
+   "date": "2027-01-27",
+   "when": "Wed · 8 PM",
+   "venue": "Glorya Kaufman Performing Arts Center",
+   "hood": "Palms",
+   "why": "Curb's Jeff Garlin on stage telling the stories behind his new book. A comedian at an author event is exactly the kind of night you said was one of your best.",
+   "url": "https://livetalksla.org/event/jeff-garlin/",
+   "onsale": "On sale: $25, or $65 with a signed book",
+   "ok": true,
+   "midweek": true
+  },
+  {
+   "id": "later-2027-01-29-atsuko-okatsuka",
+   "cat": "comedy",
+   "title": "Atsuko Okatsuka",
+   "date": "2027-01-29",
+   "when": "Fri–Sat, Jan 29–30",
+   "venue": "The United Theater on Broadway",
+   "hood": "Downtown",
+   "why": "Warm, strange and very funny, in a restored 1927 movie palace. Two nights, Friday and Saturday.",
+   "url": "https://theunitedtheater.com/",
+   "onsale": "Seen on a listings site; check the venue",
+   "ok": false,
+   "end": "2027-01-30"
+  },
+  {
+   "id": "later-2027-02-04-mark-lonow-with-paula-poundstone",
+   "cat": "books",
+   "title": "Mark Lonow with Paula Poundstone",
+   "date": "2027-02-04",
+   "when": "Thu · 7 PM",
+   "venue": "Book Soup",
+   "hood": "West Hollywood",
+   "why": "The co-owner of the Improv on fifty years inside stand-up, in conversation with Paula Poundstone. Free with an RSVP, and likely the funniest book talk of the winter.",
+   "url": "https://booksoup.com/event/2027-02-04/mark-lonow",
+   "onsale": "Free with RSVP",
+   "ok": true,
+   "midweek": true
   },
   {
    "cat": "music",
@@ -1311,6 +1478,20 @@
    }
   },
   {
+   "id": "later-2027-02-18-pico-iyer-the-messenger-in-white",
+   "cat": "books",
+   "title": "Pico Iyer: The Messenger in White",
+   "date": "2027-02-18",
+   "when": "Thu · 7 PM",
+   "venue": "Vroman’s Bookstore",
+   "hood": "Pasadena",
+   "why": "The travel writer who made a career of stillness, on impermanence and what it gives back. A quiet, thoughtful night for someone who travels and meditates.",
+   "url": "https://vromansbookstore.com/event/2027-02-18/pico-iyer",
+   "onsale": "Free with RSVP",
+   "ok": true,
+   "midweek": true
+  },
+  {
    "cat": "music",
    "title": "The Flaming Lips (two nights)",
    "date": "2027-02-23",
@@ -1363,6 +1544,24 @@
    }
   },
   {
+   "id": "later-2027-03-09-buena-vista-social-club",
+   "cat": "stage",
+   "title": "Buena Vista Social Club",
+   "date": "2027-03-09",
+   "when": "Mar 9 – 28",
+   "venue": "Hollywood Pantages Theatre",
+   "hood": "Hollywood",
+   "why": "The Broadway musical built on the Havana record, with a live band on stage playing son and bolero all night. A premium night out with music you can both get behind.",
+   "url": "https://www.broadwayinhollywood.com/events",
+   "onsale": "On sale via Broadway in Hollywood",
+   "ok": true,
+   "end": "2027-03-28",
+   "ematch": {
+    "t": "might",
+    "why": "Classic Cuban son and bolero: Latin music with no reggaeton in sight."
+   }
+  },
+  {
    "cat": "music",
    "title": "CHVRCHES",
    "date": "2027-03-14",
@@ -1412,6 +1611,34 @@
     "url": "https://open.spotify.com/track/0JIMT9gzLIIz0esKLyjbKf",
     "src": "top"
    }
+  },
+  {
+   "id": "later-2027-03-30-operation-mincemeat",
+   "cat": "stage",
+   "title": "Operation Mincemeat",
+   "date": "2027-03-30",
+   "when": "Mar 30 – Apr 18",
+   "venue": "Hollywood Pantages Theatre",
+   "hood": "Hollywood",
+   "why": "A fast, very funny British musical about a real WWII deception, with five actors playing everyone. It's the comedy pick of the Pantages season.",
+   "url": "https://www.broadwayinhollywood.com/events",
+   "onsale": "On sale via Broadway in Hollywood",
+   "ok": true,
+   "end": "2027-04-18"
+  },
+  {
+   "id": "later-2027-04-01-michelle-wolf",
+   "cat": "comedy",
+   "title": "Michelle Wolf",
+   "date": "2027-04-01",
+   "when": "Thu · 7 PM",
+   "venue": "Wilshire Ebell Theatre",
+   "hood": "Mid-Wilshire",
+   "why": "Sharp, fearless stand-up in a handsome 1920s theater.",
+   "url": "https://www.ebellofla.org/",
+   "onsale": "Seen on a listings site; check the venue",
+   "ok": false,
+   "midweek": true
   },
   {
    "cat": "music",
@@ -1530,6 +1757,19 @@
    "ok": false
   },
   {
+   "id": "later-2027-04-30-jimmy-o-yang",
+   "cat": "comedy",
+   "title": "Jimmy O. Yang",
+   "date": "2027-04-30",
+   "when": "Fri · 8 PM and 10:30 PM",
+   "venue": "Dolby Theatre",
+   "hood": "Hollywood",
+   "why": "Two Friday shows in the room where they hold the Oscars. Big-night comedy with good seats worth paying for.",
+   "url": "https://www.dolbytheatre.com/",
+   "onsale": "Seen on a listings site; check the venue",
+   "ok": false
+  },
+  {
    "cat": "music",
    "title": "Lola Young",
    "date": "2027-05-04",
@@ -1553,6 +1793,34 @@
     "src": "played",
     "plays": 8
    }
+  },
+  {
+   "id": "later-2027-05-04-maybe-happy-ending",
+   "cat": "stage",
+   "title": "Maybe Happy Ending",
+   "date": "2027-05-04",
+   "when": "May 4 – 23",
+   "venue": "Hollywood Pantages Theatre",
+   "hood": "Hollywood",
+   "why": "The small, strange love story about two retired robots that won Best Musical. It's the one from this season people come out talking about.",
+   "url": "https://www.broadwayinhollywood.com/events",
+   "onsale": "On sale via Broadway in Hollywood",
+   "ok": true,
+   "end": "2027-05-23"
+  },
+  {
+   "id": "later-2027-05-10-david-sedaris",
+   "cat": "books",
+   "title": "David Sedaris",
+   "date": "2027-05-10",
+   "when": "Mon · 7 PM",
+   "venue": "Wilshire Ebell Theatre",
+   "hood": "Mid-Wilshire",
+   "why": "An evening of new essays read aloud by the funniest author on the road. Author talk and comedy show at once.",
+   "url": "https://www.ebellofla.org/",
+   "onsale": "Seen on a listings site; check the venue",
+   "ok": false,
+   "midweek": true
   },
   {
    "cat": "music",
