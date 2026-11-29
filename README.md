@@ -15,7 +15,7 @@ A small static site of vetted LA picks for two, with a heart shortlist that sync
 Replace `data/events.json` and push. Keep each event's `id` stable (it is derived from week + title) so hearts carry over.
 Each event: `wk`, `cat`, `title`, `day`, `d`, `mon`, `when`, `venue`, `hood`, `drive`, `price`, `ok`, `why`, `url`, `valley`,
 optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`, `reddit` (the subreddit the tip came from, e.g. "r/SFV"; shows an orange "Reddit tip" tag. Only set it when the pick came from a Reddit tip, and still confirm it on the official page).
-Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, market, pets (dog adoption).
+Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, film (special screenings: Q&As, 35mm/70mm, one-night-only), market, pets (dog adoption).
 Events in week `w0`, or with `midweek: true`, get the Midweek tag.
 
 ## Security model
@@ -38,3 +38,18 @@ GitHub Pages caches files for about 10 minutes. When you change `app.js`, `style
 
 `games` lists EVERY home game for kings, ducks, lakers, lafc, galaxy, dodgers: `team`, `date`, `opp`, `time`, `venue`, `url`, optional `note` (a standout "why"), `booknow`, `id` (default `g-<team>-<date>`).
 Games on or before `windowEnd` show on "Next 2 weeks"; later ones show on "Further out", one collapsible card per team per month. `teamNotes` adds a caveat line per team (for example a partial schedule).
+
+## Movies
+
+`movies` feeds the "At the movies" group on Next 2 weeks: the 2 or 3 picks for you two first, then everything playing, by theater.
+
+- `updated`, `through` (last showtime date), `note` (what was read and what couldn't be).
+- `theaters`: `id`, `name`, `short`, `ab` (3-letter logo), `hood`, `drive`, `valley`, `kind` (chain, indie, rep), `url`, `site`, `note`, `bg`.
+- `films`: `id`, `title`, optional `short`, `year`, `dir`, `runtime`, `rating`, `genre`, `cast`, `fmt`, `url`, `poster` (a TMDB poster_path like "/abc.jpg"),
+  `pick` (1 to 3), `tag`, `why`, `match` / `ematch` ({`t`, `why`}, shown as 🎬 H, 🎬 E or 🎬 EH!).
+- `shows`: one per film, theater and day: `film`, `th`, optional `date`, `times`, `sold`, `tag` (Q&A, Midnight…), `note`, `url`, `fmt`.
+  Leave out `date` and `times` when a theater's times can't be read; the site shows "Playing this week · Times →" with a link.
+
+A film's heart id is `film-<film id>`, so keep film ids stable between refreshes. Past showtimes hide themselves.
+
+Each person picks up to 3 theaters in the app ("Pick your theaters" inside the group). That choice is saved in the browser (`la-theaters` in localStorage), not in Supabase, so it is per device for now.

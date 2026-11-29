@@ -17,7 +17,8 @@ const ICONS={
   comedy:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8 22h8"/>',
   beach:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/><path d="M4 14 9 6l3 5"/>',
   museum:'<path d="M3 21h18"/><path d="M4 10h16"/><path d="m12 3 9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
-  sports:'<circle cx="12" cy="12" r="9"/><path d="M7 5c2 2.5 2 11.5 0 14M17 5c-2 2.5-2 11.5 0 14"/>'
+  sports:'<circle cx="12" cy="12" r="9"/><path d="M7 5c2 2.5 2 11.5 0 14M17 5c-2 2.5-2 11.5 0 14"/>',
+  film:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="m3 8 2.5-5h4L7 8M10.5 3h4L12 8M15.5 3h4L17 8"/>'
 };
 const POSTER={
   music:'linear-gradient(135deg,#2b1055 0%,#d53369 100%)',
@@ -31,9 +32,10 @@ const POSTER={
   museum:'linear-gradient(135deg,#202a33 0%,#8aa1ad 100%)',
   comedy:'linear-gradient(135deg,#3b0a0a 0%,#e0453a 100%)',
   beach:'linear-gradient(135deg,#0a4a6b 0%,#3fc1c9 100%)',
-  sports:'linear-gradient(135deg,#0b2a5b 0%,#2f6fd6 100%)'
+  sports:'linear-gradient(135deg,#0b2a5b 0%,#2f6fd6 100%)',
+  film:'linear-gradient(135deg,#2a0b10 0%,#b8323c 100%)'
 };
-const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors',food:'Food',holiday:'Holiday',stage:'Stage & film',market:'Markets & art',pets:'Dogs & adoption'};
+const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors',food:'Food',holiday:'Holiday',stage:'Stage',film:'Movies',market:'Markets & art',pets:'Dogs & adoption'};
 const TEAMS={
   kings:{name:'LA Kings',short:'Kings',ab:'LAK',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
   ducks:{name:'Anaheim Ducks',short:'Ducks',ab:'ANA',bg:'linear-gradient(135deg,#111 0%,#f47a38 100%)'},
@@ -165,16 +167,19 @@ function badges(e){
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
 const likeLabel=m=>m.t==='liked'?'Liked':'Might like';
+// Movies use the same H / E / EH! badges, with a film mark instead of a note.
+const sym=e=>e.cat==='film'?'🎬':'♪';
 function tasteBadge(e){
-  if(e.match&&e.ematch) return ['mt both','♪ EH! · Both of you'];
-  if(e.match) return ['mt','♪ H · '+likeLabel(e.match)];
-  if(e.ematch) return ['mt em','♪ E · '+likeLabel(e.ematch)];
+  const s=sym(e);
+  if(e.match&&e.ematch) return ['mt both',s+' EH! · Both of you'];
+  if(e.match) return ['mt',s+' H · '+likeLabel(e.match)];
+  if(e.ematch) return ['mt em',s+' E · '+likeLabel(e.ematch)];
   return null;
 }
 function matchBox(e){
-  const rows=[];
-  if(e.match&&e.match.why) rows.push(`<span><b class="h">♪ H · Harlan · ${likeLabel(e.match)}</b> ${esc(e.match.why)}</span>`);
-  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">♪ E · Emily · ${likeLabel(e.ematch)}</b> ${esc(e.ematch.why)}</span>`);
+  const rows=[], s=sym(e);
+  if(e.match&&e.match.why) rows.push(`<span><b class="h">${s} H · Harlan · ${likeLabel(e.match)}</b> ${esc(e.match.why)}</span>`);
+  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${s} E · Emily · ${likeLabel(e.ematch)}</b> ${esc(e.ematch.why)}</span>`);
   const sp=spotifyLink(e);
   return rows.length||sp?`<div class="match">${rows.join('')}${sp}</div>`:'';
 }
@@ -336,11 +341,11 @@ function renderCurated(){
 }
 
 // ---------- Filters ----------
-const CORE=['all','taste','valley','comedy','music'];
+const CORE=['all','taste','valley','comedy','music','film'];
 function filters(){
-  const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports');
+  const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports'); if(FILMS.length) used.add('film');
   return [['all','All'],['taste','♪ For you'],['valley','Valley'],
-    ...['comedy','music'].filter(k=>used.has(k)).map(k=>[k,CATS[k]]),
+    ...['comedy','music','film'].filter(k=>used.has(k)).map(k=>[k,k==='film'?'🎬 Movies':CATS[k]]),
     ['midweek','Midweek'],
     ...Object.entries(CATS).filter(([k])=>used.has(k)&&!CORE.includes(k)&&k!=='pets'),
     ...(used.has('pets')?[['pets','🐾 Dogs']]:[])];
@@ -396,7 +401,7 @@ function haystack(e){
   if(!e._hay){
     const team=e.team&&TEAMS[e.team];
     const title=e.title||(team?`${team.name} ${team.short} vs ${e.opp}`:'');
-    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.match&&e.match.why,e.ematch&&e.ematch.why,e.match&&'harlan',e.ematch&&'emily',e.reddit?'reddit '+e.reddit:'',e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
+    const text=norm([title,e.venue,e.hood,CATS[e.cat],e.cat,team?'sports hockey basketball soccer baseball game':'',e.why,e.note,e.when,e.dir,e.cast,e.genre,e.kind==='film'?'movie film cinema showtimes':'',e.match&&e.match.why,e.ematch&&e.ematch.why,e.match&&'harlan',e.ematch&&'emily',e.reddit?'reddit '+e.reddit:'',e.mon,e.date&&MONTHS[+e.date.slice(5,7)-1]].join(' '));
     e._hay={text,words:[...new Set(text.split(' '))],title:norm(title+' '+(e.venue||''))};
   }
   return e._hay;
@@ -424,10 +429,12 @@ function renderSearch(){
   const today=todayISO();
   const now=hits(EVENTS.filter(e=>(e.end||e.iso)>=today&&!isHidden(e))), later=hits(LATER.filter(e=>(e.end||e.date)>=today&&!isHidden(e)));
   const games=hits(GAMES.filter(g=>g.date>=today)).sort((a,b)=>a.date<b.date?-1:1);
-  const n=now.length+later.length+games.length;
+  const films=hits(FILMS.filter(f=>!isHidden(f)&&showsOf(f).length));
+  const n=now.length+later.length+games.length+films.length;
   setStatus(n?`${n} match${n===1?'':'es'} for “${esc(query)}” across all dates`:'','Clear search');
   $('view-search').innerHTML=n?`
     ${now.length?`<section class="sres"><h2>Next 2 weeks</h2><div class="grid">${now.map(e=>card(e,'s')).join('')}</div></section>`:''}
+    ${films.length?`<section class="sres"><h2>At the movies</h2><div class="grid">${films.map(e=>card(e,'s')).join('')}</div></section>`:''}
     ${later.length?`<section class="sres"><h2>Further out</h2><div class="grid">${later.map(e=>card(e,'s')).join('')}</div></section>`:''}
     ${games.length?`<section class="sres"><h2>Home games</h2><ul class="glist solo">${games.slice(0,60).map(g=>gameRow(g,'s')).join('')}</ul>${games.length>60?`<p class="note">Showing the first 60. Add a team or opponent to narrow it.</p>`:''}</section>`:''}`
     :`<div class="empty"><div class="eico">⌕</div><h3>Nothing matches “${esc(query)}”</h3><p>Try a team, artist, venue or neighborhood, like “Kings”, “Wiltern” or “comedy”.</p></div>`;
@@ -450,7 +457,7 @@ function gameRow(g,ctx){
   </li>`;
 }
 const OPEN=new Set();
-document.addEventListener('toggle',ev=>{const d=ev.target;if(d.matches&&d.matches('details.team')){d.open?OPEN.add(d.dataset.key):OPEN.delete(d.dataset.key)}},true);
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d.matches&&d.matches('details[data-key]')){d.open?OPEN.add(d.dataset.key):OPEN.delete(d.dataset.key)}},true);
 function teamBlocks(games,label){
   const by={};
   games.forEach(g=>{(by[g.team]=by[g.team]||[]).push(g)});
@@ -468,6 +475,160 @@ function teamBlocks(games,label){
   }).join('');
 }
 
+// ---------- Movies: the picks for you two first, then everything by theater ----------
+// Showtimes come from each theater's own page on refresh days (Mon and Thu). Chains and Laemmle
+// load their times live, so those rows say what's playing and link out ("Times →") instead.
+let MOV={theaters:[],films:[],shows:[]}, FILMS=[];
+// Your theaters: each person picks up to 3 in the app. Saved on this device only (no account needed).
+const LST='la-theaters', MAXTH=3;
+let myTh=[], thSkip=store.get(LST+'-skip')==='1', thEdit=false, thDraft=null, thAll=false;
+try{const v=JSON.parse(store.get(LST)||'[]');if(Array.isArray(v))myTh=v.filter(x=>typeof x==='string').slice(0,MAXTH)}catch(_){}
+const THEATERS=new Map();
+const FPOST=['linear-gradient(160deg,#2a0b10 0%,#b8323c 100%)','linear-gradient(160deg,#0d1b2a 0%,#3a6ea5 100%)','linear-gradient(160deg,#241c03 0%,#c9a227 100%)','linear-gradient(160deg,#0f241b 0%,#3f8f6b 100%)','linear-gradient(160deg,#21103a 0%,#8e5bd6 100%)'];
+const hashN=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const tmdbImg=(p,w=342)=>/^\/[A-Za-z0-9_-]+\.(jpg|png)$/.test(p||'')?`https://image.tmdb.org/t/p/w${w}${p}`:'';
+const wkend=iso=>[0,5,6].includes(dt(iso).getDay());
+const sday=iso=>{const d=dt(iso);return `${DOWL[d.getDay()].slice(0,3)} ${d.getDate()}`};
+// A poster: the real one from TMDB when the data has it, otherwise a typeset title card.
+function filmPoster(f,cls){
+  const img=tmdbImg(f.poster);
+  return `<div class="${cls}" style="background:${FPOST[hashN(f.fid)%FPOST.length]}" aria-hidden="true">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:`<svg class="pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS.film}</svg><span class="pt">${esc(f.title)}</span>${f.year?`<span class="py">${esc(f.year)}</span>`:''}`}${f.fmt?`<span class="pf">${esc(f.fmt)}</span>`:''}</div>`;
+}
+const showsOf=f=>{const t=todayISO();return MOV.shows.filter(x=>x.film===f.fid&&THEATERS.has(x.th)&&(!x.date||x.date>=t))};
+function groupByTheater(shows){
+  const m=new Map(); shows.forEach(x=>{if(!m.has(x.th))m.set(x.th,[]);m.get(x.th).push(x)});
+  return MOV.theaters.filter(t=>m.has(t.id)).map(t=>[t,m.get(t.id)]);
+}
+// Showtime chips, soonest first. Weekend days are dark like the game dates; sold-out ones are struck through.
+function timeChips(items,t,max,avail){
+  let chips=[];
+  items.filter(x=>x.date).sort((a,b)=>a.date<b.date?-1:1).forEach(x=>(x.times&&x.times.length?x.times:['']).forEach(tm=>chips.push({x,tm,sold:(x.sold||[]).includes(tm)})));
+  if(avail&&chips.some(c=>!c.sold)) chips=chips.filter(c=>!c.sold);
+  const out=`<a class="tchip out" href="${safeUrl((items.find(x=>x.url)||{}).url||t.url)}" target="_blank" rel="noopener noreferrer">${chips.length?'All times':'Playing this week · Times'} →</a>`;
+  if(!chips.length) return out;
+  const shown=chips.slice(0,max), more=chips.length-shown.length;
+  return shown.map(c=>`<a class="tchip${wkend(c.x.date)?' we':''}${c.sold?' sold':''}${c.x.tag?' sp':''}" href="${safeUrl(c.x.url||t.url)}" target="_blank" rel="noopener noreferrer"${c.x.note?` title="${esc(c.x.note)}"`:''}><b>${sday(c.x.date)}</b>${c.tm?' '+esc(c.tm):''}${c.x.tag?` <i>${esc(c.x.tag)}</i>`:''}${c.sold?'<span class="vh"> (sold out)</span>':''}</a>`).join('')+(more?`<a class="tchip out" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">+${more} more →</a>`:'');
+}
+function showNotes(items){
+  const n=[...new Set(items.filter(x=>x.note).map(x=>x.note))];
+  const sold=items.filter(x=>x.date&&(x.sold||[]).length).sort((a,b)=>a.date<b.date?-1:1).map(x=>sday(x.date)+((x.times||[]).length>1?' '+x.sold.join(', '):''));
+  if(sold.length) n.push(`Sold out online: ${sold.join(' · ')}.`);
+  return n;
+}
+function tasteOK(e){
+  const h=!!e.match, m=!!e.ematch;
+  return tasteF==='both'?h&&m:tasteF==='h'?h:tasteF==='e'?m:h||m;
+}
+function filmPick(f,i){
+  const tb=tasteBadge(f), ths=groupByTheater(showsOf(f)).sort((a,b)=>(myTh.includes(b[0].id)?1:0)-(myTh.includes(a[0].id)?1:0));
+  const rows=[];
+  if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 H · Harlan</b> ${esc(f.match.why)}</span>`);
+  if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 E · Emily</b> ${esc(f.ematch.why)}</span>`);
+  return `<article class="fpick" data-ev="${esc(f.id)}" id="ev-${esc(f.id)}-m">
+    ${filmPoster(f,'fpost')}
+    <div class="fpb">
+      <div class="eyebrow"><span class="tp">★ Movie pick #${i+1}</span>${f.tag?` · ${esc(f.tag)}`:''}</div>
+      <h3>${esc(f.title)}</h3>
+      <div class="meta">${[f.year,f.dir&&'Dir. '+f.dir,f.runtime,f.rating].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="badges">${planSlot(f.id)}${tb?`<span class="badge ${tb[0]}">${esc(tb[1])}</span>`:''}</div>
+    </div>
+    <div class="fwb">
+      ${f.why?`<p class="fwhy">${esc(f.why)}</p>`:''}
+      ${rows.length?`<div class="match fm">${rows.join('')}</div>`:''}
+    </div>
+    <ul class="where">${(()=>{
+      // Theaters with times get their own row. The rest share one line of links, nearest first.
+      const live=ths.filter(([,it])=>it.some(x=>x.date)), rest=ths.filter(([,it])=>!it.some(x=>x.date));
+      return live.map(([t,items])=>`<li${myTh.includes(t.id)?' class="yours"':''}><div class="wt"><b>${esc(t.name)}</b>${myTh.includes(t.id)?'<em class="ytag">Your theater</em>':''}<span>${esc(t.hood||'')}${t.drive?` · ${esc(t.drive)} drive`:''}</span></div><div class="tchips">${timeChips(items,t,4,true)}</div>${showNotes(items).map(n=>`<p class="snote">${esc(n)}</p>`).join('')}</li>`).join('')+(rest.length?`<li><div class="wt"><b>${live.length?'Also playing this week':'Playing this week'}</b><span>times on each theater’s site</span></div><div class="tchips">${rest.map(([t])=>`<a class="tchip out${myTh.includes(t.id)?' yours':''}" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.short||t.name)}${t.drive?` <small>${esc(t.drive)}</small>`:''} →</a>`).join('')}</div></li>`:'');
+    })()}</ul>
+    ${nope(f)}${heart(f,'m')}
+  </article>`;
+}
+function theaterBlock(t,films){
+  const key='th|'+t.id, n=films.length;
+  const dated=films.some(([,it])=>it.some(x=>x.date));
+  return `<details class="team theater" data-key="${esc(key)}"${OPEN.has(key)?' open':''}>
+    <summary><span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span><span class="tn"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<span class="tsub">${[t.hood,t.drive&&t.drive+' drive',`${n} film${n===1?'':'s'}`].filter(Boolean).map(esc).join(' · ')}</span>${t.note?`<span class="tsub thn">${esc(t.note)}</span>`:''}</span></summary>
+    <ul class="flist">${films.map(([f,items])=>`<li class="frow${f.pick?' star':''}">
+      <div class="fr1"><b>${esc(f.title)}</b>${f.pick?' <span class="star-i" title="Movie pick">★</span>':''}${(f.match||f.ematch)&&tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''} <span class="fm2">${[f.year,f.runtime,f.rating,[...new Set(items.map(x=>x.fmt).filter(Boolean))].join('/')].filter(Boolean).map(esc).join(' · ')}</span> ${planSlot(f.id)}</div>
+      ${items.some(x=>x.date)?`<div class="tchips">${timeChips(items,t,8,true)}</div>`:''}
+      ${showNotes(items).map(x=>`<p class="snote">${esc(x)}</p>`).join('')}
+      ${heart(f,'th-'+t.id)}
+    </li>`).join('')}</ul>
+    <a class="thlink" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${dated?'Full schedule':'Showtimes'} on ${esc(t.site||t.name)} →</a>
+  </details>`;
+}
+// Pick your theaters: up to 3. The picks stay (they're the best of the week), but your theaters
+// come first in every "where" list, and the by-theater section shows only yours.
+function theaterSetup(){
+  const d=thDraft||(thDraft=new Set(myTh)), n=d.size;
+  return `<section class="thsetup" aria-labelledby="thsetup-h">
+    <h3 id="thsetup-h">Pick your theaters</h3>
+    <p>Choose up to ${MAXTH} you’d actually go to. Showtimes focus on them, and your picks list them first. Saved on this device.</p>
+    <div class="thgrid">${MOV.theaters.map(t=>{const on=d.has(t.id);return `<button type="button" class="thopt" data-thpick="${esc(t.id)}" aria-pressed="${on}">
+      <span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span>
+      <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&t.drive+' drive'].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
+      <i class="ck" aria-hidden="true">✓</i></button>`}).join('')}</div>
+    <p class="tastehint">🎬 Want sharper movie picks? Share your IMDb or Letterboxd export, a few screenshots, or just 3 to 5 favorite films in the project chat. They become the 🎬 H and E badges.</p>
+    <div class="ebtns"><button type="button" class="pbtn" data-thsave${n?'':' disabled'}>${n?`Save ${n} theater${n===1?'':'s'}`:'Pick at least one'}</button><button type="button" class="pbtn ghost" data-thskip>${myTh.length?'Cancel':'Skip, show all'}</button></div>
+  </section>`;
+}
+function moviesRerender(focusSel){const y=scrollY;renderMovies();window.scrollTo({top:y});syncHearts();if(focusSel){const el=document.querySelector(focusSel);if(el)el.focus({preventScroll:true})}}
+document.addEventListener('click',ev=>{
+  const pk=ev.target.closest('[data-thpick]');
+  if(pk){const id=pk.dataset.thpick, d=thDraft||(thDraft=new Set(myTh));
+    if(d.has(id)) d.delete(id); else if(d.size>=MAXTH){toast(`Up to ${MAXTH}. Unpick one first.`);return} else d.add(id);
+    moviesRerender(`[data-thpick="${CSS.escape(id)}"]`);return}
+  if(ev.target.closest('[data-thsave]')){
+    myTh=MOV.theaters.map(t=>t.id).filter(id=>thDraft&&thDraft.has(id)); store.set(LST,JSON.stringify(myTh));
+    thEdit=false; thDraft=null; thAll=false; OPEN.add('movies'); moviesRerender();
+    const h=document.querySelector('details.movies .hg'); if(h) scrollToEl(h);
+    toast(`Saved. Showing your ${myTh.length} theater${myTh.length===1?'':'s'}.`); return}
+  if(ev.target.closest('[data-thskip]')){
+    if(!myTh.length){thSkip=true;store.set(LST+'-skip','1')}
+    thEdit=false; thDraft=null; moviesRerender(); return}
+  if(ev.target.closest('[data-thedit]')){thEdit=true;thDraft=new Set(myTh);OPEN.add('movies');moviesRerender('[data-thpick]');return}
+  if(ev.target.closest('[data-thall]')){thAll=!thAll;moviesRerender('[data-thall]');return}
+});
+// The group sits under the curated picks. "All" shows everything; "Movies" opens it;
+// "For you" shows just the films that match your taste. Other filters hide it.
+function renderMovies(){
+  const box=$('movies');
+  const onlyTaste=!isAll()&&!sel.has('film')&&sel.has('taste')&&!sel.has('valley')&&!sel.has('midweek')&&[...sel].every(k=>ATTR.includes(k));
+  const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
+  let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
+  if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
+  if(!FILMS.length||!(isAll()||sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
+  myTh=myTh.filter(id=>THEATERS.has(id));
+  const allThs=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
+  const mineThs=myTh.map(id=>allThs.find(([t])=>t.id===id)).filter(Boolean);
+  const ths=myTh.length&&!thAll?mineThs:allThs;
+  const setup=thEdit||(!myTh.length&&!thSkip);
+  const open=OPEN.has('movies')||sel.has('film')||onlyTaste||thEdit;
+  const nMine=new Set(mineThs.flatMap(([,fs])=>fs.map(([f])=>f.id))).size;
+  const thru=MOV.through?(d=>`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`)(dt(MOV.through)):'';
+  box.hidden=false;
+  box.innerHTML=`<details class="movies" data-key="movies"${open?' open':''}>
+    <summary>
+      <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,26)}</span>
+      <span class="tn"><b>At the movies</b>
+        <span class="tsub">${onlyTaste?'':myTh.length?`${nMine} films at your ${myTh.length} theater${myTh.length===1?'':'s'} · `:`${live.length} films at ${allThs.length} theaters · `}${picks.length} pick${picks.length===1?'':'s'} for you two${thru?`<span class="thru"> · showtimes through ${esc(thru)}</span>`:''}</span>
+        <span class="mstrip">${picks.map(f=>`<i>★ ${esc(f.short||f.title)}</i>`).join('')}</span>
+      </span>
+    </summary>
+    <div class="mbody">
+      ${setup&&!onlyTaste?theaterSetup():''}
+      ${!setup&&myTh.length&&!onlyTaste?`<div class="ymine"><span>Your theaters</span>${mineThs.map(([t])=>`<i>${esc(t.short||t.name)}</i>`).join('')}<button type="button" class="linkbtn" data-thedit>Change</button></div>`:''}
+      ${!setup&&!myTh.length&&thSkip&&!onlyTaste?`<p class="ymine"><span>Showing every theater.</span><button type="button" class="linkbtn" data-thedit>Pick your theaters</button></p>`:''}
+      <h3 class="hg">Picks for you two</h3>
+      <div class="fpicks">${picks.map(filmPick).join('')}</div>
+      ${onlyTaste?'':`<h3 class="hg">${myTh.length&&!thAll?'Playing at your theaters':'Everything playing, by theater'}</h3><div class="teams">${ths.map(([t,f])=>theaterBlock(t,f)).join('')}</div>
+        ${myTh.length?`<button type="button" class="pbtn ghost wide thall" data-thall>${thAll?'Show only your theaters':`Show all ${allThs.length} theaters`}</button>`:''}`}
+      ${MOV.note?`<p class="mnote">${esc(MOV.note)}</p>`:''}
+    </div>
+  </details>`;
+}
+
 // ---------- Views ----------
 function viewHead(){
   const upd=updatedLine();
@@ -476,7 +637,8 @@ function viewHead(){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
     const n=EVENTS.filter(e=>e.cat!=='pets'&&!isHidden(e)&&(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
-    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
+    const fm=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length;
+    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
@@ -503,7 +665,8 @@ function render(){
   if(tab!=='saved'&&!isAll()){
     const today=todayISO(), end=windowEnd();
     const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
-    const n=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length)+gn;
+    const fn=tab==='now'&&sel.has('film')?FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length:0;
+    const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length)+gn;
     setStatus(`<b>${esc(filterLabel())}${sel.has('sports')&&teamF?' · '+esc(TEAMS[teamF].short):''}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   if(tab==='saved'){$('view-saved').hidden=false;renderSaved()}
@@ -519,7 +682,7 @@ function renderTabs(){
 
 // Next 2 weeks: grouped by weekend, then by day, with home games under each day.
 function renderNow(){
-  renderCurated();
+  renderCurated(); renderMovies();
   const today=todayISO(), end=windowEnd();
   const evs=EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e));
   const games=GAMES.filter(g=>g.date>=today&&g.date<=end&&gameMatches(g));
@@ -592,7 +755,7 @@ function savedItems(){
 // Hidden items that are still upcoming. Past ones simply drop off.
 function hiddenItems(){
   const today=todayISO();
-  return [...EVENTS,...LATER].filter(e=>isHidden(e)&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
+  return [...EVENTS,...LATER,...FILMS].filter(e=>isHidden(e)&&(e.end||e.iso)>=today).sort((a,b)=>a.iso<b.iso?-1:a.iso>b.iso?1:0);
 }
 function hiddenLink(){
   const n=hiddenItems().length;
@@ -623,7 +786,7 @@ function renderRail(){
 }
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
-  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s five</li></ol>`;
+  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="badge mt">🎬 H · Liked</span> a movie that fits your taste (same H, E and EH! letters)</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s five</li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -978,7 +1141,14 @@ function refreshPlans(){if(tab==='saved'&&!query.trim()){const y=scrollY;render(
 // Open a card from a tile or the Saved rail: switch to its tab if needed, expand it, and scroll to it.
 function openCard(id){
   const e=BYID.get(id); if(!e) return;
-  const want=e.kind==='now'?'now':'later';
+  const want=e.kind==='now'||e.kind==='film'?'now':'later';
+  if(e.kind==='film'){
+    if(tab!=='now'||!isAll()||query){clearAll();tab='now';store.set('latab',tab);render()}
+    OPEN.add('movies'); renderMovies();
+    const el=document.getElementById(`ev-${id}-m`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li');
+    if(el){const det=el.closest('details.theater');if(det)det.open=true;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);scrollToEl(el,true)}
+    syncHearts(); return;
+  }
   if(e.kind==='game'){go(e.iso<=windowEnd()?'now':'later');}
   else if(tab!==want||!isAll()||query){clearAll();tab=want;store.set('latab',tab);render()}
   const el=document.querySelector(`.card[data-ev="${CSS.escape(id)}"]:not(.feature)`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li,details');
@@ -1002,7 +1172,20 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
     const t=TEAMS[g.team]||{name:g.team,short:g.team};
     Object.assign(g,{iso:g.date,kind:'game',cat:'sports',title:`${t.short} ${g.away?'at':'vs.'} ${g.opp}`,when:g.time,why:g.note||'',ok:true,url:g.url||TEAMS_URL[g.team],venue:g.venue||''});
   });
-  [...EVENTS,...LATER,...GAMES].forEach(e=>BYID.set(e.id,e));
+  // Movies: one entry per film, with its showings across theaters. A heart on a film is saved like any event.
+  MOV=Object.assign({theaters:[],films:[],shows:[]},DATA.movies||{});
+  MOV.theaters=(MOV.theaters||[]).filter(t=>t&&t.id&&t.name); MOV.theaters.forEach(t=>THEATERS.set(t.id,t));
+  MOV.shows=(MOV.shows||[]).filter(x=>x&&x.film&&THEATERS.has(x.th)&&(!x.date||/^\d{4}-\d{2}-\d{2}$/.test(x.date)));
+  {const today=todayISO();
+  FILMS=(MOV.films||[]).filter(f=>f&&f.id&&f.title).map(f=>{
+    const sh=MOV.shows.filter(x=>x.film===f.id), ths=MOV.theaters.filter(t=>sh.some(x=>x.th===t.id));
+    const dates=sh.map(x=>x.date).filter(Boolean).sort(), iso=dates.find(d=>d>=today)||today;
+    const thru=MOV.through?dt(MOV.through):null;
+    return Object.assign({},f,{fid:f.id,id:'film-'+slug(f.id),kind:'film',cat:'film',iso,date:iso,end:MOV.through||dates[dates.length-1]||iso,
+      venue:ths.map(t=>t.name).join(', '),hood:'',ok:true,url:f.url||(ths[0]||{}).url||'',why:f.why||f.blurb||'',
+      when:f.when||(thru?`Playing through ${DOWL[thru.getDay()]} ${MONTHS[thru.getMonth()].slice(0,3)} ${thru.getDate()}`:'Playing this week')});
+  });}
+  [...EVENTS,...LATER,...GAMES,...FILMS].forEach(e=>BYID.set(e.id,e));
   IDS=new Set(BYID.keys());
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
