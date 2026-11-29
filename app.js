@@ -75,6 +75,7 @@ const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isPhone=()=>matchMedia('(max-width: 759px)').matches;
 
 let DATA={events:[],weeks:[],curated:[],panels:[]};
+let LOAD='loading'; // 'loading' | 'down' | 'ready': see renderWait()
 let EVENTS=[], LATER=[], GAMES=[], IDS=new Set(), BYID=new Map(), CUR=new Map();
 // Plans: my hearts, the other person's hearts (by first name), and what's booked.
 // Interested = either of you hearted it. Both in = you both did (automatic). Booked = one tap, no heart needed.
@@ -685,12 +686,13 @@ function viewHead(){
   }
 }
 function render(){
+  if(LOAD!=='ready'){renderWait();return}
   CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   renderChips(); renderTabs(); viewHead();
   const searching=!!query.trim();
   document.body.dataset.tab=searching?'search':tab;
   setStatus('');
-  ['view-now','view-later','view-saved','view-search'].forEach(v=>$(v).hidden=true);
+  ['view-now','view-later','view-saved','view-search','view-wait'].forEach(v=>$(v).hidden=true);
   $('days').hidden=searching||tab!=='now';
   $('chips').hidden=searching||tab==='saved';
   if(searching){$('view-search').hidden=false;renderSearch();measureBar();return}
@@ -758,7 +760,7 @@ function emptyFilter(where){
   const today=todayISO();
   const elsewhere=tab==='now'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length+GAMES.filter(g=>g.date>windowEnd()&&gameMatches(g)).length
     :EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length;
-  return `<div class="empty"><div class="eico">◌</div><h3>No ${esc(filterLabel().replace(/^♪ /,'').toLowerCase())} ${where}</h3>
+  return `<div class="empty"><div class="eico">◌</div><h3>${isAll()?`Nothing ${where} yet`:`No ${esc(filterLabel().replace(/^♪ /,'').toLowerCase())} ${where}`}</h3>
     <p>${elsewhere?`There ${elsewhere===1?'is':'are'} ${elsewhere} in ${tab==='now'?'Further out':'the next 2 weeks'}.`:'Nothing in this filter anywhere yet.'}</p>
     <div class="ebtns"><button type="button" class="pbtn" data-do="clear">Show all</button>${elsewhere?`<button type="button" class="pbtn ghost" data-do="${tab==='now'?'later':'now'}">See ${tab==='now'?'Further out':'Next 2 weeks'}</button>`:''}</div></div>`;
 }
@@ -1050,7 +1052,7 @@ async function pull(){
     if(changed){tab==='saved'&&!query.trim()?render():syncHearts()}
   }catch(e){
     if(e.message==='http-401'||e.message==='http-403') note('This email isn’t on the shortlist’s allowlist, so hearts stay in this browser.');
-    else if(e.message!=='signed-out') note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');
+    else if(e.message!=='signed-out'){note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');toast('Hearts are napping. Yours are saved on this device and sync when they wake up.','Try again',pull)}
   }
 }
 async function pushHidden(id,title,on){
@@ -1077,7 +1079,43 @@ function updateAuthUI(){
   $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled;
   $('who').textContent=inn?session.email:'';
   if(!enabled) note('Hearts are saved in this browser.');
+  showSplash();
 }
+// ---------- Signed-out splash ("the poster") ----------
+// Signed out, you see a front door instead of the feed: the brand, one promise, and three
+// real ticket cards from this week's data (a big show, a small room, something around the
+// corner). It's a front door, not a lock: events.json itself stays public.
+const SP_BIG=/kia forum|rose bowl|hollywood bowl|intuit dome|crypto|sofi|greek theatre|dodger stadium|bmo|honda center|the ford/i;
+// Smallest rooms first: a small comedy club beats a big theater show.
+const SP_SMALL=[/flappers/i,/largo/i,/ucb/i,/starlight/i,/lab\b/i,/dynasty|elysian/i,/laugh factory/i,/improv/i,/comedy store/i];
+const SP_FALLBACK=[
+  {tag:'Big night',date:'SAT JAN 16',title:'Modest Mouse',where:'Kia Forum · Inglewood'},
+  {tag:'Small room',date:'WED DEC 2 · 8:30 PM',title:'Ali Wong: Work in Progress',where:'The Improv Lab · Melrose'},
+  {tag:'Around the corner',date:'SAT NOV 28 · 6:30 PM',title:'Miriam Posner: “Seeing Like a Supply Chain”',where:'Village Well Books · Culver City'},
+];
+function splashCards(){
+  if(LOAD!=='ready') return SP_FALLBACK;
+  const today=todayISO(), up=[...EVENTS,...LATER].filter(e=>(e.end||e.iso)>today).sort((a,b)=>a.iso<b.iso?-1:1);
+  const fmt=e=>bigDate(e).replace(/<[^>]+>/g,'');
+  const where=e=>[e.venue,e.hood].filter(Boolean).join(' · ');
+  const liked=e=>e.match&&e.match.t==='liked';
+  // Big night: an arena show by a band you actually play, else any arena show.
+  const arena=up.filter(e=>e.cat==='music'&&SP_BIG.test(e.venue||''));
+  const big=arena.find(liked)||arena.find(e=>e.match)||arena[0];
+  const comedy=up.filter(e=>e.cat==='comedy'), rank=e=>{const i=SP_SMALL.findIndex(r=>r.test(e.venue||''));return i<0?99:i};
+  const small=comedy.slice().sort((a,b)=>rank(a)-rank(b)||(a.iso<b.iso?-1:1))[0];
+  const local=up.find(e=>e.cat==='books'&&/book|librar/i.test(e.venue||''))||up.find(e=>e.cat==='books');
+  return [[big,'Big night'],[small,'Small room'],[local,local&&local.valley?'Around the corner':'Author talk']].map(([e,tag],i)=>e?{tag,date:fmt(e),title:e.title,where:where(e)}:SP_FALLBACK[i]);
+}
+function showSplash(){
+  const on=enabled&&!session&&!/access_token=/.test(location.hash);
+  $('splash').hidden=!on; document.documentElement.classList.toggle('splashed',on);
+  if(!on) return;
+  $('sheet-h').textContent='Welcome back';
+  $('sp-stack').innerHTML=splashCards().map((c,i)=>`<div class="sp-tix t${i+1}"><div class="sp-date">${esc(c.date)}</div><h3>${esc(c.title)}</h3><div class="sp-where">${esc(c.where)}</div><span class="sp-tag k${i+1}">${esc(c.tag)}</span></div>`).join('');
+}
+document.querySelectorAll('[data-sp-signin]').forEach(b=>b.addEventListener('click',()=>{openSheet();setTimeout(()=>$('email').focus(),50)}));
+document.querySelectorAll('[data-sp-link]').forEach(b=>b.addEventListener('click',()=>{openSheet();note('Enter your email, then tap “Email me a sign-in link”.');setTimeout(()=>$('email').focus(),50)}));
 function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
@@ -1666,20 +1704,93 @@ function ingest(data){
 // Pull-to-refresh (ptr.js) calls this: fresh events and hearts, redrawn in place, so the page
 // doesn't blank out and reload. Your tab, filters and search stay as they were.
 window.ootRefresh=async()=>{
-  const r=await fetch('data/events.json',{cache:'no-store'});
-  if(!r.ok) throw new Error('http-'+r.status);
-  ingest(await r.json());
+  if(LOAD!=='ready'){ if(!await boot(true)) throw new Error('down'); start(); return }
+  ingest(await fetchEvents(1));
   [mine,booked].forEach(set=>[...set].forEach(id=>IDS.has(id)||set.delete(id)));
   {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
   renderStatic(); render();
   await pull();
 };
 
-(async()=>{
-  try{
-    const r=await fetch('data/events.json',{cache:'no-cache'});
-    ingest(await r.json());
-  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
+// ---------- Loading, and the "pin went for a walk" screen ----------
+// Until events.json is in, the tabs show a loading state, never empty states: an empty list
+// would say "nothing's on" when really the data just hasn't arrived (Nov 28: a slow load
+// during a deploy made every tab look empty). A load that hangs gives up after 9 seconds,
+// tries once more, then shows the maintenance screen with Try again.
+async function fetchEvents(tries=2){
+  for(let i=0;i<tries;i++){
+    const ac=new AbortController(), t=setTimeout(()=>ac.abort(),9000);
+    try{
+      const r=await fetch('data/events.json'+(i?'?r='+Date.now():''),{cache:i?'no-store':'no-cache',signal:ac.signal});
+      if(!r.ok) throw new Error('http-'+r.status);
+      const d=await r.json();
+      if(!d||!Array.isArray(d.events)) throw new Error('bad-data');
+      return d;
+    }catch(e){ if(i===tries-1) throw e; await new Promise(r=>setTimeout(r,1200)) }
+    finally{clearTimeout(t)}
+  }
+}
+// One line, on purpose: the pin riding in the bed of an electric truck, stuck on the 405.
+const DOWN_LINES=[
+  ['Stuck in traffic on the 405.','This week’s picks are taking the long way. Give it a second and try again.'],
+];
+let downLine=0;
+function renderWait(){
+  renderTabs();
+  ['view-now','view-later','view-saved','view-search'].forEach(v=>$(v).hidden=true);
+  $('days').hidden=true; $('chips').hidden=true; setStatus('');
+  const w=$('view-wait'); w.hidden=false; document.body.dataset.tab='wait';
+  if(LOAD==='loading'){
+    $('vtitle').textContent='Loading…'; $('vsub').textContent='';
+    w.innerHTML=`<div class="skel" aria-hidden="true">${'<div class="skel-card"><i></i><b></b><b class="s"></b></div>'.repeat(3)}</div><p class="vh" role="status">Loading this week’s picks</p>`;
+    return;
+  }
+  const [h,p]=DOWN_LINES[downLine];
+  $('vtitle').textContent=''; $('vsub').textContent='';
+  w.innerHTML=`<div class="down" role="alert">
+    <svg class="down-pin" viewBox="0 0 300 190" aria-hidden="true">
+      <!-- The pin, top down, driving an R3-style convertible out of a jam. Cel shaded: flat fills, a hard shadow tone, dark outlines. -->
+      <path d="M0 96 L120 40 H180 L300 96 V190 H0 Z" class="down-asphalt"/>
+      <path d="M150 44 V60 M150 70 V88" class="down-lane"/>
+      <g class="down-traffic"><g class="tr r0"><rect x="2" y="46" width="30" height="16" rx="5" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect x="6" y="40" width="22" height="8" rx="3" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="5" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="23" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="38" y="46" width="30" height="16" rx="5" fill="#c7a3a8" stroke="#1f2a22" stroke-width="1.5"/><rect x="42" y="40" width="22" height="8" rx="3" fill="#c7a3a8" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="41" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="59" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="78" y="46" width="30" height="16" rx="5" fill="#b7bfc6" stroke="#1f2a22" stroke-width="1.5"/><rect x="82" y="40" width="22" height="8" rx="3" fill="#b7bfc6" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="81" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="99" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="113" y="46" width="30" height="16" rx="5" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect x="117" y="40" width="22" height="8" rx="3" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="116" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="134" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="149" y="46" width="30" height="16" rx="5" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect x="153" y="40" width="22" height="8" rx="3" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="152" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="170" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="189" y="46" width="30" height="16" rx="5" fill="#a7c4a0" stroke="#1f2a22" stroke-width="1.5"/><rect x="193" y="40" width="22" height="8" rx="3" fill="#a7c4a0" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="192" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="210" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="225" y="46" width="30" height="16" rx="5" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect x="229" y="40" width="22" height="8" rx="3" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="228" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="246" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r0"><rect x="261" y="46" width="30" height="16" rx="5" fill="#a7c4a0" stroke="#1f2a22" stroke-width="1.5"/><rect x="265" y="40" width="22" height="8" rx="3" fill="#a7c4a0" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="264" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="282" y="50" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="1" y="62" width="38" height="20" rx="5" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect x="5" y="56" width="30" height="8" rx="3" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="4" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="30" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="43" y="62" width="38" height="20" rx="5" fill="#c9a98b" stroke="#1f2a22" stroke-width="1.5"/><rect x="47" y="56" width="30" height="8" rx="3" fill="#c9a98b" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="46" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="72" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="91" y="62" width="38" height="20" rx="5" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect x="95" y="56" width="30" height="8" rx="3" fill="#9fb3bf" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="94" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="120" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="131" y="62" width="38" height="20" rx="5" fill="#c9a98b" stroke="#1f2a22" stroke-width="1.5"/><rect x="135" y="56" width="30" height="8" rx="3" fill="#c9a98b" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="134" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="160" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="173" y="62" width="38" height="20" rx="5" fill="#c7a3a8" stroke="#1f2a22" stroke-width="1.5"/><rect x="177" y="56" width="30" height="8" rx="3" fill="#c7a3a8" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="176" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="202" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="223" y="62" width="38" height="20" rx="5" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect x="227" y="56" width="30" height="8" rx="3" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="226" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="252" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g><g class="tr r1"><rect x="267" y="62" width="38" height="20" rx="5" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect x="271" y="56" width="30" height="8" rx="3" fill="#8fa2c7" stroke="#1f2a22" stroke-width="1.5"/><rect class="brake" x="270" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/><rect class="brake" x="296" y="66" width="6" height="3.5" rx="1.5" fill="#ff4d3d"/></g></g>
+      <ellipse cx="150" cy="176" rx="104" ry="9" fill="#000" opacity=".16"/>
+      <g class="down-car">
+        <g class="down-rider"><g transform="translate(113 34) scale(.62)">
+          <path d="M33 62 A33 33 0 1 1 87 62 L60 100 Z" fill="#FFAD46" stroke="#1f2a22" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M60 22 A33 33 0 0 1 87 62 L60 100 Z" fill="#e8902c"/>
+          <path d="M44 52 V40 A16 16 0 0 1 76 40 V52" fill="none" stroke="#333" stroke-width="9"/><path d="M51 54 A9 9 0 0 1 69 54 Z" fill="#fff"/></g></g>
+        <path d="M86 118 L100 84 Q102 80 106 80 H194 Q198 80 200 84 L214 118 Z" fill="#80D8F5" fill-opacity=".38" stroke="#1f2a22" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M128 112 Q150 98 172 112" fill="none" stroke="#1f2a22" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="72" cy="114" rx="11" ry="7" fill="#4f7a55" stroke="#1f2a22" stroke-width="3"/><ellipse cx="228" cy="114" rx="11" ry="7" fill="#4f7a55" stroke="#1f2a22" stroke-width="3"/>
+        <rect x="70" y="150" width="28" height="26" rx="7" fill="#2b2b2b" stroke="#1f2a22" stroke-width="3"/><rect x="202" y="150" width="28" height="26" rx="7" fill="#2b2b2b" stroke="#1f2a22" stroke-width="3"/>
+        <path d="M64 136 Q64 118 84 116 H216 Q236 118 236 136 V156 Q236 166 224 166 H76 Q64 166 64 156 Z" fill="#5d8d63" stroke="#1f2a22" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M66 148 H234 V156 Q234 164 224 164 H76 Q66 164 66 156 Z" fill="#46704c"/>
+        <path d="M84 118 H216 Q226 119 230 126 H70 Q74 119 84 118 Z" fill="#7fae84"/>
+        <path d="M104 128 H196" stroke="#fff6c2" stroke-width="3" stroke-linecap="round" class="down-bar"/>
+        <rect x="76" y="124" width="22" height="30" rx="11" fill="#fff6c2" stroke="#1f2a22" stroke-width="3" class="down-lamp"/>
+        <rect x="202" y="124" width="22" height="30" rx="11" fill="#fff6c2" stroke="#1f2a22" stroke-width="3" class="down-lamp"/>
+        <rect x="82" y="128" width="5" height="14" rx="2.5" fill="#fff"/><rect x="208" y="128" width="5" height="14" rx="2.5" fill="#fff"/>
+        <rect x="122" y="150" width="56" height="8" rx="4" fill="#2f4634" stroke="#1f2a22" stroke-width="2"/>
+      </g></svg>
+    <h1>${esc(h)}</h1><p>${esc(p)}</p>
+    <div class="ebtns"><button type="button" class="pbtn" id="retry">Try again</button></div>
+    <p class="down-hint"><span class="ptr-only">Or pull down to refresh. </span>Still stuck? Check back in a few minutes; updates go live in about two.</p>
+  </div>`;
+  $('retry').onclick=async()=>{if(await boot(true))start()};
+}
+async function boot(again){
+  if(again){LOAD='loading';const b=$('retry');if(b){b.disabled=true;b.textContent='Trying…'}}
+  try{ ingest(await fetchEvents()) }
+  catch(_){ LOAD='down'; downLine=(downLine+(again?1:0))%DOWN_LINES.length; renderWait(); if(again)$('retry')?.focus(); return false }
+  LOAD='ready'; $('view-wait').hidden=true; $('view-wait').innerHTML='';
+  return true;
+}
+
+// Everything that needs the events in hand. Runs once, after the first good load
+// (straight away, or after Try again / pull-to-refresh on the maintenance screen).
+let started=false;
+function start(){
+  if(started){render();return} started=true;
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
   try{const h=JSON.parse(store.get(LSH)||'[]');if(Array.isArray(h))hidden=new Map(h.filter(x=>Array.isArray(x)&&typeof x[0]==='string').slice(-300));reindexHidden()}catch(_){}
@@ -1694,5 +1805,9 @@ window.ootRefresh=async()=>{
   updateAuthUI();
   pull();
   loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
+}
+(async()=>{
+  renderWait(); showSplash();
+  if(await boot()) start();
 })();
 })();
