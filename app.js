@@ -144,13 +144,42 @@ function shortTime(e){
 function updatedLine(){
   const u=DATA.updatedAt||DATA.updated; if(!u) return '';
   const d=new Date(/T/.test(u)?u:u+'T07:00:00');
-  const day=`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
-  const tm=/T/.test(u)?` ${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${d.getHours()>=12?'PM':'AM'}`:'';
-  // Refreshes run Monday and Thursday mornings.
+  const exact=`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+  // Say how fresh it is in days, so nobody has to do the math. The exact date stays in the tooltip.
+  const days=Math.round((dt(todayISO())-dt(u.slice(0,10)))/864e5);
+  const ago=days<=0?'today':days===1?'yesterday':`${days} days ago`;
+  // Full refreshes run Monday and Thursday mornings, plus a quick check of the weekend picks on Friday morning.
   const n=new Date(); n.setHours(7,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
-  while(![1,4].includes(n.getDay())) n.setDate(n.getDate()+1);
-  const stale=(Date.now()-d.getTime())>5*864e5;
-  return `Updated ${day}${tm} · next update ${DOWL[n.getDay()].slice(0,3)} 7 AM${stale?' · <b class="stale">may be out of date</b>':''}`;
+  while(![1,4,5].includes(n.getDay())) n.setDate(n.getDate()+1);
+  const stale=days>5;
+  return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${DOWL[n.getDay()].slice(0,3)} 7 AM${stale?' · <b class="stale">may be out of date</b>':''}`;
+}
+// Has an event already finished today? Uses "until 9 PM" or a range's end when given, else the last time
+// mentioned + 3 hours (so "4 PM, 21+ party 10 PM" runs late). No time, multi-day, or another day: never "over".
+function overToday(e,today){
+  const iso=e.iso||evISO(e); if(e.end||iso!==today) return false;
+  const txt=String(e.start?e.start.slice(11):timeLabel(e)).replace(/noon/ig,'12 PM').replace(/midnight/ig,'12 AM');
+  const t=parseTimes(txt); if(!t) return false;
+  let end;
+  const u=txt.match(/until\s+(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if(u){const x=parseTimes(u[1]+(u[2]?':'+u[2]:'')+' '+u[3]).start; end=x[0]*60+x[1]}
+  else if(t.end){end=t.end[0]*60+t.end[1]; if(end<=t.start[0]*60+t.start[1]) end+=1440} // runs past midnight
+  else{const all=[...txt.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/ig)].map(m=>parseTimes(m[0]).start).map(x=>x[0]*60+x[1]);
+    end=Math.max(...all)+180}
+  const now=new Date();
+  return now.getHours()*60+now.getMinutes()>=end;
+}
+const upcoming=(e,today)=>(e.end||e.iso)>=today&&!overToday(e,today);
+// Curated tags are written on refresh day, so words like "tomorrow night" go stale. Strip them and
+// say "tonight" or "tomorrow" from the event's own date and time instead.
+function relTag(tag,e){
+  let t=String(tag||'').replace(/,?\s*\b(tonight|today|this (?:evening|afternoon|morning)|tomorrow(?: night)?)\b/ig,'').replace(/^[\s,·-]+|[\s,·-]+$/g,'');
+  const iso=e.iso||evISO(e), today=todayISO(); let rel='';
+  const pt=parseTimes(e.start?e.start.slice(11):timeLabel(e)), eve=pt&&pt.start[0]>=17;
+  if(iso===today) rel=eve?'tonight':'today';
+  else if(iso===isoAdd(today,1)) rel=eve?'tomorrow night':'tomorrow';
+  if(!rel) return t;
+  return t?`${t}, ${rel}`:rel[0].toUpperCase()+rel.slice(1);
 }
 
 // ---------- Badges: two at most, one meaning per color ----------
@@ -302,7 +331,7 @@ function actions(e){
 // ---------- Curated: #1 hero plus four tiles ----------
 function curatedList(){
   const today=todayISO();
-  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.iso>=today&&!isHidden(x.e));
+  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&upcoming(x.e,today)&&!isHidden(x.e));
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -319,7 +348,7 @@ function renderCurated(){
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t.cat]||ICONS.stage}</svg>
       </div>
       <div class="txt">
-        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(first.c.tag||'')}</div>
+        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}</div>
         <div class="bigdate">${bigDate(t)}</div>
         ${planSlot(t.id)}
         <h2>${esc(t.title)}</h2>
@@ -332,7 +361,7 @@ function renderCurated(){
     ${rest.length?`<div class="tiles" style="--n:${Math.min(rest.length,4)}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
-        <div class="rank">#${i+2} · ${esc(x.c.tag||'')}</div>
+        <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}</div>
         <div class="bigdate">${bigDate(x.e)}</div>
         ${planSlot(x.e.id)}
         <h3>${esc(x.e.title)}</h3>
@@ -429,7 +458,7 @@ function renderSearch(){
   const toks=norm(query).split(' ').filter(Boolean);
   const hits=list=>list.map(e=>[e,score(e,toks)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const today=todayISO();
-  const now=hits(EVENTS.filter(e=>(e.end||e.iso)>=today&&!isHidden(e))), later=hits(LATER.filter(e=>(e.end||e.date)>=today&&!isHidden(e)));
+  const now=hits(EVENTS.filter(e=>upcoming(e,today)&&!isHidden(e))), later=hits(LATER.filter(e=>(e.end||e.date)>=today&&!isHidden(e)));
   const games=hits(GAMES.filter(g=>g.date>=today)).sort((a,b)=>a.date<b.date?-1:1);
   const films=hits(FILMS.filter(f=>!isHidden(f)&&showsOf(f).length));
   const n=now.length+later.length+games.length+films.length;
@@ -635,7 +664,7 @@ function renderMovies(){
 function topMovie(keys){
   const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
   // Skip a film that already has its own card in the feed (a special screening), so it never shows twice.
-  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>(e.end||e.iso)>=today&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
+  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
   const f=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick)[0]; if(!f||!keys.length) return null;
   const ks=new Set(keys), ok=[];
   showsOf(f).forEach(x=>{if(!x.date||!ks.has(x.date)) return; const t=THEATERS.get(x.th); if(!t) return;
@@ -670,7 +699,7 @@ function viewHead(){
   if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
-    const n=EVENTS.filter(e=>e.cat!=='pets'&&!isHidden(e)&&(e.end||e.iso)>=today).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
+    const n=EVENTS.filter(e=>e.cat!=='pets'&&!isHidden(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     const fm=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length;
     $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
@@ -701,7 +730,7 @@ function render(){
     const today=todayISO(), end=windowEnd();
     const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
     const fn=tab==='now'&&sel.has('film')?FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length:0;
-    const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length)+gn;
+    const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>upcoming(e,today)&&matches(e)).length)+gn;
     setStatus(`<b>${esc(filterLabel())}${sel.has('sports')&&teamF?' · '+esc(TEAMS[teamF].short):''}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   if(tab==='saved'){$('view-saved').hidden=false;renderSaved()}
@@ -719,7 +748,7 @@ function renderTabs(){
 function renderNow(){
   renderCurated(); renderMovies();
   const today=todayISO(), end=windowEnd();
-  const evs=EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e));
+  const evs=EVENTS.filter(e=>upcoming(e,today)&&matches(e));
   const games=GAMES.filter(g=>g.date>=today&&g.date<=end&&gameMatches(g));
   const days=new Map();
   evs.forEach(e=>{const k=e.iso;if(!days.has(k))days.set(k,{e:[],g:[]});days.get(k).e.push(e)});
@@ -760,7 +789,7 @@ function renderNow(){
 function emptyFilter(where){
   const today=todayISO();
   const elsewhere=tab==='now'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length+GAMES.filter(g=>g.date>windowEnd()&&gameMatches(g)).length
-    :EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length;
+    :EVENTS.filter(e=>upcoming(e,today)&&matches(e)).length;
   return `<div class="empty"><div class="eico">◌</div><h3>${isAll()?`Nothing ${where} yet`:`No ${esc(filterLabel().replace(/^♪ /,'').toLowerCase())} ${where}`}</h3>
     <p>${elsewhere?`There ${elsewhere===1?'is':'are'} ${elsewhere} in ${tab==='now'?'Further out':'the next 2 weeks'}.`:'Nothing in this filter anywhere yet.'}</p>
     <div class="ebtns"><button type="button" class="pbtn" data-do="clear">Show all</button>${elsewhere?`<button type="button" class="pbtn ghost" data-do="${tab==='now'?'later':'now'}">See ${tab==='now'?'Further out':'Next 2 weeks'}</button>`:''}</div></div>`;
