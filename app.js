@@ -569,7 +569,6 @@ function theaterSetup(){
       <span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span>
       <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&t.drive+' drive'].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
       <i class="ck" aria-hidden="true">✓</i></button>`}).join('')}</div>
-    <p class="tastehint">🎬 Want sharper movie picks? Share your IMDb or Letterboxd export, a few screenshots, or just 3 to 5 favorite films in the project chat. They become the 🎬 H and E badges.</p>
     <div class="ebtns"><button type="button" class="pbtn" data-thsave${n?'':' disabled'}>${n?`Save ${n} theater${n===1?'':'s'}`:'Pick at least one'}</button><button type="button" class="pbtn ghost" data-thskip>${myTh.length?'Cancel':'Skip, show all'}</button></div>
   </section>`;
 }
@@ -598,7 +597,7 @@ function renderMovies(){
   const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
   let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
   if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
-  if(!FILMS.length||!(isAll()||sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
+  if(!FILMS.length||!(sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
   myTh=myTh.filter(id=>THEATERS.has(id));
   const allThs=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
   const mineThs=myTh.map(id=>allThs.find(([t])=>t.id===id)).filter(Boolean);
@@ -620,6 +619,7 @@ function renderMovies(){
       ${setup&&!onlyTaste?theaterSetup():''}
       ${!setup&&myTh.length&&!onlyTaste?`<div class="ymine"><span>Your theaters</span>${mineThs.map(([t])=>`<i>${esc(t.short||t.name)}</i>`).join('')}<button type="button" class="linkbtn" data-thedit>Change</button></div>`:''}
       ${!setup&&!myTh.length&&thSkip&&!onlyTaste?`<p class="ymine"><span>Showing every theater.</span><button type="button" class="linkbtn" data-thedit>Pick your theaters</button></p>`:''}
+      ${onlyTaste?'':tasteRow()}
       <h3 class="hg">Picks for you two</h3>
       <div class="fpicks">${picks.map(filmPick).join('')}</div>
       ${onlyTaste?'':`<h3 class="hg">${myTh.length&&!thAll?'Playing at your theaters':'Everything playing, by theater'}</h3><div class="teams">${ths.map(([t,f])=>theaterBlock(t,f)).join('')}</div>
@@ -627,6 +627,38 @@ function renderMovies(){
       ${MOV.note?`<p class="mnote">${esc(MOV.note)}</p>`:''}
     </div>
   </details>`;
+}
+
+// Main feed: one top movie, tucked into its best day just above that day's games. The full group lives under the Movies filter.
+function topMovie(keys){
+  const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
+  // Skip a film that already has its own card in the feed (a special screening), so it never shows twice.
+  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>(e.end||e.iso)>=today&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
+  const f=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick)[0]; if(!f||!keys.length) return null;
+  const ks=new Set(keys), ok=[];
+  showsOf(f).forEach(x=>{if(!x.date||!ks.has(x.date)) return; const t=THEATERS.get(x.th); if(!t) return;
+    const open=(x.times&&x.times.length?x.times:['']).filter(tm=>!(x.sold||[]).includes(tm)); if(open.length) ok.push({x,t,tm:open[0]})});
+  ok.sort((a,b)=>(wkend(a.x.date)?0:1)-(wkend(b.x.date)?0:1)||(myTh.includes(a.t.id)?0:1)-(myTh.includes(b.t.id)?0:1)||(a.x.date<b.x.date?-1:a.x.date>b.x.date?1:0));
+  const best=ok[0];
+  // No dated show: put it on the next weekend night still inside the showtime window (not today, so it never tops the feed).
+  const thru=MOV.through||'9999';
+  const day=best?best.x.date:(keys.find(k=>k>today&&k<=thru&&wkend(k))||keys.find(k=>k>today&&k<=thru)||keys[0]);
+  const nth=groupByTheater(showsOf(f)).length;
+  const when=best?`${(d=>`${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}`)(dt(best.x.date))}${best.tm?' · '+best.tm:''} · ${best.t.short||best.t.name}${best.x.fmt?' · '+best.x.fmt:''}${best.x.tag?' · '+best.x.tag:''}`:`Playing this week at ${nth} theater${nth===1?'':'s'}`;
+  const n=live.length;
+  return {day,html:`<details class="movies mtop" data-key="mtop"${OPEN.has('mtop')?' open':''}>
+    <summary>
+      <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,24)}</span>
+      <span class="tn"><span class="mey">🎬 Top movie pick</span><b>${esc(f.title)}</b>
+        <span class="tsub">${esc(when)}</span>
+        ${f.why?`<span class="mwhy">${esc(f.why)}</span>`:''}
+      </span>
+    </summary>
+    <div class="mbody">
+      <div class="fpicks">${filmPick(f,0)}</div>
+      <button type="button" class="pbtn ghost wide" data-allfilms>See all ${n} films and showtimes</button>
+    </div>
+  </details>`};
 }
 
 // ---------- Views ----------
@@ -703,6 +735,7 @@ function renderNow(){
     $('days').innerHTML=''; $('extras').innerHTML=''; return;
   }
   const weeks=(DATA.weeks||[]).filter(w=>keys.some(k=>weekOf[k]===w.id));
+  const tm=isAll()?topMovie(keys):null;
   $('sections').innerHTML=weeks.map(w=>{
     const wk=keys.filter(k=>weekOf[k]===w.id); const n=wk.reduce((a,k)=>a+days.get(k).e.length,0), gn=wk.reduce((a,k)=>a+days.get(k).g.length,0);
     return `<section class="wk" aria-labelledby="h-${esc(w.id)}">
@@ -712,6 +745,7 @@ function renderNow(){
         return `<div class="day" id="day-${k}" data-day="${k}">
           <h3 class="dayhead"><span>${DOWL[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><small>${x.e.length?`${x.e.length} pick${x.e.length===1?'':'s'}`:''}${x.e.length&&x.g.length?' · ':''}${x.g.length?`${x.g.length} home game${x.g.length===1?'':'s'}`:''}</small></h3>
           ${x.e.length?`<div class="grid">${x.e.map(e=>card(e)).join('')}</div>`:''}
+          ${tm&&tm.day===k?tm.html:''}
           ${x.g.length?`<ul class="glist solo daygames" aria-label="Home games">${x.g.map(g=>gameRow(g,'d')).join('')}</ul>`:''}
         </div>`}).join('')}
     </section>`;
@@ -1177,6 +1211,7 @@ document.addEventListener('click',ev=>{
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}
   const d=ev.target.closest('[data-do]');
+  if(ev.target.closest('[data-allfilms]')){if(!sel.has('film'))pickFilter('film');return}
   if(d){const v=d.dataset.do;if(v==='clear'){clearAll();render()}else if(v==='hidden'){go('saved');const b=$('hidbox');if(b){b.open=true;setTimeout(()=>scrollToEl(b),50)}}else go(v);return}
 });
 // Not for me: the card fades out, the list closes up, and Undo brings it straight back.
@@ -1213,6 +1248,139 @@ function openCard(id){
   const el=document.querySelector(`.card[data-ev="${CSS.escape(id)}"]:not(.feature)`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li,details');
   if(el){const det=el.closest('details');if(det)det.open=true;if(el.classList.contains('card')){el.classList.add('open','flash');const m=el.querySelector('.more');if(m){m.setAttribute('aria-expanded','true');m.textContent='Less'}setTimeout(()=>el.classList.remove('flash'),1600)}scrollToEl(el,true)}
 }
+// ---------- Your movie taste: upload an export, paste a profile link, or type favorites ----------
+// Files are read in the browser. Only a compact summary is saved (to Supabase when signed in),
+// never the raw export. The twice-weekly refresh reads it to badge movie picks 🎬 H / E.
+const LMT='la-movie-taste';
+let myTaste=null, tsParsed=null;
+try{myTaste=JSON.parse(store.get(LMT)||'null')}catch(_){}
+function parseCSV(text){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; if(row.length>1||row[0]!=='') rows.push(row); row=[] }
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  const h=(rows.shift()||[]).map(x=>x.replace(/^﻿/,'').trim());
+  return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));
+}
+// A tiny zip reader for the Letterboxd export (CSV files only), using the browser's own inflate.
+async function unzipCSVs(buf){
+  const dv=new DataView(buf), u8=new Uint8Array(buf), out=[];
+  let eocd=-1; for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0) throw new Error('not-zip');
+  const n=dv.getUint16(eocd+10,true); let p=dv.getUint32(eocd+16,true);
+  for(let k=0;k<n&&dv.getUint32(p,true)===0x02014b50;k++){
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true), nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nlen)); p+=46+nlen+elen+clen;
+    if(!/\.csv$/i.test(name)||/deleted|orphan/i.test(name)) continue;
+    const start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true), data=u8.subarray(start,start+csize);
+    let bytes;
+    if(method===0) bytes=data;
+    else if(method===8&&'DecompressionStream' in window) bytes=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else continue;
+    out.push({name,text:new TextDecoder().decode(bytes)});
+  }
+  return out;
+}
+function buildTaste(sources){
+  const films=new Map(), src=new Set();
+  const add=(t,y,k)=>{t=String(t||'').trim(); if(!t) return; const key=t.toLowerCase()+'|'+(y||'');
+    const f=films.get(key)||{t,y:String(y||''),r:null,g:[],d:[],fav:false,wl:false};
+    if(k.r!=null&&f.r==null) f.r=k.r; if(k.g&&k.g.length) f.g=k.g; if(k.d&&k.d.length) f.d=k.d; if(k.fav) f.fav=true; if(k.wl) f.wl=true; films.set(key,f)};
+  const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+  for(const {name,text} of sources){
+    const rows=parseCSV(text); if(!rows.length) continue; const h=Object.keys(rows[0]);
+    if(h.includes('Const')){src.add('IMDb'); rows.forEach(r=>{const tt=r['Title Type']||''; if(tt&&!/movie|short|documentary/i.test(tt)) return; const rt=parseFloat(r['Your Rating']); add(r.Title,r.Year,{r:isNaN(rt)?null:rt,g:list(r.Genres),d:list(r.Directors),wl:isNaN(rt)})})}
+    else if(h.includes('Letterboxd URI')){src.add('Letterboxd'); const wl=/watchlist/i.test(name); rows.forEach(r=>{const rt=parseFloat(r.Rating); add(r.Name,r.Year,{r:isNaN(rt)?null:rt*2,wl})})}
+    else if(h.includes('Favorite Films')){src.add('Letterboxd'); rows.forEach(r=>list(r['Favorite Films']).forEach(t=>add(t,'',{fav:true})))}
+  }
+  const all=[...films.values()], rated=all.filter(f=>f.r!=null).sort((a,b)=>b.r-a.r||a.t.localeCompare(b.t));
+  const tier=(lo,hi,n)=>rated.filter(f=>f.r>=lo&&f.r<=hi).slice(0,n).map(f=>[f.t,f.y,f.r]);
+  const top=k=>{const c=new Map(); rated.filter(f=>f.r>=8).forEach(f=>f[k].forEach(x=>c.set(x,(c.get(x)||0)+1))); return [...c].sort((a,b)=>b[1]-a[1]).slice(0,15)};
+  return {sources:[...src],rated:rated.length,loved:tier(9,10,80),liked:tier(7,8.5,80),disliked:tier(0,5,40),
+    favs:all.filter(f=>f.fav).map(f=>f.t).slice(0,10),genres:top('g'),directors:top('d'),
+    watchlist:all.filter(f=>f.wl&&f.r==null).slice(0,150).map(f=>[f.t,f.y])};
+}
+function tastePreview(pr){
+  if(!pr) return '';
+  const names=a=>(a||[]).slice(0,6).map(x=>esc(Array.isArray(x)?x[0]:x)).join(', ');
+  const rows=[];
+  if(pr.rated) rows.push(`<li><b>${pr.rated} rated films</b> from ${esc((pr.sources||[]).join(' and ')||'your file')}${pr.watchlist&&pr.watchlist.length?` · ${pr.watchlist.length} on your watchlist`:''}</li>`);
+  if(pr.favs&&pr.favs.length) rows.push(`<li><b>Favorites:</b> ${names(pr.favs)}</li>`);
+  if(pr.loved&&pr.loved.length) rows.push(`<li><b>Loved:</b> ${names(pr.loved)}${pr.loved.length>6?'…':''}</li>`);
+  if(pr.genres&&pr.genres.length) rows.push(`<li><b>Top genres:</b> ${pr.genres.slice(0,5).map(g=>esc(g[0])).join(', ')}</li>`);
+  if(pr.directors&&pr.directors.length) rows.push(`<li><b>Directors you rate highest:</b> ${pr.directors.slice(0,4).map(g=>esc(g[0])).join(', ')}</li>`);
+  return rows.length?`<div class="ts-prev"><h3>What we’ll use</h3><ul>${rows.join('')}</ul></div>`:'';
+}
+function fillTaste(){
+  const pr=(myTaste&&myTaste.profile)||{}, t=pr.typed||{};
+  $('ts-favs').value=t.favorites||''; $('ts-genres').value=t.genres||''; $('ts-avoid').value=t.avoid||''; $('ts-link').value=pr.link||'';
+  $('ts-preview').innerHTML=tastePreview(tsParsed||pr);
+  const when=myTaste&&myTaste.updated_at?new Date(myTaste.updated_at):null;
+  $('ts-status').innerHTML=when?`<span class="pl both">✓ Saved ${MONTHS[when.getMonth()].slice(0,3)} ${when.getDate()}</span> Update anything below and save again.`:'';
+}
+async function loadTaste(){
+  if(!enabled||!session) return;
+  try{const r=await api('taste?select=profile,updated_at&kind=eq.movies'); if(r&&r[0]){myTaste=r[0]; store.set(LMT,JSON.stringify(myTaste))}}catch(_){}
+}
+async function openTaste(){
+  tsParsed=null; $('ts-file').value=''; $('ts-msg').textContent='';
+  fillTaste(); $('tastesheet').showModal();
+  await loadTaste(); if($('tastesheet').open&&!tsParsed) fillTaste();
+}
+$('ts-file').addEventListener('change',async ev=>{
+  const files=[...ev.target.files]; if(!files.length) return;
+  $('ts-msg').textContent='Reading…';
+  try{
+    const sources=[];
+    for(const f of files){
+      if(f.size>25e6) throw new Error('big');
+      const buf=await f.arrayBuffer(), u=new Uint8Array(buf);
+      if(u[0]===0x50&&u[1]===0x4b) sources.push(...await unzipCSVs(buf)); else sources.push({name:f.name,text:new TextDecoder().decode(u)});
+    }
+    const pr=buildTaste(sources);
+    if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
+    tsParsed=pr; $('ts-preview').innerHTML=tastePreview(pr);
+    $('ts-msg').textContent=`Read ${pr.rated} rated films. Tap Save to keep it.`;
+  }catch(e){
+    tsParsed=null;
+    $('ts-msg').textContent=e.message==='big'?'That file is too big. Use the ratings CSV or the Letterboxd zip.':e.message==='empty'?'Couldn’t find ratings in that file. Use the CSV from IMDb’s Export, or the Letterboxd zip.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.';
+  }
+});
+async function saveTaste(){
+  const typed={favorites:$('ts-favs').value.trim().slice(0,1500),genres:$('ts-genres').value.trim().slice(0,300),avoid:$('ts-avoid').value.trim().slice(0,300)};
+  let link=$('ts-link').value.trim();
+  if(link){ if(!/^https?:\/\//i.test(link)) link='https://'+link;
+    if(!/^https:\/\/(www\.|m\.)?(letterboxd\.com|imdb\.com)\//i.test(link)){$('ts-msg').textContent='That link should be a Letterboxd or IMDb profile.';return} }
+  const prev=(myTaste&&myTaste.profile)||{};
+  const profile=Object.assign({},prev,tsParsed||{},{typed,link,by:me||'',v:1});
+  if(!profile.rated&&!(profile.favs||[]).length&&!typed.favorites&&!typed.genres&&!link){$('ts-msg').textContent='Add a file, a profile link or a few favorites first.';return}
+  const updated_at=new Date().toISOString();
+  myTaste={profile,updated_at}; store.set(LMT,JSON.stringify(myTaste)); tsParsed=null;
+  if(!enabled){$('ts-msg').textContent='Saved on this device (preview).';fillTaste();return}
+  if(!session){$('ts-msg').innerHTML='Saved on this device. <button type="button" class="linkbtn" data-signin>Sign in</button> so it reaches your picks.';fillTaste();return}
+  $('ts-msg').textContent='Saving…';
+  try{
+    await api('taste?on_conflict=email,kind',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({kind:'movies',profile,updated_at})});
+    fillTaste(); $('ts-msg').textContent='Saved. Your movie picks will use it from the next refresh (Monday or Thursday morning).';
+    renderMovies(); syncHearts();
+  }catch(e){fillTaste(); $('ts-msg').textContent='Saved on this device, but the shared database couldn’t take it yet. Try again later.'}
+}
+$('ts-save').addEventListener('click',saveTaste);
+document.addEventListener('click',ev=>{
+  if(ev.target.closest('[data-taste-open]')){if($('sheet').open)$('sheet').close();openTaste();return}
+  if(ev.target.closest('[data-signin]')){$('tastesheet').close();openSheet();return}
+});
+function tasteRow(){
+  const has=myTaste&&myTaste.profile, n=has&&myTaste.profile.rated;
+  return `<button type="button" class="tasterow${has?' has':''}" data-taste-open><span class="tr-i" aria-hidden="true">🎬</span><span class="tr-t"><b>${has?'Your movie taste is saved':'Add your movie taste'}</b><small>${has?(n?`${n} rated films · tap to update`:'Tap to update'):'IMDb or Letterboxd file, a profile link, or a few favorites'}</small></span><span aria-hidden="true">→</span></button>`;
+}
+
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) pull()});
 setInterval(()=>{if(!document.hidden) pull()},60000);
 
@@ -1276,5 +1444,6 @@ window.ootRefresh=async()=>{
   if(enabled) readHash();
   updateAuthUI();
   pull();
+  loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
 })();
 })();
