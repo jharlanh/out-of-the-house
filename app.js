@@ -597,7 +597,7 @@ function renderMovies(){
   const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
   let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
   if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
-  if(!FILMS.length||!(isAll()||sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
+  if(!FILMS.length||!(sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
   myTh=myTh.filter(id=>THEATERS.has(id));
   const allThs=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
   const mineThs=myTh.map(id=>allThs.find(([t])=>t.id===id)).filter(Boolean);
@@ -627,6 +627,38 @@ function renderMovies(){
       ${MOV.note?`<p class="mnote">${esc(MOV.note)}</p>`:''}
     </div>
   </details>`;
+}
+
+// Main feed: one top movie, tucked into its best day just above that day's games. The full group lives under the Movies filter.
+function topMovie(keys){
+  const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
+  // Skip a film that already has its own card in the feed (a special screening), so it never shows twice.
+  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>(e.end||e.iso)>=today&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
+  const f=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick)[0]; if(!f||!keys.length) return null;
+  const ks=new Set(keys), ok=[];
+  showsOf(f).forEach(x=>{if(!x.date||!ks.has(x.date)) return; const t=THEATERS.get(x.th); if(!t) return;
+    const open=(x.times&&x.times.length?x.times:['']).filter(tm=>!(x.sold||[]).includes(tm)); if(open.length) ok.push({x,t,tm:open[0]})});
+  ok.sort((a,b)=>(wkend(a.x.date)?0:1)-(wkend(b.x.date)?0:1)||(myTh.includes(a.t.id)?0:1)-(myTh.includes(b.t.id)?0:1)||(a.x.date<b.x.date?-1:a.x.date>b.x.date?1:0));
+  const best=ok[0];
+  // No dated show: put it on the next weekend night still inside the showtime window (not today, so it never tops the feed).
+  const thru=MOV.through||'9999';
+  const day=best?best.x.date:(keys.find(k=>k>today&&k<=thru&&wkend(k))||keys.find(k=>k>today&&k<=thru)||keys[0]);
+  const nth=groupByTheater(showsOf(f)).length;
+  const when=best?`${(d=>`${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}`)(dt(best.x.date))}${best.tm?' · '+best.tm:''} · ${best.t.short||best.t.name}${best.x.fmt?' · '+best.x.fmt:''}${best.x.tag?' · '+best.x.tag:''}`:`Playing this week at ${nth} theater${nth===1?'':'s'}`;
+  const n=live.length;
+  return {day,html:`<details class="movies mtop" data-key="mtop"${OPEN.has('mtop')?' open':''}>
+    <summary>
+      <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,24)}</span>
+      <span class="tn"><span class="mey">🎬 Top movie pick</span><b>${esc(f.title)}</b>
+        <span class="tsub">${esc(when)}</span>
+        ${f.why?`<span class="mwhy">${esc(f.why)}</span>`:''}
+      </span>
+    </summary>
+    <div class="mbody">
+      <div class="fpicks">${filmPick(f,0)}</div>
+      <button type="button" class="pbtn ghost wide" data-allfilms>See all ${n} films and showtimes</button>
+    </div>
+  </details>`};
 }
 
 // ---------- Views ----------
@@ -703,6 +735,7 @@ function renderNow(){
     $('days').innerHTML=''; $('extras').innerHTML=''; return;
   }
   const weeks=(DATA.weeks||[]).filter(w=>keys.some(k=>weekOf[k]===w.id));
+  const tm=isAll()?topMovie(keys):null;
   $('sections').innerHTML=weeks.map(w=>{
     const wk=keys.filter(k=>weekOf[k]===w.id); const n=wk.reduce((a,k)=>a+days.get(k).e.length,0), gn=wk.reduce((a,k)=>a+days.get(k).g.length,0);
     return `<section class="wk" aria-labelledby="h-${esc(w.id)}">
@@ -712,6 +745,7 @@ function renderNow(){
         return `<div class="day" id="day-${k}" data-day="${k}">
           <h3 class="dayhead"><span>${DOWL[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><small>${x.e.length?`${x.e.length} pick${x.e.length===1?'':'s'}`:''}${x.e.length&&x.g.length?' · ':''}${x.g.length?`${x.g.length} home game${x.g.length===1?'':'s'}`:''}</small></h3>
           ${x.e.length?`<div class="grid">${x.e.map(e=>card(e)).join('')}</div>`:''}
+          ${tm&&tm.day===k?tm.html:''}
           ${x.g.length?`<ul class="glist solo daygames" aria-label="Home games">${x.g.map(g=>gameRow(g,'d')).join('')}</ul>`:''}
         </div>`}).join('')}
     </section>`;
@@ -1118,6 +1152,7 @@ document.addEventListener('click',ev=>{
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}
   const d=ev.target.closest('[data-do]');
+  if(ev.target.closest('[data-allfilms]')){if(!sel.has('film'))pickFilter('film');return}
   if(d){const v=d.dataset.do;if(v==='clear'){clearAll();render()}else if(v==='hidden'){go('saved');const b=$('hidbox');if(b){b.open=true;setTimeout(()=>scrollToEl(b),50)}}else go(v);return}
 });
 // Not for me: the card fades out, the list closes up, and Undo brings it straight back.
