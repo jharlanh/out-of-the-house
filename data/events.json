@@ -748,7 +748,7 @@
    "price": "TBC",
    "ok": true,
    "why": "Ray Romano headlining a club set, with Melissa Villaseñor and Ron Funches. A big name in a small room.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+ray+romano%2c+melissa+villasenor%2c+ron+funches%2c+brian+monarch+and+very+special+guests/15054713/",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+ray+romano%2c+adam+ray%2c+melissa+villasenor%2c+ron+funches%2c+brian+monarch%2c+leah+knauer+and+very+special+guests/15054713/",
    "valley": false,
    "id": "w2-tonight-at-the-improv-ray-romano-friends"
   },
@@ -960,7 +960,7 @@
    "ok": true,
    "midweek": true,
    "why": "A new National Geographic climbing doc, then the filmmakers and climber Jim Morrison take questions. For the hiker in you, and the popcorn and soda are free.",
-   "url": "https://www.americancinematheque.com/",
+   "url": "https://www.americancinematheque.com/now-showing/everest-the-other-side-12-01-2026/",
    "valley": false,
    "match": {
     "t": "might",
@@ -1081,7 +1081,7 @@
    "venue": "Masonic Lodge at Hollywood Forever",
    "hood": "Hollywood",
    "why": "Off-kilter indie in the cemetery’s candlelit lodge. If you like The Books and Menomena, this is your lane.",
-   "url": "https://hollywoodforever.com/events",
+   "url": "https://hollywoodforever.com/event/why/",
    "onsale": "Check venue",
    "midweek": true,
    "ok": false,
@@ -1162,7 +1162,7 @@
    "venue": "LACMA",
    "hood": "Miracle Mile",
    "why": "Dreamlike, color-soaked paintings from a Mexican-born LA artist, in LACMA's first big survey of his work. An easy add before a nice dinner on the Miracle Mile.",
-   "url": "https://www.lacma.org/art/exhibitions/coming-soon",
+   "url": "https://www.lacma.org/art/exhibition/roberto-gil-de-montes-water-drops-burning-rocks",
    "onsale": "Open through June 20",
    "ok": true,
    "end": "2027-06-20"
@@ -1189,7 +1189,7 @@
    "venue": "The Wiltern",
    "hood": "Koreatown",
    "why": "Four nights in a gorgeous Art Deco room, ending on New Year’s Eve. On sale since Nov 24, so check what’s left.",
-   "url": "https://www.wiltern.com/",
+   "url": "https://www.ticketmaster.com/john-mulaney-mister-whatever-los-angeles-california-12-28-2026/event/0900652A0E921C15",
    "onsale": "On sale since Nov 24",
    "booknow": true,
    "ok": true,
@@ -1205,7 +1205,7 @@
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "why": "One of the best joke writers working, in LA's most intimate comedy room: 280 seats, no phones, no drink minimum.",
-   "url": "https://largo-la.com/",
+   "url": "https://wl.seetickets.us/event/gary-gulmans-7th-hour/708057?afflky=LargoAtTheCoronet",
    "onsale": "Seen on ticket listings; check Largo",
    "ok": false
   },
@@ -1218,7 +1218,7 @@
    "venue": "The Bellwether",
    "hood": "Downtown",
    "why": "Conan fronting his own band in a club. Rare, loose and funny, and nothing like seeing him on a screen.",
-   "url": "https://www.thebellwetherla.com/",
+   "url": "https://thebellwetherla.com/events/conan-obrien-the-vigodas-270109",
    "onsale": "Seen on a ticket listing; check the venue",
    "ok": false
   },
@@ -1378,7 +1378,7 @@
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "why": "Patton working out new material in his home room. Largo nights with him sell out fast and feel like a secret.",
-   "url": "https://largo-la.com/",
+   "url": "https://wl.seetickets.us/event/patton-oswalt-and-friends/706346?afflky=LargoAtTheCoronet",
    "onsale": "Seen on ticket listings; check Largo",
    "ok": false,
    "midweek": true
@@ -1406,7 +1406,7 @@
    "venue": "The United Theater on Broadway",
    "hood": "Downtown",
    "why": "Warm, strange and very funny, in a restored 1927 movie palace. Two nights, Friday and Saturday.",
-   "url": "https://theunitedtheater.com/",
+   "url": "https://www.axs.com/events/1619473/atsuko-okatsuka-tickets",
    "onsale": "Seen on a listings site; check the venue",
    "ok": false,
    "end": "2027-01-30"
@@ -1636,7 +1636,7 @@
    "venue": "Wilshire Ebell Theatre",
    "hood": "Mid-Wilshire",
    "why": "Sharp, fearless stand-up in a handsome 1920s theater.",
-   "url": "https://www.ebellofla.org/",
+   "url": "https://www.ebellofla.org/events/michelle-wolf-best-job-in-the-world",
    "onsale": "Seen on a listings site; check the venue",
    "ok": false,
    "midweek": true
@@ -1766,7 +1766,7 @@
    "venue": "Dolby Theatre",
    "hood": "Hollywood",
    "why": "Two Friday shows in the room where they hold the Oscars. Big-night comedy with good seats worth paying for.",
-   "url": "https://www.dolbytheatre.com/",
+   "url": "https://www.dolbytheatre.com/events/details/jimmy_o_yang",
    "onsale": "Seen on a listings site; check the venue",
    "ok": false
   },
@@ -1818,7 +1818,7 @@
    "venue": "Wilshire Ebell Theatre",
    "hood": "Mid-Wilshire",
    "why": "An evening of new essays read aloud by the funniest author on the road. Author talk and comedy show at once.",
-   "url": "https://www.ebellofla.org/",
+   "url": "https://www.ebellofla.org/events/an-evening-with-david-sedaris",
    "onsale": "Seen on a listings site; check the venue",
    "ok": false,
    "midweek": true
@@ -4287,7 +4287,7 @@
    "title": "WHY?, Masonic Lodge at Hollywood Forever",
    "when": "Wed Dec 9 · time TBC",
    "note": "Off-kilter indie in the cemetery’s lodge. Unconfirmed, so check the venue first.",
-   "tix": "https://hollywoodforever.com/events",
+   "tix": "https://hollywoodforever.com/event/why/",
    "tixLabel": "Check venue"
   },
   {
