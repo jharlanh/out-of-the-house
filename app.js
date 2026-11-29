@@ -766,17 +766,38 @@ function hiddenBox(){
   return `<details class="hidbox" id="hidbox"><summary><h2>Hidden <span>${list.length}</span></h2><small>Only you see this list. Hiding something never changes anyone else’s view.</small></summary>
     <ul>${list.map(e=>{const d=dt(e.iso);return `<li><span class="hd">${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><span class="ht">${esc(e.title)}</span><button type="button" class="pbtn ghost sm" data-unhide="${esc(e.id)}" aria-label="Restore ${esc(e.title)}">Restore</button></li>`}).join('')}</ul></details>`;
 }
+// Category chips inside Saved. They only appear once saved things span 2 or more categories, list only
+// the categories that are there, and narrow the Booked / Both in / Interested groups instead of replacing them.
+let savedCats=new Set();
+const svCat=e=>CATS[e.cat]?e.cat:'stage';
+function savedChips(items){
+  const n=new Map(); items.forEach(e=>n.set(svCat(e),(n.get(svCat(e))||0)+1));
+  [...savedCats].forEach(k=>{if(!n.has(k))savedCats.delete(k)});
+  if(n.size<2){savedCats.clear();return ''}
+  // Same order as the main chips: Comedy, Live music, Movies first, then the rest.
+  const order=[...new Set(['comedy','music','film',...Object.keys(CATS)])].filter(k=>n.has(k));
+  const label=k=>({film:'Movies',pets:'Dogs'})[k]||CATS[k];
+  const chip=(k,txt,count,icon='')=>`<button type="button" class="chip" data-svc="${k}" aria-pressed="${k?savedCats.has(k):!savedCats.size}">${icon}${esc(txt)}<span class="n">${count}</span></button>`;
+  return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('','All',items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
+}
 function renderSaved(){
-  const items=savedItems();
+  const all=savedItems(), chips=savedChips(all);
+  const items=savedCats.size?all.filter(e=>savedCats.has(svCat(e))):all;
   if(!items.length){
     $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
     return;
   }
   // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
   const G=[['booked','🎟 Booked','Tickets in hand.'],['both','✓✓ Both in','You both hearted it. Next step: book it.'],['int','♥ Interested','One of you hearted it.']];
-  $('view-saved').innerHTML=G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
+  $('view-saved').innerHTML=chips+G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
     return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
+$('view-saved').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-svc]'); if(!b) return;
+  const k=b.dataset.svc;
+  if(!k) savedCats.clear(); else if(savedCats.has(k)) savedCats.delete(k); else savedCats.add(k);
+  rerender();
+});
 function renderRail(){
   const items=savedItems();
   $('rail').innerHTML=`<div class="railbox"><h2>♥ Saved <span>${items.length||''}</span></h2>
