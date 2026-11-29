@@ -900,7 +900,20 @@ function renderTabs(){
   const searching=!!query.trim();
   document.querySelectorAll('.tab').forEach(b=>{const on=!searching&&b.dataset.tab===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=(b.dataset.tab===tab)?0:-1});
   document.querySelectorAll('#tabbar a').forEach(a=>{a.dataset.tab===tab&&!searching?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const i=searching?-1:['now','later','saved'].indexOf(tab);
+  $('tabbar').style.setProperty('--i',Math.max(i,0)); $('tabbar').dataset.i=i;
+  placeTabLens();
 }
+// Laptop: slide the lens under the selected top tab.
+function placeTabLens(){
+  const box=$('toptabs'), lens=box.querySelector('.tlens'), cur=box.querySelector('.tab[aria-selected="true"]');
+  if(!lens) return;
+  if(!cur||!box.offsetWidth){lens.style.opacity=0;return}
+  lens.style.opacity=1; lens.style.width=cur.offsetWidth+'px'; lens.style.transform=`translateX(${cur.offsetLeft}px)`;
+  requestAnimationFrame(()=>box.classList.add('ready'));
+}
+addEventListener('resize',placeTabLens);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeTabLens);
 
 // Next 2 weeks: grouped by weekend, then by day, with home games under each day.
 function renderNow(){
@@ -1105,6 +1118,7 @@ function measureBar(){
 }
 function setTuck(on){
   tucked=on; bar.classList.toggle('tucked',on);
+  $('tabbar').classList.toggle('mini',on&&isPhone()&&$('tabbar').dataset.i!=='-1');
   const full=bar.offsetHeight, keep=isPhone()?0:bar.querySelector('.row1').offsetHeight;
   // Phone: the whole bar slides away. Laptop: the brand, tabs and search row stays; days and filters slide under it.
   bar.style.transform=on&&isPhone()?`translateY(-${full}px)`:'';
@@ -1554,7 +1568,10 @@ $('toptabs').addEventListener('keydown',ev=>{
   i=ev.key==='Home'?0:ev.key==='End'?2:(i+(ev.key==='ArrowRight'?1:2))%3;
   go(order[i]); $('tab-'+order[i]).focus(); ev.preventDefault();
 });
-$('tabbar').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();go(a.dataset.tab)});
+$('tabbar').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();
+  // Shrunk pill: a tap opens the bar again instead of switching tabs.
+  if($('tabbar').classList.contains('mini')){setTuck(false);return}
+  go(a.dataset.tab)});
 function clearAll(){sel.clear();teamF='';query='';$('q').value='';$('qclear').hidden=true;saveFilter()}
 $('status-clear').addEventListener('click',()=>{clearAll();render();scrollToEl($('content'))});
 $('home').addEventListener('click',ev=>{ev.preventDefault();clearAll();tab='now';store.set('latab','now');closeSearch();render();window.scrollTo({top:0});setTuck(false)});
