@@ -813,3 +813,34 @@ html.splashed .tabbar,html.splashed .bar,html.splashed main{visibility:hidden}
   .sp-tix.t2{animation-delay:.08s}.sp-tix.t3{animation-delay:.16s}
 }
 @keyframes spin{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+
+/* Taste Profile > Sources: what the refresh reads, plus sites you add (Nov 29, 2026) */
+.fstat.fading{opacity:0;transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){.fstat.fading{transition:none}}
+.src-msg{margin-top:10px}
+.srclist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.src{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.src-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.src-n{display:flex;flex-direction:column;min-width:0}
+.src-n b{font-size:15px;overflow-wrap:anywhere}
+.src-n a{color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
+.src-n a:hover{text-decoration:underline}
+.src-act{display:flex;align-items:center;gap:4px;flex:none}
+.src-act .linkbtn{min-height:36px;padding:0 6px}
+.src-x{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:14px;cursor:pointer}
+.src-x:hover{background:var(--chip);color:var(--fg)}
+.src-ok{margin:0;color:var(--ok-fg)}
+.src-ok span{font-weight:700}
+.src-run{margin:0;color:var(--muted)}
+.src .fstat{font-size:13.5px;padding:9px 12px}
+.src-all summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+.src-all h4{margin:14px 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.srcgroups{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.srcgroups li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.45}
+.srcgroups li span{color:var(--muted)}
+@media (min-width:760px){.srcgroups li{display:grid;grid-template-columns:150px 1fr;gap:12px}}
+.src-all summary{list-style:none;gap:8px;color:var(--accent-text)}
+.src-all summary::-webkit-details-marker{display:none}
+.src-all summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.src-all[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.src-ok b{font-weight:700}
