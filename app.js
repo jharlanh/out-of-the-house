@@ -787,7 +787,7 @@ function openTrailer(id,title){
     d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()});
     d.addEventListener('close',()=>{const f=d.querySelector('iframe');if(f)f.src='about:blank'});document.body.appendChild(d)}
   d.innerHTML=`<button type="button" class="close" data-close aria-label="Close">✕</button><h2>${esc(title)}</h2>
-    <div class="tvid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(title)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="tvid" style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg)"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(title)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <p class="tsrc"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer">Open in YouTube →</a></p>`;
   d.showModal();
 }
