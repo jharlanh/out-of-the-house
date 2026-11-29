@@ -1007,9 +1007,22 @@ function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()}));
-$('signin').addEventListener('submit',async ev=>{
-  ev.preventDefault();
-  const email=$('email').value.trim().toLowerCase(); if(!email){note('Enter your email first.');return}
+// Two ways in. A password works everywhere, including an iPhone home-screen app,
+// which keeps its own storage apart from Safari (email links always open in Safari,
+// so a link can't sign the app in). The emailed link still works in a browser.
+async function signInPassword(email,password){
+  note('Signing in…');
+  try{
+    const r=await fetch(`${SB}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    if(!r.ok){note(r.status===429?'Too many tries. Wait a few minutes and try again.':'That email and password don’t match. No password yet? Use the email link below, then set one.');return}
+    const j=await r.json();
+    saveSession({...fromTokenResponse(j),email:(j.user&&j.user.email)||email});
+    $('pw').value=''; updateAuthUI(); $('sheet').close();
+    toast('Signed in. Your hearts are shared now.');
+    pull();
+  }catch(_){note('Couldn’t sign in. Check your connection.')}
+}
+async function sendLink(email){
   const last=+store.get('ooth-sent-'+email)||0;
   const wait=Math.ceil((last+60000-Date.now())/1000);
   if(wait>0){note(`We already sent a sign-in link to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
@@ -1022,6 +1035,31 @@ $('signin').addEventListener('submit',async ev=>{
     note(r.ok?'Sent. Check your email (and spam) for a sign-in link, and open it on this device.':
       (r.status===429?'A sign-in link was already sent recently, so check your inbox and spam first. The free email service only sends a few links an hour, so if nothing arrived, try again in about an hour.':'That email can’t sign in here.'));
   }catch(_){note('Couldn’t send the link. Check your connection.')}
+}
+const emailVal=()=>$('email').value.trim().toLowerCase();
+$('signin').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const email=emailVal(); if(!email){note('Enter your email first.');return}
+  const pw=$('pw').value;
+  if(pw) signInPassword(email,pw);
+  else {note('Type your password, or tap “Email me a sign-in link”.');$('pw').focus()}
+});
+$('sendlink').addEventListener('click',()=>{
+  const email=emailVal(); if(!email){note('Enter your email first.');$('email').focus();return}
+  sendLink(email);
+});
+$('setpw').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const pw=$('newpw').value;
+  if(pw.length<8){note('Use at least 8 characters.');return}
+  note('Saving…');
+  try{
+    const t=await token(); if(!t){note('You’re signed out. Sign in again first.');return}
+    const r=await fetch(`${SB}/auth/v1/user`,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    if(r.ok){$('newpw').value='';note('Password saved. Use it with your email to sign in on the home-screen app.');return}
+    const j=await r.json().catch(()=>({}));
+    note('Couldn’t save it: '+(j.msg||j.message||j.error_description||'try a longer password')+'.');
+  }catch(_){note('Couldn’t save it. Check your connection.')}
 });
 $('signout').addEventListener('click',async()=>{
   const t=session?.access_token;
