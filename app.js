@@ -497,6 +497,8 @@ function computeRank(){
     let bi=0,bv=-1e9; rest.forEach((x,i)=>{const v=x.s.total+W.repeat*(cnt[x.e.cat]||0); if(v>bv){bv=v;bi=i}});
     const [x]=rest.splice(bi,1); x.adj=bv; x.rep=bv-x.s.total; take(x);
   }
+  // Picks first, then everything else in score order, so the Ranking list's cutoff line is honest.
+  RANK=[...RANK.filter(x=>x.pick),...RANK.filter(x=>!x.pick)];
 }
 function pickText(x){
   const old=(DATA.curated||[]).find(c=>c.title===x.e.title)||{};
