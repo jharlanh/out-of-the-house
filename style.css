@@ -1142,3 +1142,13 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .acts.lite .act.ic svg{width:17px;height:17px}
   .acts.lite .act.ic::after,.acts.lite:has(.replay:not([hidden])) .act.ic::after{inset:-2px}
 }
+
+/* Top picks: "You're caught up" when cleared picks outnumber the spares (no padding with weaker picks). */
+.caughtup{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--chip);color:var(--fg)}
+.caughtup>div{flex:1;min-width:0}
+.caughtup p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.caughtup p b{color:var(--fg)}
+.caughtup .cu-ico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#FDE742,#FFAD46);color:#1d1d1d;font-weight:800}
+.caughtup .cu-btn{margin:6px 0 -6px -2px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--accent-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.caughtup .cu-btn:hover{text-decoration:underline}
+.caughtup .cu-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:6px}
