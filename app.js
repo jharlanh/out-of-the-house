@@ -75,6 +75,7 @@ const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isPhone=()=>matchMedia('(max-width: 759px)').matches;
 
 let DATA={events:[],weeks:[],curated:[],panels:[]};
+let LOAD='loading'; // 'loading' | 'down' | 'ready': see renderWait()
 let EVENTS=[], LATER=[], GAMES=[], IDS=new Set(), BYID=new Map(), CUR=new Map();
 // Plans: my hearts, the other person's hearts (by first name), and what's booked.
 // Interested = either of you hearted it. Both in = you both did (automatic). Booked = one tap, no heart needed.
@@ -685,12 +686,13 @@ function viewHead(){
   }
 }
 function render(){
+  if(LOAD!=='ready'){renderWait();return}
   CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
   renderChips(); renderTabs(); viewHead();
   const searching=!!query.trim();
   document.body.dataset.tab=searching?'search':tab;
   setStatus('');
-  ['view-now','view-later','view-saved','view-search'].forEach(v=>$(v).hidden=true);
+  ['view-now','view-later','view-saved','view-search','view-wait'].forEach(v=>$(v).hidden=true);
   $('days').hidden=searching||tab!=='now';
   $('chips').hidden=searching||tab==='saved';
   if(searching){$('view-search').hidden=false;renderSearch();measureBar();return}
@@ -758,7 +760,7 @@ function emptyFilter(where){
   const today=todayISO();
   const elsewhere=tab==='now'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length+GAMES.filter(g=>g.date>windowEnd()&&gameMatches(g)).length
     :EVENTS.filter(e=>(e.end||e.iso)>=today&&matches(e)).length;
-  return `<div class="empty"><div class="eico">◌</div><h3>No ${esc(filterLabel().replace(/^♪ /,'').toLowerCase())} ${where}</h3>
+  return `<div class="empty"><div class="eico">◌</div><h3>${isAll()?`Nothing ${where} yet`:`No ${esc(filterLabel().replace(/^♪ /,'').toLowerCase())} ${where}`}</h3>
     <p>${elsewhere?`There ${elsewhere===1?'is':'are'} ${elsewhere} in ${tab==='now'?'Further out':'the next 2 weeks'}.`:'Nothing in this filter anywhere yet.'}</p>
     <div class="ebtns"><button type="button" class="pbtn" data-do="clear">Show all</button>${elsewhere?`<button type="button" class="pbtn ghost" data-do="${tab==='now'?'later':'now'}">See ${tab==='now'?'Further out':'Next 2 weeks'}</button>`:''}</div></div>`;
 }
@@ -1050,7 +1052,7 @@ async function pull(){
     if(changed){tab==='saved'&&!query.trim()?render():syncHearts()}
   }catch(e){
     if(e.message==='http-401'||e.message==='http-403') note('This email isn’t on the shortlist’s allowlist, so hearts stay in this browser.');
-    else if(e.message!=='signed-out') note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');
+    else if(e.message!=='signed-out'){note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');toast('Hearts are napping. Yours are saved on this device and sync when they wake up.','Try again',pull)}
   }
 }
 async function pushHidden(id,title,on){
@@ -1614,20 +1616,75 @@ function ingest(data){
 // Pull-to-refresh (ptr.js) calls this: fresh events and hearts, redrawn in place, so the page
 // doesn't blank out and reload. Your tab, filters and search stay as they were.
 window.ootRefresh=async()=>{
-  const r=await fetch('data/events.json',{cache:'no-store'});
-  if(!r.ok) throw new Error('http-'+r.status);
-  ingest(await r.json());
+  if(LOAD!=='ready'){ if(!await boot(true)) throw new Error('down'); start(); return }
+  ingest(await fetchEvents(1));
   [mine,booked].forEach(set=>[...set].forEach(id=>IDS.has(id)||set.delete(id)));
   {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
   renderStatic(); render();
   await pull();
 };
 
-(async()=>{
-  try{
-    const r=await fetch('data/events.json',{cache:'no-cache'});
-    ingest(await r.json());
-  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
+// ---------- Loading, and the "pin went for a walk" screen ----------
+// Until events.json is in, the tabs show a loading state, never empty states: an empty list
+// would say "nothing's on" when really the data just hasn't arrived (Nov 28: a slow load
+// during a deploy made every tab look empty). A load that hangs gives up after 9 seconds,
+// tries once more, then shows the maintenance screen with Try again.
+async function fetchEvents(tries=2){
+  for(let i=0;i<tries;i++){
+    const ac=new AbortController(), t=setTimeout(()=>ac.abort(),9000);
+    try{
+      const r=await fetch('data/events.json'+(i?'?r='+Date.now():''),{cache:i?'no-store':'no-cache',signal:ac.signal});
+      if(!r.ok) throw new Error('http-'+r.status);
+      const d=await r.json();
+      if(!d||!Array.isArray(d.events)) throw new Error('bad-data');
+      return d;
+    }catch(e){ if(i===tries-1) throw e; await new Promise(r=>setTimeout(r,1200)) }
+    finally{clearTimeout(t)}
+  }
+}
+const DOWN_LINES=[
+  ['The pin went out’n’about without us.','We couldn’t load this week’s picks. It’s usually a blip, so give it a few seconds.'],
+  ['Even the pin needs a night off.','The events list didn’t come through. Try again in a moment.'],
+  ['Stuck in traffic on the 405.','This week’s picks are taking the long way. Give it a second and try again.'],
+];
+let downLine=Math.floor(Math.random()*DOWN_LINES.length);
+function renderWait(){
+  renderTabs();
+  ['view-now','view-later','view-saved','view-search'].forEach(v=>$(v).hidden=true);
+  $('days').hidden=true; $('chips').hidden=true; setStatus('');
+  const w=$('view-wait'); w.hidden=false; document.body.dataset.tab='wait';
+  if(LOAD==='loading'){
+    $('vtitle').textContent='Loading…'; $('vsub').textContent='';
+    w.innerHTML=`<div class="skel" aria-hidden="true">${'<div class="skel-card"><i></i><b></b><b class="s"></b></div>'.repeat(3)}</div><p class="vh" role="status">Loading this week’s picks</p>`;
+    return;
+  }
+  const [h,p]=DOWN_LINES[downLine];
+  $('vtitle').textContent=''; $('vsub').textContent='';
+  w.innerHTML=`<div class="down" role="alert">
+    <svg class="down-pin" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="26" ry="5" class="down-shadow"/>
+      <g class="down-wobble"><path d="M33 62 A33 33 0 1 1 87 62 L60 100 Z" fill="#FFAD46" stroke="#FFAD46" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M44 52 V40 A16 16 0 0 1 76 40 V52" fill="none" stroke="#333" stroke-width="9"/><path d="M51 54 A9 9 0 0 1 69 54 Z" fill="#fff"/>
+      <path d="M45 30 l6 4 M75 30 l-6 4" stroke="#333" stroke-width="3" stroke-linecap="round"/></g>
+      <text x="94" y="26" class="down-z">z</text><text x="102" y="14" class="down-z s">z</text></svg>
+    <h1>${esc(h)}</h1><p>${esc(p)}</p>
+    <div class="ebtns"><button type="button" class="pbtn" id="retry">Try again</button></div>
+    <p class="down-hint"><span class="ptr-only">Or pull down to refresh. </span>Still stuck? Check back in a few minutes; updates go live in about two.</p>
+  </div>`;
+  $('retry').onclick=async()=>{if(await boot(true))start()};
+}
+async function boot(again){
+  if(again){LOAD='loading';const b=$('retry');if(b){b.disabled=true;b.textContent='Trying…'}}
+  try{ ingest(await fetchEvents()) }
+  catch(_){ LOAD='down'; downLine=(downLine+(again?1:0))%DOWN_LINES.length; renderWait(); if(again)$('retry')?.focus(); return false }
+  LOAD='ready'; $('view-wait').hidden=true; $('view-wait').innerHTML='';
+  return true;
+}
+
+// Everything that needs the events in hand. Runs once, after the first good load
+// (straight away, or after Try again / pull-to-refresh on the maintenance screen).
+let started=false;
+function start(){
+  if(started){render();return} started=true;
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
   try{const h=JSON.parse(store.get(LSH)||'[]');if(Array.isArray(h))hidden=new Map(h.filter(x=>Array.isArray(x)&&typeof x[0]==='string').slice(-300));reindexHidden()}catch(_){}
@@ -1642,5 +1699,9 @@ window.ootRefresh=async()=>{
   updateAuthUI();
   pull();
   loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
+}
+(async()=>{
+  renderWait();
+  if(await boot()) start();
 })();
 })();

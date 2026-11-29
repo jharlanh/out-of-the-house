@@ -697,3 +697,30 @@ dialog.tastesheet{max-width:640px;height:88vh;padding-top:10px}
   .ts-sl{margin-top:2px;font-size:15px}
   .ts-h h3{font-size:17px}
 }
+
+/* ---------- Loading and "the pin went for a walk" (maintenance) ---------- */
+.skel{display:grid;gap:14px;margin-top:8px}
+@media (min-width:760px){.skel{grid-template-columns:repeat(3,1fr)}}
+.skel-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:var(--shadow)}
+.skel-card i,.skel-card b{display:block;border-radius:8px;background:linear-gradient(90deg,var(--chip) 0%,var(--accent-soft) 50%,var(--chip) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
+.skel-card i{height:120px;border-radius:12px}
+.skel-card b{height:14px;width:80%}
+.skel-card b.s{width:50%}
+@keyframes skel{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.down{text-align:center;padding:28px 12px 40px;max-width:460px;margin:4vh auto 0}
+.down-pin{width:132px;height:132px;display:block;margin:0 auto 8px;overflow:visible}
+.down-shadow{fill:var(--line)}
+.down-wobble{transform-origin:60px 100px;animation:pinwob 3.2s ease-in-out infinite}
+.down-z{font:800 16px var(--display);fill:var(--accent-2);animation:zz 2.4s ease-in-out infinite}
+.down-z.s{font-size:12px;animation-delay:.6s}
+@keyframes pinwob{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg)}}
+@keyframes zz{0%,100%{opacity:.2;transform:translateY(4px)}50%{opacity:1;transform:translateY(-2px)}}
+.down h1{font-size:clamp(24px,5.5vw,32px);font-weight:800;line-height:1.15;margin-top:6px}
+.down>p{color:var(--muted);margin:10px auto 0;max-width:40ch}
+.down .ebtns{margin-top:20px}
+.down .pbtn{background:var(--accent);color:var(--accent-ink);min-width:160px;min-height:46px;font-size:16px}
+.down .pbtn:disabled{opacity:.6}
+.down-hint{font-size:13px;margin-top:18px!important}
+.ptr-only{display:none}
+@media (hover:none) and (pointer:coarse){.ptr-only{display:inline}}
+@media (prefers-reduced-motion:reduce){.skel-card i,.skel-card b,.down-wobble,.down-z{animation:none}}
