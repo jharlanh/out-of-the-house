@@ -1,16 +1,20 @@
--- Out'n'about: "Your movie taste" (added Nov 2026).
+-- Out'n'about: "Your taste" (movies added Nov 2026; music, sports, stage, comedy and books added Nov 29, 2026).
 -- Run once in Supabase > SQL Editor, after plans.sql. Safe to run more than once. Purely additive.
 --
--- Each person's taste profile, built in their own browser from an IMDb or Letterboxd export,
--- a profile link, or favorites they type. The raw export never leaves their device: only this
+-- Each person's taste, one row per section (music, movies, sports, stage, comedy, books):
+-- favorites they keep or add, teams they tick, favorite or skipped venues, and summaries built
+-- in their own browser from a Spotify, IMDb or Letterboxd export. The raw export never leaves their device: only this
 -- compact summary is saved. Each of you can only see and change your own.
 create table if not exists public.taste (
   email      text not null default lower(coalesce(auth.jwt() ->> 'email', '')),
-  kind       text not null default 'movies' check (kind in ('movies')),
+  kind       text not null default 'movies' check (kind in ('music','movies','sports','stage','comedy','books')),
   profile    jsonb not null default '{}'::jsonb check (pg_column_size(profile) < 300000),
   updated_at timestamptz not null default now(),
   primary key (email, kind)
 );
+-- If an older version of this table exists, widen it to every section.
+alter table public.taste drop constraint if exists taste_kind_check;
+alter table public.taste add constraint taste_kind_check check (kind in ('music','movies','sports','stage','comedy','books'));
 alter table public.taste enable row level security;
 revoke all on public.taste from anon;
 grant select, insert, update, delete on public.taste to authenticated;
