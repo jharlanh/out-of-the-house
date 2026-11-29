@@ -74,17 +74,41 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #qclear{position:absolute;right:2px;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
 .days,.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:0 10px;scroll-padding-inline:16px}
 .days::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.daypill{flex:0 0 auto;min-height:44px;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:0 13px;align-items:center;border-radius:12px;background:var(--chip);text-decoration:none;line-height:1}
+.daypill{flex:0 0 auto;min-height:44px;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:0 11px;align-items:center;border-radius:10px;background:transparent;text-decoration:none;line-height:1}
 .daypill small{font:600 11px var(--body);letter-spacing:.08em;color:var(--muted)}
 .daypill b{font:800 16px var(--display)}
-.daypill.on{background:var(--chip-on);color:var(--chip-on-fg)}
-.daypill.on small{color:inherit;opacity:.75}
-.chip{flex:0 0 auto;min-height:44px;border:0;background:var(--chip);color:var(--fg);font:500 14px var(--body);padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+/* The day you're on is an ocean underline, so a black pill only ever means "this filter is on". */
+.daypill.on{color:var(--accent-text);box-shadow:inset 0 -3px 0 var(--accent-2)}
+.daypill.on small{color:inherit}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:var(--chip);color:var(--fg);font:500 14px var(--body);padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip svg{flex:none}
+.chips .chip svg,.mfgrid .chip svg{opacity:.85}
+.chips .chip[aria-pressed="true"] svg{opacity:1}
+/* Narrow toggles (Valley, Midweek): outlined with a checkbox; ocean when on. */
+.chip.tg{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip.tg .ck{width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--muted);display:inline-grid;place-items:center;font-size:11px;font-weight:700;line-height:1}
+.chip.tg[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 0 0 1.5px var(--accent-2)}
+.chip.tg[aria-pressed="true"] .ck{background:var(--accent-2);box-shadow:none;color:var(--surface)}
+/* Refine tray: hangs under the chip row with a pointer to its chip. A segmented control, not chips. */
+.trayw:has(.tray[hidden]){display:none}
+.tray{position:relative;margin:2px 0 10px;background:var(--surface);border-radius:14px;padding:8px 10px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tray::before{content:"";position:absolute;top:-6px;left:var(--caret,40px);width:12px;height:12px;background:var(--surface);transform:rotate(45deg);border-radius:2px;box-shadow:-1px -1px 0 0 var(--line)}
+.trl{flex:none;font:600 11.5px var(--body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.seg{display:flex;gap:2px;background:var(--chip);border-radius:11px;padding:3px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:0;background:transparent;color:var(--soft);font:600 13px var(--body);min-height:36px;padding:0 11px;border-radius:9px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--title);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.seg button[disabled]{opacity:.45;cursor:default}
+.seg .n{font-weight:500;font-size:11.5px;color:var(--muted)}
+.seg .pb{font:700 11px var(--body);padding:2px 7px;border-radius:999px;background:var(--match-bg);color:var(--match-fg)}
+.seg .pb.e{background:var(--em-bg);color:var(--em-fg)}
+.seg .pb.eh{background:linear-gradient(90deg,var(--match-bg),var(--em-bg));color:var(--fg)}
+.seg .full{display:none}
+.seg .tdot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mfh{margin:14px 0 8px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100%}
+.mfrow{display:flex;flex-wrap:wrap;gap:8px}
+.mfn{margin:8px 0 0}
 .chip[aria-pressed="true"],.chip.active{background:var(--chip-on);color:var(--chip-on-fg)}
-.chip.x{display:none}
-.chip.x.on{display:inline-block}
-.chip.team{min-height:40px;font-size:13.5px;padding:0 14px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.chip.team.on{background:var(--chip-on);color:var(--chip-on-fg);box-shadow:none}
 .sep{flex:0 0 1px;background:var(--line);margin:8px 2px}
 
 /* ---------- Layout ---------- */
@@ -390,7 +414,7 @@ dialog.sheet,.ts-body{overscroll-behavior:contain}
 .more-info>div{font-size:14px;color:var(--muted)}
 .legendlist{list-style:none;padding:0;display:grid;gap:8px;margin:10px 0 6px}
 .legendlist li{display:flex;align-items:center;gap:8px;color:var(--fg)}
-.mfgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mfgrid{margin-top:4px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabbar) + 16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:40;display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100% - 32px));width:max-content;padding:10px 10px 10px 16px;border-radius:14px;background:var(--fg);color:var(--bg);box-shadow:var(--shadow-lg);font-size:14px;transition:opacity .2s,transform .2s}
 .toast.in{opacity:1;transform:translate(-50%,0)}
 #toast-btn{border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 13.5px var(--body);min-height:40px;padding:0 14px;cursor:pointer;white-space:nowrap}
@@ -410,6 +434,8 @@ dialog.sheet,.ts-body{overscroll-behavior:contain}
   .days{display:none}
   .chips{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-top:2px}
   .chip{min-height:40px}
+  .seg .full{display:inline}
+  .tray{display:inline-flex;max-width:100%}
   .vhead .upd{flex-basis:auto}
   .vhead .dot.u{display:inline}
   .when{display:block}
@@ -927,3 +953,4 @@ a.bec-fl:hover{text-decoration-color:currentColor}
 /* Further out: the month name stays in view while you scroll through that month */
 .month>h2{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-vis));z-index:4;margin:0 -16px 6px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:top .22s ease}
 @media (min-width:760px){.month>h2{margin:0 0 8px;padding:10px 0}}
+@media (max-width:759px){.trl{display:none}.tray{padding:6px}}
