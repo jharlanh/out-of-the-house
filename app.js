@@ -1075,8 +1075,8 @@ function updateAuthUI(){
   $('acct').classList.toggle('in',inn);
   $('acct-ini').innerHTML=inn?esc((session.email||'?')[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   $('acct').setAttribute('aria-label',inn?`Signed in as ${session.email}. Account and how this works`:'Sign in, and how this works');
-  $('sheet-h').textContent=inn?'You’re signed in':'Share your saved picks';
-  $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled;
+  $('sheet-h').textContent=inn?'Your profile':'Share your saved picks';
+  $('acct-in').hidden=!inn; $('acct-foot').hidden=!inn; $('signin').hidden=inn||!enabled;
   $('who').textContent=inn?session.email:'';
   if(!enabled) note('Hearts are saved in this browser.');
   showSplash();
