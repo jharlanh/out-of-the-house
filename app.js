@@ -999,7 +999,7 @@ function updateAuthUI(){
   $('acct-ini').innerHTML=inn?esc((session.email||'?')[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   $('acct').setAttribute('aria-label',inn?`Signed in as ${session.email}. Account and how this works`:'Sign in, and how this works');
   $('sheet-h').textContent=inn?'You’re signed in':'Share your saved picks';
-  $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled;
+  $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled||!!codeEmail; if(inn)$('codeform').hidden=true;
   $('who').textContent=inn?session.email:'';
   if(!enabled) note('Hearts are saved in this browser.');
 }
@@ -1007,22 +1007,58 @@ function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()}));
-$('signin').addEventListener('submit',async ev=>{
-  ev.preventDefault();
-  const email=$('email').value.trim().toLowerCase(); if(!email){note('Enter your email first.');return}
+// Sign-in: we email a one-time code AND a link. The code is the one that matters on
+// a phone: a home-screen app keeps its own storage, separate from Safari, and email
+// links always open in Safari, so a link can't sign the app in. Typing the code
+// inside the app signs in whichever app you typed it in. The link still works on a laptop.
+let codeEmail='';
+function showCodeStep(email){
+  codeEmail=email; $('code-to').textContent=email; $('code').value='';
+  $('signin').hidden=true; $('codeform').hidden=false;
+  setTimeout(()=>$('code').focus(),50);
+}
+function showEmailStep(){codeEmail='';$('codeform').hidden=true;$('signin').hidden=!!session||!enabled}
+async function sendCode(email){
   const last=+store.get('ooth-sent-'+email)||0;
   const wait=Math.ceil((last+60000-Date.now())/1000);
-  if(wait>0){note(`We already sent a sign-in link to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
+  if(wait>0){showCodeStep(email);note(`We already sent a code to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
   note('Sending…');
   const redirect=location.origin+location.pathname;
   try{
-    // create_user:false means the link only goes to accounts that already exist.
+    // create_user:false means the email only goes to accounts that already exist.
     const r=await fetch(`${SB}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:false})});
-    if(r.ok) store.set('ooth-sent-'+email,String(Date.now()));
-    note(r.ok?'Sent. Check your email (and spam) for a sign-in link, and open it on this device.':
-      (r.status===429?'A sign-in link was already sent recently, so check your inbox and spam first. The free email service only sends a few links an hour, so if nothing arrived, try again in about an hour.':'That email can’t sign in here.'));
-  }catch(_){note('Couldn’t send the link. Check your connection.')}
+    if(r.ok){store.set('ooth-sent-'+email,String(Date.now()));showCodeStep(email);note('Sent. It can take a minute, and check spam too.');return}
+    if(r.status===429){showCodeStep(email);note('A code was already sent recently, so check your inbox and spam first. The free email service only sends a few an hour, so if nothing arrived, try again in about an hour.');return}
+    note('That email can’t sign in here.');
+  }catch(_){note('Couldn’t send the code. Check your connection.')}
+}
+$('signin').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const email=$('email').value.trim().toLowerCase(); if(!email){note('Enter your email first.');return}
+  sendCode(email);
 });
+$('code').addEventListener('input',()=>{
+  const v=$('code').value.replace(/\D/g,'');
+  if(v!==$('code').value) $('code').value=v;
+});
+$('codeform').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const tok=$('code').value.replace(/\D/g,'');
+  if(tok.length<6){note('Type the code from the email (6 digits or more).');return}
+  note('Checking…');
+  try{
+    const r=await fetch(`${SB}/auth/v1/verify`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'email',email:codeEmail,token:tok})});
+    if(!r.ok){note(r.status===429?'Too many tries. Wait a few minutes and try again.':'That code didn’t work. It may have expired or been used already. Check the newest email, or send a new code.');return}
+    const j=await r.json();
+    saveSession({...fromTokenResponse(j),email:(j.user&&j.user.email)||codeEmail});
+    store.del('ooth-sent-'+codeEmail);
+    showEmailStep(); updateAuthUI(); note(''); $('sheet').close();
+    toast('Signed in. Your hearts are shared now.');
+    pull();
+  }catch(_){note('Couldn’t check the code. Check your connection.')}
+});
+$('code-resend').addEventListener('click',()=>{if(codeEmail)sendCode(codeEmail)});
+$('code-back').addEventListener('click',()=>{showEmailStep();note('');$('email').focus()});
 $('signout').addEventListener('click',async()=>{
   const t=session?.access_token;
   saveSession(null); me=''; others=new Map(); updateAuthUI(); note('Signed out. Your hearts stay on this device.'); render();
