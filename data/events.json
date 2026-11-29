@@ -155,6 +155,36 @@
   },
   {
    "wk": "w1",
+   "cat": "music",
+   "title": "Time Warp LA (techno festival)",
+   "day": "FRI",
+   "d": "27",
+   "mon": "NOV",
+   "when": "Fri Nov 27 + Sat Nov 28 · 2 PM–2 AM",
+   "venue": "ACE Mission Studios",
+   "hood": "Boyle Heights edge, east of DTLA",
+   "drive": "~30 min",
+   "price": "TBC",
+   "sub": "single or 2-day",
+   "ok": true,
+   "why": "The German techno institution’s first LA edition. Friday has Gerd Janson b2b Julya Karma, HAAi and Tiga.",
+   "url": "https://timewarpla.frontgatetickets.com/",
+   "valley": false,
+   "match": {
+    "t": "like",
+    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet."
+   },
+   "id": "w1-time-warp-la-techno-festival",
+   "spotify": {
+    "song": "Baby, We're Ascending",
+    "artist": "HAAi",
+    "url": "https://open.spotify.com/track/3Nn6tQg6gYqCMZR0IpiiFJ",
+    "src": "played",
+    "plays": 8
+   }
+  },
+  {
+   "wk": "w1",
    "cat": "comedy",
    "title": "Chelsea Handler & Friends",
    "day": "SAT",
