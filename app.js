@@ -99,10 +99,10 @@ const ini=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
 
 // The tab is remembered between visits. A filter is only remembered for 4 hours, so next week starts on "All".
 let tab=['now','later','saved'].includes(store.get('latab'))?store.get('latab'):'now';
-// Filters: at most one Show key (For you or a category) plus the Valley/Midweek toggles. Empty set = All.
+// Filters are multi-select toggles. Empty set = All. Categories add up; For you, Valley and Midweek narrow.
 let sel=new Set(), teamF='', tasteF='';
 const isAll=()=>!sel.size;
-try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){{const ks=[].concat(f.s||[]).filter(k=>k&&k!=='all'), sk=ks.filter(k=>k!=='valley'&&k!=='midweek').slice(0,1);sel=new Set([...ks.filter(k=>k==='valley'||k==='midweek'),...sk])}teamF=f.team||'';tasteF=['both','h','e'].includes(f.taste)?f.taste:''}}catch(_){}
+try{const f=JSON.parse(store.get('lafilter2')||'null'); if(f&&Date.now()-f.t<4*3600e3){sel=new Set([].concat(f.s||[]).filter(k=>k&&k!=='all'));teamF=f.team||'';tasteF=['both','h','e'].includes(f.taste)?f.taste:''}}catch(_){}
 const saveFilter=()=>store.set('lafilter2',JSON.stringify({s:[...sel],team:teamF,taste:tasteF,t:Date.now()}));
 let query='';
 
@@ -406,82 +406,95 @@ function renderCurated(){
 
 // ---------- Filters ----------
 // Three kinds of control, each with its own look:
-// 1. Show: pick one (All, For you, or a category). Solid fill when on, like tabs.
-// 2. Narrow: Valley (and Midweek, in More) stack on top of any Show choice. Checkbox look.
+// 1. Show: All, For you and the categories. Categories add up (Comedy + Music shows both);
+//    For you narrows whatever is shown to your taste matches. Solid fill when on.
+// 2. Narrow: Valley (and Midweek, in More) stack on top. Checkbox look.
 // 3. Refine: For you and Sports open a tray under the row (whose taste / which team).
 const ROW=['all','taste','music','comedy','film','sports','beach'];
 const MODS=['valley','midweek'];
 const CHIPNAME={music:'Music',film:'Movies',pets:'Dogs',taste:'For you'};
 const chipIcon=k=>k==='taste'?ICONS.spark:ICONS[k];
-const showKey=()=>[...sel].find(k=>!MODS.includes(k))||'';
+const catKeys=()=>[...sel].filter(k=>!MODS.includes(k)&&k!=='taste');
+const chipName=k=>CHIPNAME[k]||CATS[k];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports'); if(FILMS.length) used.add('film');
   const cats=Object.keys(CATS).filter(k=>used.has(k));
-  return [['all','All'],['taste','For you'],...cats.map(k=>[k,CHIPNAME[k]||CATS[k]])];
+  return [['all','All'],['taste','For you'],...cats.map(k=>[k,chipName(k)])];
 }
 function filterLabel(){
-  const k=showKey(), bits=[];
-  if(k) bits.push((CHIPNAME[k]||CATS[k])+(k==='taste'&&tasteF?' · '+({both:'Both of you',h:'Harlan',e:'Emily'})[tasteF]:''));
+  const bits=[], cats=catKeys();
+  if(sel.has('taste')) bits.push('For you'+(tasteF?' · '+({both:'Both of you',h:'Harlan',e:'Emily'})[tasteF]:''));
+  if(cats.length) bits.push(cats.map(k=>chipName(k)+(k==='sports'&&teamF?' · '+TEAMS[teamF].short:'')).join(' + '));
   MODS.forEach(m=>{if(sel.has(m))bits.push(m==='valley'?'Valley':'Midweek')});
   return bits.length?bits.join(' · '):'All';
 }
 function modsOK(e){return !(sel.has('valley')&&!e.valley)&&!(sel.has('midweek')&&!midweek(e))}
 function tasteFor(e,k){const h=!!e.match,m=!!e.ematch;return k==='both'?h&&m:k==='h'?h:k==='e'?m:h||m}
 function renderChips(){
-  const fs=filters(), cur=showKey(), on=k=>k==='all'?!cur:cur===k;
+  const fs=filters(), on=k=>k==='all'?isAll():sel.has(k);
   // Movies only lives in the 2-week window, so its chip hides on Further out.
   const hideHere=k=>tab==='later'&&k==='film';
-  const show=(f,cls='')=>`<button type="button" class="chip${cls}" data-f="${f[0]}" aria-pressed="${on(f[0])}">${f[0]==='all'?'':SVG(chipIcon(f[0]),16)}<span>${esc(f[1])}</span></button>`;
+  const show=f=>`<button type="button" class="chip" data-f="${f[0]}" aria-pressed="${on(f[0])}">${f[0]==='all'?'':SVG(chipIcon(f[0]),16)}<span>${esc(f[1])}</span></button>`;
   const tog=(k,l)=>`<button type="button" class="chip tg" data-f="${k}" aria-pressed="${sel.has(k)}"><span class="ck" aria-hidden="true">${sel.has(k)?'✓':''}</span><span>${l}</span></button>`;
   const inRow=ROW.map(k=>fs.find(f=>f[0]===k)).filter(f=>f&&!hideHere(f[0])), more=fs.filter(f=>!ROW.includes(f[0])&&!hideHere(f[0]));
-  const moreOn=cur&&!ROW.includes(cur);
-  // A category picked from More takes over the More chip, so it never shows twice.
-  const moreBtn=`<button type="button" class="chip morebtn" id="morebtn" aria-haspopup="dialog" aria-pressed="${!!moreOn}">${moreOn?SVG(chipIcon(cur),16)+`<span>${esc(CHIPNAME[cur]||CATS[cur])}</span>`:'<span>More</span>'} ▾</button>`;
-  $('chips').innerHTML=inRow.map(f=>show(f)).join('')+moreBtn+`<span class="sep" aria-hidden="true"></span>`+
+  // Categories picked from More take over the More chip, so they never show twice.
+  const mo=catKeys().filter(k=>!ROW.includes(k));
+  const moreBtn=`<button type="button" class="chip morebtn" id="morebtn" aria-haspopup="dialog" aria-pressed="${mo.length>0}">${mo.length?SVG(chipIcon(mo[0]),16)+`<span>${esc(chipName(mo[0]))}${mo.length>1?` +${mo.length-1}`:''}</span>`:'<span>More</span>'} ▾</button>`;
+  $('chips').innerHTML=inRow.map(show).join('')+moreBtn+`<span class="sep" aria-hidden="true"></span>`+
     tog('valley','Valley')+(sel.has('midweek')?tog('midweek','Midweek'):'');
-  $('mfgrid').innerHTML=`<h3 class="mfh">Show</h3><div class="mfrow">${more.map(f=>show(f)).join('')}</div><h3 class="mfh">Narrow</h3><div class="mfrow">${tog('midweek','Midweek')}</div><p class="muted small mfn">Midweek keeps Monday to Thursday, on top of whatever you’re showing.</p>`;
-  renderTray(cur);
+  $('mfgrid').innerHTML=`<h3 class="mfh">Show</h3><div class="mfrow">${more.map(show).join('')}</div><h3 class="mfh">Narrow</h3><div class="mfrow">${tog('midweek','Midweek')}</div><p class="muted small mfn">Midweek keeps Monday to Thursday, on top of whatever you’re showing.</p>`;
+  renderTray();
 }
-// The tray hangs under the row with a pointer to its chip: whose taste for For you, which team for Sports.
-function renderTray(cur){
-  const tr=$('tray');
-  if(cur!=='taste'&&cur!=='sports'){tr.hidden=true;tr.innerHTML='';return}
-  let html='';
-  if(cur==='taste'){
+// Trays hang under the row, each with a pointer to its chip: whose taste for For you, which team for Sports.
+function renderTray(){
+  const box=$('tray'), parts=[];
+  if(sel.has('taste')){
     const today=todayISO(), pool=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today):EVENTS.filter(e=>upcoming(e,today))).filter(e=>!isHidden(e)&&modsOK(e));
     const n=k=>pool.filter(e=>tasteFor(e,k)).length;
+    // H and E are toggles. Both on is the same thing as EH!, so it shows as EH! alone.
     const seg=[['','Either of you',''],['both','EH!','eh'],['h','H','h'],['e','E','e']];
-    html=`<span class="trl">Matches for</span><div class="seg" role="group" aria-label="Whose taste">${seg.map(([k,l,c])=>{const c0=n(k);
+    parts.push(['taste',`<span class="trl">Matches for</span><div class="seg" role="group" aria-label="Whose taste">${seg.map(([k,l,c])=>{const c0=n(k);
       const lab=c?`<span class="pb ${c}">${l}</span><span class="full">${({both:'Both',h:'Harlan',e:'Emily'})[k]}</span>`:esc(l);
-      return `<button type="button" data-taste="${k}" aria-pressed="${tasteF===k}"${c0||tasteF===k?'':' disabled'}>${lab}<span class="n">${c0}</span></button>`}).join('')}</div>`;
-  }else{
-    const teams=TEAM_ORDER.filter(k=>GAMES.some(g=>g.team===k));
-    html=`<span class="trl">Team</span><div class="seg" role="group" aria-label="Team">${[['','All teams'],...teams.map(k=>[k,TEAMS[k].short])].map(([k,l])=>`<button type="button" data-team="${k}" aria-pressed="${teamF===k}">${k?`<i class="tdot" style="background:${TEAMS[k].bg}"></i>`:''}${esc(l)}</button>`).join('')}</div>`;
+      return `<button type="button" data-taste="${k}" aria-pressed="${tasteF===k}"${c0||tasteF===k||k==='h'||k==='e'?'':' disabled'}>${lab}<span class="n">${c0}</span></button>`}).join('')}</div>`]);
   }
-  tr.innerHTML=html; tr.hidden=false; placeCaret();
+  if(sel.has('sports')){
+    const teams=TEAM_ORDER.filter(k=>GAMES.some(g=>g.team===k));
+    parts.push(['sports',`<span class="trl">Team</span><div class="seg" role="group" aria-label="Team">${[['','All teams'],...teams.map(k=>[k,TEAMS[k].short])].map(([k,l])=>`<button type="button" data-team="${k}" aria-pressed="${teamF===k}">${k?`<i class="tdot" style="background:${TEAMS[k].bg}"></i>`:''}${esc(l)}</button>`).join('')}</div>`]);
+  }
+  box.innerHTML=parts.map(([k,h])=>`<div class="tray" data-for="${k}">${h}</div>`).join('');
+  box.hidden=!parts.length; placeCaret();
 }
 function placeCaret(){
-  const tr=$('tray'), c=$('chips').querySelector('.chip[aria-pressed="true"]:not(.tg)');
-  if(tr.hidden||!c) return;
-  const x=c.getBoundingClientRect(), t=tr.getBoundingClientRect();
-  tr.style.setProperty('--caret',Math.max(14,Math.min(t.width-28,x.left-t.left+x.width/2-7))+'px');
+  $('tray').querySelectorAll('.tray').forEach(tr=>{
+    const c=$('chips').querySelector(`.chip[data-f="${tr.dataset.for}"]`); if(!c) return;
+    const x=c.getBoundingClientRect(), t=tr.getBoundingClientRect();
+    tr.style.setProperty('--caret',Math.max(14,Math.min(t.width-28,x.left-t.left+x.width/2-7))+'px');
+  });
+}
+// Whose-taste toggles: H + E together collapse to EH!; tapping one off EH! leaves the other.
+function pickTaste(k){
+  const has=new Set(tasteF==='both'?['h','e']:tasteF?[tasteF]:[]);
+  if(k===''){has.clear()}
+  else if(k==='both'){if(tasteF==='both')has.clear();else{has.clear();has.add('h');has.add('e')}}
+  else{has.has(k)?has.delete(k):has.add(k)}
+  tasteF=has.size===2?'both':has.size?[...has][0]:'';
 }
 function matches(e){
   if(isHidden(e)) return false;
   if(isAll()) return true;
   if(sel.has('taste')&&!tasteFor(e,tasteF)) return false;
   if(!modsOK(e)) return false;
-  const k=showKey();
-  if(!k||k==='taste') return true;
-  return k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k;
+  const cats=catKeys();
+  if(!cats.length) return true;
+  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k);
 }
 function gameMatches(g){
   if(isAll()) return true;
   if(sel.has('taste')||sel.has('valley')) return false;
   if(sel.has('midweek')){const d=dt(g.date).getDay();if(d<1||d>4) return false}
-  const k=showKey();
-  if(!k) return true;
-  return k==='sports'&&(!teamF||g.team===teamF);
+  const cats=catKeys();
+  if(!cats.length) return true;
+  return cats.includes('sports')&&(!teamF||g.team===teamF);
 }
 
 // ---------- Search ----------
@@ -688,7 +701,7 @@ document.addEventListener('click',ev=>{
 // "For you" shows just the films that match your taste. Other filters hide it.
 function renderMovies(){
   const box=$('movies');
-  const onlyTaste=sel.has('taste')&&!sel.has('valley')&&!sel.has('midweek');
+  const onlyTaste=sel.has('taste')&&!sel.has('valley')&&!sel.has('midweek')&&!catKeys().length;
   const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
   let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
   if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
@@ -800,7 +813,7 @@ function render(){
     const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
     const fn=tab==='now'&&sel.has('film')?FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length:0;
     const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>upcoming(e,today)&&matches(e)).length)+gn;
-    setStatus(`<b>${esc(filterLabel())}${sel.has('sports')&&teamF?' · '+esc(TEAMS[teamF].short):''}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
+    setStatus(`<b>${esc(filterLabel())}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   if(tab==='saved'){$('view-saved').hidden=false;renderSaved()}
   else if(tab==='later'){$('view-later').hidden=false;renderLater()}
@@ -1380,10 +1393,9 @@ $('qopen').addEventListener('click',()=>{
 });
 function pickFilter(f){
   // Tap toggles a filter on or off; All clears everything. Turning the last one off falls back to All.
-  // Show chips are pick-one (like tabs); Valley and Midweek stack on top. All clears everything.
   if(!f||f==='all') sel.clear();
   else if(sel.has(f)) sel.delete(f);
-  else{ if(!MODS.includes(f)) [...sel].forEach(k=>{if(!MODS.includes(k))sel.delete(k)}); sel.add(f); }
+  else sel.add(f);
   if(!sel.has('sports')) teamF='';
   if(!sel.has('taste')) tasteF='';
   saveFilter(); render(); scrollToEl($('content'));
@@ -1395,7 +1407,7 @@ $('chips').addEventListener('click',ev=>{
 });
 $('tray').addEventListener('click',ev=>{
   const b=ev.target.closest('button'); if(!b||b.disabled) return;
-  if(b.dataset.taste!=null){tasteF=b.dataset.taste;saveFilter();render();return}
+  if(b.dataset.taste!=null){pickTaste(b.dataset.taste);saveFilter();render();return}
   if(b.dataset.team!=null){teamF=b.dataset.team;saveFilter();render();return}
 });
 $('chips').addEventListener('scroll',placeCaret,{passive:true});

@@ -90,7 +90,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip.tg[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 0 0 1.5px var(--accent-2)}
 .chip.tg[aria-pressed="true"] .ck{background:var(--accent-2);box-shadow:none;color:var(--surface)}
 /* Refine tray: hangs under the chip row with a pointer to its chip. A segmented control, not chips. */
-.trayw:has(.tray[hidden]){display:none}
 .tray{position:relative;margin:2px 0 10px;background:var(--surface);border-radius:14px;padding:8px 10px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:inset 0 0 0 1px var(--line)}
 .tray::before{content:"";position:absolute;top:-6px;left:var(--caret,40px);width:12px;height:12px;background:var(--surface);transform:rotate(45deg);border-radius:2px;box-shadow:-1px -1px 0 0 var(--line)}
 .trl{flex:none;font:600 11.5px var(--body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -435,6 +434,7 @@ dialog.sheet,.ts-body{overscroll-behavior:contain}
   .chips{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-top:2px}
   .chip{min-height:40px}
   .seg .full{display:inline}
+  .trayw{display:flex;flex-direction:column;align-items:flex-start}
   .tray{display:inline-flex;max-width:100%}
   .vhead .upd{flex-basis:auto}
   .vhead .dot.u{display:inline}
