@@ -57,6 +57,7 @@ const I={
   pin:SVG('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',14),
   car:SVG('<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',14),
   ticket:SVG('<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z" transform="translate(0 2)"/>'),
+  arrow:SVG('<path d="M7 17 17 7M9 7h8v8"/>',15),
   cal:SVG('<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M12 12v6M9 15h6"/>'),
   map:SVG('<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>'),
   share:SVG('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
@@ -305,8 +306,8 @@ function card(e,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${eyebrow(e)}
-      <h3>${esc(e.title)}</h3>
       <div class="when">${esc(whenTxt)}</div>
+      <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
       <div class="badges">${planSlot(e.id)}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
@@ -317,14 +318,26 @@ function card(e,ctx='c'){
     ${ctx==='sv'?'':nope(e)}${heart(e,ctx)}
   </article>`;
 }
-function actions(e){
+// Book now = flagged on the event or listed in the Book now panel.
+const isBookNow=e=>!!(e.booknow||(DATA.booknow||[]).some(b=>b.id===e.id));
+// The #1 pick keeps its big filled button. Every other card gets a quiet outlined link with a yellow arrow,
+// small icon buttons, and a text "Booked?" toggle. Filled orange is reserved for "Book now".
+function actions(e,hero){
   const id=esc(e.id);
-  return `<div class="acts">
+  if(hero) return `<div class="acts">
     <a class="act go" href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">${I.ticket}<span>${e.date||e.team?'Tickets':'Event page'}</span></a>
     <button type="button" class="act" data-act="cal" data-id="${id}">${I.cal}<span>Calendar</span></button>
     <button type="button" class="act" data-act="map" data-id="${id}">${I.map}<span>Directions</span></button>
     <button type="button" class="act" data-act="share" data-id="${id}">${I.share}<span>Share</span></button>
     <button type="button" class="act bk" data-act="book" data-id="${id}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked">${I.ticket}<span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button>
+  </div>`;
+  const bn=isBookNow(e), lbl=bn?'Book now':(e.date||e.team?'Tickets':'Event page');
+  return `<div class="acts lite">
+    <a class="act go${bn?' bn':''}" href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer"><span>${lbl}</span>${I.arrow}</a>
+    <button type="button" class="act ic" data-act="cal" data-id="${id}" aria-label="Add to calendar" title="Add to calendar">${I.cal}<span>Calendar</span></button>
+    <button type="button" class="act ic" data-act="map" data-id="${id}" aria-label="Directions" title="Directions">${I.map}<span>Directions</span></button>
+    <button type="button" class="act ic" data-act="share" data-id="${id}" aria-label="Share" title="Share">${I.share}<span>Share</span></button>
+    <button type="button" class="act bk" data-act="book" data-id="${id}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked"><span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button>
   </div>`;
 }
 
@@ -349,20 +362,20 @@ function renderCurated(){
       </div>
       <div class="txt">
         <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}</div>
-        <div class="bigdate">${bigDate(t)}</div>
+        <div class="bigdate">${bigDate(t)}${t.ok?'':' <span class="badge un">Unconfirmed</span>'}</div>
         ${planSlot(t.id)}
         <h2>${esc(t.title)}</h2>
         <p class="fmeta">${esc(t.venue)}${t.hood?', '+esc(t.hood):''}${t.drive?' · '+esc(t.drive)+' drive':''}${t.price?' · '+esc(t.price==='TBC'?'Price TBC':t.price):''}</p>
         <p class="fwhy">${esc(first.c.why||t.why)}</p>
-        ${actions(t)}
+        ${actions(t,true)}
       </div>
       ${nope(t)}${heart(t,'f')}
     </article>
-    ${rest.length?`<div class="tiles" style="--n:${Math.min(rest.length,4)}">${rest.map((x,i)=>`
+    ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
         <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}</div>
-        <div class="bigdate">${bigDate(x.e)}</div>
+        <div class="bigdate">${bigDate(x.e)}</div>${x.e.ok?'':'<span class="badge un tun">Unconfirmed</span>'}
         ${planSlot(x.e.id)}
         <h3>${esc(x.e.title)}</h3>
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
@@ -661,23 +674,28 @@ function renderMovies(){
 }
 
 // Main feed: one top movie, tucked into its best day just above that day's games. The full group lives under the Movies filter.
-function topMovie(keys){
+// Movie picks in the main feed. A pick with its own event card (a special screening) is already in the feed.
+// The best pick with a dated, open showtime sits on that day. Picks whose theaters don't publish readable
+// times (chains, Laemmle) go in "Anytime this week" (up to 2) instead of on a made-up day.
+function topMovies(keys){
   const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
-  // Skip a film that already has its own card in the feed (a special screening), so it never shows twice.
   const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
-  const f=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick)[0]; if(!f||!keys.length) return null;
+  const picks=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick);
+  if(!picks.length||!keys.length) return {dated:null,anytime:[]};
+  const built=picks.map(f=>topMovie(keys,f,live.length));
+  return {dated:built.find(m=>m.day)||null,anytime:built.filter(m=>!m.day).slice(0,2)};
+}
+function topMovie(keys,f,n){
   const ks=new Set(keys), ok=[];
   showsOf(f).forEach(x=>{if(!x.date||!ks.has(x.date)) return; const t=THEATERS.get(x.th); if(!t) return;
     const open=(x.times&&x.times.length?x.times:['']).filter(tm=>!(x.sold||[]).includes(tm)); if(open.length) ok.push({x,t,tm:open[0]})});
   ok.sort((a,b)=>(wkend(a.x.date)?0:1)-(wkend(b.x.date)?0:1)||(myTh.includes(a.t.id)?0:1)-(myTh.includes(b.t.id)?0:1)||(a.x.date<b.x.date?-1:a.x.date>b.x.date?1:0));
   const best=ok[0];
-  // No dated show: put it on the next weekend night still inside the showtime window (not today, so it never tops the feed).
-  const thru=MOV.through||'9999';
-  const day=best?best.x.date:(keys.find(k=>k>today&&k<=thru&&wkend(k))||keys.find(k=>k>today&&k<=thru)||keys[0]);
+  const day=best?best.x.date:null;
   const nth=groupByTheater(showsOf(f)).length;
   const when=best?`${(d=>`${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}`)(dt(best.x.date))}${best.tm?' · '+best.tm:''} · ${best.t.short||best.t.name}${best.x.fmt?' · '+best.x.fmt:''}${best.x.tag?' · '+best.x.tag:''}`:`Playing this week at ${nth} theater${nth===1?'':'s'}`;
-  const n=live.length;
-  return {day,html:`<details class="movies mtop" data-key="mtop"${OPEN.has('mtop')?' open':''}>
+  const key='mtop-'+f.id;
+  return {day,html:`<details class="movies mtop" data-key="${esc(key)}"${OPEN.has(key)?' open':''}>
     <summary>
       <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,24)}</span>
       <span class="tn"><span class="mey">🎬 Top movie pick</span><b>${esc(f.title)}</b>
@@ -766,18 +784,32 @@ function renderNow(){
     $('days').innerHTML=''; $('extras').innerHTML=''; return;
   }
   const weeks=(DATA.weeks||[]).filter(w=>keys.some(k=>weekOf[k]===w.id));
-  const tm=isAll()?topMovie(keys):null;
-  $('sections').innerHTML=weeks.map(w=>{
+  const tms=isAll()?topMovies(keys):{dated:null,anytime:[]}, tm=tms.dated;
+  // In "All", each day shows its 3 strongest cards, then starred games and the top movie, then "+N more".
+  // Filters and search still show everything.
+  const cap=isAll()&&!query.trim()?3:99;
+  const score=e=>{const c=CUR.get(e.id);let n=c?100-c.rank*10:0;
+    [e.match,e.ematch].forEach(m=>{if(m)n+=m.t==='liked'?6:3});
+    if(e.find)n+=2; if(isBookNow(e))n+=2; if(e.ok)n+=1; if(e.valley)n+=1; return n};
+  const anytime=tms.anytime.length?`<div class="day anytime"><h3 class="dayhead"><span>Movies, anytime this week</span><small>${tms.anytime.length===1?'no set showtime':'no set showtimes'}</small></h3>${tms.anytime.map(m=>m.html).join('')}</div>`:'';
+  $('sections').innerHTML=anytime+weeks.map(w=>{
     const wk=keys.filter(k=>weekOf[k]===w.id); const n=wk.reduce((a,k)=>a+days.get(k).e.length,0), gn=wk.reduce((a,k)=>a+days.get(k).g.length,0);
     return `<section class="wk" aria-labelledby="h-${esc(w.id)}">
       <div class="wkhead"><h2 id="h-${esc(w.id)}">${esc(w.name)}</h2><span>${esc(w.range)} · ${n} pick${n===1?'':'s'}${gn?` · ${gn} game${gn===1?'':'s'}`:''}</span></div>
       ${w.note?`<p class="note">${esc(w.note)}</p>`:''}
       ${wk.map(k=>{const d=dt(k), x=days.get(k);
+        const evs=x.e.map((e,i)=>[e,i]).sort((a,b)=>score(b[0])-score(a[0])||a[1]-b[1]).map(a=>a[0]);
+        const shown=evs.slice(0,cap), extra=evs.slice(cap), mk='more-'+k, open=OPEN.has(mk);
+        const star=cap<99?x.g.filter(g=>g.note):x.g, plain=cap<99?x.g.filter(g=>!g.note):[];
+        const dname=DOWL[d.getDay()];
         return `<div class="day" id="day-${k}" data-day="${k}">
-          <h3 class="dayhead"><span>${DOWL[d.getDay()]}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><small>${x.e.length?`${x.e.length} pick${x.e.length===1?'':'s'}`:''}${x.e.length&&x.g.length?' · ':''}${x.g.length?`${x.g.length} home game${x.g.length===1?'':'s'}`:''}</small></h3>
-          ${x.e.length?`<div class="grid">${x.e.map(e=>card(e)).join('')}</div>`:''}
+          <h3 class="dayhead"><span>${dname}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><small>${x.e.length?`${x.e.length} pick${x.e.length===1?'':'s'}`:''}${x.e.length&&x.g.length?' · ':''}${x.g.length?`${x.g.length} home game${x.g.length===1?'':'s'}`:''}</small></h3>
+          ${shown.length?`<div class="grid">${shown.map(e=>card(e)).join('')}</div>`:''}
+          ${star.length?`<ul class="glist solo daygames" aria-label="Home games">${star.map(g=>gameRow(g,'d')).join('')}</ul>`:''}
           ${tm&&tm.day===k?tm.html:''}
-          ${x.g.length?`<ul class="glist solo daygames" aria-label="Home games">${x.g.map(g=>gameRow(g,'d')).join('')}</ul>`:''}
+          ${extra.length?`<div class="grid moregrid" id="${mk}"${open?'':' hidden'}>${extra.map(e=>card(e)).join('')}</div>
+          <button type="button" class="dmore" data-more="${mk}" aria-expanded="${open}" aria-controls="${mk}">${open?'Show fewer':`+ ${extra.length} more on ${dname}`}</button>`:''}
+          ${plain.length?`<details class="alsog" data-key="g-${k}"${OPEN.has('g-'+k)?' open':''}><summary>Also: ${plain.map(g=>`${esc((TEAMS[g.team]||{short:g.team}).short)} ${g.away?'at':'vs.'} ${esc(g.opp)}${g.time?' · '+esc(g.time):''}`).join(', ')}</summary><ul class="glist solo daygames" aria-label="Home games">${plain.map(g=>gameRow(g,'d')).join('')}</ul></details>`:''}
         </div>`}).join('')}
     </section>`;
   }).join('');
@@ -893,7 +925,7 @@ function renderRail(){
 }
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
-  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="badge mt">🎬 H · Liked</span> a movie that fits your taste (same H, E and EH! letters)</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s five</li></ol>`;
+  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="badge mt">🎬 H · Liked</span> a movie that fits your taste (same H, E and EH! letters)</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s seven</li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -1342,6 +1374,8 @@ document.addEventListener('click',ev=>{
   if(bl){ev.preventDefault();go('later');setTimeout(()=>scrollToEl($('booknow')),50);return}
   const bj=ev.target.closest('[data-bookjump]');
   if(bj){const e=BYID.get(bj.dataset.bookjump);if(isHidden(e)){toast('You hid this one. It’s at the bottom of Saved, under Hidden.');return}openCard(bj.dataset.bookjump);return}
+  const dm=ev.target.closest('[data-more]');
+  if(dm){const g=$(dm.dataset.more),o=g.hidden;g.hidden=!o;o?OPEN.add(dm.dataset.more):OPEN.delete(dm.dataset.more);dm.setAttribute('aria-expanded',String(o));const day=dt(dm.dataset.more.slice(5));dm.textContent=o?'Show fewer':`+ ${g.children.length} more on ${DOWL[day.getDay()]}`;return}
   if(ev.target.closest('#bookmore')){const bn=$('booknow'),o=bn.classList.toggle('clamp');const btn=$('bookmore');btn.setAttribute('aria-expanded',String(!o));btn.textContent=o?btn.textContent.replace('Show fewer','Show all '+bn.querySelectorAll('li').length):'Show fewer';return}
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}
