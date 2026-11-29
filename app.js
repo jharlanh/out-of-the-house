@@ -18,6 +18,7 @@ const ICONS={
   beach:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/><path d="M4 14 9 6l3 5"/>',
   museum:'<path d="M3 21h18"/><path d="M4 10h16"/><path d="m12 3 9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
   sports:'<circle cx="12" cy="12" r="9"/><path d="M7 5c2 2.5 2 11.5 0 14M17 5c-2 2.5-2 11.5 0 14"/>',
+  news:'<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>',
   film:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="m3 8 2.5-5h4L7 8M10.5 3h4L12 8M15.5 3h4L17 8"/>'
 };
 const POSTER={
@@ -1361,7 +1362,7 @@ function openCard(id){
 // when signed in. The Monday and Thursday refresh reads it. Raw exports never leave the device.
 const TKINDS=[
   ['music','Music','music'],['movies','Movies','film'],['sports','Sports','sports'],
-  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books']
+  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['sources','Sources','news']
 ];
 // What we already know, from the taste files and Harlan's answers. Emily's is a sketch until she adds hers.
 const SEED={
@@ -1392,7 +1393,8 @@ const TCOPY={
   sports:{h:'Teams you follow',lede:'Tick as many as you like. Home games show up in the feed, and the best seats get flagged.'},
   stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
   comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
-  books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true}
+  books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
+  sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
 };
 const LTS='la-taste', LMT='la-movie-taste';
 let TASTE={}, tsKind='music', tsParsed=null, tsTimer=null, tsBusy=false;
@@ -1409,7 +1411,7 @@ function likesOf(k){
     const mix=[...new Set([...typed,...fromFile])]; if(mix.length) return mix.slice(0,16)}
   return (SEED[who()]||SEED.harlan)[k]||[];
 }
-const isGuess=k=>!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
+const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
 const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
 const venuesOf=k=>Object.assign({fav:[],avoid:[]},tprof(k).venues||{});
 function setProfile(k,patch){
@@ -1597,14 +1599,114 @@ function sportsBlock(){
     <div class="tteams">${SPORTS.map(([id,l])=>`<button type="button" class="tteam" data-tsteam="${id}" aria-pressed="${on.has(id)}"><i class="ck" aria-hidden="true">✓</i>${esc(l)}</button>`).join('')}</div>
     <p class="muted small">Club seats and premium experiences get flagged first, whatever the team.</p></div>`;
 }
+// ----- Sources: what the refresh reads, plus any site you add -----
+// Keep BUILTIN in step with la-weekends/whats-on-instructions.md ("Sources to check").
+// A browser can't open other websites for us (they block it), so adding a source asks a small
+// Supabase function, check-source, to open it the way the refresh will and say plainly whether
+// it worked. The next Monday or Thursday refresh then reads it for real and records what it found.
+const BUILTIN=[
+  ['Roundups',[['We Like LA','welikela.com'],['Secret Los Angeles','secretlosangeles.com'],['TimeOut LA','timeout.com'],['LAMag','lamag.com'],['Do LA','dolosangeles.com'],['Discover LA','discoverlosangeles.com'],['TTDILA','ttdila.com']]],
+  ['The Valley',[['SFV Local','sfvlocal.com'],['My Valley Pass','myvalleypass.com']]],
+  ['Books & talks',[['LA Literature','losangelesliterature.com'],['Book Club Chat','bookclubchat.com'],['Vroman’s','vromansbookstore.com'],['Book Soup','booksoup.com'],['Skylight Books','skylightbooks.com'],['Chevalier’s','chevaliersbooks.com'],['Village Well','villagewell.com'],['Library Foundation ALOUD','lfla.org'],['Live Talks LA','livetalksla.org'],['The Last Bookstore','lastbookstorela.com']]],
+  ['Music venues',[['Troubadour','troubadour.com'],['The Wiltern','wiltern.com'],['Hollywood Palladium','hollywoodpalladium.com'],['The Bellwether','thebellwetherla.com'],['The Roxy','theroxy.com'],['Hollywood Bowl','hollywoodbowl.com'],['Greek Theatre','lagreektheatre.com'],['Hollywood Forever','hollywoodforever.com'],['Lodge Room, Fonda, Echo and more','']]],
+  ['Comedy',[['The Comedy Store','thecomedystore.com'],['Laugh Factory','laughfactory.com'],['Hollywood Improv','improv.com'],['UCB','ucbcomedy.com'],['Flappers','flapperscomedy.com'],['The Starlight',''],['Largo','largo-la.com'],['Dynasty Typewriter','dynastytypewriter.com']]],
+  ['Museums',[['LACMA','lacma.org'],['The Broad','thebroad.org'],['MOCA','moca.org'],['Hammer','hammer.ucla.edu'],['Getty','getty.edu'],['Academy Museum','academymuseum.org']]],
+  ['Movies',[['New Beverly','thenewbev.com'],['Vista','vistatheaterhollywood.com'],['American Cinematheque','americancinematheque.com'],['Laemmle','laemmle.com']]],
+  ['Beach, bike & food',[['CicLAvia','ciclavia.org'],['South Bay and Santa Monica calendars',''],['Partiful LA food','partiful.com']]]
+];
+// Read another way, or not at all, and why. Shown so it's clear nothing is quietly skipped.
+const OTHERWAY=[
+  ['Reddit','reddit.com','From your screenshots: Reddit blocks automated readers, so drop screenshots of the weekly threads in the project chat.'],
+  ['Thrillist','thrillist.com','Blocks automated readers.'],['Meetup','meetup.com','Blocks automated readers.'],
+  ['BucketListers','bucketlisters.com','Its LA page errors.'],['MomsLA','momsla.com','Mostly kid-focused, so it’s skipped.']
+];
+const srcList=()=>Array.isArray(tprof('sources').added)?tprof('sources').added:[];
+const hostOf=u=>{try{return new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(_){return ''}};
+const sameSite=(a,b)=>!!a&&!!b&&(a===b||a.endsWith('.'+b)||b.endsWith('.'+a));
+let srcMsg=null, srcFade=null; // the latest add's result: {kind:'busy'|'ok'|'err', html}
+function sayAdd(kind,html){
+  srcMsg=kind?{kind,html}:null; clearTimeout(srcFade);
+  // A green confirmation fades after a few seconds; a problem stays until you act on it.
+  if(kind==='ok') srcFade=setTimeout(()=>{const el=$('tastesheet').querySelector('.src-msg'); if(el) el.classList.add('fading');
+    srcFade=setTimeout(()=>{srcMsg=null; if(el) el.remove()},500)},6000);
+}
+function srcStatus(x){
+  const ck=x.checked?` · checked ${esc(upDate(x.checked))}`:'';
+  const run=x.run?`<p class="small src-run">${x.run.ok?'✓':'⚠'} Last refresh (${esc(upDate(x.run.at))}): ${esc(x.run.note||(x.run.ok?'read it':'couldn’t read it'))}</p>`:'';
+  if(x.status==='ok') return `<p class="src-ok small"><span aria-hidden="true">✓</span> <b>Working.</b> ${esc(x.why||'We can read it.')}${ck}</p>${run}`;
+  if(x.status==='pending') return `<p class="small muted">${esc(x.why||'Not checked yet. We’ll check it on the next refresh and show the result here.')}</p>${run}`;
+  return `<div class="fstat err">${WARN}<span><b>${x.status==='warn'?'Added, with a catch.':'Not working yet.'}</b> ${esc(x.why||'')}${x.fix?`<br><b>Try:</b> ${esc(x.fix)}`:''}</span></div>${run}`;
+}
+function sourcesBlock(){
+  const mine=srcList(), m=srcMsg;
+  const builtin=BUILTIN.map(([g,l])=>`<li><b>${esc(g)}</b><span>${l.map(x=>esc(x[0])).join(', ')}</span></li>`).join('');
+  const n=BUILTIN.reduce((a,[,l])=>a+l.length,0);
+  return `<div class="ts-blk">
+    <div class="ts-h"><h3>Add a source</h3></div>
+    <form class="tadd" data-srcadd><label class="vh" for="src-add">A publication or site’s link</label><input id="src-add" class="ts-in" type="text" inputmode="url" maxlength="300" placeholder="Paste a link, like independent.co.uk" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="pbtn ghost"${m&&m.kind==='busy'?' disabled':''}>Add</button></form>
+    <p class="muted small">We open it once right away to check we can read it, and say so either way.</p>
+    ${m?`<p class="fstat src-msg ${m.kind}" role="status" aria-live="polite">${m.kind==='ok'?'<span aria-hidden="true">✓</span> ':m.kind==='err'?WARN:''}<span>${m.html}</span></p>`:''}
+  </div>
+  <div class="ts-blk"><div class="ts-h"><h3>${esc(TCOPY.sources.h)}</h3>${mine.length?`<span class="muted small">${mine.length}</span>`:''}</div>
+    ${mine.length?`<ul class="srclist">${mine.map((x,i)=>`<li class="src">
+      <div class="src-top"><span class="src-n"><b>${esc(x.name||x.host)}</b><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name&&x.name!==x.host?x.host:'Open site')}</a></span>
+        <span class="src-act">${x.status!=='ok'?`<button type="button" class="linkbtn small" data-srcre="${i}">Check again</button>`:''}<button type="button" class="src-x" data-srcdel="${i}" aria-label="Remove ${esc(x.name||x.host)}">✕</button></span></div>
+      ${srcStatus(x)}</li>`).join('')}</ul>`
+      :'<p class="muted small ts-empty">None yet. A favorite magazine, newsletter, venue or neighborhood blog all work.</p>'}
+  </div>
+  <div class="ts-blk"><div class="ts-h"><h3>What we already read</h3><span class="muted small">${n}+ sources</span></div>
+    <details class="src-all"><summary>See the list</summary><ul class="srcgroups">${builtin}</ul>
+      <h4>Read another way, or skipped</h4><ul class="srcgroups">${OTHERWAY.map(([nm,,w])=>`<li><b>${esc(nm)}</b><span>${esc(w)}</span></li>`).join('')}</ul></details>
+  </div>`;
+}
+async function checkSource(url){
+  const t=await token(); if(!t) throw new Error('signed-out');
+  const r=await fetch(`${SB}/functions/v1/check-source`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({url}),signal:AbortSignal.timeout(20000)});
+  if(!r.ok) throw new Error('http-'+r.status);
+  return r.json();
+}
+async function addSource(raw,idx){
+  const list=[...srcList()];
+  let v=String(raw||'').trim();
+  if(idx==null){
+    if(!v) return;
+    const host=hostOf(v);
+    if(!/\./.test(v)||/\s/.test(v)||!host){
+      sayAdd('err',`<b>We need the site’s link to read it.</b> “${esc(v.slice(0,60))}” could be a few different sites. <br><b>Try:</b> open it in your browser and paste the address, like independent.co.uk.`); tsRerender('#src-add'); return}
+    for(const [,l] of BUILTIN) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
+    for(const [nm,d,w] of OTHERWAY) if(sameSite(host,d)){sayAdd('err',`<b>${esc(nm)} can’t be read automatically.</b> ${esc(w)}`); tsRerender('#src-add'); return}
+    if(list.some(x=>sameSite(x.host,host)&&x.url.replace(/\/$/,'')===(/^https?:/i.test(v)?v:'https://'+v).replace(/\/$/,''))){sayAdd('ok',`<b>Already on your list.</b>`); tsRerender('#src-add'); return}
+    if(list.length>=25){sayAdd('err','<b>That’s 25 sources, the most we keep.</b> <br><b>Try:</b> remove one you don’t use first.'); tsRerender('#src-add'); return}
+    list.push({url:/^https?:\/\//i.test(v)?v:'https://'+v,host,name:host,at:new Date().toISOString(),status:'pending'});
+    idx=list.length-1;
+  }
+  const x=Object.assign({},list[idx]);
+  sayAdd('busy',`Checking whether we can read ${esc(x.host)}…`); setProfile('sources',{added:list}); tsRerender();
+  try{
+    if(!enabled) throw new Error('preview');
+    const r=await checkSource(x.url);
+    Object.assign(x,{status:r.status,why:r.why||'',fix:r.fix||'',feed:r.feed||'',checked:new Date().toISOString()});
+    x.name=(r.site||(r.title||'').split(/\s[|–—-]\s/)[0]||x.host).slice(0,60);
+    sayAdd(r.status==='ok'?'ok':'err', r.status==='ok'?`<b>Added ${esc(x.name)}.</b> ${esc(r.why)} It’s in your picks from the next refresh.`
+      :`<b>${r.status==='warn'?`Added ${esc(x.name)}, with a catch.`:`Saved, but ${esc(x.host)} isn’t working yet.`}</b> ${esc(r.why)}${r.fix?`<br><b>Try:</b> ${esc(r.fix)}`:''}`);
+  }catch(e){
+    const signedOut=e.message==='signed-out'||!session;
+    Object.assign(x,{status:'pending',why:e.message==='preview'?'Not checked: this is the preview.':signedOut?'Not checked yet: sign in and tap Check again.':'Not checked yet: the check couldn’t run just now. We’ll try it on the next refresh and show the result here.'});
+    sayAdd('err',e.message==='preview'?'<b>Saved here, not checked.</b> This preview can’t run the check.'
+      :signedOut?'<b>Saved on this device, not checked.</b> <br><b>Try:</b> <button type="button" class="linkbtn" data-signin>sign in</button>, then tap Check again.'
+      :'<b>Saved, but we couldn’t run the check just now.</b> Your connection or our checker hiccuped. <br><b>Try:</b> tap Check again in a minute. If it still fails, the next refresh checks it anyway and shows the result here.');
+  }
+  const now=[...srcList()], j=now.findIndex(y=>y.url===list[idx].url); if(j>=0){now[j]=x; setProfile('sources',{added:now})}
+  if($('tastesheet').open&&tsKind==='sources') tsRerender();
+}
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${uploadCard(k)}${k==='sports'?sportsBlock():chipList(k)}${venueBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():uploadCard(k)+(k==='sports'?sportsBlock():chipList(k))+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
-  tsParsed=null; tsUp=null; tsSay('','');
+  tsParsed=null; tsUp=null; srcMsg=null; tsSay('','');
   renderTaste(); $('tastesheet').showModal();
   const cur=$('ts-nav').querySelector('[aria-current="true"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'center'});
   await loadTaste(); if($('tastesheet').open&&!tsBusy) renderTaste();
@@ -1616,6 +1718,8 @@ function tsRerender(focusSel){
 $('tastesheet').addEventListener('click',ev=>{
   const t=ev.target;
   const tab=t.closest('[data-tskind]'); if(tab){tsKind=tab.dataset.tskind; renderTaste(); $('ts-body').closest('dialog').scrollTop=0; tab.focus(); return}
+  const sd=t.closest('[data-srcdel]'); if(sd){const l=[...srcList()]; const [gone]=l.splice(+sd.dataset.srcdel,1); setProfile('sources',{added:l}); sayAdd('',''); tsRerender('#src-add'); if(gone) toast(`Removed ${gone.name||gone.host}`); return}
+  const sr=t.closest('[data-srcre]'); if(sr){addSource('',+sr.dataset.srcre); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); setProfile(tsKind,{likes:l}); tsRerender('#ts-add'); return}
   const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
     setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
@@ -1631,6 +1735,7 @@ $('tastesheet').addEventListener('click',ev=>{
     tsRerender(`[data-tsth="${CSS.escape(id)}"]`); renderMovies(); return}
 });
 $('tastesheet').addEventListener('submit',ev=>{
+  const sf=ev.target.closest('[data-srcadd]'); if(sf){ev.preventDefault(); const i=sf.querySelector('input'); const v=i.value; i.value=''; addSource(v); return}
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   const v=f.querySelector('input').value.trim().replace(/\s+/g,' ').slice(0,80); if(!v) return;
   const l=likesOf(tsKind).filter(x=>x.toLowerCase()!==v.toLowerCase()); l.push(v);
