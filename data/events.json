@@ -1,5 +1,6 @@
 {
  "updated": "2026-11-26",
+ "scoring": 1,
  "headline": "Thanksgiving weekend through Dec 6",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough, assuming holiday-light traffic. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
  "footer": "Compiled Nov 26, 2026. Check the event's own page before you go, since plans change.",
@@ -77,7 +78,11 @@
    "why": "Cheap used books ten minutes away. An easy start to Small Business Saturday.",
    "url": "https://www.lapl.org/events/friends-studio-city-library-book-sale-0",
    "valley": true,
-   "id": "w1-studio-city-library-book-sale"
+   "id": "w1-studio-city-library-book-sale",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -96,7 +101,12 @@
    "why": "A design-and-tech book launch at a lovely indie shop. Seen on book listings, not yet on the store’s own page.",
    "url": "https://villagewell.com/events/6699520261128",
    "valley": false,
-   "id": "w1-miriam-posner-seeing-like-a-supply-chain"
+   "id": "w1-miriam-posner-seeing-like-a-supply-chain",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w1",
@@ -114,7 +124,12 @@
    "why": "Film prints in a 1931 movie palace. The venue site wouldn’t load, so check before buying.",
    "url": "https://www.losangelestheatre.com/",
    "valley": false,
-   "id": "w1-blade-runner-2049-on-35mm"
+   "id": "w1-blade-runner-2049-on-35mm",
+   "guess": {
+    "h": 2,
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w1",
@@ -132,7 +147,11 @@
    "why": "A 49-seat singer-songwriter room, basically in your backyard.",
    "url": "https://kulakswoodshed.com/calendar/",
    "valley": true,
-   "id": "w1-bailey-drew-ava-sassaman-jonah-carter"
+   "id": "w1-bailey-drew-ava-sassaman-jonah-carter",
+   "guess": {
+    "h": 1,
+    "e": 0
+   }
   },
   {
    "wk": "w1",
@@ -152,7 +171,8 @@
    "valley": false,
    "match": {
     "t": "like",
-    "why": "Moody, widescreen pop in the Lana Del Rey vein. Lana is one of your most-played artists this past year, and you’ve played a couple of Alexandra’s songs too."
+    "why": "Moody, widescreen pop in the Lana Del Rey vein. Lana is one of your most-played artists this past year, and you’ve played a couple of Alexandra’s songs too.",
+    "n": 2
    },
    "id": "w1-alexandra-savior",
    "spotify": {
@@ -161,6 +181,9 @@
     "url": "https://open.spotify.com/track/4deGKv9FPq1G0JDsXhqQPe",
     "src": "played",
     "plays": 3
+   },
+   "guess": {
+    "e": 0
    }
   },
   {
@@ -182,7 +205,8 @@
    "valley": false,
    "match": {
     "t": "like",
-    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet."
+    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet.",
+    "n": 1
    },
    "id": "w1-time-warp-la-techno-festival",
    "spotify": {
@@ -191,7 +215,11 @@
     "url": "https://open.spotify.com/track/3Nn6tQg6gYqCMZR0IpiiFJ",
     "src": "played",
     "plays": 8
-   }
+   },
+   "guess": {
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w1",
@@ -209,7 +237,11 @@
    "why": "Chelsea Handler with Natasha Leggero, Dulce Sloan and more. The 7 PM show adds Sarah Silverman but is already waitlist-only.",
    "url": "https://improv.com/hollywood/event/chelsea+handler+%26+friends+ft.+natasha+leggero%2c+yamaneika+saunders%2c+megan+gailey%2c+dulce+sloan%2c+rebecca+corry%2c+nikki+bon%2c+ainsley+bailey/14396674/",
    "valley": false,
-   "id": "w1-chelsea-handler-friends"
+   "id": "w1-chelsea-handler-friends",
+   "guess": {
+    "h": 3,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -228,7 +260,12 @@
    "url": "https://wl.seetickets.us/event/water-tower-with-john-c-reilly/710115",
    "valley": false,
    "find": true,
-   "id": "w1-water-tower-with-john-c-reilly"
+   "id": "w1-water-tower-with-john-c-reilly",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w1",
@@ -247,7 +284,11 @@
    "why": "A guided hour in the Verdugos, a better reason to hike than \"a hike.\"",
    "url": "https://sfvlocal.com/events/e/wild-creatures-walk-920c10",
    "valley": true,
-   "id": "w1-wild-creatures-walk"
+   "id": "w1-wild-creatures-walk",
+   "guess": {
+    "h": 2,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -266,7 +307,11 @@
    "why": "Catch \"Instante/revelación: Moments in Mexican Photography\" with sunset views and almost no crowd.",
    "url": "https://www.getty.edu/visit/center/",
    "valley": false,
-   "id": "w1-saturday-night-at-the-getty"
+   "id": "w1-saturday-night-at-the-getty",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -285,7 +330,11 @@
    "why": "Food stalls plus a makers’ market for gifts. \"Beersgiving\" edition.",
    "url": "https://rowdtla.com/events/smorgasburg-for-the-holidays",
    "valley": false,
-   "id": "w1-smorgasburg-holiday-opener"
+   "id": "w1-smorgasburg-holiday-opener",
+   "guess": {
+    "h": 1,
+    "e": 2
+   }
   },
   {
    "wk": "w0",
@@ -304,7 +353,12 @@
    "why": "A literary fiction heavyweight with a very funny comedian.",
    "url": "https://www.eventbrite.com/e/writers-bloc-presents-jim-shepard-with-alex-edelman-tickets-2003270455860",
    "valley": false,
-   "id": "w0-jim-shepard-with-alex-edelman"
+   "id": "w0-jim-shepard-with-alex-edelman",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w0",
@@ -323,7 +377,11 @@
    "why": "Loud garage-rock duo in a legendary room.",
    "url": "https://www.troubadour.com/events/detail/deap-vally-1541181",
    "valley": false,
-   "id": "w0-deap-vally"
+   "id": "w0-deap-vally",
+   "guess": {
+    "h": 1,
+    "e": 0
+   }
   },
   {
    "wk": "w0",
@@ -341,7 +399,11 @@
    "why": "A stacked lineup: Patton Oswalt, David Spade, Iliza Shlesinger, Whitney Cummings and Pete Holmes. A Monday worth breaking routine for.",
    "url": "https://thecomedystore.com/calendar/show/4607/2026-11-30t200000-0800-the-comedy-store-presents",
    "valley": false,
-   "id": "w0-the-comedy-store-presents-patton-oswalt-david-spade-more"
+   "id": "w0-the-comedy-store-presents-patton-oswalt-david-spade-more",
+   "guess": {
+    "h": 3,
+    "e": 1
+   }
   },
   {
    "wk": "w0",
@@ -360,7 +422,12 @@
    "why": "Ali Wong testing new material in a tiny room. Join the waitlist; these rarely open up, but when they do it’s special.",
    "url": "https://improv.com/hollywood/event/ali+wong%3a+work+in+progress/14452014/",
    "valley": false,
-   "id": "w0-ali-wong-work-in-progress"
+   "id": "w0-ali-wong-work-in-progress",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "waitlist": true
   },
   {
    "wk": "w0",
@@ -379,7 +446,12 @@
    "why": "A cookbook-and-wine night at a beloved neighborhood restaurant. Books plus a great dinner. Listed on Partiful only.",
    "url": "https://partiful.com/e/rlGpqkjAa2Ncl52OH908",
    "valley": false,
-   "id": "w0-mostly-edible-book-launch-dinner-at-little-fish"
+   "id": "w0-mostly-edible-book-launch-dinner-at-little-fish",
+   "guess": {
+    "h": 1,
+    "e": 2
+   },
+   "oneoff": true
   },
   {
    "wk": "w0",
@@ -398,7 +470,12 @@
    "why": "KROQ-presented 30th anniversary of a 90s alt-radio staple. Pure nostalgia, in a gorgeous Art Deco room.",
    "url": "https://www.ticketmaster.com/kroq-presents-reel-big-fish-turn-los-angeles-california-12-03-2026/event/0900652A975B56A1",
    "valley": false,
-   "id": "w0-reel-big-fish-turn-the-radio-off-at-30"
+   "id": "w0-reel-big-fish-turn-the-radio-off-at-30",
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w0",
@@ -419,14 +496,19 @@
    "id": "w0-squirrel-nut-zippers-christmas-caravan",
    "ematch": {
     "t": "like",
-    "why": "an old-time swing revue with a mariachi opener, so oldies energy and Latin music in one night."
+    "why": "an old-time swing revue with a mariachi opener, so oldies energy and Latin music in one night.",
+    "n": 2
    },
    "spotify": {
     "song": "Hell",
     "artist": "Squirrel Nut Zippers",
     "url": "https://open.spotify.com/track/0E73ISUCEMZaxOR2xhe2DK",
     "src": "top"
-   }
+   },
+   "guess": {
+    "h": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w0",
@@ -444,7 +526,11 @@
    "why": "Evening hours to see the new Julian Charrière and Cecilia Vicuña shows, which opened Nov 15.",
    "url": "https://www.moca.org/events/december-2026-dtla-artnight",
    "valley": false,
-   "id": "w0-dtla-artnight-at-moca"
+   "id": "w0-dtla-artnight-at-moca",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w0",
@@ -466,7 +552,8 @@
    "limited": true,
    "match": {
     "t": "like",
-    "why": "They famously covered Radiohead’s \"Karma Police\", and Radiohead is one of your favorites."
+    "why": "They famously covered Radiohead’s \"Karma Police\", and Radiohead is one of your favorites.",
+    "n": 2
    },
    "id": "w0-the-bad-plus-farewell-concert",
    "spotify": {
@@ -475,7 +562,11 @@
     "url": "https://open.spotify.com/track/3dUVL0Kz4NrTxv6PsS3ZwN",
     "src": "pick",
     "note": "Their Radiohead cover"
-   }
+   },
+   "guess": {
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -494,7 +585,11 @@
    "why": "Low effort, home turf, with an artisan market.",
    "url": "https://shermanoaksgalleria.com/events",
    "valley": true,
-   "id": "w2-sherman-oaks-galleria-tree-lighting"
+   "id": "w2-sherman-oaks-galleria-tree-lighting",
+   "guess": {
+    "h": 0,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -512,7 +607,11 @@
    "why": "Handmade gifts from working animators, then a lit-up street stroll. Listed on SFV Local only so far.",
    "url": "https://sfvlocal.com/events/e/annual-tag-holiday-gift-market-5ba5a6",
    "valley": true,
-   "id": "w2-animators-holiday-gift-market-toluca-lake-open-house"
+   "id": "w2-animators-holiday-gift-market-toluca-lake-open-house",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -530,7 +629,11 @@
    "why": "Big, fun indie-funk-rock live band.",
    "url": "https://regentdtla.com/tm-event/ripe/",
    "valley": false,
-   "id": "w2-ripe"
+   "id": "w2-ripe",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -549,7 +652,11 @@
    "why": "Small original art for gifts or your own walls.",
    "url": "https://sfvlocal.com/events/e/small-wonders-art-exhibit-and-holiday-sale-40db99",
    "valley": true,
-   "id": "w2-small-wonders-art-show-sale"
+   "id": "w2-small-wonders-art-show-sale",
+   "guess": {
+    "h": 0,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -567,7 +674,12 @@
    "why": "Elfman’s score played live under the film, with the CSUN Symphony.",
    "url": "https://thesoraya.org/whats-on/en/edward-scissorhands-in-concert-2/",
    "valley": true,
-   "id": "w2-edward-scissorhands-in-concert"
+   "id": "w2-edward-scissorhands-in-concert",
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -586,7 +698,11 @@
    "why": "A rowdy holiday spoof and a Valley institution.",
    "url": "https://www.colonytheatre.org/elfton",
    "valley": true,
-   "id": "w2-elfton-the-troubies"
+   "id": "w2-elfton-the-troubies",
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -607,7 +723,8 @@
    "find": true,
    "match": {
     "t": "like",
-    "why": "Intricate, looping guitar-and-drums interplay, in the same family as Pinback and Minus the Bear."
+    "why": "Intricate, looping guitar-and-drums interplay, in the same family as Pinback and Minus the Bear.",
+    "n": 1
    },
    "id": "w2-angine-de-poitrine",
    "spotify": {
@@ -615,6 +732,9 @@
     "artist": "Angine de Poitrine",
     "url": "https://open.spotify.com/track/1KVkzkmFBx4A8bCma6ruKA",
     "src": "top"
+   },
+   "guess": {
+    "e": 0
    }
   },
   {
@@ -646,7 +766,11 @@
     "url": "https://open.spotify.com/track/3U9HrZM2sAZhqdSvZMj2oq",
     "src": "played",
     "plays": 17
-   }
+   },
+   "guess": {
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -675,6 +799,9 @@
     "url": "https://open.spotify.com/track/59vdk9s7bqJ7LJFuDpvmG7",
     "src": "played",
     "plays": 6
+   },
+   "guess": {
+    "e": 0
    }
   },
   {
@@ -695,7 +822,12 @@
    "url": "https://hammer.ucla.edu/programs-events/2026/page-madness",
    "valley": false,
    "find": true,
-   "id": "w2-a-page-of-madness-with-a-live-benshi"
+   "id": "w2-a-page-of-madness-with-a-live-benshi",
+   "guess": {
+    "h": 1,
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -713,7 +845,12 @@
    "why": "An afternoon party takeover of the museum. Reserve the free Kusama room while you’re at it.",
    "url": "https://www.thebroad.org/events/guadalupes-map-pointz-house-party-broad",
    "valley": false,
-   "id": "w2-map-pointz-house-party-at-the-broad"
+   "id": "w2-map-pointz-house-party-at-the-broad",
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -732,7 +869,12 @@
    "why": "\"Picasso: Portraits in Disguise\" and \"Death in Print from Dürer to Dix\" both close this Sunday.",
    "url": "https://www.lacma.org/art/exhibition/pablo-picasso-portraits-disguise",
    "valley": false,
-   "id": "w2-last-weekend-picasso-danse-macabre"
+   "id": "w2-last-weekend-picasso-danse-macabre",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -750,7 +892,11 @@
    "why": "Ray Romano headlining a club set, with Melissa Villaseñor and Ron Funches. A big name in a small room.",
    "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+ray+romano%2c+adam+ray%2c+melissa+villasenor%2c+ron+funches%2c+brian+monarch%2c+leah+knauer+and+very+special+guests/15054713/",
    "valley": false,
-   "id": "w2-tonight-at-the-improv-ray-romano-friends"
+   "id": "w2-tonight-at-the-improv-ray-romano-friends",
+   "guess": {
+    "h": 3,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -770,7 +916,15 @@
    "url": "https://www.hermosabeach.gov/our-government/recreation-community-resources/calendar",
    "valley": false,
    "find": true,
-   "id": "w2-bike-the-strand-sand-snowman-contest"
+   "id": "w2-bike-the-strand-sand-snowman-contest",
+   "ematch": {
+    "t": "liked",
+    "why": "Emily’s favorite kind of day: bikes on The Strand and the beach.",
+    "src": "Your answers: beach things and bike rides"
+   },
+   "guess": {
+    "h": 1
+   }
   },
   {
    "wk": "w2",
@@ -788,7 +942,16 @@
    "why": "Sunset on the sand, then a lit-up beach-town street with shops and music. Easy date night by the ocean.",
    "url": "https://experiencemb.com/calendar",
    "valley": false,
-   "id": "w2-north-manhattan-beach-holiday-stroll"
+   "id": "w2-north-manhattan-beach-holiday-stroll",
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "Sunset on the sand, then a lit-up beach-town street. Beach things are one of her favorites.",
+    "src": "Your answers: beach things"
+   },
+   "guess": {
+    "h": 1
+   }
   },
   {
    "wk": "w2",
@@ -806,7 +969,12 @@
    "why": "Chili served in handmade ceramic bowls you get to keep, plus a craft fair. A Valley one-off. Listed on Partiful only.",
    "url": "https://partiful.com/e/lkYTewgXzmtDz12F5UOx",
    "valley": true,
-   "id": "w2-holiday-chili-bowl-festival"
+   "id": "w2-holiday-chili-bowl-festival",
+   "guess": {
+    "h": 1,
+    "e": 2
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -824,7 +992,11 @@
    "why": "Carolers and vendors on Riverside. Only organizer source is Instagram.",
    "url": "https://sfvlocal.com/events/e/old-world-holiday-market-af6989",
    "valley": true,
-   "id": "w2-old-world-holiday-market"
+   "id": "w2-old-world-holiday-market",
+   "guess": {
+    "h": 0,
+    "e": 1
+   }
   },
   {
    "wk": "w0",
@@ -841,7 +1013,11 @@
    "ok": true,
    "why": "Pasadena Humane brings dogs who get overlooked at the shelter. Quick weeknight stop if you're curious.",
    "url": "https://pasadenahumane.org/phs-event/hidden-gems-a-pop-up-dog-adoption-event-at-petsmart-hastings-ranch/2026-12-02/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w0",
@@ -858,7 +1034,11 @@
    "ok": true,
    "why": "Adoptable dogs on the parade route, so you get small-town holiday lights and puppies in one evening.",
    "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-monrovia-holiday-parade/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -875,7 +1055,11 @@
    "ok": true,
    "why": "A low-key way to meet a few adoptable dogs from Pasadena Humane without a shelter visit.",
    "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-adopt-joy-petsmart-alhambra/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -892,7 +1076,11 @@
    "ok": true,
    "why": "Montrose's old-fashioned holiday parade, about 20 minutes from you, with Pasadena Humane dogs along the route.",
    "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-montrose-holiday-parade/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w2",
@@ -909,7 +1097,11 @@
    "ok": true,
    "why": "A low-key way to meet a few adoptable dogs from Pasadena Humane without a shelter visit.",
    "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-the-post-climbing-gym-pasadena/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -926,7 +1118,11 @@
    "ok": true,
    "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
    "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
-   "valley": true
+   "valley": true,
+   "guess": {
+    "h": 1,
+    "e": 1
+   }
   },
   {
    "wk": "w1",
@@ -943,7 +1139,12 @@
    "ok": true,
    "why": "Talking Heads in the concert film people call the best ever made, on a big screen with a crowd. Radiohead named themselves after a Talking Heads song, so this is your family tree.",
    "url": "https://www.americancinematheque.com/",
-   "valley": false
+   "valley": false,
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "oneoff": true
   },
   {
    "wk": "w0",
@@ -981,7 +1182,11 @@
       ]
      }
     ]
-   }
+   },
+   "guess": {
+    "e": 0
+   },
+   "oneoff": true
   },
   {
    "wk": "w2",
@@ -1059,7 +1264,10 @@
      }
     ]
    },
-   "id": "w2-cliff-booth-on-35mm-the-vista-late-show"
+   "id": "w2-cliff-booth-on-35mm-the-vista-late-show",
+   "guess": {
+    "e": 0
+   }
   }
  ],
  "panels": [

@@ -1142,3 +1142,40 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .acts.lite .act.ic svg{width:17px;height:17px}
   .acts.lite .act.ic::after,.acts.lite:has(.replay:not([hidden])) .act.ic::after{inset:-2px}
 }
+
+/* ---------- Pick score view (testing, Harlan's account only) ----------
+   A dark score chip on each card that opens its points, and a Ranking list under the top picks. */
+.eyrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.eyrow .eyebrow{min-width:0}
+.scchip{flex:none;width:auto;margin:-3px 34px 2px 0;font:800 13px/1 var(--display);font-variant-numeric:tabular-nums;background:var(--title);color:var(--bg);border:0;border-radius:9px;padding:6px 9px;min-height:30px;cursor:pointer}
+.scchip[aria-expanded="true"]{background:var(--accent-2);color:#fff}
+.scbd{clear:both;display:flex;flex-direction:column;gap:5px;font-size:12.5px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 8px;background:var(--bg)}
+.scbd .r{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 34px;gap:8px;align-items:center}
+.scbd .r span{color:var(--soft);min-width:0}
+.scbd .r small{color:var(--muted)}
+.scbd .r i{display:block;height:7px;border-radius:4px;background:var(--match-fg)}
+.scbd .r i.neg{background:var(--warn-fg)}
+.scbd .r b{text-align:right;font-variant-numeric:tabular-nums;color:var(--title)}
+.scbd .sctot{display:flex;flex-direction:row;justify-content:space-between;gap:8px;font-weight:700;color:var(--title);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.tscore{display:inline-block;font:800 12px/1 var(--display);font-variant-numeric:tabular-nums;background:var(--title);color:var(--bg);border-radius:7px;padding:3px 6px;margin-left:4px;vertical-align:1px}
+.testing{display:inline-block;font:700 10.5px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;background:var(--title);color:var(--bg);border-radius:6px;padding:4px 7px;margin-right:6px;vertical-align:1px}
+.ranking{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ranking>summary{cursor:pointer;padding:14px 16px;font:700 15px/1.3 var(--display);color:var(--title);list-style:none}
+.ranking>summary::-webkit-details-marker{display:none}
+.ranking>summary small{display:block;font:500 12.5px/1.4 var(--body);color:var(--muted);margin-top:3px}
+.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rrow{border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow summary{display:grid;grid-template-columns:30px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:10px 16px;min-height:44px;cursor:pointer;list-style:none}
+.rrow summary::-webkit-details-marker{display:none}
+.rrow .rn{font:800 15px/1 var(--display);color:var(--muted);text-align:center}
+.rrow .rt b{display:block;color:var(--title);font-weight:600;font-size:14px;line-height:1.3}
+.rrow .rt small{color:var(--muted);font-size:12px}
+.rrow .rs{font:800 16px/1 var(--display);text-align:right;font-variant-numeric:tabular-nums;color:var(--title)}
+.rrow.out{opacity:.72}
+.rrow .scbd{margin:0 16px 12px}
+.rcut{padding:5px 16px;font:700 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;background:var(--mid);color:var(--mid-fg)}
+.sctog{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;margin:10px 0;cursor:pointer}
+.sctog input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent-2)}
+.sctog b{display:block;color:var(--title)}
+.sctog small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
