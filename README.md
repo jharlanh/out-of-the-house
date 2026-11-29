@@ -53,4 +53,4 @@ Games on or before `windowEnd` show on "Next 2 weeks"; later ones show on "Furth
 A film's heart id is `film-<film id>`, so keep film ids stable between refreshes. Past showtimes hide themselves.
 
 Each person picks up to 3 theaters in the app ("Pick your theaters" inside the group). That choice is saved in the browser (`la-theaters` in localStorage), not in Supabase, so it is per device for now.
-- `supabase/taste.sql`: "Your movie taste" profiles (only you can see your own). The site reads IMDb or Letterboxd exports in the browser and saves a compact summary here, never the raw file.
+- `supabase/taste.sql`: "Your taste" (person icon, then Your taste), one row per person per section: music, movies, sports, stage, comedy, books. Each row's `profile` holds `likes` (kept or added names), `venues` ({fav, avoid}), sports `teams`, music `spotify` (top artists from an uploaded export) and the movie fields. Exports are read in the browser and only a summary is saved, never the raw file. Every section starts prefilled with a guess (`SEED` in app.js), and it autosaves. Only you can see your own.
