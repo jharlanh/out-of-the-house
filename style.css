@@ -954,3 +954,5 @@ a.bec-fl:hover{text-decoration-color:currentColor}
 .month>h2{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-vis));z-index:4;margin:0 -16px 6px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:top .22s ease}
 @media (min-width:760px){.month>h2{margin:0 0 8px;padding:10px 0}}
 @media (max-width:759px){.trl{display:none}.tray{padding:6px}}
+/* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
+.chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
