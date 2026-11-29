@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <section class="splash" id="splash" aria-labelledby="sp-h" hidden>
@@ -95,19 +95,7 @@
   <button type="button" class="close" id="sheet-close" aria-label="Close">✕</button>
   <h2 id="sheet-h">Share your saved picks</h2>
   <div id="acct-in" hidden>
-    <p class="muted">Signed in as <b id="who"></b>. Each of you has your own hearts. When you both heart something it shows ✓✓ Both in.</p>
-    <form id="setpw" novalidate>
-      <p class="muted"><b>Set a password</b> to sign in on the home-screen app, or anywhere an email link won’t work.</p>
-      <label class="vh" for="newpw">New password</label>
-      <input type="password" id="newpw" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
-      <button type="submit" class="ghost" id="setpw-btn">Save password</button>
-      <p class="fstat" id="setpw-stat" role="status" aria-live="polite" hidden></p>
-    </form>
-    <div id="pw-done" class="pwdone" hidden>
-      <p class="fstat ok" role="status" aria-live="polite"><span aria-hidden="true">✓</span> <span><b>Password saved.</b> On the home-screen app, sign in with your email and this password.</span></p>
-      <button type="button" class="linkbtn" id="pw-change">Change password</button>
-    </div>
-    <button class="ghost" id="signout" type="button">Sign out</button>
+    <p class="muted">Signed in as <b id="who"></b>. Your hearts, bookings and taste follow you on every device.</p>
   </div>
   <form id="signin" novalidate>
     <p class="muted">Hearts save on this device right away. Sign in and they’re shared with your wife too.</p>
@@ -119,10 +107,24 @@
     <p class="fstat" id="signin-stat" role="status" aria-live="polite" hidden></p>
     <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
-  <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Taste Profile</b><small>Music, movies, sports, stage, comedy, books</small></span><span aria-hidden="true">→</span></button>
+  <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Taste Profile</b><small>Tell us what you like, so your picks get even more curated.</small><small class="tr-k">Music · movies · sports · stage · comedy · books · sources</small></span><span aria-hidden="true">→</span></button>
   <p class="msg" id="syncnote" role="status"></p>
   <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
   <details class="more-info"><summary>Where these come from</summary><div id="sources"></div></details>
+  <div id="acct-foot" class="acctfoot" hidden>
+    <form id="setpw" novalidate>
+      <p class="muted"><b>Set a password</b> to sign in on the home-screen app, or anywhere an email link won’t work.</p>
+      <label class="vh" for="newpw">New password</label>
+      <input type="password" id="newpw" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+      <button type="submit" class="ghost" id="setpw-btn">Save password</button>
+      <p class="fstat" id="setpw-stat" role="status" aria-live="polite" hidden></p>
+    </form>
+    <div id="pw-done" class="pwdone" hidden>
+      <p class="fstat ok" id="pw-flash" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span> <span><b>Password saved.</b> On the home-screen app, sign in with your email and this password.</span></p>
+      <p class="pwline"><span>Password is set.</span> <button type="button" class="linkbtn" id="pw-change">Change password</button></p>
+    </div>
+    <button class="ghost" id="signout" type="button">Sign out</button>
+  </div>
 </dialog>
 
 <dialog class="sheet" id="morefilters" aria-labelledby="mf-h">
@@ -146,7 +148,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
 
-<script src="config.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="config.js?v=40"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
