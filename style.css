@@ -1025,11 +1025,8 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 @media (min-width:760px){.feature .act.replay{background:var(--fg);color:var(--bg)}}
 /* If a row can't hold everything, the Booked pill moves to its own line on the right instead of cutting a label short. */
 .acts.lite{flex-wrap:wrap;row-gap:8px}
-/* Once it's booked you already have tickets, so that link shrinks to an icon and the row stays on one line. */
-.acts.lite:has(.replay:not([hidden])) .act.go{flex:none;width:38px;height:38px;min-height:38px;padding:0;justify-content:center}
-.acts.lite:has(.replay:not([hidden])) .act.go span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:759px){.acts.lite:has(.replay:not([hidden])){gap:4px}.acts.lite .act.replay{width:32px;min-width:32px}.acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 11px 0 8px}}
 @media (min-width:760px){
-  .acts.lite:has(.replay:not([hidden])) .act.go{width:32px;height:32px;min-height:32px}
   .acts.lite .act.replay{width:32px;min-width:32px}
   .acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 10px 0 8px}
 }
