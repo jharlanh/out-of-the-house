@@ -90,7 +90,6 @@
       <button type="submit" class="ghost">Save password</button>
     </form>
     <button class="ghost" id="signout" type="button">Sign out</button>
-    <button class="ghost" type="button" data-taste-open>🎬 Your movie taste</button>
   </div>
   <form id="signin" novalidate>
     <p class="muted">Hearts save on this device right away. Sign in and they’re shared with your wife too.</p>
@@ -101,6 +100,7 @@
     <button type="submit" class="primary">Sign in</button>
     <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
+  <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Your taste</b><small>Music, movies, sports, stage, comedy, books</small></span><span aria-hidden="true">→</span></button>
   <p class="msg" id="syncnote" role="status"></p>
   <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
   <details class="more-info"><summary>Where these come from</summary><div id="sources"></div></details>
@@ -116,44 +116,13 @@
 <dialog class="sheet tastesheet" id="tastesheet" aria-labelledby="ts-h">
   <div class="grab" aria-hidden="true"></div>
   <button type="button" class="close" data-close aria-label="Close">✕</button>
-  <h2 id="ts-h">🎬 Your movie taste</h2>
-  <p class="muted">Any of these works, and you can mix them. Movie picks get a 🎬 badge with your initial and a line on why you’ll like them.</p>
-  <div id="ts-status" class="ts-status" role="status"></div>
-  <section class="ts-sec">
-    <h3>1. Upload your IMDb or Letterboxd file</h3>
-    <p class="muted">Your file is read right here on your device. Only a short summary is saved (titles, ratings, genres, directors), never the file itself.</p>
-    <label class="filebtn"><input type="file" id="ts-file" accept=".csv,.zip,text/csv,application/zip,application/x-zip-compressed" multiple><span>Choose file</span></label>
-    <details class="more-info"><summary>How to get your IMDb file</summary><ol class="ts-steps">
-      <li>On a computer, go to imdb.com and sign in. (The app can’t export.)</li>
-      <li>Click your name in the top right, then <b>Your ratings</b>.</li>
-      <li>Open the <b>⋮</b> menu at the top of the list and choose <b>Export</b>.</li>
-      <li>Go to <b>imdb.com/exports</b>. When it says Ready, download the CSV.</li>
-      <li>Optional: export <b>Your watchlist</b> the same way. It helps match old films at repertory theaters.</li>
-    </ol></details>
-    <details class="more-info"><summary>How to get your Letterboxd file</summary><ol class="ts-steps">
-      <li>On letterboxd.com, open <b>Settings</b>, then the <b>Data</b> tab.</li>
-      <li>Click <b>Export your data</b>. Upload the zip as is.</li>
-    </ol></details>
-  </section>
-  <section class="ts-sec">
-    <h3>2. Or paste your profile link</h3>
-    <label class="vh" for="ts-link">Letterboxd or IMDb profile link</label>
-    <input type="url" id="ts-link" class="ts-in" placeholder="letterboxd.com/you or imdb.com/user/ur…" autocomplete="off">
-    <p class="muted small">Letterboxd profiles are public. On IMDb, your ratings list has to be set to public.</p>
-  </section>
-  <section class="ts-sec">
-    <h3>3. Or just tell us</h3>
-    <label for="ts-favs">3 to 5 favorite movies</label>
-    <textarea id="ts-favs" class="ts-in" rows="3" placeholder="Arrival, Heat, In Bruges…"></textarea>
-    <label for="ts-genres">Genres you love</label>
-    <input type="text" id="ts-genres" class="ts-in" placeholder="Sci-fi, smart thrillers, documentaries">
-    <label for="ts-avoid">Anything you avoid (optional)</label>
-    <input type="text" id="ts-avoid" class="ts-in" placeholder="Gore, musicals…">
-  </section>
-  <div id="ts-preview"></div>
-  <div class="ebtns ts-btns"><button type="button" class="primary" id="ts-save">Save my movie taste</button></div>
-  <p class="msg" id="ts-msg" role="status"></p>
-  <p class="muted small">Screenshots aren’t supported in the app yet. Send those to Claude in the project chat.</p>
+  <h2 id="ts-h">Your taste</h2>
+  <p class="muted ts-lede" id="ts-lede">Here’s what we think you like. Fix anything that’s off. Everything is optional: picks work fine if you never touch this.</p>
+  <div class="ts-grid">
+    <nav class="ts-nav" id="ts-nav" aria-label="Taste sections"></nav>
+    <div class="ts-body" id="ts-body"></div>
+  </div>
+  <p class="msg ts-msg" id="ts-msg" role="status"></p>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>

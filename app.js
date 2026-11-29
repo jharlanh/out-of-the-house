@@ -1270,12 +1270,99 @@ function openCard(id){
   const el=document.querySelector(`.card[data-ev="${CSS.escape(id)}"]:not(.feature)`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li,details');
   if(el){const det=el.closest('details');if(det)det.open=true;if(el.classList.contains('card')){el.classList.add('open','flash');const m=el.querySelector('.more');if(m){m.setAttribute('aria-expanded','true');m.textContent='Less'}setTimeout(()=>el.classList.remove('flash'),1600)}scrollToEl(el,true)}
 }
-// ---------- Your movie taste: upload an export, paste a profile link, or type favorites ----------
-// Files are read in the browser. Only a compact summary is saved (to Supabase when signed in),
-// never the raw export. The twice-weekly refresh reads it to badge movie picks 🎬 H / E.
-const LMT='la-movie-taste';
-let myTaste=null, tsParsed=null;
-try{myTaste=JSON.parse(store.get(LMT)||'null')}catch(_){}
+// ---------- Your taste: one calm page, a section per kind of outing ----------
+// Each section opens with "here's what we think you like", prefilled from what we already know,
+// so nothing is required. Venues sit with the taste they belong to: for movies they're a filter
+// (your 3 theaters); everywhere else they're only a nudge (♥ favorite or ✕ skip), never a filter.
+// Saved per person: on this device right away, and in Supabase `public.taste` (one row per kind)
+// when signed in. The Monday and Thursday refresh reads it. Raw exports never leave the device.
+const TKINDS=[
+  ['music','Music','music'],['movies','Movies','film'],['sports','Sports','sports'],
+  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books']
+];
+// What we already know, from the taste files and Harlan's answers. Emily's is a sketch until she adds hers.
+const SEED={
+  harlan:{
+    music:['Pinback','Radiohead','The National','Bon Iver','Sufjan Stevens','Valley Maker','José González','Modest Mouse','Grace Ives','Sylvan Esso','Bomba Estéreo','Washed Out','Tycho','Bayonne','Snail Mail','DJ Koze','Silversun Pickups','Bloc Party'],
+    movies:['35mm and repertory screenings','Tech and design documentaries','Music films','Smart dark comedies'],
+    stage:['One-night-only shows','Live podcasts and storytelling'],
+    comedy:['Bill Burr'],
+    books:['Comedians with new books','Tech and design talks','Novelists on tour']
+  },
+  emily:{
+    music:['La Oreja de Van Gogh','Depeche Mode','Bomba Estéreo','K-Earth 101 oldies','Latin pop-rock (not reggaeton)'],
+    movies:[], stage:[], comedy:[], books:[]
+  }
+};
+const SPORTS=[['dodgers','Dodgers'],['kings','Kings'],['ducks','Ducks'],['lakers','Lakers'],['lafc','LAFC'],['galaxy','Galaxy'],['bananas','Savannah Bananas'],
+  ['angels','Angels'],['clippers','Clippers'],['rams','Rams'],['chargers','Chargers'],['sparks','Sparks'],['angelcity','Angel City FC'],['ucla','UCLA'],['usc','USC']];
+const SPORTS_SEED=['dodgers','kings','ducks','lakers','lafc','galaxy','bananas'];
+const VENUES={
+  music:['Troubadour','The Wiltern','Hollywood Palladium','The Bellwether','The Roxy','Hollywood Bowl','Greek Theatre','Hollywood Forever','Lodge Room','The Fonda','El Rey','Teragram Ballroom'],
+  stage:['Hollywood Pantages','Ahmanson','Mark Taper Forum','Geffen Playhouse','Pasadena Playhouse','The Wallis','El Portal (NoHo)','Kirk Douglas Theatre'],
+  comedy:['The Comedy Store','Laugh Factory','Hollywood Improv','UCB','Flappers (Burbank)','The Starlight (Studio City)','Largo','Dynasty Typewriter'],
+  books:['Chevalier’s Books','Book Soup','Skylight Books','Vroman’s','Diesel','The Last Bookstore','Iliad Bookshop (NoHo)','Library Foundation ALOUD','Live Talks LA']
+};
+const TCOPY={
+  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concert picks get ♪ Liked or Might like badges from this list, with a line on why.'},
+  movies:{h:'What we think you like',add:'Add a film or director',lede:'Movie picks get a 🎬 badge and a line naming a film you loved.'},
+  sports:{h:'Teams you follow',lede:'Tick as many as you like. Home games show up in the feed, and the best seats get flagged.'},
+  stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
+  comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
+  books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true}
+};
+const LTS='la-taste', LMT='la-movie-taste';
+let TASTE={}, tsKind='music', tsParsed=null, tsTimer=null, tsBusy=false;
+try{TASTE=JSON.parse(store.get(LTS)||'{}')||{}}catch(_){TASTE={}}
+try{if(!TASTE.movies){const m=JSON.parse(store.get(LMT)||'null');if(m&&m.profile)TASTE.movies=m}}catch(_){}
+const who=()=>/^emily/i.test(me||'')?'emily':'harlan';
+const tprof=k=>(TASTE[k]&&TASTE[k].profile)||{};
+const keepTaste=()=>store.set(LTS,JSON.stringify(TASTE));
+function likesOf(k){
+  const p=tprof(k);
+  if(Array.isArray(p.likes)) return p.likes;
+  if(k==='movies'){const fromFile=[...(p.favs||[]),...(p.loved||[]).slice(0,6).map(x=>x[0])];
+    const typed=String((p.typed||{}).favorites||'').split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+    const mix=[...new Set([...typed,...fromFile])]; if(mix.length) return mix.slice(0,16)}
+  return (SEED[who()]||SEED.harlan)[k]||[];
+}
+const isGuess=k=>!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
+const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
+const venuesOf=k=>Object.assign({fav:[],avoid:[]},tprof(k).venues||{});
+function setProfile(k,patch){
+  const p=Object.assign({},tprof(k),patch,{by:me||'',v:2});
+  TASTE[k]={profile:p,updated_at:new Date().toISOString(),dirty:true}; keepTaste();
+  if(k==='movies') store.set(LMT,JSON.stringify({profile:p,updated_at:TASTE[k].updated_at}));
+  queueSave();
+}
+// Saving is automatic, a moment after each change. No Save button to remember.
+function queueSave(){
+  clearTimeout(tsTimer); $('ts-msg').textContent='Saving…';
+  tsTimer=setTimeout(pushTaste,700);
+}
+async function pushTaste(){
+  const dirty=Object.keys(TASTE).filter(k=>TASTE[k]&&TASTE[k].dirty);
+  if(!dirty.length){$('ts-msg').textContent='';return}
+  if(!enabled){$('ts-msg').textContent='Saved on this device (preview).';return}
+  if(!session){$('ts-msg').innerHTML='Saved on this device. <button type="button" class="linkbtn" data-signin>Sign in</button> so it reaches your picks.';return}
+  try{
+    await api('taste?on_conflict=email,kind',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(dirty.map(k=>({kind:k,profile:TASTE[k].profile,updated_at:TASTE[k].updated_at})))});
+    dirty.forEach(k=>{delete TASTE[k].dirty}); keepTaste();
+    $('ts-msg').textContent='Saved. Picks use it from the next refresh (Monday or Thursday morning).';
+  }catch(e){$('ts-msg').textContent='Saved on this device. The shared database couldn’t take it yet, so it’ll try again next time.'}
+}
+async function loadTaste(){
+  if(!enabled||!session) return;
+  try{
+    const r=await api('taste?select=kind,profile,updated_at');
+    (r||[]).forEach(row=>{const cur=TASTE[row.kind];
+      if(cur&&cur.dirty&&cur.updated_at>row.updated_at) return;
+      TASTE[row.kind]={profile:row.profile||{},updated_at:row.updated_at}});
+    keepTaste();
+    if(Object.values(TASTE).some(t=>t&&t.dirty)) pushTaste();
+  }catch(_){}
+}
 function parseCSV(text){
   const rows=[]; let row=[], f='', q=false;
   for(let i=0;i<text.length;i++){
@@ -1290,8 +1377,8 @@ function parseCSV(text){
   const h=(rows.shift()||[]).map(x=>x.replace(/^﻿/,'').trim());
   return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));
 }
-// A tiny zip reader for the Letterboxd export (CSV files only), using the browser's own inflate.
-async function unzipCSVs(buf){
+// A tiny zip reader (for the Letterboxd and Spotify exports), using the browser's own inflate.
+async function unzipFiles(buf,want=/\.csv$/i){
   const dv=new DataView(buf), u8=new Uint8Array(buf), out=[];
   let eocd=-1; for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
   if(eocd<0) throw new Error('not-zip');
@@ -1299,7 +1386,7 @@ async function unzipCSVs(buf){
   for(let k=0;k<n&&dv.getUint32(p,true)===0x02014b50;k++){
     const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true), nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
     const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nlen)); p+=46+nlen+elen+clen;
-    if(!/\.csv$/i.test(name)||/deleted|orphan/i.test(name)) continue;
+    if(!want.test(name)||/deleted|orphan|__MACOSX/i.test(name)) continue;
     const start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true), data=u8.subarray(start,start+csize);
     let bytes;
     if(method===0) bytes=data;
@@ -1308,6 +1395,15 @@ async function unzipCSVs(buf){
     out.push({name,text:new TextDecoder().decode(bytes)});
   }
   return out;
+}
+async function readUploads(files,want){
+  const sources=[];
+  for(const f of files){
+    if(f.size>120e6) throw new Error('big');
+    const buf=await f.arrayBuffer(), u=new Uint8Array(buf);
+    if(u[0]===0x50&&u[1]===0x4b) sources.push(...await unzipFiles(buf,want)); else sources.push({name:f.name,text:new TextDecoder().decode(u)});
+  }
+  return sources;
 }
 function buildTaste(sources){
   const films=new Map(), src=new Set();
@@ -1328,79 +1424,158 @@ function buildTaste(sources){
     favs:all.filter(f=>f.fav).map(f=>f.t).slice(0,10),genres:top('g'),directors:top('d'),
     watchlist:all.filter(f=>f.wl&&f.r==null).slice(0,150).map(f=>[f.t,f.y])};
 }
-function tastePreview(pr){
-  if(!pr) return '';
-  const names=a=>(a||[]).slice(0,6).map(x=>esc(Array.isArray(x)?x[0]:x)).join(', ');
-  const rows=[];
-  if(pr.rated) rows.push(`<li><b>${pr.rated} rated films</b> from ${esc((pr.sources||[]).join(' and ')||'your file')}${pr.watchlist&&pr.watchlist.length?` · ${pr.watchlist.length} on your watchlist`:''}</li>`);
-  if(pr.favs&&pr.favs.length) rows.push(`<li><b>Favorites:</b> ${names(pr.favs)}</li>`);
-  if(pr.loved&&pr.loved.length) rows.push(`<li><b>Loved:</b> ${names(pr.loved)}${pr.loved.length>6?'…':''}</li>`);
-  if(pr.genres&&pr.genres.length) rows.push(`<li><b>Top genres:</b> ${pr.genres.slice(0,5).map(g=>esc(g[0])).join(', ')}</li>`);
-  if(pr.directors&&pr.directors.length) rows.push(`<li><b>Directors you rate highest:</b> ${pr.directors.slice(0,4).map(g=>esc(g[0])).join(', ')}</li>`);
-  return rows.length?`<div class="ts-prev"><h3>What we’ll use</h3><ul>${rows.join('')}</ul></div>`:'';
-}
-function fillTaste(){
-  const pr=(myTaste&&myTaste.profile)||{}, t=pr.typed||{};
-  $('ts-favs').value=t.favorites||''; $('ts-genres').value=t.genres||''; $('ts-avoid').value=t.avoid||''; $('ts-link').value=pr.link||'';
-  $('ts-preview').innerHTML=tastePreview(tsParsed||pr);
-  const when=myTaste&&myTaste.updated_at?new Date(myTaste.updated_at):null;
-  $('ts-status').innerHTML=when?`<span class="pl both">✓ Saved ${MONTHS[when.getMonth()].slice(0,3)} ${when.getDate()}</span> Update anything below and save again.`:'';
-}
-async function loadTaste(){
-  if(!enabled||!session) return;
-  try{const r=await api('taste?select=profile,updated_at&kind=eq.movies'); if(r&&r[0]){myTaste=r[0]; store.set(LMT,JSON.stringify(myTaste))}}catch(_){}
-}
-async function openTaste(){
-  tsParsed=null; $('ts-file').value=''; $('ts-msg').textContent='';
-  fillTaste(); $('tastesheet').showModal();
-  await loadTaste(); if($('tastesheet').open&&!tsParsed) fillTaste();
-}
-$('ts-file').addEventListener('change',async ev=>{
-  const files=[...ev.target.files]; if(!files.length) return;
-  $('ts-msg').textContent='Reading…';
-  try{
-    const sources=[];
-    for(const f of files){
-      if(f.size>25e6) throw new Error('big');
-      const buf=await f.arrayBuffer(), u=new Uint8Array(buf);
-      if(u[0]===0x50&&u[1]===0x4b) sources.push(...await unzipCSVs(buf)); else sources.push({name:f.name,text:new TextDecoder().decode(u)});
-    }
-    const pr=buildTaste(sources);
-    if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
-    tsParsed=pr; $('ts-preview').innerHTML=tastePreview(pr);
-    $('ts-msg').textContent=`Read ${pr.rated} rated films. Tap Save to keep it.`;
-  }catch(e){
-    tsParsed=null;
-    $('ts-msg').textContent=e.message==='big'?'That file is too big. Use the ratings CSV or the Letterboxd zip.':e.message==='empty'?'Couldn’t find ratings in that file. Use the CSV from IMDb’s Export, or the Letterboxd zip.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.';
+// Spotify: the "Extended streaming history" or the regular "Account data" export (zip or JSON files).
+// Counts plays over 30 seconds per artist. Only the top artists are kept, never the history itself.
+function buildSpotify(sources){
+  const all=new Map(), recent=new Map(), cut=new Date(Date.now()-730*864e5).toISOString(); let plays=0;
+  const bump=(m,a)=>m.set(a,(m.get(a)||0)+1);
+  for(const {text} of sources){
+    let rows; try{rows=JSON.parse(text)}catch(_){continue}
+    if(rows&&Array.isArray(rows.tracks)) rows=rows.tracks.map(t=>({artistName:t.artist,msPlayed:31e3}));
+    if(!Array.isArray(rows)) continue;
+    rows.forEach(r=>{
+      const a=r.master_metadata_album_artist_name||r.artistName, ms=r.ms_played??r.msPlayed??0, ts=r.ts||r.endTime||'';
+      if(!a||ms<30e3) return; plays++; bump(all,a); if(String(ts)>=cut) bump(recent,a);
+    });
   }
-});
-async function saveTaste(){
-  const typed={favorites:$('ts-favs').value.trim().slice(0,1500),genres:$('ts-genres').value.trim().slice(0,300),avoid:$('ts-avoid').value.trim().slice(0,300)};
-  let link=$('ts-link').value.trim();
-  if(link){ if(!/^https?:\/\//i.test(link)) link='https://'+link;
-    if(!/^https:\/\/(www\.|m\.)?(letterboxd\.com|imdb\.com)\//i.test(link)){$('ts-msg').textContent='That link should be a Letterboxd or IMDb profile.';return} }
-  const prev=(myTaste&&myTaste.profile)||{};
-  const profile=Object.assign({},prev,tsParsed||{},{typed,link,by:me||'',v:1});
-  if(!profile.rated&&!(profile.favs||[]).length&&!typed.favorites&&!typed.genres&&!link){$('ts-msg').textContent='Add a file, a profile link or a few favorites first.';return}
-  const updated_at=new Date().toISOString();
-  myTaste={profile,updated_at}; store.set(LMT,JSON.stringify(myTaste)); tsParsed=null;
-  if(!enabled){$('ts-msg').textContent='Saved on this device (preview).';fillTaste();return}
-  if(!session){$('ts-msg').innerHTML='Saved on this device. <button type="button" class="linkbtn" data-signin>Sign in</button> so it reaches your picks.';fillTaste();return}
-  $('ts-msg').textContent='Saving…';
-  try{
-    await api('taste?on_conflict=email,kind',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({kind:'movies',profile,updated_at})});
-    fillTaste(); $('ts-msg').textContent='Saved. Your movie picks will use it from the next refresh (Monday or Thursday morning).';
-    renderMovies(); syncHearts();
-  }catch(e){fillTaste(); $('ts-msg').textContent='Saved on this device, but the shared database couldn’t take it yet. Try again later.'}
+  const top=m=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,60);
+  return {plays,top:top(all),recent:top(recent).slice(0,30)};
 }
-$('ts-save').addEventListener('click',saveTaste);
+
+// ----- Drawing the page -----
+function tsNav(){
+  $('ts-nav').innerHTML=TKINDS.map(([k,l,ic])=>`<button type="button" class="ts-tab" data-tskind="${k}" aria-current="${k===tsKind}"><span class="ti" aria-hidden="true">${SVG(ICONS[ic],18)}</span><span>${esc(l)}</span>${isGuess(k)?'':'<i class="tdot" aria-label="(edited)"></i>'}</button>`).join('');
+}
+function chipList(k){
+  const c=TCOPY[k], likes=likesOf(k);
+  const bell=c.track?'<span class="bell" aria-hidden="true">🔔</span>':'';
+  return `<div class="ts-blk">
+    <div class="ts-h"><h3>${esc(c.h)}</h3>${isGuess(k)&&likes.length?'<span class="guess">Our guess</span>':''}</div>
+    ${likes.length?`<ul class="tlikes" aria-label="${esc(c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}">${bell}<span>${esc(x)}</span><button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
+      :`<p class="muted small ts-empty">${k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
+    <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="80" placeholder="${esc(c.add)}…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
+  </div>`;
+}
+function venueBlock(k){
+  if(k==='movies'){
+    const ths=(MOV.theaters||[]);
+    if(!ths.length) return '';
+    return `<div class="ts-blk"><div class="ts-h"><h3>Your theaters</h3><span class="muted small">Up to ${MAXTH}</span></div>
+      <p class="muted small">The one place venues act as a filter: showtimes focus on these.</p>
+      <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
+  }
+  const list=VENUES[k]; if(!list) return '';
+  const v=venuesOf(k);
+  return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
+    <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
+    <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div></div>`;
+}
+function extrasBlock(k){
+  const p=tprof(k);
+  if(k==='music'){
+    const sp=p.spotify;
+    return `<details class="more-info ts-more"><summary>Add more (optional): your Spotify file</summary><div>
+      ${sp&&sp.plays?`<p class="ts-ok">✓ Read ${sp.plays.toLocaleString()} plays. Top artists: ${sp.top.slice(0,6).map(a=>esc(a[0])).join(', ')}.</p>`:''}
+      <p>Your file is read right here. Only your top artists are kept, never the listening history.</p>
+      <label class="filebtn"><input type="file" data-tsfile="music" accept=".zip,.json,application/json,application/zip" multiple><span>Choose Spotify file</span></label>
+      <ol class="ts-steps"><li>On spotify.com, open <b>Account</b>, then <b>Privacy settings</b>.</li><li>Request <b>Extended streaming history</b> (best) or <b>Account data</b>. Spotify emails it in a few days.</li><li>Upload the zip as is.</li></ol>
+      <p class="small">Screenshots of your Liked Songs work too: send them to Claude in the project chat.</p></div></details>`;
+  }
+  if(k==='movies'){
+    const n=p.rated;
+    return `<details class="more-info ts-more"${tsParsed?' open':''}><summary>Add more (optional): IMDb or Letterboxd</summary><div>
+      ${n?`<p class="ts-ok">✓ ${n} rated films from ${esc((p.sources||[]).join(' and ')||'your file')}.</p>`:''}
+      <p>Your file is read right here. Only a short summary is saved (titles, ratings, genres, directors).</p>
+      <label class="filebtn"><input type="file" data-tsfile="movies" accept=".csv,.zip,text/csv,application/zip,application/x-zip-compressed" multiple><span>Choose file</span></label>
+      <ol class="ts-steps"><li><b>IMDb</b> (on a computer): your name, then <b>Your ratings</b>, then <b>⋮</b> and <b>Export</b>. Download the CSV from imdb.com/exports.</li><li><b>Letterboxd</b>: Settings, then <b>Data</b>, then <b>Export your data</b>. Upload the zip as is.</li></ol>
+      <label class="small" for="ts-link">Or paste your profile link</label>
+      <input type="url" id="ts-link" class="ts-in" placeholder="letterboxd.com/you or imdb.com/user/ur…" autocomplete="off" value="${esc(p.link||'')}">
+      <p class="small">Screenshots work too: send them to Claude in the project chat.</p></div></details>`;
+  }
+  return '';
+}
+function sportsBlock(){
+  const on=new Set(teamsOf());
+  return `<div class="ts-blk"><div class="ts-h"><h3>${esc(TCOPY.sports.h)}</h3>${isGuess('sports')?'<span class="guess">Our guess</span>':''}</div>
+    <div class="tteams">${SPORTS.map(([id,l])=>`<button type="button" class="tteam" data-tsteam="${id}" aria-pressed="${on.has(id)}"><i class="ck" aria-hidden="true">✓</i>${esc(l)}</button>`).join('')}</div>
+    <p class="muted small">Club seats and premium experiences get flagged first, whatever the team.</p></div>`;
+}
+function renderTaste(){
+  tsNav();
+  const k=tsKind, c=TCOPY[k];
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sports'?sportsBlock():chipList(k)}${venueBlock(k)}${extrasBlock(k)}`;
+}
+async function openTaste(kind){
+  if(kind&&TCOPY[kind]) tsKind=kind;
+  tsParsed=null; $('ts-msg').textContent='';
+  renderTaste(); $('tastesheet').showModal();
+  const cur=$('ts-nav').querySelector('[aria-current="true"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'center'});
+  await loadTaste(); if($('tastesheet').open&&!tsBusy) renderTaste();
+}
+function tsRerender(focusSel){
+  const b=$('ts-body'), y=b.closest('dialog').scrollTop; renderTaste(); b.closest('dialog').scrollTop=y;
+  if(focusSel){const el=$('tastesheet').querySelector(focusSel); if(el) el.focus({preventScroll:true})}
+}
+$('tastesheet').addEventListener('click',ev=>{
+  const t=ev.target;
+  const tab=t.closest('[data-tskind]'); if(tab){tsKind=tab.dataset.tskind; renderTaste(); $('ts-body').closest('dialog').scrollTop=0; tab.focus(); return}
+  const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); setProfile(tsKind,{likes:l}); tsRerender('#ts-add'); return}
+  const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
+    setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
+  const vn=t.closest('[data-tsven]'); if(vn){const n=vn.dataset.tsven, v=venuesOf(tsKind);
+    const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';
+    v.fav=v.fav.filter(x=>x!==n); v.avoid=v.avoid.filter(x=>x!==n);
+    if(st==='') v.fav.push(n); else if(st==='fav') v.avoid.push(n);
+    setProfile(tsKind,{venues:v}); tsRerender(`[data-tsven="${CSS.escape(n)}"]`); return}
+  const th=t.closest('[data-tsth]'); if(th){const id=th.dataset.tsth;
+    if(myTh.includes(id)) myTh=myTh.filter(x=>x!==id); else if(myTh.length>=MAXTH){toast(`Up to ${MAXTH}. Unpick one first.`);return} else myTh=[...myTh,id];
+    myTh=MOV.theaters.map(x=>x.id).filter(x=>myTh.includes(x)); store.set(LST,JSON.stringify(myTh)); thSkip=false;
+    setProfile('movies',{theaters:myTh.map(id=>(THEATERS.get(id)||{}).name||id)});
+    tsRerender(`[data-tsth="${CSS.escape(id)}"]`); renderMovies(); return}
+});
+$('tastesheet').addEventListener('submit',ev=>{
+  const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
+  const v=f.querySelector('input').value.trim().replace(/\s+/g,' ').slice(0,80); if(!v) return;
+  const l=likesOf(tsKind).filter(x=>x.toLowerCase()!==v.toLowerCase()); l.push(v);
+  setProfile(tsKind,{likes:l.slice(-60)}); tsRerender('#ts-add');
+});
+$('tastesheet').addEventListener('change',async ev=>{
+  const t=ev.target;
+  if(t.id==='ts-link'){
+    let link=t.value.trim();
+    if(link){if(!/^https?:\/\//i.test(link)) link='https://'+link;
+      if(!/^https:\/\/(www\.|m\.)?(letterboxd\.com|imdb\.com)\//i.test(link)){$('ts-msg').textContent='That link should be a Letterboxd or IMDb profile.';return}}
+    setProfile('movies',{link}); return;
+  }
+  const kind=t.dataset.tsfile; if(!kind) return;
+  const files=[...t.files]; if(!files.length) return;
+  tsBusy=true; $('ts-msg').textContent='Reading…';
+  try{
+    if(kind==='music'){
+      const sp=buildSpotify(await readUploads(files,/\.json$/i));
+      if(!sp.plays) throw new Error('empty');
+      const have=new Set(likesOf('music').map(x=>x.toLowerCase()));
+      const add=(sp.recent.length?sp.recent:sp.top).slice(0,12).map(a=>a[0]).filter(a=>!have.has(a.toLowerCase()));
+      setProfile('music',{spotify:sp,likes:[...likesOf('music'),...add]});
+      tsRerender(); $('ts-msg').textContent=`Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artists you play a lot`:''}. Saving…`; queueSave();
+    } else {
+      const pr=buildTaste(await readUploads(files,/\.csv$/i));
+      if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
+      tsParsed=pr; setProfile('movies',pr); tsRerender(); $('ts-msg').textContent=`Read ${pr.rated} rated films. Saving…`; queueSave();
+    }
+  }catch(e){
+    $('ts-msg').textContent=e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.';
+  }finally{tsBusy=false}
+});
+$('tastesheet').addEventListener('close',()=>{if(tsTimer){clearTimeout(tsTimer);pushTaste()} renderMovies()});
 document.addEventListener('click',ev=>{
-  if(ev.target.closest('[data-taste-open]')){if($('sheet').open)$('sheet').close();openTaste();return}
+  const o=ev.target.closest('[data-taste-open]');
+  if(o){if($('sheet').open)$('sheet').close();openTaste(o.dataset.tasteOpen);return}
   if(ev.target.closest('[data-signin]')){$('tastesheet').close();openSheet();return}
 });
 function tasteRow(){
-  const has=myTaste&&myTaste.profile, n=has&&myTaste.profile.rated;
-  return `<button type="button" class="tasterow${has?' has':''}" data-taste-open><span class="tr-i" aria-hidden="true">🎬</span><span class="tr-t"><b>${has?'Your movie taste is saved':'Add your movie taste'}</b><small>${has?(n?`${n} rated films · tap to update`:'Tap to update'):'IMDb or Letterboxd file, a profile link, or a few favorites'}</small></span><span aria-hidden="true">→</span></button>`;
+  const p=tprof('movies'), has=!isGuess('movies')||p.rated, n=p.rated;
+  return `<button type="button" class="tasterow${has?' has':''}" data-taste-open="movies"><span class="tr-i" aria-hidden="true">🎬</span><span class="tr-t"><b>${has?'Your movie taste':'Tell us your movie taste'}</b><small>${n?`${n} rated films · tap to update`:has?'Tap to update':'A few favorites, or an IMDb or Letterboxd file'}</small></span><span aria-hidden="true">→</span></button>`;
 }
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) pull()});
