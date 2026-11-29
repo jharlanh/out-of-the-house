@@ -982,35 +982,54 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .card .when.own{color:var(--fg)}
 .card .when.own::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
 .card .listed{font-size:12px;color:var(--muted)}
-.mynote{margin:6px 0 0;font-size:13.5px;color:var(--soft)}
-.editsheet form{gap:12px;margin-top:12px}
-.editsheet label{display:grid;gap:4px;font-weight:600;font-size:13.5px}
-.editsheet .edrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.editsheet input[type=date],.editsheet input[type=time],.editsheet input[type=text]{font:16px var(--body);height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.mynote{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:13.5px;line-height:1.45;color:var(--fg)}
+.mynote .nemo{flex:none;font-size:15px;line-height:1.3}
+.mynote b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--accent-2)}
+.mynote p{margin:1px 0 0}
+/* Edit sheet: everything on one centre line, Date and Time as matching pills. */
+.editsheet{text-align:center}
+.editsheet h2{padding:0 48px;text-wrap:balance}
+.editsheet .ed-sub{margin:6px auto 0;max-width:34ch;color:var(--muted);font-size:14.5px;line-height:1.45;text-wrap:balance}
+.editsheet .ed-sub b{display:block;color:var(--fg);font-weight:700}
+.editsheet form{gap:14px;margin-top:18px}
+.editsheet label{display:grid;gap:6px;justify-items:center;font-weight:600;font-size:13px;color:var(--muted);min-width:0}
+.editsheet label>span{letter-spacing:.02em}
+.editsheet .edrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.editsheet input[type=date],.editsheet input[type=time]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 16px var(--body);text-align:center;line-height:50px}
+.editsheet input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:1.2em}
+.editsheet input[type=date]:focus-visible,.editsheet input[type=time]:focus-visible,.editsheet textarea:focus-visible{outline:2px solid var(--accent-2);outline-offset:1px}
+.editsheet .ed-note{justify-items:stretch}
+.editsheet .ed-note>span{justify-self:center}
+.editsheet .ed-note i{font-style:normal;color:var(--fg)}
+.editsheet textarea{box-sizing:border-box;width:100%;min-height:52px;max-height:140px;resize:none;padding:13px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px/1.4 var(--body);text-align:left}
+.editsheet .ed-count{justify-self:end;font-weight:500;font-size:12px;min-height:0}
+.editsheet .ed-count:empty{display:none}
+.editsheet .primary{width:100%}
 .editsheet .linkbtn{justify-self:center}
-
-/* ---------- Booked: the celebration (celebrate.js) ---------- */
-.cb-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.act.bk.cb-calm{animation:cb-glow 1.3s ease-out}
-@keyframes cb-glow{0%{box-shadow:0 0 0 0 rgba(253,231,66,.9);background:#FDE742;color:#333}70%{box-shadow:0 0 0 12px rgba(253,231,66,0)}100%{box-shadow:none}}
-/* pin */
-.cb-pin{position:fixed;width:46px;height:60px;margin:-60px 0 0 -23px;transform-origin:50% 100%;animation:cb-drop 1.6s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
-.cb-pin svg{width:100%;height:100%;overflow:visible}
-.cb-pin .cb-gold{clip-path:inset(100% 0 0 0);animation:cb-fill .35s .62s ease-out forwards}
-@keyframes cb-drop{0%{transform:translateY(-70vh) scale(.9);opacity:0}8%{opacity:1}32%{transform:translateY(0) scale(1.08,.82)}40%{transform:translateY(-14px) scale(.95,1.06)}48%{transform:translateY(0) scale(1)}80%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(4px) scale(.6);opacity:0}}
-@keyframes cb-fill{to{clip-path:inset(0 0 0 0)}}
-.cb-ring{position:fixed;width:16px;height:6px;margin:-3px 0 0 -8px;border:2px solid #00ACD0;border-radius:50%;opacity:0;animation:cb-ring .9s ease-out forwards}
-@keyframes cb-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-.cb-pinned{animation:cb-tint 1.6s ease-out}
-@keyframes cb-tint{30%,70%{box-shadow:0 0 0 3px #FDE742}}
-/* "We're going!" tag */
-.cb-going{position:fixed;z-index:2;display:grid;padding:7px 12px 6px;border-radius:12px 12px 12px 3px;background:#FDE742;color:#333;box-shadow:0 6px 16px rgba(0,0,0,.22);white-space:nowrap;transform-origin:0 100%;animation:cb-pop 2.2s cubic-bezier(.3,1.5,.5,1) forwards}
-.cb-going b{color:inherit;font:800 16px/1.1 var(--display)}
-.cb-going small{font:700 10.5px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#6b5a00}
-@keyframes cb-pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}14%{opacity:1;transform:scale(1.06) rotate(-3deg)}22%{transform:scale(1) rotate(-3deg)}82%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:translateY(-6px) scale(.96) rotate(-3deg)}}
-/* confetti */
-.cb-bit{position:fixed;width:7px;height:10px;margin:-5px 0 0 -3px;border-radius:1.5px;opacity:0;animation:cb-burst 1.3s cubic-bezier(.15,.7,.3,1) forwards}
-@keyframes cb-burst{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--r))}}
-@media (prefers-reduced-motion:reduce){.cb-pin,.cb-going,.cb-bit,.cb-ring{display:none}.cb-pinned{animation:none}}
-.flinks.tl{position:relative;z-index:2}
-.feature .flinks{margin:8px 0 4px}
+.editsheet .ed-foot{margin:14px auto 0;max-width:32ch;text-wrap:balance}
+.editsheet.kb .grab,.editsheet.kb .ed-foot{display:none}
+/* Replay the pin drop: on booked cards, Booked becomes a split pill, 🎉 | Booked ✓, like the Booked | ✎ pill above. */
+.bkgrp{display:inline-flex;align-items:stretch;flex:none;min-width:0}
+.acts.lite .bkgrp{margin-left:auto}
+.acts:not(.lite) .bkgrp{display:flex}
+.acts:not(.lite) .bkgrp .act.bk{flex:1}
+.act.replay{flex:none;display:inline-grid;place-items:center;width:36px;min-width:36px;padding:0 0 0 3px;border:0;border-radius:999px 0 0 999px;background:var(--fg);color:var(--bg);font-size:15px;line-height:1;cursor:pointer;position:relative}
+.act.replay::after{content:"";position:absolute;right:0;top:22%;bottom:22%;width:1px;background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.act.replay[hidden]{display:none}
+.act.replay>span{display:inline-block;transition:transform .15s ease}
+.act.replay:active>span{transform:scale(.85) rotate(-12deg)}
+.act.replay:not([hidden])+.act.bk{border-top-left-radius:0;border-bottom-left-radius:0}
+.acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding-left:9px}
+.acts:not(.lite) .act.replay{border-radius:12px 0 0 12px;width:40px;min-width:40px}
+.feature .act.replay{background:#fff;color:#333}
+@media (min-width:760px){.feature .act.replay{background:var(--fg);color:var(--bg)}}
+/* If a row can't hold everything, the Booked pill moves to its own line on the right instead of cutting a label short. */
+.acts.lite{flex-wrap:wrap;row-gap:8px}
+/* Once it's booked you already have tickets, so that link shrinks to an icon and the row stays on one line. */
+.acts.lite:has(.replay:not([hidden])) .act.go{flex:none;width:38px;height:38px;min-height:38px;padding:0;justify-content:center}
+.acts.lite:has(.replay:not([hidden])) .act.go span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:760px){
+  .acts.lite:has(.replay:not([hidden])) .act.go{width:32px;height:32px;min-height:32px}
+  .acts.lite .act.replay{width:32px;min-width:32px}
+  .acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 10px 0 8px}
+}

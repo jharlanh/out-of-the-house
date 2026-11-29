@@ -316,6 +316,7 @@ function syncHearts(){
   });
   document.querySelectorAll('[data-plan]').forEach(s=>{s.innerHTML=planPill(s.dataset.plan,!!s.dataset.pen)});
   document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
+  document.querySelectorAll('[data-replay]').forEach(r=>{r.hidden=!booked.has(r.dataset.replay)});
   const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
   renderRail();
@@ -364,7 +365,7 @@ function card(e0,ctx='c'){
       ${evLinks(e,'sm')}
       <div class="badges">${planSlot(e.id,ctx!=='r')}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
-      ${mineX&&mineX.note?`<p class="mynote"><span aria-hidden="true">📝</span> ${esc(mineX.note)}</p>`:''}
+      ${mineX&&mineX.note?noteLine(mineX):''}
       ${matchBox(e)}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
@@ -376,6 +377,16 @@ function card(e0,ctx='c'){
 const isBookNow=e=>!!(e.booknow||(DATA.booknow||[]).some(b=>b.id===e.id));
 // The #1 pick keeps its big filled button. Every other card gets a quiet outlined link with a yellow arrow,
 // small icon buttons, and a text "Booked?" toggle. Filled orange is reserved for "Book now".
+// Whose note it is: the last person who saved it. Your own reads "Your note to Emily"; theirs reads "Note from Harlan".
+const noteMine=x=>!x.by||x.by==='me'||!!(session&&session.email&&x.by===session.email);
+function noteLine(x){
+  const mineN=noteMine(x), pn=partnerName();
+  const who=mineN?(pn?`Your note to ${esc(pn)}`:'Your note'):`Note from ${esc(x.byName||pn||'your partner')}`;
+  return `<div class="mynote${mineN?'':' theirs'}"><span class="nemo" aria-hidden="true">📝</span><div><b>${who}</b><p>${esc(x.note)}</p></div></div>`;
+}
+// Replay the pin drop on a booked card, any time.
+const replayBtn=e=>`<button type="button" class="act replay" data-replay="${esc(e.id)}" aria-label="Replay the celebration" title="Replay the celebration"${booked.has(e.id)?'':' hidden'}><span aria-hidden="true">🎉</span></button>`;
+const bookBtn=(e,icon)=>`<span class="bkgrp">${replayBtn(e)}<button type="button" class="act bk" data-act="book" data-id="${esc(e.id)}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked">${icon||''}<span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button></span>`;
 function actions(e,hero){
   const id=esc(e.id);
   if(hero) return `<div class="acts">
@@ -383,7 +394,7 @@ function actions(e,hero){
     <button type="button" class="act" data-act="cal" data-id="${id}">${I.cal}<span>Calendar</span></button>
     <button type="button" class="act" data-act="map" data-id="${id}">${I.map}<span>Directions</span></button>
     <button type="button" class="act" data-act="share" data-id="${id}">${I.share}<span>Share</span></button>
-    <button type="button" class="act bk" data-act="book" data-id="${id}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked">${I.ticket}<span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button>
+    ${bookBtn(e,I.ticket)}
   </div>`;
   const bn=isBookNow(e), lbl=bn?'Book now':(e.date||e.team?'Tickets':'Event page');
   return `<div class="acts lite">
@@ -391,7 +402,7 @@ function actions(e,hero){
     <button type="button" class="act ic" data-act="cal" data-id="${id}" aria-label="Add to calendar" title="Add to calendar">${I.cal}<span>Calendar</span></button>
     <button type="button" class="act ic" data-act="map" data-id="${id}" aria-label="Directions" title="Directions">${I.map}<span>Directions</span></button>
     <button type="button" class="act ic" data-act="share" data-id="${id}" aria-label="Share" title="Share">${I.share}<span>Share</span></button>
-    <button type="button" class="act bk" data-act="book" data-id="${id}" aria-pressed="${booked.has(e.id)}" aria-label="Mark ${esc(e.title||'this')} as booked"><span>${booked.has(e.id)?'Booked ✓':'Booked?'}</span></button>
+    ${bookBtn(e)}
   </div>`;
 }
 
@@ -1249,8 +1260,9 @@ async function pull(){
       hidden=nh; reindexHidden(); saveHidden();
     }catch(_){/* hidden table not set up yet: hides stay on this device */}
     try{
-      const ds=await api('plan_details?select=event_id,day,time,note');
-      const nd=new Map((ds||[]).filter(r=>IDS.has(r.event_id)).map(r=>[r.event_id,{day:r.day||'',time:(r.time||'').slice(0,5),note:r.note||''}]));
+      const ds=await api('plan_details?select=event_id,day,time,note,updated_by');
+      const myEmail=(session.email||'').toLowerCase();
+      const nd=new Map((ds||[]).filter(r=>IDS.has(r.event_id)).map(r=>{const by=(r.updated_by||'').toLowerCase();return [r.event_id,{day:r.day||'',time:(r.time||'').slice(0,5),note:r.note||'',by:!by||by===myEmail?'me':by,byName:!by||by===myEmail?'':partnerName()}]}));
       // Edits made on this device before the table existed (or before signing in) go up once.
       [...details].forEach(([id,x])=>{if(!nd.has(id)){nd.set(id,x);pushDetails(id,x)}});
       if(JSON.stringify([...nd].sort())!==JSON.stringify([...details].sort())){details=nd;saveDetails();hchanged=true}
@@ -1290,16 +1302,31 @@ function openEdit(id){
   $('ed-listed').textContent=e.when?`Listed: ${e.when}`:'';
   $('ed-day').value=x.day||v.iso||'';
   $('ed-time').value=x.time||(t?`${String(t.start[0]).padStart(2,'0')}:${String(t.start[1]).padStart(2,'0')}`:'');
-  $('ed-note').value=x.note||'';
+  $('ed-note').value=x.note||''; noteCount();
+  const pn=partnerName(); $('ed-for').textContent=pn||'them';
+  $('ed-foot').textContent=`${pn?`You and ${pn} both see`:'You both see'} this date and time. The venue listing stays as posted.`;
   $('ed-reset').hidden=!details.has(id);
   $('ed-h').textContent=booked.has(id)?'When are your tickets for?':'When are you going?';
-  $('editsheet').showModal();
+  $('editsheet').showModal(); liftSheet();
 }
+// Keep the sheet above the keyboard, and the note box in view while you type.
+const noteCount=()=>{const n=$('ed-note').value.length;$('ed-count').textContent=n>100?`${140-n} left`:''};
+function liftSheet(){
+  const d=$('editsheet'), vv=window.visualViewport; if(!vv||!d.open) return;
+  const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+  d.style.marginBottom=kb>40?kb+'px':''; d.style.maxHeight=kb>40?(vv.height-8)+'px':'';
+  d.classList.toggle('kb',kb>40);
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',liftSheet);visualViewport.addEventListener('scroll',liftSheet)}
+$('ed-note').addEventListener('focus',()=>{const n=$('ed-note');setTimeout(()=>{liftSheet();n.scrollIntoView({block:'center',behavior:'smooth'})},320)});
+$('ed-note').addEventListener('input',()=>{const n=$('ed-note');n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,140)+'px';noteCount()});
+$('ed-note').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();$('ed-note').blur()}});
+$('editsheet').addEventListener('close',()=>{const d=$('editsheet');d.style.marginBottom='';d.style.maxHeight='';d.classList.remove('kb');$('ed-note').style.height=''});
 function saveEdit(clear){
   const id=$('ed-id').value, e=BYID.get(id); if(!e) return;
   let x=null;
   if(!clear){
-    x={day:$('ed-day').value||'',time:$('ed-time').value||'',note:$('ed-note').value.trim().slice(0,140)};
+    x={day:$('ed-day').value||'',time:$('ed-time').value||'',note:$('ed-note').value.replace(/\s+/g,' ').trim().slice(0,140),by:'me'};
     // Same as the listing and no note: nothing to remember.
     const t=parseTimes(timeLabel(e)||''), lt=t?`${String(t.start[0]).padStart(2,'0')}:${String(t.start[1]).padStart(2,'0')}`:'';
     if((!x.day||x.day===e.iso)&&(!x.time||x.time===lt)&&!x.note) x=null;
@@ -1307,7 +1334,8 @@ function saveEdit(clear){
   x?details.set(id,x):details.delete(id); saveDetails();
   $('editsheet').close();
   const y=scrollY; render(); window.scrollTo({top:y});
-  toast(x?'✓ Updated. Only your plan changed; the listing stays as the venue posted it.':'Back to the listed date and time.');
+  const pn=partnerName();
+  toast(x?`✓ Saved. ${pn||'The other person'} sees it the next time the app opens.`:'Back to the listed date and time.');
   pushDetails(id,x);
 }
 $('edform').addEventListener('submit',ev=>{ev.preventDefault();saveEdit(false)});
@@ -1586,6 +1614,8 @@ document.addEventListener('click',ev=>{
   if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'));return}
   const un=ev.target.closest('[data-unhide]');
   if(un){unhide(un.dataset.unhide);return}
+  const rp=ev.target.closest('[data-replay]');
+  if(rp){const c=rp.closest('[data-ev]'),b=c&&c.querySelector('[data-act="book"]');if(window.ootCelebrate)window.ootCelebrate(c,b,{me,partner:partnerName()});return}
   const bk=ev.target.closest('[data-act="book"]');
   if(bk){
     const id=bk.dataset.id, on=!booked.has(id);
@@ -2237,6 +2267,7 @@ function start(){
     me=DEMO.me||'Harlan';
     Object.entries(DEMO.others||{}).forEach(([id,names])=>IDS.has(id)&&others.set(id,new Set(names)));
     people=[me,DEMO.partner].filter(Boolean);
+    Object.entries(DEMO.details||{}).forEach(([id,x])=>IDS.has(id)&&details.set(id,Object.assign({},x,x.by==='partner'?{by:'partner',byName:DEMO.partner}:{})));
     (DEMO.partnerBooked||[]).forEach(id=>{if(IDS.has(id)){booked.add(id);bookedBy.set(id,DEMO.partner||'Emily')}});
     if(!store.get('ooth-demo-seeded')){(DEMO.mine||[]).forEach(id=>IDS.has(id)&&mine.add(id));(DEMO.booked||[]).forEach(id=>IDS.has(id)&&booked.add(id));saveLocal();store.set('ooth-demo-seeded','1')}
   }
