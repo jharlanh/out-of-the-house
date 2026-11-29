@@ -1678,12 +1678,11 @@ async function fetchEvents(tries=2){
     finally{clearTimeout(t)}
   }
 }
+// One line, on purpose: the pin riding in the bed of an electric truck, stuck on the 405.
 const DOWN_LINES=[
-  ['The pin went out’n’about without us.','We couldn’t load this week’s picks. It’s usually a blip, so give it a few seconds.'],
-  ['Even the pin needs a night off.','The events list didn’t come through. Try again in a moment.'],
   ['Stuck in traffic on the 405.','This week’s picks are taking the long way. Give it a second and try again.'],
 ];
-let downLine=Math.floor(Math.random()*DOWN_LINES.length);
+let downLine=0;
 function renderWait(){
   renderTabs();
   ['view-now','view-later','view-saved','view-search'].forEach(v=>$(v).hidden=true);
@@ -1697,11 +1696,27 @@ function renderWait(){
   const [h,p]=DOWN_LINES[downLine];
   $('vtitle').textContent=''; $('vsub').textContent='';
   w.innerHTML=`<div class="down" role="alert">
-    <svg class="down-pin" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="26" ry="5" class="down-shadow"/>
-      <g class="down-wobble"><path d="M33 62 A33 33 0 1 1 87 62 L60 100 Z" fill="#FFAD46" stroke="#FFAD46" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M44 52 V40 A16 16 0 0 1 76 40 V52" fill="none" stroke="#333" stroke-width="9"/><path d="M51 54 A9 9 0 0 1 69 54 Z" fill="#fff"/>
-      <path d="M45 30 l6 4 M75 30 l-6 4" stroke="#333" stroke-width="3" stroke-linecap="round"/></g>
-      <text x="94" y="26" class="down-z">z</text><text x="102" y="14" class="down-z s">z</text></svg>
+    <svg class="down-pin" viewBox="0 0 260 146" aria-hidden="true">
+      <g class="down-sign"><rect x="16" y="6" width="4" height="62" rx="2" fill="#8a96a0"/>
+        <path d="M2 10 h32 v14 c0 12 -8 20 -16 24 c-8 -4 -16 -12 -16 -24 z" fill="#1f5fae" stroke="#fff" stroke-width="2"/>
+        <path d="M2 10 h32 v8 h-32 z" fill="#c8202f"/><text x="18" y="37" text-anchor="middle" class="down-405">405</text></g>
+      <g class="down-road"><rect x="0" y="127" width="260" height="3" rx="1.5" class="down-asphalt"/>
+        <g class="down-dashes"><rect x="0" y="138" width="26" height="3" rx="1.5"/><rect x="60" y="138" width="26" height="3" rx="1.5"/><rect x="120" y="138" width="26" height="3" rx="1.5"/><rect x="180" y="138" width="26" height="3" rx="1.5"/><rect x="240" y="138" width="20" height="3" rx="1.5"/></g></g>
+      <g class="down-truck">
+        <g class="down-rider"><g transform="translate(66 14) scale(.62)">
+          <path d="M33 62 A33 33 0 1 1 87 62 L60 100 Z" fill="#FFAD46" stroke="#FFAD46" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M44 52 V40 A16 16 0 0 1 76 40 V52" fill="none" stroke="#333" stroke-width="9"/><path d="M51 54 A9 9 0 0 1 69 54 Z" fill="#fff"/></g></g>
+        <!-- A nod to the Rivian R1T: tall adventure stance, stadium headlight, light bar, gear tunnel. -->
+        <path d="M38 72 Q38 68 42 68 H138 L152 44 Q155 39 162 39 H204 Q212 39 217 45 L232 65 Q245 69 246 80 V98 Q246 104 240 104 H227 A21 21 0 0 0 185 104 H99 A21 21 0 0 0 57 104 H44 Q38 104 38 98 Z" fill="#3e5b44"/>
+        <path d="M38 84 H246 V87 H38 Z" fill="#2f4634"/>
+        <path d="M150 66 L161 46 Q163 44 167 44 H181 V66 Z" fill="#80D8F5"/><path d="M185 44 H203 Q208 44 211 48 L225 66 H185 Z" fill="#80D8F5"/>
+        <path d="M122 72 H137 V100 H122 Z" fill="none" stroke="#2f4634" stroke-width="1.5"/>
+        <path d="M216 69 H243" stroke="#fff6c2" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="236" y="70" width="9" height="19" rx="4.5" fill="#fff6c2" stroke="#FDE742" stroke-width="1.5"/>
+        <rect x="38" y="70" width="4" height="10" rx="1.5" fill="#ff5a4a"/>
+        <g class="down-wheel" style="transform-origin:78px 108px"><circle cx="78" cy="108" r="18" fill="#2b2b2b"/><circle cx="78" cy="108" r="9" fill="#c9d3da"/><path d="M78 99 V117 M69 108 H87" stroke="#2b2b2b" stroke-width="2"/></g>
+        <g class="down-wheel" style="transform-origin:206px 108px"><circle cx="206" cy="108" r="18" fill="#2b2b2b"/><circle cx="206" cy="108" r="9" fill="#c9d3da"/><path d="M206 99 V117 M197 108 H215" stroke="#2b2b2b" stroke-width="2"/></g>
+      </g></svg>
     <h1>${esc(h)}</h1><p>${esc(p)}</p>
     <div class="ebtns"><button type="button" class="pbtn" id="retry">Try again</button></div>
     <p class="down-hint"><span class="ptr-only">Or pull down to refresh. </span>Still stuck? Check back in a few minutes; updates go live in about two.</p>
