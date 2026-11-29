@@ -446,7 +446,8 @@ function renderCurated(){
 const ROW=['all','taste','music','comedy','film','sports','beach'];
 const MODS=['valley','midweek'];
 const CHIPNAME={music:'Music',film:'Movies',pets:'Dogs',taste:'For you'};
-const chipIcon=k=>k==='taste'?ICONS.spark:ICONS[k];
+// The For you sparkle uses the logo pin's own yellow gradient (#FDE742 to #FFAD46).
+const chipIcon=k=>k==='taste'?'<defs><linearGradient id="spark-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE742"/><stop offset="1" stop-color="#FFAD46"/></linearGradient></defs>'+ICONS.spark:ICONS[k];
 const catKeys=()=>[...sel].filter(k=>!MODS.includes(k)&&k!=='taste');
 const chipName=k=>CHIPNAME[k]||CATS[k];
 function filters(){

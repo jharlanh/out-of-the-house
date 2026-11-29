@@ -972,8 +972,8 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .tsrc a{color:var(--accent-text)}
 @media (min-width:760px){dialog.trailersheet{margin:auto;border-radius:22px}}
 
-/* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
-.chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
+/* For you: the sparkle is the logo pin's yellow gradient, edge and all. */
+.chip[data-f="taste"] svg{fill:url(#spark-sun);stroke:url(#spark-sun);opacity:1}
 /* ---------- Your plan: edit pencil (only on saved or booked cards) ---------- */
 .pl .pen{display:inline-grid;place-items:center;width:26px;height:22px;margin:-3px -7px -3px 4px;padding:0;border:0;border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:0 999px 999px 0;background:transparent;color:inherit;cursor:pointer;position:relative}
 .pl .pen::after{content:"";position:absolute;inset:-10px -6px}
