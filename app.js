@@ -1354,6 +1354,31 @@ function saveEdit(clear){
 }
 $('edform').addEventListener('submit',ev=>{ev.preventDefault();saveEdit(false)});
 $('ed-reset').addEventListener('click',()=>saveEdit(true));
+// ---------- Booking, and un-booking with a confirmation ----------
+function setBooked(bk,id,on){
+  on?booked.add(id):booked.delete(id);
+  if(on){bookedBy.set(id,me);seen.add(id);saveSeen()}
+  saveLocal(); refreshPlans();
+  if(on){
+    const b2=bk&&bk.isConnected?bk:[...document.querySelectorAll(`[data-act="book"][data-id="${CSS.escape(id)}"]`)].find(b=>b.offsetParent);
+    if(b2&&window.ootCelebrate) window.ootCelebrate(b2.closest('[data-ev]'),b2,{me,partner:partnerName()});
+    const pn=partnerName();
+    toast('🎟 Booked! It’s at the top of Saved.',pn?`Text ${pn}`:'Send a text',()=>textPartner(id));
+  }else toast('Unmarked as booked.','Undo',()=>setBooked(null,id,true));
+  push('booked',id,on);
+}
+function confirmUnbook(id,yes){
+  const e=BYID.get(id), pn=partnerName();
+  let d=$('confirmsheet');
+  if(!d){d=document.createElement('dialog');d.className='sheet confirmsheet';d.id='confirmsheet';d.setAttribute('aria-labelledby','cf-h');
+    d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()});document.body.appendChild(d)}
+  d.innerHTML=`<div class="grab" aria-hidden="true"></div>
+    <h2 id="cf-h">Not going anymore?</h2>
+    <p class="cf-sub"><b>${esc(e?e.title:'This plan')}</b>This takes Booked off the card for ${pn?`you and ${esc(pn)}`:'both of you'}. It doesn’t cancel your tickets, and your date, time and note stay saved.</p>
+    <div class="cf-btns"><button type="button" class="primary" data-close>Keep it booked</button><button type="button" class="ghost" id="cf-yes">Yes, unmark it</button></div>`;
+  d.querySelector('#cf-yes').addEventListener('click',()=>{d.close();yes()});
+  d.showModal();
+}
 // ---------- After a booking ----------
 // A text to the other person, with a link that opens the booked card. Uses your own date and time if you set one.
 function textPartner(id){
@@ -1635,17 +1660,10 @@ document.addEventListener('click',ev=>{
   if(rp){const c=rp.closest('[data-ev]'),b=c&&c.querySelector('[data-act="book"]');if(window.ootCelebrate)window.ootCelebrate(c,b,{me,partner:partnerName()});return}
   const bk=ev.target.closest('[data-act="book"]');
   if(bk){
-    const id=bk.dataset.id, on=!booked.has(id);
-    on?booked.add(id):booked.delete(id);
-    if(on){bookedBy.set(id,me);seen.add(id);saveSeen()}
-    saveLocal(); refreshPlans();
-    if(on){
-      const b2=bk.isConnected?bk:[...document.querySelectorAll(`[data-act="book"][data-id="${CSS.escape(id)}"]`)].find(b=>b.offsetParent);
-      if(b2&&window.ootCelebrate) window.ootCelebrate(b2.closest('[data-ev]'),b2,{me,partner:partnerName()});
-      const pn=partnerName();
-      toast('🎟 Booked! It’s at the top of Saved.',pn?`Text ${pn}`:'Send a text',()=>textPartner(id));
-    }else toast('Unmarked as booked.');
-    push('booked',id,on); return;
+    const id=bk.dataset.id;
+    // Un-booking changes it for both people, so ask first.
+    if(booked.has(id)) confirmUnbook(id,()=>setBooked(bk,id,false)); else setBooked(bk,id,true);
+    return;
   }
   const more=ev.target.closest('.more');
   if(more){const c=more.closest('.card');const open=!c.classList.contains('open');c.classList.toggle('open',open);more.setAttribute('aria-expanded',String(open));more.textContent=open?'Less':'More';return}

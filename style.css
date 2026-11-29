@@ -1056,13 +1056,13 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 10px 0 8px}
 }
 /* Narrower phones: the booked row tightens step by step so Tickets, the three icons and 🎉 | Booked ✓ stay on one line. */
-@media (max-width:389px){
+@media (max-width:429px){
   .acts.lite:has(.replay:not([hidden])){gap:3px}
   .acts.lite:has(.replay:not([hidden])) .act.ic{width:34px;height:34px;min-height:34px}
   .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 10px;gap:4px}
   .acts.lite .act.replay{width:30px;min-width:30px}
 }
-@media (max-width:365px){
+@media (max-width:400px){
   .acts.lite:has(.replay:not([hidden])) .act.ic{width:32px;height:32px;min-height:32px}
   .acts.lite:has(.replay:not([hidden])) .act.ic svg{width:16px;height:16px}
   .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 8px;font-size:12.5px}
@@ -1102,3 +1102,16 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 @media (prefers-reduced-motion:reduce){.cb-pin,.cb-going,.cb-bit,.cb-ring{display:none}.cb-pinned{animation:none}}
 .flinks.tl{position:relative;z-index:2}
 .feature .flinks{margin:8px 0 4px}
+/* Confirm sheet: same family as the edit sheet, centred, with the safe choice as the big button. */
+.confirmsheet{text-align:center}
+.confirmsheet h2{padding:0 12px;text-wrap:balance}
+.confirmsheet .cf-sub{margin:8px auto 0;max-width:34ch;color:var(--muted);font-size:14.5px;line-height:1.5;text-wrap:balance}
+.confirmsheet .cf-sub b{display:block;color:var(--fg);font-weight:700;margin-bottom:4px}
+.confirmsheet .cf-btns{display:grid;gap:8px;margin-top:18px}
+.confirmsheet .cf-btns .primary{width:100%}
+.confirmsheet .cf-btns .ghost{width:100%;margin-top:0;min-height:48px}
+@media (max-width:365px){
+  .acts.lite:has(.replay:not([hidden])){gap:2px}
+  .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 6px;gap:3px;font-size:12px}
+  .acts.lite:has(.replay:not([hidden])) .act.ic{width:30px;height:30px;min-height:30px}
+}
