@@ -90,8 +90,17 @@ const inPlans=id=>mine.has(id)||others.has(id)||booked.has(id);
 let hidden=new Map();
 const LSH='la-hidden';
 const tnorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,' ').trim();
-let hiddenT=new Set();
-const reindexHidden=()=>{hiddenT=new Set([...hidden.values()].map(tnorm).filter(Boolean))};
+// Cleared from top picks: ✕ on a pick you already hearted or booked. It only leaves the curated picks;
+// it stays in the feed and in Saved with its heart. Stored in the same per-person table as hides, under
+// "pick:<id>", so no new table is needed. It is not a hide and not a "not for me" signal.
+const PK='pick:', isPickKey=k=>String(k).startsWith(PK);
+let hiddenT=new Set(), clearedT=new Set();
+const reindexHidden=()=>{
+  const all=[...hidden];
+  hiddenT=new Set(all.filter(([k])=>!isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
+  clearedT=new Set(all.filter(([k])=>isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
+};
+const isCleared=e=>!!e&&(hidden.has(PK+e.id)||clearedT.has(tnorm(e.title)));
 // Your own heart or a booking wins over a hide, so nothing you planned ever vanishes.
 const isHidden=e=>!!e&&e.kind!=='game'&&!mine.has(e.id)&&!booked.has(e.id)&&(hidden.has(e.id)||hiddenT.has(tnorm(e.title)));
 const saveHidden=()=>store.set(LSH,JSON.stringify([...hidden]));
@@ -295,9 +304,12 @@ function heartInner(id){
   const o=others.get(id);
   return heartSvg+(o&&o.size?`<i class="pi" aria-hidden="true">${esc([...o].map(ini).join(''))}</i>`:'');
 }
-function nope(e){
+// In the top picks, ✕ on something you hearted or booked clears it from the picks instead of hiding it.
+const nopeLabel=(e,pick)=>pick&&(mine.has(e.id)||booked.has(e.id))?['Clear from top picks','Clear '+(e.title||'this')+' from your top picks (it stays in Saved)']:['Not for me','Not for me: hide '+(e.title||'this')];
+function nope(e,pick){
   if(e.kind==='game') return '';
-  return `<button class="nope" type="button" data-nope="${esc(e.id)}" aria-label="Not for me: hide ${esc(e.title||'this')}" title="Not for me">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
+  const [t,l]=nopeLabel(e,pick);
+  return `<button class="nope" type="button" data-nope="${esc(e.id)}"${pick?' data-pick="1"':''} aria-label="${esc(l)}" title="${esc(t)}">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
 }
 // The edit chip sits at the end of the card's time line, next to what it changes. It only shows once
 // something is hearted or booked: "Set time" until you've picked one, "Edit" after (or once it's booked).
@@ -322,6 +334,7 @@ function syncHearts(){
   document.querySelectorAll('[data-wpen]').forEach(s=>{s.innerHTML=whenPen(s.dataset.wpen)});
   document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
   document.querySelectorAll('[data-replay]').forEach(r=>{r.hidden=!booked.has(r.dataset.replay)});
+  document.querySelectorAll('[data-nope][data-pick]').forEach(b=>{const e=BYID.get(b.dataset.nope);if(!e)return;const [t,l]=nopeLabel(e,1);b.title=t;b.setAttribute('aria-label',l)});
   const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
   renderRail();
@@ -432,7 +445,7 @@ function actions(e,hero){
 // ---------- Curated: #1 hero plus four tiles ----------
 function curatedList(){
   const today=todayISO();
-  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today)&&!isHidden(x.e));
+  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today)&&!isHidden(x.e)&&!isCleared(x.e));
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -458,7 +471,7 @@ function renderCurated(){
         ${evLinks(t)}
         ${actions(t,true)}
       </div>
-      ${nope(t)}${heart(t,'f')}
+      ${nope(t,1)}${heart(t,'f')}
     </article>
     ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
@@ -470,7 +483,7 @@ function renderCurated(){
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
         ${evLinks(x.e,'sm tl')}
-        ${nope(x.e)}${heart(x.e,'t')}
+        ${nope(x.e,1)}${heart(x.e,'t')}
       </article>`).join('')}</div>`:''}`;
 }
 
@@ -1676,7 +1689,7 @@ document.addEventListener('click',ev=>{
     push('hearts',id,on); return;
   }
   const no=ev.target.closest('[data-nope]');
-  if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'));return}
+  if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'),!!no.dataset.pick);return}
   const un=ev.target.closest('[data-unhide]');
   if(un){unhide(un.dataset.unhide);return}
   const rp=ev.target.closest('[data-replay]');
@@ -1721,17 +1734,31 @@ document.addEventListener('click',ev=>{
 });
 // Not for me: the card fades out, the list closes up, and Undo brings it straight back.
 function rerender(){const y=scrollY;render();window.scrollTo({top:y})}
-function hideEvent(id,el){
+function hideEvent(id,el,pick){
   const e=BYID.get(id); if(!e) return;
+  // A top pick you already hearted or booked: you've dealt with it, so it just leaves the picks
+  // (the next one moves up). Heart, booking and Saved stay as they are, and nothing counts against your taste.
+  if(pick&&(mine.has(id)||booked.has(id))){
+    const k=PK+id; hidden.set(k,e.title||''); reindexHidden(); saveHidden(); pushHidden(k,e.title,true);
+    const done=()=>{rerender();toast('Cleared from your top picks. It’s still in Saved.','Undo',()=>unclear(id))};
+    if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
+    return;
+  }
   if(mine.has(id)||booked.has(id)){toast(booked.has(id)?'This one’s booked, so it stays. Unmark it as booked first.':'You hearted this one, so it stays. Tap the heart to remove it first.');return}
   hidden.set(id,e.title||''); reindexHidden(); saveHidden(); pushHidden(id,e.title,true);
   const done=()=>{rerender();toast('Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
   if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
 }
+function unclear(id){
+  const e=BYID.get(id), t=tnorm(e&&e.title);
+  [...hidden].forEach(([k,v])=>{if(isPickKey(k)&&(k===PK+id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false)}});
+  reindexHidden(); saveHidden(); rerender();
+  toast(`Back in your top picks${e?': '+e.title:''}.`);
+}
 function unhide(id){
   const e=BYID.get(id), t=tnorm(e&&e.title);
   // Clear the id and any other entry with the same title (the same event under an older id).
-  [...hidden].forEach(([k,v])=>{if(k===id||(t&&tnorm(v)===t)){hidden.delete(k);pushHidden(k,v,false)}});
+  [...hidden].forEach(([k,v])=>{if(!isPickKey(k)&&(k===id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false)}});
   reindexHidden(); saveHidden(); rerender();
   toast(`Back in your list${e?': '+e.title:''}.`);
 }
