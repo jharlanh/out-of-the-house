@@ -55,9 +55,9 @@
    "why": "You play Thundercat, and he's the bassist behind the Mac Miller albums you keep coming back to (“Blue World” 18 times). LA's own, playing at home."
   },
   {
-   "title": "Cliff Booth on 35mm: the Vista late show",
+   "title": "Cliff Booth on 35mm at the Vista",
    "tag": "Your top movie pick",
-   "why": "Fincher directing, Tarantino writing, Brad Pitt starring: your top-rated corner of movies in one film, on 35mm. Most New Bev shows are sold out, so the Vista late show is the realistic way in."
+   "why": "Fincher directing, Tarantino writing, Brad Pitt starring: your top-rated corner of movies in one film, on 35mm. The Vista plays it daily, with 2 and 6:45 PM shows on the weekend."
   }
  ],
  "events": [
@@ -986,18 +986,18 @@
   {
    "wk": "w2",
    "cat": "film",
-   "title": "Cliff Booth on 35mm: the Vista late show",
-   "day": "FRI",
-   "d": "4",
+   "title": "Cliff Booth on 35mm at the Vista",
+   "day": "SAT",
+   "d": "5",
    "mon": "DEC",
-   "when": "Fri Dec 4 · 10:30 PM (also Sat 10:30 PM)",
+   "when": "Sat Dec 5 · 2 PM or 6:45 PM (daily through Thu Dec 10)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
    "price": "TBC",
    "ok": true,
-   "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. Most New Bev shows are already sold out, so this is the realistic way in.",
-   "url": "https://ticketing.uswest.veezi.com/purchase/4332?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+   "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. The Vista plays it every day, so it’s easier to get into than the New Bev’s one show a night.",
+   "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
    "valley": false,
    "match": {
     "t": "liked",
@@ -1058,7 +1058,8 @@
       ]
      }
     ]
-   }
+   },
+   "id": "w2-cliff-booth-on-35mm-the-vista-late-show"
   }
  ],
  "panels": [
@@ -3127,8 +3128,8 @@
     "cast": "Brad Pitt",
     "fmt": "35mm",
     "tag": "Your top match",
-    "why": "Fincher directing a Tarantino script with Brad Pitt is the most you, on paper, of anything playing: Fight Club (9) meets Once Upon a Time in Hollywood (9). It plays on 35mm only in Tarantino's two theaters, and most New Bev nights are sold out, so the Vista's Friday or Saturday late show is the way in.",
-    "url": "https://vistatheaterhollywood.com/",
+    "why": "Fincher directing a Tarantino script with Brad Pitt is the most you, on paper, of anything playing: Fight Club (9) meets Once Upon a Time in Hollywood (9). It plays on 35mm only in Tarantino's two theaters. The Vista runs it every day (weekend shows at 2 and 6:45 PM), and the New Bev has one show a night, several sold out online.",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
     "match": {
      "t": "liked",
      "why": "Fincher directing, Tarantino writing and Brad Pitt starring is your top-rated corner of movies in one film: Fight Club (9) and Once Upon a Time in Hollywood (9) meet in a sequel to the second.",
@@ -3515,6 +3516,15 @@
     }
    },
    {
+    "id": "lady-on-a-train",
+    "title": "Lady on a Train",
+    "year": "1945",
+    "runtime": "1h 34m",
+    "rating": "",
+    "genre": "mystery",
+    "why": "Deanna Durbin comedy-mystery: she half-sees a murder from a train window and drags a crime novelist into solving it."
+   },
+   {
     "id": "hunger-games-sunrise",
     "title": "The Hunger Games: Sunrise on the Reaping",
     "year": "2026",
@@ -3862,18 +3872,29 @@
     "th": "vista",
     "date": "2026-11-29",
     "times": [
+     "10 AM"
+    ],
+    "tag": "Matinee",
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-11-29",
+    "times": [
      "2 PM",
      "6:45 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4298?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
     "sold": [
      "2 PM",
      "6:45 PM"
     ]
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-11-30",
     "times": [
@@ -3882,10 +3903,10 @@
      "7:30 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4304?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-01",
     "times": [
@@ -3894,10 +3915,10 @@
      "7:30 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4306?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-02",
     "times": [
@@ -3906,10 +3927,10 @@
      "7:30 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4308?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-03",
     "times": [
@@ -3918,10 +3939,10 @@
      "7:30 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4310?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-04",
     "times": [
@@ -3930,10 +3951,10 @@
      "7:30 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4317?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-05",
     "times": [
@@ -3941,10 +3962,10 @@
      "6:45 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4328?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "station-west",
+    "film": "cliff-booth",
     "th": "vista",
     "date": "2026-12-06",
     "times": [
@@ -3952,10 +3973,10 @@
      "6:45 PM"
     ],
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4329?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "cliff-booth",
+    "film": "grindhouse",
     "th": "vista",
     "date": "2026-12-04",
     "times": [
@@ -3963,10 +3984,10 @@
     ],
     "tag": "Late show",
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4332?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "cliff-booth",
+    "film": "grindhouse",
     "th": "vista",
     "date": "2026-12-05",
     "times": [
@@ -3974,27 +3995,29 @@
     ],
     "tag": "Late show",
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4333?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "grindhouse",
+    "film": "lady-on-a-train",
     "th": "vista",
     "date": "2026-12-05",
     "times": [
      "10 AM"
     ],
+    "tag": "Matinee",
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4384?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
-    "film": "grindhouse",
+    "film": "lady-on-a-train",
     "th": "vista",
     "date": "2026-12-06",
     "times": [
      "10 AM"
     ],
+    "tag": "Matinee",
     "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/purchase/4385?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
     "film": "excalibur",
