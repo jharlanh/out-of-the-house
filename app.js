@@ -726,8 +726,7 @@ function renderNow(){
   const weekOf={}; let prev=(DATA.weeks[0]||{}).id;
   keys.forEach(k=>{const c={};days.get(k).e.forEach(e=>c[e.wk]=(c[e.wk]||0)+1);const best=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];weekOf[k]=best||prev;prev=weekOf[k]});
   // Bookable count for the link to Further out.
-  const bp=(DATA.panels||[]).find(p=>/book now/i.test(p.title));
-  const bn=bp?(bp.html.match(/<li/gi)||[]).length:0;
+  const bn=bookCount();
   $('booklink').hidden=!(bn&&isAll());
   $('booklink').innerHTML=`<span class="bl-ico" aria-hidden="true">!</span><span><b>${bn} thing${bn===1?'':'s'} to book</b> before they sell out</span><span aria-hidden="true">→</span>`;
   if(!keys.length){
@@ -763,11 +762,32 @@ function emptyFilter(where){
     <p>${elsewhere?`There ${elsewhere===1?'is':'are'} ${elsewhere} in ${tab==='now'?'Further out':'the next 2 weeks'}.`:'Nothing in this filter anywhere yet.'}</p>
     <div class="ebtns"><button type="button" class="pbtn" data-do="clear">Show all</button>${elsewhere?`<button type="button" class="pbtn ghost" data-do="${tab==='now'?'later':'now'}">See ${tab==='now'?'Further out':'Next 2 weeks'}</button>`:''}</div></div>`;
 }
+// ---------- Book now: every item links to its card on the site and to its ticket page ----------
+// Items come from DATA.booknow [{id, title, when, note, tix, tixLabel}]; id is the card's id.
+// Items whose card is gone (past or removed) drop out. Older data with only a "Book now" panel still shows.
+function bookItems(){
+  if(!Array.isArray(DATA.booknow)) return null;
+  const today=todayISO();
+  return DATA.booknow.map(b=>({b,e:BYID.get(b.id)})).filter(({e})=>e&&(e.end||e.iso||'')>=today);
+}
+const bookPanel=()=>(DATA.panels||[]).find(p=>/book now/i.test(p.title));
+function bookCount(){const it=bookItems();if(it) return it.length;const bp=bookPanel();return bp?(bp.html.match(/<li/gi)||[]).length:0}
+function renderBookNow(){
+  const it=bookItems(), bp=bookPanel(), n=bookCount();
+  $('booknow').hidden=!(n&&isAll());
+  if(!n) return;
+  const list=it?`<ol class="bnlist">${it.map(({b,e})=>{
+    const tix=b.tix||e.url, mark=e.match||e.ematch?sym(e)+' ':'';
+    return `<li><div class="bn-head"><b>${esc(mark+(b.title||e.title))}</b>${b.when?`<span class="bn-when">${esc(b.when)}</span>`:''}</div>
+      ${b.note?`<p class="bn-note">${esc(b.note)}</p>`:''}
+      <div class="bn-acts"><button type="button" class="bn-btn" data-bookjump="${esc(e.id)}">See card<span aria-hidden="true"> ↓</span></button>${tix?`<a class="bn-btn tix" href="${safeUrl(tix)}" target="_blank" rel="noopener noreferrer">${I.ticket}<span>${esc(b.tixLabel||'Tickets')}</span><span aria-hidden="true">↗</span></a>`:''}</div></li>`}).join('')}</ol>`
+    :sanitize(bp.html);
+  $('booknow').innerHTML=`<h2 id="h-book"><span class="bl-ico" aria-hidden="true">!</span>Book now<small>These tend to sell out</small></h2>${list}${n>3?`<button type="button" class="pbtn ghost" id="bookmore" aria-expanded="false">Show all ${n}</button>`:''}`;
+  $('booknow').classList.toggle('clamp',n>3);
+}
 function renderLater(){
   const today=todayISO(), end=windowEnd();
-  const bp=(DATA.panels||[]).find(p=>/book now/i.test(p.title));
-  $('booknow').hidden=!(bp&&isAll());
-  if(bp){const n=(bp.html.match(/<li/gi)||[]).length;$('booknow').innerHTML=`<h2 id="h-book"><span class="bl-ico" aria-hidden="true">!</span>${esc(bp.title)}<small>These tend to sell out</small></h2>${sanitize(bp.html)}${n>3?`<button type="button" class="pbtn ghost" id="bookmore" aria-expanded="false">Show all ${n}</button>`:''}`;$('booknow').classList.toggle('clamp',n>3)}
+  renderBookNow();
   const list=LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const glist=GAMES.filter(g=>g.date>end&&g.date>=today&&gameMatches(g));
   if(!list.length&&!glist.length){$('later').innerHTML=emptyFilter('further out');return}
@@ -1207,6 +1227,8 @@ document.addEventListener('click',ev=>{
   if(pill){ev.preventDefault();scrollToEl($('day-'+pill.dataset.day),true);return}
   const bl=ev.target.closest('#booklink');
   if(bl){ev.preventDefault();go('later');setTimeout(()=>scrollToEl($('booknow')),50);return}
+  const bj=ev.target.closest('[data-bookjump]');
+  if(bj){const e=BYID.get(bj.dataset.bookjump);if(isHidden(e)){toast('You hid this one. It’s at the bottom of Saved, under Hidden.');return}openCard(bj.dataset.bookjump);return}
   if(ev.target.closest('#bookmore')){const bn=$('booknow'),o=bn.classList.toggle('clamp');const btn=$('bookmore');btn.setAttribute('aria-expanded',String(!o));btn.textContent=o?btn.textContent.replace('Show fewer','Show all '+bn.querySelectorAll('li').length):'Show fewer';return}
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}

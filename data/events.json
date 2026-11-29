@@ -1047,12 +1047,8 @@
  ],
  "panels": [
   {
-   "title": "Book now",
-   "html": "<ol>\n        <li><b>The Bad Plus farewell (Thu Dec 3).</b> Already marked limited availability on the Soraya's site.</li>\n        <li><b>Elfton weekend shows.</b> Online-only, non-refundable tickets, and the run ends Dec 20.</li>\n        <li><b>The Hellp at the Fonda (Dec 4–6).</b> Roundups expect all three nights to sell out. Not vetted as a pick.</li>\n        <li><b>♪ Lord Huron, Wiltern, Jan 10–11.</b> \"An Evening With\" format, $100–400. A close cousin of Bon Iver and Fleet Foxes, and a small room for them. <a href=\"https://www.ticketmaster.com/an-evening-with-lord-huron-los-angeles-california-01-10-2027/event/090064FDB5118E0D\" target=\"_blank\" rel=\"noopener\">Tickets</a></li>\n        <li><b>♪ Helado Negro, UCLA Nimoy Theater, Feb 10.</b> He records for Asthmatic Kitty, Sufjan Stevens's label, and has the same warm, bilingual hush. Seen on a listings site only, so unconfirmed.</li>\n        <li><b>♪ WHY?, Masonic Lodge at Hollywood Forever, Dec 9.</b> Off-kilter indie in the cemetery's lodge. If you like The Books and Menomena, this is your lane. Unconfirmed.</li>\n      <li><b>♪ Sylvan Esso, Wiltern, Fri Feb 26.</b> One of your most-played artists ever, in a 1,850-cap room. Date from the band's tour list; check the time on <a href=\"https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194\" target=\"_blank\" rel=\"noopener\">Ticketmaster</a>.</li>\n      </ol>"
-  },
-  {
    "title": "Good to know",
-   "html": "<ol>\n        <li><b>Hollywood parade, Sun Nov 29.</b> Hollywood Blvd closes Sat at 12:01 AM, with wider closures Sun 6 AM to about 10 PM.</li>\n        <li><b>USC vs UCLA</b> is at the Rose Bowl Sat at noon. Skip Pasadena that day.</li>\n        <li><b>Venues with nothing in the window:</b> the Hollywood Bowl and Greek Theatre are off-season (the Greek's next shows are in 2027), and the Roxy's next listing is Jingle Bell on Dec 9. Grateful Shred at the Bellwether (Dec 4–5) was left off as more jam band than your taste.</li>\n        <li><b>Museum closures:</b> MOCA, the Broad, the Hammer, the Getty and the Academy Museum were all closed on Thanksgiving. LACMA is closed Wednesdays, and the Broad is closed Mondays.</li>\n        <li><b>Thursday Dec 3 is stacked:</b> The Bad Plus, Deap Vally, Reel Big Fish, the Squirrel Nut Zippers and MOCA ArtNight are all that night.</li>\n        <li><b>Music matches:</b> none of your 16 favorites has an LA show through March that I could find. José González is touring Europe and Australia, Grace Ives is opening arena dates elsewhere, and DJ Koze lists no 2026 dates. Cards marked ♪ are close relatives, each with the reason.</li>\n        <li><b>Baseball</b> is quiet. A \"Dodgers holiday festival\" story turned out to be from 2020.</li>\n        <li><b>Prices marked TBC</b> are mostly Ticketmaster shows whose pages wouldn't load.</li>\n        <li><b>Budget and hard no's</b> are still blank in project settings. Filling them in sharpens the next list.</li>\n      </ol>"
+   "html": "<ol>\n        <li><b>Hollywood parade, Sun Nov 29.</b> Hollywood Blvd closes Sat at 12:01 AM, with wider closures Sun 6 AM to about 10 PM.</li>\n        <li><b>USC vs UCLA</b> is at the Rose Bowl Sat at noon. Skip Pasadena that day.</li>\n        <li><b>Venues with nothing in the window:</b> the Hollywood Bowl and Greek Theatre are off-season (the Greek's next shows are in 2027), and the Roxy's next listing is Jingle Bell on Dec 9. Grateful Shred at the Bellwether (Dec 4–5) was left off as more jam band than your taste.</li>\n        <li><b>Museum closures:</b> MOCA, the Broad, the Hammer, the Getty and the Academy Museum were all closed on Thanksgiving. LACMA is closed Wednesdays, and the Broad is closed Mondays.</li>\n        <li><b>Thursday Dec 3 is stacked:</b> The Bad Plus, Deap Vally, Reel Big Fish, the Squirrel Nut Zippers and MOCA ArtNight are all that night.</li>\n        <li><b>Music matches:</b> none of your 16 favorites has an LA show through March that I could find. José González is touring Europe and Australia, Grace Ives is opening arena dates elsewhere, and DJ Koze lists no 2026 dates. Cards marked ♪ are close relatives, each with the reason.</li>\n        <li><b>Baseball</b> is quiet. A \"Dodgers holiday festival\" story turned out to be from 2020.</li>\n        <li><b>Prices marked TBC</b> are mostly Ticketmaster shows whose pages wouldn't load.</li>\n        <li><b>Budget and hard no's</b> are still blank in project settings. Filling them in sharpens the next list.</li>\n        <li><b>The Hellp at the Fonda (Dec 4–6)</b> is expected to sell out all three nights. It isn’t a pick for your taste, so it has no card. <a href=\"https://www.axs.com/events/1497645/the-hellp-tickets\">Tickets on AXS</a> if you want it anyway.</li>\n      </ol>"
   },
   {
    "title": "Sources",
@@ -3670,5 +3666,51 @@
    }
   ],
   "note": "Times are from each theater’s own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead. The American Cinematheque calendar was behind a ticket queue, so only its featured screenings are here. The Academy Museum hadn’t posted December screenings yet."
- }
+ },
+ "booknow": [
+  {
+   "id": "w0-the-bad-plus-farewell-concert",
+   "title": "The Bad Plus farewell",
+   "when": "Thu Dec 3 · 8 PM",
+   "note": "Already marked limited availability on the Soraya’s site.",
+   "tix": "https://thesoraya.org/whats-on/en/the-bad-plus-farewell-concert/"
+  },
+  {
+   "id": "w2-elfton-the-troubies",
+   "title": "Elfton (the Troubies)",
+   "when": "Fri Dec 4 – Sun Dec 6",
+   "note": "Online-only, non-refundable tickets, and the run ends Dec 20.",
+   "tix": "https://www.colonytheatre.org/elfton"
+  },
+  {
+   "id": "later-2026-12-09-why-at-the-masonic-lodge",
+   "title": "WHY?, Masonic Lodge at Hollywood Forever",
+   "when": "Wed Dec 9 · time TBC",
+   "note": "Off-kilter indie in the cemetery’s lodge. Unconfirmed, so check the venue first.",
+   "tix": "https://hollywoodforever.com/events",
+   "tixLabel": "Check venue"
+  },
+  {
+   "id": "w1-lord-huron-wiltern",
+   "title": "Lord Huron, Wiltern",
+   "when": "Jan 10–12 · 3 nights",
+   "note": "“An Evening With” format, $100–400. A close cousin of Bon Iver and Fleet Foxes, in a small room for them.",
+   "tix": "https://www.ticketmaster.com/an-evening-with-lord-huron-los-angeles-california-01-10-2027/event/090064FDB5118E0D"
+  },
+  {
+   "id": "later-2027-02-10-helado-negro",
+   "title": "Helado Negro, UCLA Nimoy Theater",
+   "when": "Wed Feb 10",
+   "note": "Same warm, bilingual hush as Sufjan Stevens, on his label. Seen on a listings site only, so unconfirmed.",
+   "tix": "https://cap.ucla.edu/",
+   "tixLabel": "Check venue"
+  },
+  {
+   "id": "later-sylvan-esso-wiltern",
+   "title": "Sylvan Esso, Wiltern",
+   "when": "Fri Feb 26 · time TBC",
+   "note": "One of your most-played artists ever, in a 1,850-cap room.",
+   "tix": "https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194"
+  }
+ ]
 }
