@@ -90,8 +90,20 @@ const inPlans=id=>mine.has(id)||others.has(id)||booked.has(id);
 let hidden=new Map();
 const LSH='la-hidden';
 const tnorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,' ').trim();
-let hiddenT=new Set();
-const reindexHidden=()=>{hiddenT=new Set([...hidden.values()].map(tnorm).filter(Boolean))};
+// Cleared: ✕ on something you already hearted or booked. The feed is triage (♥ yes, ✕ no, nothing = maybe),
+// so a hearted card you've dealt with leaves the feed and the top picks but stays in Saved with its heart. Stored in the same per-person table as hides, under
+// "pick:<id>", so no new table is needed. It is not a hide and not a "not for me" signal.
+const PK='pick:', isPickKey=k=>String(k).startsWith(PK);
+let hiddenT=new Set(), clearedT=new Set();
+const reindexHidden=()=>{
+  const all=[...hidden];
+  hiddenT=new Set(all.filter(([k])=>!isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
+  clearedT=new Set(all.filter(([k])=>isPickKey(k)).map(([,v])=>tnorm(v)).filter(Boolean));
+};
+// Only while it's still hearted or booked: once it isn't, it's back in the feed as a maybe, never orphaned.
+const isCleared=e=>!!e&&e.kind!=='game'&&(mine.has(e.id)||booked.has(e.id))&&(hidden.has(PK+e.id)||clearedT.has(tnorm(e.title)));
+// Out of the feed, counts and picks: hidden as not for you, or cleared after hearting. Search and Saved still find cleared ones.
+const gone=e=>isHidden(e)||isCleared(e);
 // Your own heart or a booking wins over a hide, so nothing you planned ever vanishes.
 const isHidden=e=>!!e&&e.kind!=='game'&&!mine.has(e.id)&&!booked.has(e.id)&&(hidden.has(e.id)||hiddenT.has(tnorm(e.title)));
 const saveHidden=()=>store.set(LSH,JSON.stringify([...hidden]));
@@ -295,9 +307,12 @@ function heartInner(id){
   const o=others.get(id);
   return heartSvg+(o&&o.size?`<i class="pi" aria-hidden="true">${esc([...o].map(ini).join(''))}</i>`:'');
 }
-function nope(e){
+// ✕ on something you hearted or booked clears it (it stays in Saved) instead of hiding it as not for you.
+const nopeLabel=e=>mine.has(e.id)||booked.has(e.id)?['Clear (it stays in Saved)','Clear '+(e.title||'this')+' from your list (it stays in Saved)']:['Not for me','Not for me: hide '+(e.title||'this')];
+function nope(e,pick){
   if(e.kind==='game') return '';
-  return `<button class="nope" type="button" data-nope="${esc(e.id)}" aria-label="Not for me: hide ${esc(e.title||'this')}" title="Not for me">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
+  const [t,l]=nopeLabel(e);
+  return `<button class="nope" type="button" data-nope="${esc(e.id)}"${pick?' data-pick="1"':''} aria-label="${esc(l)}" title="${esc(t)}">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>`;
 }
 // The edit chip sits at the end of the card's time line, next to what it changes. It only shows once
 // something is hearted or booked: "Set time" until you've picked one, "Edit" after (or once it's booked).
@@ -322,6 +337,7 @@ function syncHearts(){
   document.querySelectorAll('[data-wpen]').forEach(s=>{s.innerHTML=whenPen(s.dataset.wpen)});
   document.querySelectorAll('[data-act="book"]').forEach(b=>{const on=booked.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Booked ✓':'Booked?'});
   document.querySelectorAll('[data-replay]').forEach(r=>{r.hidden=!booked.has(r.dataset.replay)});
+  document.querySelectorAll('[data-nope]').forEach(b=>{const e=BYID.get(b.dataset.nope);if(!e)return;const [t,l]=nopeLabel(e);b.title=t;b.setAttribute('aria-label',l)});
   const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
   renderRail();
@@ -432,7 +448,7 @@ function actions(e,hero){
 // ---------- Curated: #1 hero plus four tiles ----------
 function curatedList(){
   const today=todayISO();
-  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today)&&!isHidden(x.e));
+  return (DATA.curated||[]).map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today)&&!gone(x.e));
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -458,7 +474,7 @@ function renderCurated(){
         ${evLinks(t)}
         ${actions(t,true)}
       </div>
-      ${nope(t)}${heart(t,'f')}
+      ${nope(t,1)}${heart(t,'f')}
     </article>
     ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
@@ -470,7 +486,7 @@ function renderCurated(){
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
         ${evLinks(x.e,'sm tl')}
-        ${nope(x.e)}${heart(x.e,'t')}
+        ${nope(x.e,1)}${heart(x.e,'t')}
       </article>`).join('')}</div>`:''}`;
 }
 
@@ -520,7 +536,7 @@ function renderChips(){
 function renderTray(){
   const box=$('tray'), parts=[];
   if(sel.has('taste')){
-    const today=todayISO(), pool=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today):EVENTS.filter(e=>upcoming(e,today))).filter(e=>!isHidden(e)&&modsOK(e));
+    const today=todayISO(), pool=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today):EVENTS.filter(e=>upcoming(e,today))).filter(e=>!gone(e)&&modsOK(e));
     const n=k=>pool.filter(e=>tasteFor(e,k)).length;
         const seg=[['','Either of you',''],['both','EH!','eh'],['h','H','h'],['e','E','e']];
     parts.push(['taste',`<span class="trl">Matches for</span><div class="seg" role="group" aria-label="Whose taste">${seg.map(([k,l,c])=>{const c0=n(k);
@@ -545,7 +561,7 @@ function placeCaret(){
 // so H and E are never on together. Tapping the option that's already on does nothing.
 function pickTaste(k){tasteF=['both','h','e'].includes(k)?k:''}
 function matches(e){
-  if(isHidden(e)) return false;
+  if(gone(e)) return false;
   if(isAll()) return true;
   if(sel.has('taste')&&!tasteFor(e,tasteF)) return false;
   if(!modsOK(e)) return false;
@@ -769,7 +785,7 @@ document.addEventListener('click',ev=>{
 function renderMovies(){
   const box=$('movies');
   const onlyTaste=sel.has('taste')&&!sel.has('valley')&&!sel.has('midweek')&&!catKeys().length;
-  const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
+  const live=FILMS.filter(f=>!gone(f)&&showsOf(f).length);
   let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
   if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
   if(!FILMS.length||!(sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
@@ -809,8 +825,8 @@ function renderMovies(){
 // The best pick with a dated, open showtime sits on that day. Picks whose theaters don't publish readable
 // times (chains, Laemmle) go in "Anytime this week" (up to 2) instead of on a made-up day.
 function topMovies(keys){
-  const live=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length);
-  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!isHidden(e)&&(e.title||'').toLowerCase().includes(k))};
+  const live=FILMS.filter(f=>!gone(f)&&showsOf(f).length);
+  const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!gone(e)&&(e.title||'').toLowerCase().includes(k))};
   const picks=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick);
   if(!picks.length||!keys.length) return {dated:null,anytime:[]};
   const built=picks.map(f=>topMovie(keys,f,live.length));
@@ -880,13 +896,13 @@ function viewHead(){
   if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
-    const n=EVENTS.filter(e=>e.cat!=='pets'&&!isHidden(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
-    const fm=FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length;
+    const n=EVENTS.filter(e=>e.cat!=='pets'&&!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
+    const fm=FILMS.filter(f=>!gone(f)&&showsOf(f).length).length;
     $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
-    const L=LATER.filter(e=>e.cat!=='pets'&&!isHidden(e)&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
+    const L=LATER.filter(e=>e.cat!=='pets'&&!gone(e)&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
     const last=[...L.map(e=>e.date),...G.map(g=>g.date)].sort().pop();
     const range=last?`Through ${MONTHS[+last.slice(5,7)-1]}`:'';
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
@@ -910,7 +926,7 @@ function render(){
   if(tab!=='saved'&&!isAll()){
     const today=todayISO(), end=windowEnd();
     const gn=GAMES.filter(g=>g.date>=today&&(tab==='later'?g.date>end:g.date<=end)&&gameMatches(g)).length;
-    const fn=tab==='now'&&sel.has('film')?FILMS.filter(f=>!isHidden(f)&&showsOf(f).length).length:0;
+    const fn=tab==='now'&&sel.has('film')?FILMS.filter(f=>!gone(f)&&showsOf(f).length).length:0;
     const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>upcoming(e,today)&&matches(e)).length)+gn;
     setStatus(`<b>${esc(filterLabel())}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
@@ -1381,7 +1397,7 @@ $('ed-reset').addEventListener('click',()=>saveEdit(true));
 function setBooked(bk,id,on){
   on?booked.add(id):booked.delete(id);
   if(on){bookedBy.set(id,me);seen.add(id);saveSeen()}
-  saveLocal(); refreshPlans();
+  saveLocal(); refreshPlans(); if(!on) dropClear(id);
   if(on){
     const b2=bk&&bk.isConnected?bk:[...document.querySelectorAll(`[data-act="book"][data-id="${CSS.escape(id)}"]`)].find(b=>b.offsetParent);
     if(b2&&window.ootCelebrate) window.ootCelebrate(b2.closest('[data-ev]'),b2,{me,partner:partnerName()});
@@ -1665,7 +1681,7 @@ document.addEventListener('click',ev=>{
   if(h){
     const id=h.dataset.id, on=!mine.has(id);
     on?mine.add(id):mine.delete(id);
-    saveLocal(); refreshPlans();
+    saveLocal(); refreshPlans(); if(!on) dropClear(id);
     const o=[...(others.get(id)||[])];
     let nudged=false; try{nudged=!!sessionStorage.getItem('ooth-nudged')}catch(_){}
     if(on&&o.length) toast(`✓✓ Both in! ${o.join(' and ')} hearted this too.`);
@@ -1676,7 +1692,7 @@ document.addEventListener('click',ev=>{
     push('hearts',id,on); return;
   }
   const no=ev.target.closest('[data-nope]');
-  if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'));return}
+  if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature'),!!no.dataset.pick);return}
   const un=ev.target.closest('[data-unhide]');
   if(un){unhide(un.dataset.unhide);return}
   const rp=ev.target.closest('[data-replay]');
@@ -1701,7 +1717,7 @@ document.addEventListener('click',ev=>{
   const bl=ev.target.closest('#booklink');
   if(bl){ev.preventDefault();go('later');setTimeout(()=>scrollToEl($('booknow')),50);return}
   const bj=ev.target.closest('[data-bookjump]');
-  if(bj){const e=BYID.get(bj.dataset.bookjump);if(isHidden(e)){toast('You hid this one. It’s at the bottom of Saved, under Hidden.');return}openCard(bj.dataset.bookjump);return}
+  if(bj){const e=BYID.get(bj.dataset.bookjump);if(isHidden(e)){toast('You hid this one. It’s at the bottom of Saved, under Hidden.');return}if(isCleared(e)){go('saved');return}openCard(bj.dataset.bookjump);return}
   // "+ N more": one tap shows the rest of the day. Only when a day has more than 8 extra does it open 6 at a time.
   const dm=ev.target.closest('[data-more]');
   if(dm){const g=$(dm.dataset.more), n=g.children.length, day=DOWL[dt(dm.dataset.more.slice(5)).getDay()];
@@ -1721,17 +1737,38 @@ document.addEventListener('click',ev=>{
 });
 // Not for me: the card fades out, the list closes up, and Undo brings it straight back.
 function rerender(){const y=scrollY;render();window.scrollTo({top:y})}
-function hideEvent(id,el){
+function hideEvent(id,el,pick){
   const e=BYID.get(id); if(!e) return;
-  if(mine.has(id)||booked.has(id)){toast(booked.has(id)?'This one’s booked, so it stays. Unmark it as booked first.':'You hearted this one, so it stays. Tap the heart to remove it first.');return}
+  // Something you already hearted or booked: you've dealt with it, so it leaves the feed and the picks
+  // (the next pick moves up). Heart, booking and Saved stay as they are, and nothing counts against your taste.
+  if(mine.has(id)||booked.has(id)){
+    const k=PK+id; hidden.set(k,e.title||''); reindexHidden(); saveHidden(); pushHidden(k,e.title,true);
+    const done=()=>{rerender();toast(pick?'Cleared from your top picks. It’s still in Saved.':'Cleared from your list. It’s still in Saved.','Undo',()=>unclear(id))};
+    if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
+    return;
+  }
   hidden.set(id,e.title||''); reindexHidden(); saveHidden(); pushHidden(id,e.title,true);
   const done=()=>{rerender();toast('Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
   if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
 }
+// Un-hearting (or un-booking) something you cleared puts it back in the feed and picks, and forgets the clear,
+// so hearting it again later keeps it in the feed until you ✕ it again.
+function dropClear(id){
+  if(mine.has(id)||booked.has(id)) return;
+  const e=BYID.get(id), t=tnorm(e&&e.title); let n=0;
+  [...hidden].forEach(([k,v])=>{if(isPickKey(k)&&(k===PK+id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false);n++}});
+  if(n){reindexHidden();saveHidden();if(tab!=='saved')rerender()}
+}
+function unclear(id){
+  const e=BYID.get(id), t=tnorm(e&&e.title);
+  [...hidden].forEach(([k,v])=>{if(isPickKey(k)&&(k===PK+id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false)}});
+  reindexHidden(); saveHidden(); rerender();
+  toast(`Back in your list${e?': '+e.title:''}.`);
+}
 function unhide(id){
   const e=BYID.get(id), t=tnorm(e&&e.title);
   // Clear the id and any other entry with the same title (the same event under an older id).
-  [...hidden].forEach(([k,v])=>{if(k===id||(t&&tnorm(v)===t)){hidden.delete(k);pushHidden(k,v,false)}});
+  [...hidden].forEach(([k,v])=>{if(!isPickKey(k)&&(k===id||(t&&tnorm(v)===t))){hidden.delete(k);pushHidden(k,v,false)}});
   reindexHidden(); saveHidden(); rerender();
   toast(`Back in your list${e?': '+e.title:''}.`);
 }
