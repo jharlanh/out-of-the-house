@@ -48,7 +48,7 @@ Games on or before `windowEnd` show on "Next 2 weeks"; later ones show on "Furth
 - `updated`, `through` (last showtime date), `note` (what was read and what couldn't be).
 - `theaters`: `id`, `name`, `short`, `ab` (3-letter logo), `hood`, `drive`, `valley`, `kind` (chain, indie, rep), `url`, `site`, `note`, `bg`.
 - `films`: `id`, `title`, optional `short`, `year`, `dir`, `runtime`, `rating`, `genre`, `cast`, `fmt`, `url`, `poster` (a TMDB poster_path like "/abc.jpg"),
-  `pick` (1 to 3), `tag`, `why`, `match` / `ematch` ({`t`, `why`}, shown as 🎬 H, 🎬 E or 🎬 EH!).
+  `pick` (1 to 3), `tag`, `why`, `match` / `ematch` ({`t`, `why`, `because`}, shown as 🎬 H, 🎬 E or 🎬 EH!). `because` is up to 3 `{who, role, films:[[title, rating]]}` (a director, actor or theme, with the rated films behind it); the site draws them as a "Because you rated" strip of small title tiles with the rating. `seen` (their rating) marks a film they've already rated: it shows "Seen · you gave it 9" and isn't picked. Film events in `events` can carry the same `match`.
 - `shows`: one per film, theater and day: `film`, `th`, optional `date`, `times`, `sold`, `tag` (Q&A, Midnight…), `note`, `url`, `fmt`.
   Leave out `date` and `times` when a theater's times can't be read; the site shows "Playing this week · Times →" with a link.
 

@@ -168,22 +168,35 @@ function badges(e){
   return {html:shown.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:dropped.includes('un')};
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
-const likeLabel=m=>m.t==='liked'?'Liked':'Might like';
+const likeLabel=(m,e)=>e&&e.cat==='film'?(e.seen?`Seen · you gave it ${e.seen}`:m.t==='liked'?'Strong match':'Might like'):m.t==='liked'?'Liked':'Might like';
 // Movies use the same H / E / EH! badges, with a film mark instead of a note.
 const sym=e=>e.cat==='film'?'🎬':'♪';
 function tasteBadge(e){
   const s=sym(e);
   if(e.match&&e.ematch) return ['mt both',s+' EH! · Both of you'];
-  if(e.match) return ['mt',s+' H · '+likeLabel(e.match)];
-  if(e.ematch) return ['mt em',s+' E · '+likeLabel(e.ematch)];
+  if(e.match) return ['mt'+(e.seen?' seen':''),s+' H · '+likeLabel(e.match,e)];
+  if(e.ematch) return ['mt em',s+' E · '+likeLabel(e.ematch,e)];
   return null;
 }
 function matchBox(e){
   const rows=[], s=sym(e);
-  if(e.match&&e.match.why) rows.push(`<span><b class="h">${s} H · Harlan · ${likeLabel(e.match)}</b> ${esc(e.match.why)}</span>`);
-  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${s} E · Emily · ${likeLabel(e.ematch)}</b> ${esc(e.ematch.why)}</span>`);
+  if(e.match&&e.match.why) rows.push(`<span><b class="h">${s} H · Harlan · ${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
+  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${s} E · Emily · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
   const sp=spotifyLink(e);
   return rows.length||sp?`<div class="match">${rows.join('')}${sp}</div>`:'';
+}
+// Movies: the people or themes behind a match, each with the rated films that prove it.
+const TILE=['#2a0b10,#b8323c','#0d2b45,#2f6f9f','#1f2a12,#6b8e23','#3b1d4a,#8a4fbf','#4a2a0a,#c07a1c','#10302c,#2a8c7e'];
+function tileBg(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return TILE[h%TILE.length]}
+function because(m){
+  const b=(m&&Array.isArray(m.because)?m.because:[]).filter(x=>x&&x.who&&Array.isArray(x.films)).slice(0,3);
+  if(!b.length) return '';
+  // A film already shown as a tile for an earlier person is listed by name instead, so the strip stays short.
+  const seen=new Set();
+  return `<div class="bec"><div class="bec-h">Because you rated</div>${b.map(x=>{const fs=x.films.slice(0,4), fresh=fs.filter(([t])=>!seen.has(t)); fs.forEach(([t])=>seen.add(t));
+    const head=`<div class="bec-who"><b>${esc(x.who)}</b>${x.role?`<small>${esc(x.role)}</small>`:''}</div>`;
+    if(!fresh.length) return `<div class="bec-g">${head}<div class="bec-also">In ${fs.map(([t])=>esc(t)).join(', ')}</div></div>`;
+    return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r])=>`<span class="bec-t" style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''}"><i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}</span>`).join('')}</div></div>`}).join('')}</div>`;
 }
 // One song to sample the act: the track you've played most, else their most popular.
 function spotifyLink(e){
@@ -524,8 +537,8 @@ function tasteOK(e){
 function filmPick(f,i){
   const tb=tasteBadge(f), ths=groupByTheater(showsOf(f)).sort((a,b)=>(myTh.includes(b[0].id)?1:0)-(myTh.includes(a[0].id)?1:0));
   const rows=[];
-  if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 H · Harlan</b> ${esc(f.match.why)}</span>`);
-  if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 E · Emily</b> ${esc(f.ematch.why)}</span>`);
+  if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 H · Harlan · ${likeLabel(f.match,f)}</b>${f.why?'':' '+esc(f.match.why)}</span>${because(f.match)}`);
+  if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 E · Emily · ${likeLabel(f.ematch,f)}</b>${f.why?'':' '+esc(f.ematch.why)}</span>${because(f.ematch)}`);
   return `<article class="fpick" data-ev="${esc(f.id)}" id="ev-${esc(f.id)}-m">
     ${filmPoster(f,'fpost')}
     <div class="fpb">
@@ -651,7 +664,7 @@ function topMovie(keys){
   return {day,html:`<details class="movies mtop" data-key="mtop"${OPEN.has('mtop')?' open':''}>
     <summary>
       <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,24)}</span>
-      <span class="tn"><span class="mey">🎬 Top movie pick</span><b>${esc(f.title)}</b>
+      <span class="tn"><span class="mey">🎬 Top movie pick${tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''}</span><b>${esc(f.title)}</b>
         <span class="tsub">${esc(when)}</span>
         ${f.why?`<span class="mwhy">${esc(f.why)}</span>`:''}
       </span>
