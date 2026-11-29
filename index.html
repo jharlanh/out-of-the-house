@@ -106,7 +106,7 @@
     <p class="fstat" id="signin-stat" role="status" aria-live="polite" hidden></p>
     <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
-  <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Your taste</b><small>Music, movies, sports, stage, comedy, books</small></span><span aria-hidden="true">→</span></button>
+  <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Taste Profile</b><small>Music, movies, sports, stage, comedy, books</small></span><span aria-hidden="true">→</span></button>
   <p class="msg" id="syncnote" role="status"></p>
   <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
   <details class="more-info"><summary>Where these come from</summary><div id="sources"></div></details>
@@ -122,13 +122,13 @@
 <dialog class="sheet tastesheet" id="tastesheet" aria-labelledby="ts-h">
   <div class="grab" aria-hidden="true"></div>
   <button type="button" class="close" data-close aria-label="Close">✕</button>
-  <h2 id="ts-h">Your taste</h2>
+  <h2 id="ts-h">Taste Profile</h2>
   <p class="muted ts-lede" id="ts-lede">Here’s what we think you like. Fix anything that’s off. Everything is optional: picks work fine if you never touch this.</p>
   <div class="ts-grid">
     <nav class="ts-nav" id="ts-nav" aria-label="Taste sections"></nav>
     <div class="ts-body" id="ts-body"></div>
   </div>
-  <p class="msg ts-msg" id="ts-msg" role="status"></p>
+  <p class="fstat ts-msg" id="ts-msg" role="status" aria-live="polite" hidden></p>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
