@@ -367,6 +367,14 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
 .ghost{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--chip);font:600 14px var(--body);cursor:pointer;margin-top:10px}
 .msg{color:var(--muted);font-size:14px;min-height:1em}
 #setpw{margin:14px 0 4px}
+.fstat{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45;background:var(--chip);color:var(--fg)}
+.fstat.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.fstat.err{background:var(--warn-bg);color:var(--warn-fg)}
+.fstat.busy::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:fspin .8s linear infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fstat.busy::before{animation:none}}
+.pwdone{display:grid;gap:4px;margin:14px 0 4px;justify-items:start}
+.sheet button[disabled]{opacity:.6;cursor:progress}
 .sheet .small{font-size:13.5px;line-height:1.5}
 .sheet .small .linkbtn{padding:0 2px;min-height:0;font-size:13.5px}
 .more-info{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
