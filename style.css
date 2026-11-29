@@ -1055,3 +1055,24 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .acts.lite .act.replay{width:32px;min-width:32px}
   .acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 10px 0 8px}
 }
+/* Narrower phones: the booked row tightens step by step so Tickets, the three icons and 🎉 | Booked ✓ stay on one line. */
+@media (max-width:389px){
+  .acts.lite:has(.replay:not([hidden])){gap:3px}
+  .acts.lite:has(.replay:not([hidden])) .act.ic{width:34px;height:34px;min-height:34px}
+  .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 10px;gap:4px}
+  .acts.lite .act.replay{width:30px;min-width:30px}
+}
+@media (max-width:365px){
+  .acts.lite:has(.replay:not([hidden])) .act.ic{width:32px;height:32px;min-height:32px}
+  .acts.lite:has(.replay:not([hidden])) .act.ic svg{width:16px;height:16px}
+  .acts.lite:has(.replay:not([hidden])) .act.go{padding:0 8px;font-size:12.5px}
+  .acts.lite .act.replay{width:28px;min-width:28px;font-size:14px}
+  .acts.lite .act.replay:not([hidden])+.act.bk[aria-pressed="true"]{padding:0 9px 0 7px;font-size:12.5px}
+}
+/* Smallest phones (320 wide): Tickets becomes its ↗ icon rather than pushing Booked to a second line. */
+@media (max-width:340px){
+  .acts.lite:has(.replay:not([hidden])) .act.go{flex:none;width:32px;height:32px;min-height:32px;padding:0;justify-content:center}
+  .acts.lite:has(.replay:not([hidden])) .act.go span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .editsheet h2{font-size:20px;padding:0 40px}
+  .editsheet input[type=date],.editsheet input[type=time]{padding:0 6px;font-size:16px}
+}
