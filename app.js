@@ -218,15 +218,22 @@ function matchBox(e){
 // Movies: the people or themes behind a match, each with the rated films that prove it.
 const TILE=['#2a0b10,#b8323c','#0d2b45,#2f6f9f','#1f2a12,#6b8e23','#3b1d4a,#8a4fbf','#4a2a0a,#c07a1c','#10302c,#2a8c7e'];
 function tileBg(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return TILE[h%TILE.length]}
+// IMDb links: an exact id from the data when there is one ("nm…" for a person, "tt…" for a film),
+// otherwise IMDb's own search for that name, so a link is never a guessed page.
+const imdbUrl=(name,id,kind)=>/^(nm|tt)\d{6,9}$/.test(id||'')?`https://www.imdb.com/${id[0]==='n'?'name':'title'}/${id}/`:`https://www.imdb.com/find/?s=${kind}&q=${encodeURIComponent(name)}`;
+const imdbA=(cls,url,label,inner,attrs='')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}"${attrs}>${inner}</a>`;
 function because(m){
   const b=(m&&Array.isArray(m.because)?m.because:[]).filter(x=>x&&x.who&&Array.isArray(x.films)).slice(0,3);
   if(!b.length) return '';
   // A film already shown as a tile for an earlier person is listed by name instead, so the strip stays short.
   const seen=new Set();
   return `<div class="bec"><div class="bec-h">Because you rated</div>${b.map(x=>{const fs=x.films.slice(0,4), fresh=fs.filter(([t])=>!seen.has(t)); fs.forEach(([t])=>seen.add(t));
-    const head=`<div class="bec-who"><b>${esc(x.who)}</b>${x.role?`<small>${esc(x.role)}</small>`:''}</div>`;
-    if(!fresh.length) return `<div class="bec-g">${head}<div class="bec-also">In ${fs.map(([t])=>esc(t)).join(', ')}</div></div>`;
-    return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r])=>`<span class="bec-t" style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''}"><i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}</span>`).join('')}</div></div>`}).join('')}</div>`;
+    // People link to their IMDb page. Themes ("Crime drama") and "You rated it" are not people, so they stay plain.
+    const person=!/^(theme|seen)$/i.test(x.role||'');
+    const head=`<div class="bec-who">${person?imdbA('bec-p',imdbUrl(x.who,x.imdb,'nm'),`${x.who} on IMDb`,`<b>${esc(x.who)}</b>${I.arrow}`):`<b>${esc(x.who)}</b>`}${x.role?`<small>${esc(x.role)}</small>`:''}</div>`;
+    const fa=(t,id)=>imdbA('bec-fl',imdbUrl(String(t),id,'tt'),`${t} on IMDb`,esc(t));
+    if(!fresh.length) return `<div class="bec-g">${head}<div class="bec-also">In ${fs.map(([t,,id])=>fa(t,id)).join(', ')}</div></div>`;
+    return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r,id])=>imdbA('bec-t',imdbUrl(String(t),id,'tt'),`${t}${r?`, you gave it ${r}`:''}, on IMDb`,`<i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}`,` style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''} · open on IMDb"`)).join('')}</div></div>`}).join('')}</div>`;
 }
 // One song to sample the act: the track you've played most, else their most popular.
 function spotifyLink(e){
@@ -1387,8 +1394,16 @@ document.addEventListener('click',ev=>{
   if(bl){ev.preventDefault();go('later');setTimeout(()=>scrollToEl($('booknow')),50);return}
   const bj=ev.target.closest('[data-bookjump]');
   if(bj){const e=BYID.get(bj.dataset.bookjump);if(isHidden(e)){toast('You hid this one. It’s at the bottom of Saved, under Hidden.');return}openCard(bj.dataset.bookjump);return}
+  // "+ N more": one tap shows the rest of the day. Only when a day has more than 8 extra does it open 6 at a time.
   const dm=ev.target.closest('[data-more]');
-  if(dm){const g=$(dm.dataset.more),o=g.hidden;g.hidden=!o;o?OPEN.add(dm.dataset.more):OPEN.delete(dm.dataset.more);dm.setAttribute('aria-expanded',String(o));const day=dt(dm.dataset.more.slice(5));dm.textContent=o?'Show fewer':`+ ${g.children.length} more on ${DOWL[day.getDay()]}`;return}
+  if(dm){const g=$(dm.dataset.more), n=g.children.length, day=DOWL[dt(dm.dataset.more.slice(5)).getDay()];
+    let sh=g.hidden?0:(+g.dataset.show||n);
+    if(sh>=n){g.hidden=true;sh=0;delete g.dataset.show;OPEN.delete(dm.dataset.more)}
+    else{sh=n-sh<=8?n:sh+6;g.hidden=false;sh<n?g.dataset.show=sh:delete g.dataset.show;sh<n?OPEN.delete(dm.dataset.more):OPEN.add(dm.dataset.more)}
+    dm.setAttribute('aria-expanded',String(sh>0));
+    dm.textContent=sh>=n?'Show fewer':`+ ${n-sh} more on ${day}`;
+    if(!sh) dm.closest('.day').scrollIntoView({block:'nearest'});
+    return}
   if(ev.target.closest('#bookmore')){const bn=$('booknow'),o=bn.classList.toggle('clamp');const btn=$('bookmore');btn.setAttribute('aria-expanded',String(!o));btn.textContent=o?btn.textContent.replace('Show fewer','Show all '+bn.querySelectorAll('li').length):'Show fewer';return}
   const leg=ev.target.closest('#legend');
   if(leg){const t=$('legend-txt');t.hidden=!t.hidden;leg.setAttribute('aria-expanded',String(!t.hidden));return}

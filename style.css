@@ -911,3 +911,15 @@ html.splashed .tabbar,html.splashed .bar,html.splashed main{visibility:hidden}
   .acts.lite .act.bk{font-size:12.5px;padding:0 2px}
 }
 .feature .badge.un{color:var(--warn-fg)}
+
+/* "Because you rated": names and film tiles open IMDb */
+.bec-p{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none;min-height:28px}
+.bec-p svg{width:13px;height:13px;color:var(--accent);flex:none}
+.bec-p:hover b,.bec-p:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+a.bec-t{text-decoration:none;transition:transform .12s}
+a.bec-t:hover{transform:translateY(-2px)}
+a.bec-t:focus-visible,.bec-p:focus-visible,.bec-fl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.bec-fl{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.bec-fl:hover{text-decoration-color:currentColor}
+/* "+ N more" opening 6 at a time on very busy days */
+.moregrid[data-show="6"]>:nth-child(n+7),.moregrid[data-show="12"]>:nth-child(n+13),.moregrid[data-show="18"]>:nth-child(n+19),.moregrid[data-show="24"]>:nth-child(n+25){display:none}
