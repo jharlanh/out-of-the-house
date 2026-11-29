@@ -18,9 +18,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
+<section class="splash" id="splash" aria-labelledby="sp-h" hidden>
+  <div class="sp-sun" aria-hidden="true"></div>
+  <div class="sp-top"><svg class="mark" aria-hidden="true" width="36" height="36" viewBox="0 0 64 64" style="flex:none"><defs><linearGradient id="sp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80D8F5"/><stop offset="1" stop-color="#00ACD0"/></linearGradient><linearGradient id="sp-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE742"/><stop offset="1" stop-color="#FFAD46"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sp-sky)"/><path d="M17.78 35.21 A17.5 17.5 0 1 1 46.22 35.21 L32 55 Z" fill="url(#sp-sun)" stroke="url(#sp-sun)" stroke-width="3" stroke-linejoin="round"/><path d="M27.6 33.5 A4.4 4.4 0 0 1 36.4 33.5 Z" fill="#fff"/><path d="M24 33.5 V25 A8 8 0 0 1 40 25 V33.5" fill="none" stroke="#333" stroke-width="5.8"/></svg><span>Out’n’about · LA</span></div>
+  <div class="sp-hero">
+    <h1 id="sp-h">Get <em>out’n’about</em>, with purpose.</h1>
+    <p class="sp-lede">Curated and local things to do, picked specifically for you. Solo, or with family and friends.</p>
+    <div class="sp-cta sp-desk"><button type="button" class="sp-btn pri" data-sp-signin>Sign in</button><button type="button" class="sp-btn sec" data-sp-link>Email me a sign-in link</button><p class="sp-fine">Members only, for now.</p></div>
+  </div>
+  <div class="sp-stack" id="sp-stack" aria-label="A taste of what’s on"></div>
+  <div class="sp-cta sp-mob"><button type="button" class="sp-btn pri" data-sp-signin>Sign in</button><button type="button" class="sp-btn sec" data-sp-link>Email me a sign-in link</button><p class="sp-fine">Members only, for now.</p></div>
+</section>
+
 <a class="skip" href="#content">Skip to events</a>
 
 <header class="bar" id="bar">
@@ -66,6 +78,7 @@
     </div>
     <div id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden></div>
     <div id="view-search" hidden></div>
+    <div id="view-wait" hidden></div>
     <footer id="footer"></footer>
   </div>
   <aside class="rail" id="rail" aria-label="Saved picks"></aside>
@@ -133,7 +146,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
 
-<script src="config.js?v=33"></script>
-<script src="app.js?v=33"></script>
+<script src="config.js?v=34"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
