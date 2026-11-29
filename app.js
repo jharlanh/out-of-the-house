@@ -218,10 +218,11 @@ function matchBox(e){
 // Movies: the people or themes behind a match, each with the rated films that prove it.
 const TILE=['#2a0b10,#b8323c','#0d2b45,#2f6f9f','#1f2a12,#6b8e23','#3b1d4a,#8a4fbf','#4a2a0a,#c07a1c','#10302c,#2a8c7e'];
 function tileBg(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return TILE[h%TILE.length]}
-// IMDb links: an exact id from the data when there is one ("nm…" for a person, "tt…" for a film),
-// otherwise IMDb's own search for that name, so a link is never a guessed page.
-const imdbUrl=(name,id,kind)=>/^(nm|tt)\d{6,9}$/.test(id||'')?`https://www.imdb.com/${id[0]==='n'?'name':'title'}/${id}/`:`https://www.imdb.com/find/?s=${kind}&q=${encodeURIComponent(name)}`;
-const imdbA=(cls,url,label,inner,attrs='')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}"${attrs}>${inner}</a>`;
+// IMDb links go straight to the exact page, never a search. The id comes from the entry itself
+// ("nm…" for a person, "tt…" as a film's third item) or from the movies.imdb lookup in events.json.
+// A name with no verified id is shown as plain text instead of a link.
+const imdbUrl=(name,id)=>{const x=/^(nm|tt)\d{6,9}$/.test(id||'')?id:((MOV.imdb||{})[name]||''); return /^(nm|tt)\d{6,9}$/.test(x)?`https://www.imdb.com/${x[0]==='n'?'name':'title'}/${x}/`:''};
+const imdbA=(cls,url,label,inner,attrs='')=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}"${attrs}>${inner}</a>`:`<span class="${cls}"${attrs}>${inner}</span>`;
 function because(m){
   const b=(m&&Array.isArray(m.because)?m.because:[]).filter(x=>x&&x.who&&Array.isArray(x.films)).slice(0,3);
   if(!b.length) return '';
@@ -230,10 +231,10 @@ function because(m){
   return `<div class="bec"><div class="bec-h">Because you rated</div>${b.map(x=>{const fs=x.films.slice(0,4), fresh=fs.filter(([t])=>!seen.has(t)); fs.forEach(([t])=>seen.add(t));
     // People link to their IMDb page. Themes ("Crime drama") and "You rated it" are not people, so they stay plain.
     const person=!/^(theme|seen)$/i.test(x.role||'');
-    const head=`<div class="bec-who">${person?imdbA('bec-p',imdbUrl(x.who,x.imdb,'nm'),`${x.who} on IMDb`,`<b>${esc(x.who)}</b>${I.arrow}`):`<b>${esc(x.who)}</b>`}${x.role?`<small>${esc(x.role)}</small>`:''}</div>`;
-    const fa=(t,id)=>imdbA('bec-fl',imdbUrl(String(t),id,'tt'),`${t} on IMDb`,esc(t));
+    const head=`<div class="bec-who">${person?(u=>imdbA('bec-p',u,`${x.who} on IMDb`,`<b>${esc(x.who)}</b>${u?I.arrow:''}`))(imdbUrl(x.who,x.imdb)):`<b>${esc(x.who)}</b>`}${x.role?`<small>${esc(x.role)}</small>`:''}</div>`;
+    const fa=(t,id)=>imdbA('bec-fl',imdbUrl(String(t),id),`${t} on IMDb`,esc(t));
     if(!fresh.length) return `<div class="bec-g">${head}<div class="bec-also">In ${fs.map(([t,,id])=>fa(t,id)).join(', ')}</div></div>`;
-    return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r,id])=>imdbA('bec-t',imdbUrl(String(t),id,'tt'),`${t}${r?`, you gave it ${r}`:''}, on IMDb`,`<i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}`,` style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''} · open on IMDb"`)).join('')}</div></div>`}).join('')}</div>`;
+    return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r,id])=>imdbA('bec-t',imdbUrl(String(t),id),`${t}${r?`, you gave it ${r}`:''}, on IMDb`,`<i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}`,` style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''}"`)).join('')}</div></div>`}).join('')}</div>`;
 }
 // One song to sample the act: the track you've played most, else their most popular.
 function spotifyLink(e){
