@@ -127,7 +127,7 @@
   },
   {
    "wk": "w1",
-   "cat": "stage",
+   "cat": "film",
    "title": "Blade Runner + 2049 on 35mm",
    "day": "SAT",
    "d": "28",
@@ -743,7 +743,7 @@
   },
   {
    "wk": "w2",
-   "cat": "museum",
+   "cat": "film",
    "title": "A Page of Madness, with a live benshi",
    "day": "SAT",
    "d": "5",
@@ -991,6 +991,58 @@
    "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
    "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
    "valley": true
+  },
+  {
+   "wk": "w1",
+   "cat": "film",
+   "title": "Stop Making Sense at the Aero",
+   "day": "SAT",
+   "d": "28",
+   "mon": "NOV",
+   "when": "Sat Nov 28 · 7:30 PM",
+   "venue": "Aero Theatre",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Talking Heads in the concert film people call the best ever made, on a big screen with a crowd. Radiohead named themselves after a Talking Heads song, so this is your family tree.",
+   "url": "https://www.americancinematheque.com/",
+   "valley": false
+  },
+  {
+   "wk": "w0",
+   "cat": "film",
+   "title": "Everest: The Other Side, with a Q&A",
+   "day": "TUE",
+   "d": "1",
+   "mon": "DEC",
+   "when": "Tue Dec 1 · 7 PM",
+   "venue": "Los Feliz 3",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "midweek": true,
+   "why": "A new National Geographic climbing doc, then the filmmakers and climber Jim Morrison take questions. For the hiker in you, and the popcorn and soda are free.",
+   "url": "https://www.americancinematheque.com/",
+   "valley": false
+  },
+  {
+   "wk": "w2",
+   "cat": "film",
+   "title": "Cliff Booth on 35mm: the Vista late show",
+   "day": "FRI",
+   "d": "4",
+   "mon": "DEC",
+   "when": "Fri Dec 4 · 10:30 PM (also Sat 10:30 PM)",
+   "venue": "Vista Theater",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. Most New Bev shows are already sold out, so this is the realistic way in.",
+   "url": "https://ticketing.uswest.veezi.com/purchase/4332?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+   "valley": false
   }
  ],
  "panels": [
@@ -2650,5 +2702,973 @@
   "dodgers": "Preliminary 2027 schedule (subject to MLB's new labor deal). Only the home series the Dodgers have announced are listed; times, promos and the rest of April through September fill in when the club itemizes them.",
   "lafc": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8.",
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
+ },
+ "movies": {
+  "updated": "2026-11-28",
+  "through": "2026-12-06",
+  "theaters": [
+   {
+    "id": "regal-galleria",
+    "name": "Regal Sherman Oaks Galleria",
+    "ab": "RSO",
+    "hood": "Sherman Oaks",
+    "drive": "~5 min",
+    "valley": true,
+    "kind": "chain",
+    "url": "https://www.atomtickets.com/theaters/regal-sherman-oaks-galleria/1363",
+    "site": "Atom Tickets",
+    "note": "Big new releases, recliners and IMAX. Regal loads times live, so tap through for them.",
+    "bg": "linear-gradient(135deg,#1a1a1a 0%,#c8102e 100%)",
+    "short": "Regal Galleria"
+   },
+   {
+    "id": "laemmle-tc",
+    "name": "Laemmle Town Center 5",
+    "ab": "LTC",
+    "hood": "Encino",
+    "drive": "~10 min",
+    "valley": true,
+    "kind": "indie",
+    "url": "https://www.laemmle.com/theaters/town-center-5",
+    "site": "Laemmle",
+    "note": "Indie and foreign films close to home. Laemmle loads times live.",
+    "bg": "linear-gradient(135deg,#0b2d4a 0%,#2f7fb8 100%)",
+    "short": "Laemmle Encino"
+   },
+   {
+    "id": "laemmle-noho",
+    "name": "Laemmle NoHo 7",
+    "ab": "LNH",
+    "hood": "North Hollywood",
+    "drive": "~15 min",
+    "valley": true,
+    "kind": "indie",
+    "url": "https://www.laemmle.com/theaters/noho-7",
+    "site": "Laemmle",
+    "note": "Indies, documentaries and filmmaker Q&As. Laemmle loads times live.",
+    "bg": "linear-gradient(135deg,#0b2d4a 0%,#2f7fb8 100%)",
+    "short": "Laemmle NoHo"
+   },
+   {
+    "id": "amc-citywalk",
+    "name": "Universal Cinema AMC at CityWalk",
+    "ab": "AMC",
+    "hood": "Universal City",
+    "drive": "~15 min",
+    "valley": false,
+    "kind": "chain",
+    "url": "https://www.amctheatres.com/movie-theatres/los-angeles/universal-cinema-amc-at-citywalk-hollywood",
+    "site": "AMC",
+    "note": "The big IMAX screen nearest you. AMC loads times live, so tap through for them.",
+    "bg": "linear-gradient(135deg,#111 0%,#d0021b 100%)",
+    "short": "AMC CityWalk"
+   },
+   {
+    "id": "egyptian",
+    "name": "Egyptian Theatre",
+    "ab": "EGY",
+    "hood": "Hollywood",
+    "drive": "~20 min",
+    "valley": false,
+    "kind": "rep",
+    "url": "https://www.americancinematheque.com/now-showing/",
+    "site": "American Cinematheque",
+    "note": "The restored 1922 movie palace, run by Netflix and the American Cinematheque.",
+    "bg": "linear-gradient(135deg,#3b2a0a 0%,#c9a227 100%)",
+    "short": "Egyptian"
+   },
+   {
+    "id": "vista",
+    "name": "Vista Theater",
+    "ab": "VIS",
+    "hood": "Los Feliz",
+    "drive": "~25 min",
+    "valley": false,
+    "kind": "rep",
+    "url": "https://vistatheaterhollywood.com/",
+    "site": "the Vista",
+    "note": "Tarantino’s 1923 single screen. Everything on 35mm or 70mm.",
+    "bg": "linear-gradient(135deg,#3a0d2e 0%,#d0587e 100%)",
+    "short": "Vista"
+   },
+   {
+    "id": "losfeliz3",
+    "name": "Los Feliz 3",
+    "ab": "LF3",
+    "hood": "Los Feliz",
+    "drive": "~25 min",
+    "valley": false,
+    "kind": "rep",
+    "url": "https://www.americancinematheque.com/now-showing/",
+    "site": "American Cinematheque",
+    "note": "Small American Cinematheque house for premieres and Q&As.",
+    "bg": "linear-gradient(135deg,#3b2a0a 0%,#c9a227 100%)",
+    "short": "Los Feliz 3"
+   },
+   {
+    "id": "newbev",
+    "name": "New Beverly Cinema",
+    "ab": "NEW",
+    "hood": "Fairfax",
+    "drive": "~30 min",
+    "valley": false,
+    "kind": "rep",
+    "url": "https://thenewbev.com/schedule/",
+    "site": "the New Beverly",
+    "note": "Tarantino’s 35mm repertory house. Paired films are double features on one ticket.",
+    "bg": "linear-gradient(135deg,#2a0b10 0%,#b8323c 100%)",
+    "short": "New Bev"
+   },
+   {
+    "id": "aero",
+    "name": "Aero Theatre",
+    "ab": "AER",
+    "hood": "Santa Monica",
+    "drive": "~35 min",
+    "valley": false,
+    "kind": "rep",
+    "url": "https://www.americancinematheque.com/now-showing/",
+    "site": "American Cinematheque",
+    "note": "The American Cinematheque’s 1940 neighborhood house on Montana Ave.",
+    "bg": "linear-gradient(135deg,#3b2a0a 0%,#c9a227 100%)",
+    "short": "Aero"
+   }
+  ],
+  "films": [
+   {
+    "id": "cliff-booth",
+    "title": "The Further Mis-Adventures of Cliff Booth",
+    "short": "Cliff Booth",
+    "year": "2026",
+    "dir": "David Fincher",
+    "runtime": "2h 21m",
+    "rating": "R",
+    "genre": "drama",
+    "cast": "Brad Pitt",
+    "fmt": "35mm",
+    "pick": 1,
+    "tag": "Very LA",
+    "why": "Tarantino wrote it, Fincher directed it, and the only place to see it on film is in the two theaters Tarantino owns. Brad Pitt is back as the stuntman from Once Upon a Time in Hollywood. Most New Bev nights are sold out, so the Vista’s Friday or Saturday late show is the move.",
+    "url": "https://vistatheaterhollywood.com/"
+   },
+   {
+    "id": "you-can-see-everything",
+    "title": "You Can See Everything",
+    "short": "You Can See Everything",
+    "year": "2026",
+    "dir": "Nathan Fielder & Lance Oppenheim",
+    "runtime": "2h 55m",
+    "rating": "R",
+    "genre": "documentary",
+    "cast": "Elizabeth Holmes, Nathan Fielder",
+    "pick": 2,
+    "tag": "Tech-world doc",
+    "why": "Nathan Fielder follows Elizabeth Holmes through her last 34 days before prison. His deadpan meets Silicon Valley’s biggest flameout, which sits right in your tech-curious lane. It’s nearly three hours, so make it a lazy Sunday matinee 15 minutes away in NoHo.",
+    "url": "https://www.laemmle.com/film/you-can-see-everything"
+   },
+   {
+    "id": "wild-horse-nine",
+    "title": "Wild Horse Nine",
+    "short": "Wild Horse Nine",
+    "year": "2026",
+    "dir": "Martin McDonagh",
+    "runtime": "1h 56m",
+    "rating": "R",
+    "genre": "dark comedy",
+    "cast": "Sam Rockwell, Steve Buscemi, John Malkovich",
+    "pick": 3,
+    "tag": "Close to home",
+    "why": "The In Bruges and Banshees of Inisherin director, with Sam Rockwell and Steve Buscemi as two CIA agents falling apart on Easter Island in 1973. Dark and funny, and playing five minutes away at the Galleria or in Encino, so it’s an easy weeknight.",
+    "url": "https://www.laemmle.com/film/wild-horse-nine"
+   },
+   {
+    "id": "stop-making-sense",
+    "title": "Stop Making Sense",
+    "year": "1984",
+    "dir": "Jonathan Demme",
+    "runtime": "1h 28m",
+    "rating": "PG",
+    "genre": "concert film",
+    "cast": "Talking Heads",
+    "why": "Often called the best concert film ever made. Radiohead took their name from a Talking Heads song, so this one is in your family tree."
+   },
+   {
+    "id": "singin-in-the-rain",
+    "title": "Singin’ in the Rain",
+    "year": "1952",
+    "runtime": "1h 43m",
+    "rating": "G",
+    "genre": "musical"
+   },
+   {
+    "id": "alice-1951",
+    "title": "Alice in Wonderland",
+    "year": "1951",
+    "runtime": "1h 15m",
+    "rating": "G",
+    "genre": "animation",
+    "why": "75th anniversary screening."
+   },
+   {
+    "id": "ishtar",
+    "title": "Ishtar",
+    "year": "1987",
+    "runtime": "1h 47m",
+    "rating": "PG-13",
+    "genre": "comedy"
+   },
+   {
+    "id": "excalibur",
+    "title": "Excalibur",
+    "year": "1981",
+    "runtime": "2h 20m",
+    "rating": "R",
+    "genre": "fantasy",
+    "why": "45th anniversary, part of the Starring Patrick Stewart series."
+   },
+   {
+    "id": "virgin-suicides",
+    "title": "The Virgin Suicides",
+    "year": "1999",
+    "dir": "Sofia Coppola",
+    "runtime": "1h 37m",
+    "rating": "R",
+    "genre": "drama",
+    "why": "Sofia Coppola’s debut, with a dreamy Air score."
+   },
+   {
+    "id": "everest-other-side",
+    "title": "Everest: The Other Side",
+    "year": "2026",
+    "runtime": "",
+    "rating": "",
+    "genre": "documentary"
+   },
+   {
+    "id": "batman-returns",
+    "title": "Batman Returns",
+    "year": "1992",
+    "dir": "Tim Burton",
+    "runtime": "2h 6m",
+    "rating": "PG-13",
+    "genre": "action"
+   },
+   {
+    "id": "ouatih",
+    "title": "Once Upon a Time… in Hollywood",
+    "year": "2019",
+    "dir": "Quentin Tarantino",
+    "runtime": "2h 41m",
+    "rating": "R",
+    "genre": "drama"
+   },
+   {
+    "id": "eyes-wide-shut",
+    "title": "Eyes Wide Shut",
+    "year": "1999",
+    "dir": "Stanley Kubrick",
+    "runtime": "2h 39m",
+    "rating": "R",
+    "genre": "drama"
+   },
+   {
+    "id": "hateful-eight",
+    "title": "The Hateful Eight (Multiplex Version)",
+    "year": "2015",
+    "dir": "Quentin Tarantino",
+    "runtime": "2h 48m",
+    "rating": "R",
+    "genre": "western"
+   },
+   {
+    "id": "gremlins",
+    "title": "Gremlins",
+    "year": "1984",
+    "runtime": "1h 46m",
+    "rating": "PG",
+    "genre": "comedy"
+   },
+   {
+    "id": "station-west",
+    "title": "Station West",
+    "year": "1948",
+    "runtime": "1h 37m",
+    "rating": "",
+    "genre": "western",
+    "why": "Noir western with Dick Powell and Jane Greer."
+   },
+   {
+    "id": "grindhouse",
+    "title": "Grindhouse",
+    "year": "2007",
+    "runtime": "3h 11m",
+    "rating": "R",
+    "genre": "horror"
+   },
+   {
+    "id": "hunger-games-sunrise",
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "year": "2026",
+    "dir": "Francis Lawrence",
+    "runtime": "2h 38m",
+    "rating": "PG-13",
+    "genre": "action",
+    "cast": "Joseph Zada, Jesse Plemons, Ralph Fiennes",
+    "url": "https://www.laemmle.com/film/hunger-games-sunrise-reaping"
+   },
+   {
+    "id": "i-play-rocky",
+    "title": "I Play Rocky",
+    "year": "2026",
+    "dir": "Peter Farrelly",
+    "runtime": "2h 7m",
+    "rating": "PG-13",
+    "genre": "drama",
+    "cast": "Anthony Ippolito, AnnaSophia Robb",
+    "url": "https://www.laemmle.com/film/i-play-rocky"
+   },
+   {
+    "id": "focker-in-law",
+    "title": "Focker In-Law",
+    "year": "2026",
+    "dir": "John Hamburg",
+    "runtime": "1h 45m",
+    "rating": "PG-13",
+    "genre": "comedy",
+    "cast": "Robert De Niro, Ben Stiller, Ariana Grande",
+    "url": "https://www.laemmle.com/film/focker-law"
+   },
+   {
+    "id": "paper-tiger",
+    "title": "Paper Tiger",
+    "year": "2026",
+    "dir": "James Gray",
+    "runtime": "1h 54m",
+    "rating": "R",
+    "genre": "crime drama",
+    "cast": "Adam Driver, Scarlett Johansson, Miles Teller",
+    "url": "https://www.laemmle.com/film/paper-tiger"
+   },
+   {
+    "id": "club-kid",
+    "title": "Club Kid",
+    "year": "2026",
+    "dir": "Jordan Firstman",
+    "runtime": "2h 2m",
+    "rating": "R",
+    "genre": "comedy",
+    "cast": "Jordan Firstman, Cara Delevingne",
+    "url": "https://www.laemmle.com/film/club-kid"
+   },
+   {
+    "id": "elsinore",
+    "title": "Elsinore",
+    "year": "2026",
+    "dir": "Simon Stone",
+    "runtime": "1h 51m",
+    "rating": "R",
+    "genre": "drama",
+    "cast": "Andrew Scott, Olivia Colman",
+    "url": "https://www.laemmle.com/film/elsinore"
+   },
+   {
+    "id": "no-knock",
+    "title": "No Knock - No Charge? The Amir Locke Story",
+    "year": "2026",
+    "runtime": "1h 40m",
+    "rating": "NR",
+    "genre": "documentary",
+    "url": "https://www.laemmle.com/film/no-knock-no-charge-the-amir-locke-story"
+   },
+   {
+    "id": "the-caged",
+    "title": "The Caged",
+    "year": "2026",
+    "dir": "Jeffrey Scott Collins",
+    "runtime": "1h 41m",
+    "rating": "NR",
+    "genre": "horror",
+    "url": "https://www.laemmle.com/film/caged-30847"
+   },
+   {
+    "id": "jane-elliott",
+    "title": "Jane Elliott Against the World",
+    "year": "2026",
+    "dir": "Judd Ehrlich",
+    "runtime": "1h 34m",
+    "rating": "NR",
+    "genre": "documentary",
+    "url": "https://www.laemmle.com/film/jane-elliott-against-world"
+   },
+   {
+    "id": "bitter-christmas",
+    "title": "Bitter Christmas",
+    "year": "2026",
+    "dir": "Pedro Almodóvar",
+    "runtime": "1h 51m",
+    "rating": "R",
+    "genre": "drama",
+    "cast": "Bárbara Lennie, Leonardo Sbaraglia",
+    "lang": "Spanish",
+    "url": "https://www.laemmle.com/film/bitter-christmas"
+   },
+   {
+    "id": "minotaur",
+    "title": "Minotaur",
+    "year": "2026",
+    "dir": "Andrey Zvyagintsev",
+    "runtime": "2h 15m",
+    "rating": "NR",
+    "genre": "drama",
+    "lang": "Russian",
+    "url": "https://www.laemmle.com/film/minotaur"
+   }
+  ],
+  "shows": [
+   {
+    "film": "batman-returns",
+    "th": "newbev",
+    "date": "2026-11-28",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Family matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "batman-returns",
+    "th": "newbev",
+    "date": "2026-11-29",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Family matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "ouatih",
+    "th": "newbev",
+    "date": "2026-11-28",
+    "times": [
+     "11:59 PM"
+    ],
+    "tag": "Midnight",
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-11-28",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "7 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-11-29",
+    "times": [
+     "6:30 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "6:30 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-11-30",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "7:30 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-01",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "7:30 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-02",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "7:30 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-03",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-04",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-05",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm",
+    "sold": [
+     "7 PM"
+    ]
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-06",
+    "times": [
+     "6:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "eyes-wide-shut",
+    "th": "newbev",
+    "date": "2026-12-04",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "hateful-eight",
+    "th": "newbev",
+    "date": "2026-12-04",
+    "times": [
+     "11:59 PM"
+    ],
+    "tag": "Midnight",
+    "fmt": "35mm"
+   },
+   {
+    "film": "eyes-wide-shut",
+    "th": "newbev",
+    "date": "2026-12-05",
+    "times": [
+     "11:59 PM"
+    ],
+    "tag": "Midnight",
+    "fmt": "35mm"
+   },
+   {
+    "film": "gremlins",
+    "th": "newbev",
+    "date": "2026-12-06",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Family matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-11-28",
+    "times": [
+     "1:30 PM",
+     "6 PM",
+     "10:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4331?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "sold": [
+     "1:30 PM",
+     "6 PM"
+    ]
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-11-29",
+    "times": [
+     "2 PM",
+     "6:45 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4298?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "sold": [
+     "2 PM",
+     "6:45 PM"
+    ]
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-11-30",
+    "times": [
+     "11 AM",
+     "3 PM",
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4304?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-01",
+    "times": [
+     "11 AM",
+     "3 PM",
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4306?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-02",
+    "times": [
+     "11 AM",
+     "3 PM",
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4308?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-03",
+    "times": [
+     "11 AM",
+     "3 PM",
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4310?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-04",
+    "times": [
+     "11 AM",
+     "3 PM",
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4317?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-05",
+    "times": [
+     "2 PM",
+     "6:45 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4328?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "station-west",
+    "th": "vista",
+    "date": "2026-12-06",
+    "times": [
+     "2 PM",
+     "6:45 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4329?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-12-04",
+    "times": [
+     "10:30 PM"
+    ],
+    "tag": "Late show",
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4332?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-12-05",
+    "times": [
+     "10:30 PM"
+    ],
+    "tag": "Late show",
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4333?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "grindhouse",
+    "th": "vista",
+    "date": "2026-12-05",
+    "times": [
+     "10 AM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4384?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "grindhouse",
+    "th": "vista",
+    "date": "2026-12-06",
+    "times": [
+     "10 AM"
+    ],
+    "fmt": "35mm",
+    "url": "https://ticketing.uswest.veezi.com/purchase/4385?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "alice-1951",
+    "th": "egyptian",
+    "date": "2026-11-28",
+    "times": [
+     "1 PM"
+    ],
+    "tag": "75th"
+   },
+   {
+    "film": "ishtar",
+    "th": "egyptian",
+    "date": "2026-11-28",
+    "times": [
+     "4:44 PM"
+    ],
+    "note": "“Golden Hour” screening."
+   },
+   {
+    "film": "excalibur",
+    "th": "egyptian",
+    "date": "2026-11-29",
+    "times": [
+     "10 AM"
+    ],
+    "tag": "45th"
+   },
+   {
+    "film": "singin-in-the-rain",
+    "th": "aero",
+    "date": "2026-11-28",
+    "times": [
+     "4 PM"
+    ]
+   },
+   {
+    "film": "stop-making-sense",
+    "th": "aero",
+    "date": "2026-11-28",
+    "times": [
+     "7:30 PM"
+    ]
+   },
+   {
+    "film": "virgin-suicides",
+    "th": "aero",
+    "date": "2026-11-29",
+    "times": [
+     "1 PM"
+    ]
+   },
+   {
+    "film": "everest-other-side",
+    "th": "losfeliz3",
+    "date": "2026-12-01",
+    "times": [
+     "7 PM"
+    ],
+    "tag": "Q&A",
+    "note": "Q&A with the producer, cinematographer and climber Jim Morrison. Free popcorn and soda from National Geographic."
+   },
+   {
+    "film": "club-kid",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "hunger-games-sunrise",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "i-play-rocky",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "paper-tiger",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "wild-horse-nine",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "you-can-see-everything",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "elsinore",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "no-knock",
+    "th": "laemmle-noho",
+    "date": "2026-11-28",
+    "times": [
+     "7 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146524?fm=30840",
+    "note": "Q&A with director Andrew Tyler."
+   },
+   {
+    "film": "no-knock",
+    "th": "laemmle-noho",
+    "date": "2026-11-30",
+    "times": [
+     "1 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146528?fm=30840"
+   },
+   {
+    "film": "no-knock",
+    "th": "laemmle-noho",
+    "date": "2026-12-01",
+    "times": [
+     "7 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146533?fm=30840"
+   },
+   {
+    "film": "no-knock",
+    "th": "laemmle-noho",
+    "date": "2026-12-02",
+    "times": [
+     "7 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146536?fm=30840"
+   },
+   {
+    "film": "the-caged",
+    "th": "laemmle-noho",
+    "date": "2026-12-01",
+    "times": [
+     "7:15 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://www.laemmle.com/film/caged-30847",
+    "note": "Opening night, Q&A with director Jeffrey Scott Collins."
+   },
+   {
+    "film": "jane-elliott",
+    "th": "laemmle-noho",
+    "date": "2026-12-05",
+    "times": [
+     "4 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146167?fm=30763",
+    "note": "Opens Dec 4. Q&As with special guests."
+   },
+   {
+    "film": "jane-elliott",
+    "th": "laemmle-noho",
+    "date": "2026-12-06",
+    "times": [
+     "1 PM",
+     "6 PM"
+    ],
+    "tag": "Q&A",
+    "url": "https://tickets.laemmle.com/ticketing/41820/146169?fm=30763"
+   },
+   {
+    "film": "bitter-christmas",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "elsinore",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "focker-in-law",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "i-play-rocky",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "minotaur",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "wild-horse-nine",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "hunger-games-sunrise",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "wild-horse-nine",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "i-play-rocky",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "focker-in-law",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "hunger-games-sunrise",
+    "th": "amc-citywalk"
+   },
+   {
+    "film": "wild-horse-nine",
+    "th": "amc-citywalk"
+   },
+   {
+    "film": "i-play-rocky",
+    "th": "amc-citywalk"
+   },
+   {
+    "film": "focker-in-law",
+    "th": "amc-citywalk"
+   }
+  ],
+  "note": "Times are from each theater’s own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead. The American Cinematheque calendar was behind a ticket queue, so only its featured screenings are here. The Academy Museum hadn’t posted December screenings yet."
  }
 }
