@@ -36,6 +36,8 @@ GitHub Pages caches files for about 10 minutes. When you change `app.js`, `style
 
 ## Team home games
 
+`booknow` is the "Book now" box: `[{id, title, when, note, tix, tixLabel}]`. `id` must match a card in `events` or `later` (the "See card" button jumps to it, switching tabs if needed); `tix` is the official ticket page ("Tickets" button, or `tixLabel` such as "Check venue"). Items whose card is past or missing are dropped. Panels titled "Book now" are only a fallback for older data.
+
 `games` lists EVERY home game for kings, ducks, lakers, lafc, galaxy, dodgers: `team`, `date`, `opp`, `time`, `venue`, `url`, optional `note` (a standout "why"), `booknow`, `id` (default `g-<team>-<date>`).
 Games on or before `windowEnd` show on "Next 2 weeks"; later ones show on "Further out", one collapsible card per team per month. `teamNotes` adds a caveat line per team (for example a partial schedule).
 
