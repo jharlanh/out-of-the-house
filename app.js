@@ -1085,57 +1085,84 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{i
 // Two ways in. A password works everywhere, including an iPhone home-screen app,
 // which keeps its own storage apart from Safari (email links always open in Safari,
 // so a link can't sign the app in). The emailed link still works in a browser.
+// Every step shows its status right under its own button, so you can see what happened.
+function stat(id,kind,text){
+  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:''); el.textContent=text||'';
+}
+function busy(btn,on,label){
+  const b=$(btn); if(on){b.dataset.label=b.textContent;b.textContent=label;b.disabled=true}
+  else {if(b.dataset.label)b.textContent=b.dataset.label;b.disabled=false}
+}
+const pwKey=()=>'ooth-pw-set-'+(session?.email||'');
+function showPwState(){
+  const done=!!(session&&store.get(pwKey()));
+  $('setpw').hidden=done; $('pw-done').hidden=!done;
+}
+function clearStats(){['signin-stat','setpw-stat'].forEach(id=>stat(id,'',''))}
+$('acct').addEventListener('click',()=>{clearStats();showPwState()});
 async function signInPassword(email,password){
-  note('Signing in…');
+  stat('signin-stat','busy','Signing in…'); busy('signin-btn',true,'Signing in…');
   try{
     const r=await fetch(`${SB}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
-    if(!r.ok){note(r.status===429?'Too many tries. Wait a few minutes and try again.':'That email and password don’t match. No password yet? Use the email link below, then set one.');return}
+    if(!r.ok){
+      stat('signin-stat','err',r.status===429?'Too many tries. Wait a few minutes, then try again.':'That email and password don’t match. No password yet? Tap “Email me a sign-in link” below, then set one.');
+      return;
+    }
     const j=await r.json();
     saveSession({...fromTokenResponse(j),email:(j.user&&j.user.email)||email});
-    $('pw').value=''; updateAuthUI(); $('sheet').close();
-    toast('Signed in. Your hearts are shared now.');
+    store.set(pwKey(),String(Date.now()));
+    $('pw').value=''; clearStats(); updateAuthUI(); showPwState(); $('sheet').close();
+    toast('✓ Signed in. Your hearts are shared now.');
     pull();
-  }catch(_){note('Couldn’t sign in. Check your connection.')}
+  }catch(_){stat('signin-stat','err','Couldn’t sign in. Check your connection and try again.')}
+  finally{busy('signin-btn',false)}
 }
 async function sendLink(email){
   const last=+store.get('ooth-sent-'+email)||0;
   const wait=Math.ceil((last+60000-Date.now())/1000);
-  if(wait>0){note(`We already sent a sign-in link to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
-  note('Sending…');
+  if(wait>0){stat('signin-stat','',`A sign-in link already went to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
+  stat('signin-stat','busy','Sending your sign-in link…');
   const redirect=location.origin+location.pathname;
   try{
     // create_user:false means the link only goes to accounts that already exist.
     const r=await fetch(`${SB}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:false})});
-    if(r.ok) store.set('ooth-sent-'+email,String(Date.now()));
-    note(r.ok?'Sent. Check your email (and spam) for a sign-in link, and open it on this device.':
-      (r.status===429?'A sign-in link was already sent recently, so check your inbox and spam first. The free email service only sends a few links an hour, so if nothing arrived, try again in about an hour.':'That email can’t sign in here.'));
-  }catch(_){note('Couldn’t send the link. Check your connection.')}
+    if(r.ok){store.set('ooth-sent-'+email,String(Date.now()));stat('signin-stat','ok',`✓ Sent to ${email}. Open the link on this device (check spam too).`);return}
+    stat('signin-stat','err',r.status===429?'A link was sent recently, so check your inbox and spam first. The free email service only sends a few an hour; if nothing arrived, try again in about an hour.':'That email can’t sign in here.');
+  }catch(_){stat('signin-stat','err','Couldn’t send the link. Check your connection.')}
 }
 const emailVal=()=>$('email').value.trim().toLowerCase();
 $('signin').addEventListener('submit',ev=>{
   ev.preventDefault();
-  const email=emailVal(); if(!email){note('Enter your email first.');return}
+  const email=emailVal(); if(!email){stat('signin-stat','err','Enter your email first.');$('email').focus();return}
   const pw=$('pw').value;
   if(pw) signInPassword(email,pw);
-  else {note('Type your password, or tap “Email me a sign-in link”.');$('pw').focus()}
+  else {stat('signin-stat','err','Type your password, or tap “Email me a sign-in link”.');$('pw').focus()}
 });
 $('sendlink').addEventListener('click',()=>{
-  const email=emailVal(); if(!email){note('Enter your email first.');$('email').focus();return}
+  const email=emailVal(); if(!email){stat('signin-stat','err','Enter your email first.');$('email').focus();return}
   sendLink(email);
 });
 $('setpw').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const pw=$('newpw').value;
-  if(pw.length<8){note('Use at least 8 characters.');return}
-  note('Saving…');
+  if(pw.length<8){stat('setpw-stat','err',`Use at least 8 characters (that’s ${pw.length}).`);$('newpw').focus();return}
+  stat('setpw-stat','busy','Saving your password…'); busy('setpw-btn',true,'Saving…');
   try{
-    const t=await token(); if(!t){note('You’re signed out. Sign in again first.');return}
+    const t=await token(); if(!t){stat('setpw-stat','err','You’ve been signed out. Sign in again, then set your password.');return}
     const r=await fetch(`${SB}/auth/v1/user`,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
-    if(r.ok){$('newpw').value='';note('Password saved. Use it with your email to sign in on the home-screen app.');return}
+    if(r.ok){
+      $('newpw').value=''; stat('setpw-stat','',''); store.set(pwKey(),String(Date.now())); showPwState();
+      toast('✓ Password saved');
+      return;
+    }
     const j=await r.json().catch(()=>({}));
-    note('Couldn’t save it: '+(j.msg||j.message||j.error_description||'try a longer password')+'.');
-  }catch(_){note('Couldn’t save it. Check your connection.')}
+    const why=String(j.msg||j.message||j.error_description||'').replace(/\.+$/,'');
+    if(/same|different from the old/i.test(why)) stat('setpw-stat','ok','✓ That’s already your password, so it’s set. Use it on the home-screen app.');
+    else stat('setpw-stat','err','Couldn’t save it'+(why?': '+why:'')+'. Try a different password.');
+  }catch(_){stat('setpw-stat','err','Couldn’t save it. Check your connection and try again.')}
+  finally{busy('setpw-btn',false)}
 });
+$('pw-change').addEventListener('click',()=>{$('pw-done').hidden=true;$('setpw').hidden=false;stat('setpw-stat','','');$('newpw').focus()});
 $('signout').addEventListener('click',async()=>{
   const t=session?.access_token;
   saveSession(null); me=''; others=new Map(); updateAuthUI(); note('Signed out. Your hearts stay on this device.'); render();
