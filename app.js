@@ -148,11 +148,11 @@ function updatedLine(){
   // Say how fresh it is in days, so nobody has to do the math. The exact date stays in the tooltip.
   const days=Math.round((dt(todayISO())-dt(u.slice(0,10)))/864e5);
   const ago=days<=0?'today':days===1?'yesterday':`${days} days ago`;
-  // Full refreshes run Monday and Thursday mornings, plus a quick check of the weekend picks on Friday morning.
-  const n=new Date(); n.setHours(7,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
+  // Full refreshes run Monday and Thursday at about 6 AM, plus a quick check of the weekend picks Friday at about 6 AM.
+  const n=new Date(); n.setHours(6,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
   while(![1,4,5].includes(n.getDay())) n.setDate(n.getDate()+1);
   const stale=days>5;
-  return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${DOWL[n.getDay()].slice(0,3)} 7 AM${stale?' · <b class="stale">may be out of date</b>':''}`;
+  return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${DOWL[n.getDay()].slice(0,3)} 6 AM${stale?' · <b class="stale">may be out of date</b>':''}`;
 }
 // Has an event already finished today? Uses "until 9 PM" or a range's end when given, else the last time
 // mentioned + 3 hours (so "4 PM, 21+ party 10 PM" runs late). No time, multi-day, or another day: never "over".
