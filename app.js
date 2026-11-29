@@ -381,8 +381,8 @@ function card(e0,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${eyebrow(e)}
-      <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?whenSlot(e0.id):''}</div>
-      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(e.listed)}</div>`:''}
+      <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?' '+whenSlot(e0.id):''}</div>
+      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:''}
       <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
       ${evLinks(e,'sm')}
