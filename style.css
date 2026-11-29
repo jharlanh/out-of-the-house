@@ -972,7 +972,45 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .tsrc a{color:var(--accent-text)}
 @media (min-width:760px){dialog.trailersheet{margin:auto;border-radius:22px}}
 
-/* For you: the sparkle is filled in the palette yellow, with an amber edge so it holds up on light and dark chips. */
-.chip[data-f="taste"] svg{fill:var(--accent);stroke:#D9861A;opacity:1}
+/* For you: the sparkle is the logo pin's yellow gradient, edge and all. */
+.chip[data-f="taste"] svg{fill:url(#spark-sun);stroke:url(#spark-sun);opacity:1}
+/* ---------- Your plan: edit pencil (only on saved or booked cards) ---------- */
+.pl .pen{display:inline-grid;place-items:center;width:26px;height:22px;margin:-3px -7px -3px 4px;padding:0;border:0;border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:0 999px 999px 0;background:transparent;color:inherit;cursor:pointer;position:relative}
+.pl .pen::after{content:"";position:absolute;inset:-10px -6px}
+.pl .pen svg{width:13px;height:13px}
+.pl .pen:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.card .when.own{color:var(--fg)}
+.card .when.own::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.card .listed{font-size:12px;color:var(--muted)}
+.mynote{margin:6px 0 0;font-size:13.5px;color:var(--soft)}
+.editsheet form{gap:12px;margin-top:12px}
+.editsheet label{display:grid;gap:4px;font-weight:600;font-size:13.5px}
+.editsheet .edrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editsheet input[type=date],.editsheet input[type=time],.editsheet input[type=text]{font:16px var(--body);height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.editsheet .linkbtn{justify-self:center}
+
+/* ---------- Booked: the celebration (celebrate.js) ---------- */
+.cb-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.act.bk.cb-calm{animation:cb-glow 1.3s ease-out}
+@keyframes cb-glow{0%{box-shadow:0 0 0 0 rgba(253,231,66,.9);background:#FDE742;color:#333}70%{box-shadow:0 0 0 12px rgba(253,231,66,0)}100%{box-shadow:none}}
+/* pin */
+.cb-pin{position:fixed;width:46px;height:60px;margin:-60px 0 0 -23px;transform-origin:50% 100%;animation:cb-drop 1.6s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.cb-pin svg{width:100%;height:100%;overflow:visible}
+.cb-pin .cb-gold{clip-path:inset(100% 0 0 0);animation:cb-fill .35s .62s ease-out forwards}
+@keyframes cb-drop{0%{transform:translateY(-70vh) scale(.9);opacity:0}8%{opacity:1}32%{transform:translateY(0) scale(1.08,.82)}40%{transform:translateY(-14px) scale(.95,1.06)}48%{transform:translateY(0) scale(1)}80%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(4px) scale(.6);opacity:0}}
+@keyframes cb-fill{to{clip-path:inset(0 0 0 0)}}
+.cb-ring{position:fixed;width:16px;height:6px;margin:-3px 0 0 -8px;border:2px solid #00ACD0;border-radius:50%;opacity:0;animation:cb-ring .9s ease-out forwards}
+@keyframes cb-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
+.cb-pinned{animation:cb-tint 1.6s ease-out}
+@keyframes cb-tint{30%,70%{box-shadow:0 0 0 3px #FDE742}}
+/* "We're going!" tag */
+.cb-going{position:fixed;z-index:2;display:grid;padding:7px 12px 6px;border-radius:12px 12px 12px 3px;background:#FDE742;color:#333;box-shadow:0 6px 16px rgba(0,0,0,.22);white-space:nowrap;transform-origin:0 100%;animation:cb-pop 2.2s cubic-bezier(.3,1.5,.5,1) forwards}
+.cb-going b{color:inherit;font:800 16px/1.1 var(--display)}
+.cb-going small{font:700 10.5px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#6b5a00}
+@keyframes cb-pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}14%{opacity:1;transform:scale(1.06) rotate(-3deg)}22%{transform:scale(1) rotate(-3deg)}82%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:translateY(-6px) scale(.96) rotate(-3deg)}}
+/* confetti */
+.cb-bit{position:fixed;width:7px;height:10px;margin:-5px 0 0 -3px;border-radius:1.5px;opacity:0;animation:cb-burst 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes cb-burst{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.cb-pin,.cb-going,.cb-bit,.cb-ring{display:none}.cb-pinned{animation:none}}
 .flinks.tl{position:relative;z-index:2}
 .feature .flinks{margin:8px 0 4px}
