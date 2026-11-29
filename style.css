@@ -230,6 +230,11 @@ section.wk{margin-top:30px}
 .act.bk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .pgroup h2 span{color:var(--muted);font-weight:700}
 .psub{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+.svchips{margin:4px 0 -6px;padding-top:2px}
+.svchips .chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;font-size:13.5px}
+.svchips .chip .n{font-weight:700;font-size:12px;opacity:.6}
+.svchips .chip[aria-pressed="true"] .ci{color:var(--chip-on-fg)}
+.svchips + .sres h2{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.heart{transition:none}}
 /* Not for me: a quiet ✕, smaller and softer than the heart, so it never competes with it */
 .nope{position:absolute;top:56px;right:12px;width:36px;height:36px;border-radius:999px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s,transform .12s}
@@ -345,10 +350,13 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
 .sheet h2{font-size:22px;font-weight:800;padding-right:48px}
 .sheet p{margin:8px 0 0}
 .sheet form{display:grid;gap:10px}
-.sheet input[type=email]{font:16px var(--body);height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.sheet input[type=email],.sheet input[type=password]{font:16px var(--body);height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .primary{min-height:48px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--body);cursor:pointer}
 .ghost{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--chip);font:600 14px var(--body);cursor:pointer;margin-top:10px}
 .msg{color:var(--muted);font-size:14px;min-height:1em}
+#setpw{margin:14px 0 4px}
+.sheet .small{font-size:13.5px;line-height:1.5}
+.sheet .small .linkbtn{padding:0 2px;min-height:0;font-size:13.5px}
 .more-info{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
 .more-info summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .more-info>div{font-size:14px;color:var(--muted)}

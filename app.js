@@ -800,17 +800,38 @@ function hiddenBox(){
   return `<details class="hidbox" id="hidbox"><summary><h2>Hidden <span>${list.length}</span></h2><small>Only you see this list. Hiding something never changes anyone else’s view.</small></summary>
     <ul>${list.map(e=>{const d=dt(e.iso);return `<li><span class="hd">${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><span class="ht">${esc(e.title)}</span><button type="button" class="pbtn ghost sm" data-unhide="${esc(e.id)}" aria-label="Restore ${esc(e.title)}">Restore</button></li>`}).join('')}</ul></details>`;
 }
+// Category chips inside Saved. They only appear once saved things span 2 or more categories, list only
+// the categories that are there, and narrow the Booked / Both in / Interested groups instead of replacing them.
+let savedCats=new Set();
+const svCat=e=>CATS[e.cat]?e.cat:'stage';
+function savedChips(items){
+  const n=new Map(); items.forEach(e=>n.set(svCat(e),(n.get(svCat(e))||0)+1));
+  [...savedCats].forEach(k=>{if(!n.has(k))savedCats.delete(k)});
+  if(n.size<2){savedCats.clear();return ''}
+  // Same order as the main chips: Comedy, Live music, Movies first, then the rest.
+  const order=[...new Set(['comedy','music','film',...Object.keys(CATS)])].filter(k=>n.has(k));
+  const label=k=>({film:'Movies',pets:'Dogs'})[k]||CATS[k];
+  const chip=(k,txt,count,icon='')=>`<button type="button" class="chip" data-svc="${k}" aria-pressed="${k?savedCats.has(k):!savedCats.size}">${icon}${esc(txt)}<span class="n">${count}</span></button>`;
+  return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('','All',items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
+}
 function renderSaved(){
-  const items=savedItems();
+  const all=savedItems(), chips=savedChips(all);
+  const items=savedCats.size?all.filter(e=>savedCats.has(svCat(e))):all;
   if(!items.length){
     $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
     return;
   }
   // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
   const G=[['booked','🎟 Booked','Tickets in hand.'],['both','✓✓ Both in','You both hearted it. Next step: book it.'],['int','♥ Interested','One of you hearted it.']];
-  $('view-saved').innerHTML=G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
+  $('view-saved').innerHTML=chips+G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
     return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
+$('view-saved').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-svc]'); if(!b) return;
+  const k=b.dataset.svc;
+  if(!k) savedCats.clear(); else if(savedCats.has(k)) savedCats.delete(k); else savedCats.add(k);
+  rerender();
+});
 function renderRail(){
   const items=savedItems();
   $('rail').innerHTML=`<div class="railbox"><h2>♥ Saved <span>${items.length||''}</span></h2>
@@ -1041,9 +1062,22 @@ function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()}));
-$('signin').addEventListener('submit',async ev=>{
-  ev.preventDefault();
-  const email=$('email').value.trim().toLowerCase(); if(!email){note('Enter your email first.');return}
+// Two ways in. A password works everywhere, including an iPhone home-screen app,
+// which keeps its own storage apart from Safari (email links always open in Safari,
+// so a link can't sign the app in). The emailed link still works in a browser.
+async function signInPassword(email,password){
+  note('Signing in…');
+  try{
+    const r=await fetch(`${SB}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    if(!r.ok){note(r.status===429?'Too many tries. Wait a few minutes and try again.':'That email and password don’t match. No password yet? Use the email link below, then set one.');return}
+    const j=await r.json();
+    saveSession({...fromTokenResponse(j),email:(j.user&&j.user.email)||email});
+    $('pw').value=''; updateAuthUI(); $('sheet').close();
+    toast('Signed in. Your hearts are shared now.');
+    pull();
+  }catch(_){note('Couldn’t sign in. Check your connection.')}
+}
+async function sendLink(email){
   const last=+store.get('ooth-sent-'+email)||0;
   const wait=Math.ceil((last+60000-Date.now())/1000);
   if(wait>0){note(`We already sent a sign-in link to ${email}. Check your inbox and spam. You can ask for a new one in ${wait} seconds.`);return}
@@ -1056,6 +1090,31 @@ $('signin').addEventListener('submit',async ev=>{
     note(r.ok?'Sent. Check your email (and spam) for a sign-in link, and open it on this device.':
       (r.status===429?'A sign-in link was already sent recently, so check your inbox and spam first. The free email service only sends a few links an hour, so if nothing arrived, try again in about an hour.':'That email can’t sign in here.'));
   }catch(_){note('Couldn’t send the link. Check your connection.')}
+}
+const emailVal=()=>$('email').value.trim().toLowerCase();
+$('signin').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const email=emailVal(); if(!email){note('Enter your email first.');return}
+  const pw=$('pw').value;
+  if(pw) signInPassword(email,pw);
+  else {note('Type your password, or tap “Email me a sign-in link”.');$('pw').focus()}
+});
+$('sendlink').addEventListener('click',()=>{
+  const email=emailVal(); if(!email){note('Enter your email first.');$('email').focus();return}
+  sendLink(email);
+});
+$('setpw').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const pw=$('newpw').value;
+  if(pw.length<8){note('Use at least 8 characters.');return}
+  note('Saving…');
+  try{
+    const t=await token(); if(!t){note('You’re signed out. Sign in again first.');return}
+    const r=await fetch(`${SB}/auth/v1/user`,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    if(r.ok){$('newpw').value='';note('Password saved. Use it with your email to sign in on the home-screen app.');return}
+    const j=await r.json().catch(()=>({}));
+    note('Couldn’t save it: '+(j.msg||j.message||j.error_description||'try a longer password')+'.');
+  }catch(_){note('Couldn’t save it. Check your connection.')}
 });
 $('signout').addEventListener('click',async()=>{
   const t=session?.access_token;
@@ -1325,11 +1384,9 @@ function tasteRow(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) pull()});
 setInterval(()=>{if(!document.hidden) pull()},60000);
 
-(async()=>{
-  try{
-    const r=await fetch('data/events.json',{cache:'no-cache'});
-    DATA=await r.json();
-  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
+// Turn events.json into the lists the page draws from. Used on first load and on pull-to-refresh.
+function ingest(data){
+  DATA=data; BYID=new Map(); CUR=new Map(); THEATERS.clear();
   const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
   EVENTS=DATA.events||[]; LATER=(DATA.later||[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||''));
   EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title);e.iso=evISO(e);e.kind='now'});
@@ -1356,6 +1413,24 @@ setInterval(()=>{if(!document.hidden) pull()},60000);
   [...EVENTS,...LATER,...GAMES,...FILMS].forEach(e=>BYID.set(e.id,e));
   IDS=new Set(BYID.keys());
   curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
+}
+// Pull-to-refresh (ptr.js) calls this: fresh events and hearts, redrawn in place, so the page
+// doesn't blank out and reload. Your tab, filters and search stay as they were.
+window.ootRefresh=async()=>{
+  const r=await fetch('data/events.json',{cache:'no-store'});
+  if(!r.ok) throw new Error('http-'+r.status);
+  ingest(await r.json());
+  [mine,booked].forEach(set=>[...set].forEach(id=>IDS.has(id)||set.delete(id)));
+  {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
+  renderStatic(); render();
+  await pull();
+};
+
+(async()=>{
+  try{
+    const r=await fetch('data/events.json',{cache:'no-cache'});
+    ingest(await r.json());
+  }catch(_){ $('vtitle').textContent='Couldn’t load events. Try refreshing.'; return }
   try{(JSON.parse(store.get(LS)||'[]')).forEach(id=>IDS.has(id)&&mine.add(id))}catch(_){}
   try{(JSON.parse(store.get(LSB)||'[]')).forEach(id=>IDS.has(id)&&booked.add(id))}catch(_){}
   try{const h=JSON.parse(store.get(LSH)||'[]');if(Array.isArray(h))hidden=new Map(h.filter(x=>Array.isArray(x)&&typeof x[0]==='string').slice(-300));reindexHidden()}catch(_){}
