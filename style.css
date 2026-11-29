@@ -724,3 +724,55 @@ dialog.tastesheet{max-width:640px;height:88vh;padding-top:10px}
 .ptr-only{display:none}
 @media (hover:none) and (pointer:coarse){.ptr-only{display:inline}}
 @media (prefers-reduced-motion:reduce){.skel-card i,.skel-card b,.down-wobble,.down-z{animation:none}}
+
+/* ---------- Signed-out splash: "the poster" ---------- */
+html.splashed,html.splashed body{overflow:hidden}
+html.splashed .tabbar,html.splashed .bar,html.splashed main{visibility:hidden}
+.splash{position:fixed;inset:0;z-index:60;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(170deg,#80D8F5 0%,#00ACD0 62%,#0090b3 100%);color:#10262d;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px)}
+.sp-sun{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#FDE742 0%,#FFAD46 60%,transparent 61%);right:-210px;top:-190px;pointer-events:none}
+.sp-top{position:relative;padding:20px 22px 0;display:flex;align-items:center;gap:10px;font:800 19px var(--display)}
+.sp-hero{position:relative;padding:24px 22px 0}
+.sp-hero h1{font-size:42px;line-height:.98;letter-spacing:-.02em;font-weight:800;color:#10262d}
+.sp-hero h1 em{font-style:normal;background:#FDE742;padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sp-lede{font-size:16px;margin:14px 0 0;color:#173a44;max-width:36ch}
+.sp-stack{position:relative;height:330px;margin:20px 22px 0;flex:none}
+.sp-tix{position:absolute;width:min(260px,74vw);background:#fff;color:#333;border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,40,60,.28)}
+.sp-tix h3{font-size:17px;line-height:1.15;margin:4px 0;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-date{font:800 11.5px var(--body);letter-spacing:.08em;color:#00708c;text-transform:uppercase}
+.sp-where{font-size:12.5px;color:#5b6670}
+.sp-tag{display:inline-block;margin-top:8px;border-radius:999px;font:700 11px var(--body);padding:3px 9px;background:#FFAD46;color:#333}
+.sp-tag.k2{background:#FDE742}
+.sp-tag.k3{background:#e9f8ee;color:#11703a}
+.sp-tix.t1{left:0;top:0;transform:rotate(-5deg)}
+.sp-tix.t2{right:0;top:100px;transform:rotate(4deg);z-index:2}
+.sp-tix.t3{left:12px;top:200px;transform:rotate(-2deg);z-index:3}
+.sp-cta{position:relative;display:grid;gap:10px}
+.sp-mob{padding:18px 22px calc(24px + env(safe-area-inset-bottom,0px));margin-top:auto}
+.sp-desk{display:none}
+.sp-btn{height:50px;border-radius:999px;font:600 16px var(--body);cursor:pointer;width:100%}
+.sp-btn.pri{background:#333;color:#fff;border:0}
+.sp-btn.sec{background:transparent;color:#10262d;border:1.5px solid rgba(16,38,45,.35)}
+.sp-btn:focus-visible{outline:3px solid #FDE742;outline-offset:2px}
+.sp-fine{font-size:12.5px;text-align:center;margin:2px 0 0;color:#173a44}
+@media (min-width:760px){
+  .splash{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr;align-items:center}
+  .sp-top{grid-column:1/-1;padding:28px 56px 0}
+  .sp-hero{padding:0 0 0 56px}
+  .sp-hero h1{font-size:clamp(56px,6vw,76px)}
+  .sp-lede{font-size:18px}
+  .sp-desk{display:grid;padding-top:28px;max-width:380px}
+  .sp-mob{display:none}
+  .sp-stack{grid-column:2;grid-row:2;height:520px;margin:0 40px 0 0}
+  .sp-tix{width:300px;padding:18px 20px}
+  .sp-tix h3{font-size:20px}
+  .sp-tix.t1{left:20px;top:0}.sp-tix.t2{right:auto;left:180px;top:170px}.sp-tix.t3{left:40px;top:345px}
+  .sp-sun{width:760px;height:760px;right:-260px;top:-300px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sp-tix{animation:spin .6s cubic-bezier(.2,.8,.2,1) both}
+  .sp-tix.t2{animation-delay:.08s}.sp-tix.t3{animation-delay:.16s}
+}
+@keyframes spin{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}

@@ -1079,7 +1079,43 @@ function updateAuthUI(){
   $('acct-in').hidden=!inn; $('signin').hidden=inn||!enabled;
   $('who').textContent=inn?session.email:'';
   if(!enabled) note('Hearts are saved in this browser.');
+  showSplash();
 }
+// ---------- Signed-out splash ("the poster") ----------
+// Signed out, you see a front door instead of the feed: the brand, one promise, and three
+// real ticket cards from this week's data (a big show, a small room, something around the
+// corner). It's a front door, not a lock: events.json itself stays public.
+const SP_BIG=/kia forum|rose bowl|hollywood bowl|intuit dome|crypto|sofi|greek theatre|dodger stadium|bmo|honda center|the ford/i;
+// Smallest rooms first: a small comedy club beats a big theater show.
+const SP_SMALL=[/flappers/i,/largo/i,/ucb/i,/starlight/i,/lab\b/i,/dynasty|elysian/i,/laugh factory/i,/improv/i,/comedy store/i];
+const SP_FALLBACK=[
+  {tag:'Big night',date:'SAT JAN 16',title:'Modest Mouse',where:'Kia Forum · Inglewood'},
+  {tag:'Small room',date:'WED DEC 2 · 8:30 PM',title:'Ali Wong: Work in Progress',where:'The Improv Lab · Melrose'},
+  {tag:'Around the corner',date:'SAT NOV 28 · 6:30 PM',title:'Miriam Posner: “Seeing Like a Supply Chain”',where:'Village Well Books · Culver City'},
+];
+function splashCards(){
+  if(LOAD!=='ready') return SP_FALLBACK;
+  const today=todayISO(), up=[...EVENTS,...LATER].filter(e=>(e.end||e.iso)>today).sort((a,b)=>a.iso<b.iso?-1:1);
+  const fmt=e=>bigDate(e).replace(/<[^>]+>/g,'');
+  const where=e=>[e.venue,e.hood].filter(Boolean).join(' · ');
+  const liked=e=>e.match&&e.match.t==='liked';
+  // Big night: an arena show by a band you actually play, else any arena show.
+  const arena=up.filter(e=>e.cat==='music'&&SP_BIG.test(e.venue||''));
+  const big=arena.find(liked)||arena.find(e=>e.match)||arena[0];
+  const comedy=up.filter(e=>e.cat==='comedy'), rank=e=>{const i=SP_SMALL.findIndex(r=>r.test(e.venue||''));return i<0?99:i};
+  const small=comedy.slice().sort((a,b)=>rank(a)-rank(b)||(a.iso<b.iso?-1:1))[0];
+  const local=up.find(e=>e.cat==='books'&&/book|librar/i.test(e.venue||''))||up.find(e=>e.cat==='books');
+  return [[big,'Big night'],[small,'Small room'],[local,local&&local.valley?'Around the corner':'Author talk']].map(([e,tag],i)=>e?{tag,date:fmt(e),title:e.title,where:where(e)}:SP_FALLBACK[i]);
+}
+function showSplash(){
+  const on=enabled&&!session&&!/access_token=/.test(location.hash);
+  $('splash').hidden=!on; document.documentElement.classList.toggle('splashed',on);
+  if(!on) return;
+  $('sheet-h').textContent='Welcome back';
+  $('sp-stack').innerHTML=splashCards().map((c,i)=>`<div class="sp-tix t${i+1}"><div class="sp-date">${esc(c.date)}</div><h3>${esc(c.title)}</h3><div class="sp-where">${esc(c.where)}</div><span class="sp-tag k${i+1}">${esc(c.tag)}</span></div>`).join('');
+}
+document.querySelectorAll('[data-sp-signin]').forEach(b=>b.addEventListener('click',()=>{openSheet();setTimeout(()=>$('email').focus(),50)}));
+document.querySelectorAll('[data-sp-link]').forEach(b=>b.addEventListener('click',()=>{openSheet();note('Enter your email, then tap “Email me a sign-in link”.');setTimeout(()=>$('email').focus(),50)}));
 function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
@@ -1701,7 +1737,7 @@ function start(){
   loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
 }
 (async()=>{
-  renderWait();
+  renderWait(); showSplash();
   if(await boot()) start();
 })();
 })();
