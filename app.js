@@ -488,15 +488,15 @@ function computeRank(){
   if(!scored()) return;
   const today=todayISO(), lean=leanOf();
   const pool=EVENTS.filter(e=>upcoming(e,today)&&!isHidden(e)).map(e=>{const s=scoreOf(e,lean);SC.set(e.id,s);return {e,s,adj:s.total,rep:0}});
-  const cnt={}, take=x=>{cnt[x.e.cat]=(cnt[x.e.cat]||0)+1;RANK.push(x)};
+  // The repeat penalty only counts cards that actually made the picks.
+  const cnt={}, ok=x=>x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2);
+  let n=0; const take=x=>{RANK.push(x); x.pick=n<W.picks&&ok(x); if(x.pick){n++;cnt[x.e.cat]=(cnt[x.e.cat]||0)+1}};
   pool.filter(x=>x.s.must).sort((a,b)=>b.s.total-a.s.total).forEach(take);
   const rest=pool.filter(x=>!x.s.must);
   while(rest.length){
     let bi=0,bv=-1e9; rest.forEach((x,i)=>{const v=x.s.total+W.repeat*(cnt[x.e.cat]||0); if(v>bv){bv=v;bi=i}});
     const [x]=rest.splice(bi,1); x.adj=bv; x.rep=bv-x.s.total; take(x);
   }
-  // A top pick must also fit at least one of you (2 of 3 or better), so logistics alone can't carry a card in.
-  let n=0; RANK.forEach(x=>{x.pick=n<W.picks&&(x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2)); if(x.pick) n++});
 }
 function pickText(x){
   const old=(DATA.curated||[]).find(c=>c.title===x.e.title)||{};
