@@ -1124,8 +1124,11 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{i
 // which keeps its own storage apart from Safari (email links always open in Safari,
 // so a link can't sign the app in). The emailed link still works in a browser.
 // Every step shows its status right under its own button, so you can see what happened.
+// A warning triangle for problems, so an amber status never relies on a bare "!".
+const WARN='<svg class="fi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 function stat(id,kind,text){
-  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:''); el.textContent=text||'';
+  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:'');
+  if(kind==='err'&&text){el.innerHTML=WARN+'<span></span>';el.lastChild.textContent=text} else el.textContent=text||'';
 }
 function busy(btn,on,label){
   const b=$(btn); if(on){b.dataset.label=b.textContent;b.textContent=label;b.disabled=true}
@@ -1401,7 +1404,7 @@ function setProfile(k,patch){
   queueSave();
 }
 // Saving is automatic, a moment after each change. No Save button to remember.
-function tsSay(kind,html){const el=$('ts-msg'); el.hidden=!html; el.className='fstat ts-msg'+(kind?' '+kind:''); el.innerHTML=html?(kind==='ok'?'<span aria-hidden="true">✓</span> ':kind==='err'?'<span aria-hidden="true">!</span> ':'')+`<span>${html}</span>`:''}
+function tsSay(kind,html){const el=$('ts-msg'); el.hidden=!html; el.className='fstat ts-msg'+(kind?' '+kind:''); el.innerHTML=html?(kind==='ok'?'<span aria-hidden="true">✓</span> ':kind==='err'?WARN:'')+`<span>${html}</span>`:''}
 function queueSave(){
   clearTimeout(tsTimer); tsSay('busy','Saving…');
   tsTimer=setTimeout(pushTaste,700);
@@ -1565,7 +1568,7 @@ function uploadCard(k){
     <div class="up-top"><span class="up-i">${log.length?'<b aria-hidden="true">✓</b>':UPICON}</span>
       <div class="up-t"><h3 id="up-h">${log.length?esc(c.t).replace('Upload your','Your'):esc(c.t)}</h3><p>${log.length?'Upload a newer file any time. We’ll keep the picks in step.':esc(c.s)}</p></div></div>
     <div class="up-act"><label class="filebtn up-btn"><input type="file" data-tsfile="${k}" accept="${c.accept}" multiple>${UPICON}<span>${log.length?'Upload a newer file':esc(c.btn)}</span></label><span class="up-drop">or drop it here</span></div>
-    ${st?`<p class="fstat ${st.kind}" role="status" aria-live="polite">${st.kind==='ok'?'<span aria-hidden="true">✓</span> ':st.kind==='err'?'<span aria-hidden="true">!</span> ':''}<span>${st.text}</span></p>`:''}
+    ${st?`<p class="fstat ${st.kind}" role="status" aria-live="polite">${st.kind==='ok'?'<span aria-hidden="true">✓</span> ':st.kind==='err'?WARN:''}<span>${st.text}</span></p>`:''}
     ${log.length?`<div class="uplog"><h4>Upload log</h4><ol>${log.map(u=>`<li><span class="ul-d">${esc(upDate(u.at))}</span><span>${esc(u.what)}${u.added?` · added ${u.added}`:''}</span></li>`).join('')}</ol>
       ${top.length?`<p class="small">${k==='music'?'Your most-played':'Films you loved'}: ${top.map(esc).join(', ')}</p>`:''}</div>`:''}
     <details class="up-how"><summary>How to get the file</summary><ol class="ts-steps">${c.how}</ol>
