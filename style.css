@@ -345,12 +345,13 @@ dialog.sheet::backdrop{background:rgba(10,10,20,.45)}
 .sheet h2{font-size:22px;font-weight:800;padding-right:48px}
 .sheet p{margin:8px 0 0}
 .sheet form{display:grid;gap:10px}
-.sheet input[type=email],.sheet #code{font:16px var(--body);height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.sheet input[type=email],.sheet input[type=password]{font:16px var(--body);height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .primary{min-height:48px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--body);cursor:pointer}
 .ghost{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--chip);font:600 14px var(--body);cursor:pointer;margin-top:10px}
 .msg{color:var(--muted);font-size:14px;min-height:1em}
-.sheet #code{width:100%;min-width:0;box-sizing:border-box;font:600 24px/1 var(--body);letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}
-.codelinks{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#setpw{margin:14px 0 4px}
+.sheet .small{font-size:13.5px;line-height:1.5}
+.sheet .small .linkbtn{padding:0 2px;min-height:0;font-size:13.5px}
 .more-info{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
 .more-info summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .more-info>div{font-size:14px;color:var(--muted)}

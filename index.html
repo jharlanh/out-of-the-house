@@ -83,20 +83,22 @@
   <h2 id="sheet-h">Share your saved picks</h2>
   <div id="acct-in" hidden>
     <p class="muted">Signed in as <b id="who"></b>. Each of you has your own hearts. When you both heart something it shows ✓✓ Both in.</p>
+    <form id="setpw" novalidate>
+      <p class="muted"><b>Set a password</b> to sign in on the home-screen app, or anywhere an email link won’t work.</p>
+      <label class="vh" for="newpw">New password</label>
+      <input type="password" id="newpw" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+      <button type="submit" class="ghost">Save password</button>
+    </form>
     <button class="ghost" id="signout" type="button">Sign out</button>
   </div>
   <form id="signin" novalidate>
-    <p class="muted">Hearts save on this device right away. Sign in and they’re shared with your wife too. We’ll email you a code to type here.</p>
+    <p class="muted">Hearts save on this device right away. Sign in and they’re shared with your wife too.</p>
     <label class="vh" for="email">Email</label>
-    <input type="email" id="email" placeholder="Your email" autocomplete="email" required>
-    <button type="submit" class="primary">Email me a code</button>
-  </form>
-  <form id="codeform" novalidate hidden>
-    <p class="muted">We sent a code to <b id="code-to"></b>. Type it here. On a laptop you can also just tap the link in the email.</p>
-    <label class="vh" for="code">Sign-in code</label>
-    <input type="text" id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" placeholder="Code" required>
+    <input type="email" id="email" placeholder="Your email" autocomplete="username" required>
+    <label class="vh" for="pw">Password</label>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
     <button type="submit" class="primary">Sign in</button>
-    <div class="codelinks"><button type="button" class="linkbtn" id="code-resend">Send a new code</button><button type="button" class="linkbtn" id="code-back">Use a different email</button></div>
+    <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
   <p class="msg" id="syncnote" role="status"></p>
   <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
