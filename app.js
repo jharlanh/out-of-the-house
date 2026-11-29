@@ -632,6 +632,7 @@ function filmPick(f,i){
       <div class="eyebrow"><span class="tp">★ Movie pick #${i+1}</span>${f.tag?` · ${esc(f.tag)}`:''}</div>
       <h3>${esc(f.title)}</h3>
       <div class="meta">${[f.year,f.dir&&'Dir. '+f.dir,f.runtime,f.rating].filter(Boolean).map(esc).join(' · ')}</div>
+      ${filmLinks(f)}
       <div class="badges">${planSlot(f.id)}${tb?`<span class="badge ${tb[0]}">${esc(tb[1])}</span>`:''}</div>
     </div>
     <div class="fwb">
@@ -653,6 +654,7 @@ function theaterBlock(t,films){
     <summary><span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span><span class="tn"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<span class="tsub">${[t.hood,t.drive&&t.drive+' drive',`${n} film${n===1?'':'s'}`].filter(Boolean).map(esc).join(' · ')}</span>${t.note?`<span class="tsub thn">${esc(t.note)}</span>`:''}</span></summary>
     <ul class="flist">${films.map(([f,items])=>`<li class="frow${f.pick?' star':''}">
       <div class="fr1"><b>${esc(f.title)}</b>${f.pick?' <span class="star-i" title="Movie pick">★</span>':''}${(f.match||f.ematch)&&tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''} <span class="fm2">${[f.year,f.runtime,f.rating,[...new Set(items.map(x=>x.fmt).filter(Boolean))].join('/')].filter(Boolean).map(esc).join(' · ')}</span> ${planSlot(f.id)}</div>
+      ${filmLinks(f,'sm')}
       ${items.some(x=>x.date)?`<div class="tchips">${timeChips(items,t,8,true)}</div>`:''}
       ${showNotes(items).map(x=>`<p class="snote">${esc(x)}</p>`).join('')}
       ${heart(f,'th-'+t.id)}
@@ -767,6 +769,29 @@ function topMovie(keys,f,n){
     </div>
   </details>`};
 }
+
+// Trailer and IMDb for a film. A YouTube id we've confirmed comes from the studio's own channel plays
+// in the app; otherwise Trailer opens the film's IMDb videos page. Only exact IMDb ids (tt…), never a search.
+const okTT=f=>/^tt\d{7,9}$/.test(f.imdb||''), okYT=f=>/^[\w-]{11}$/.test(f.yt||'');
+function filmLinks(f,cls){
+  const tt=okTT(f), yt=okYT(f); if(!tt&&!yt) return '';
+  const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const tr=yt?`<button type="button" class="flk tr" data-trailer="${esc(f.yt)}" data-ttl="${esc(f.title)}">${play}Trailer</button>`
+    :`<a class="flk tr" href="https://www.imdb.com/title/${esc(f.imdb)}/videogallery/" target="_blank" rel="noopener noreferrer">${play}Trailer</a>`;
+  const im=tt?`<a class="flk im" href="https://www.imdb.com/title/${esc(f.imdb)}/" target="_blank" rel="noopener noreferrer" aria-label="${esc(f.title)} on IMDb"><b>IMDb</b></a>`:'';
+  return `<span class="flinks${cls?' '+cls:''}">${tr}${im}</span>`;
+}
+function openTrailer(id,title){
+  let d=$('trailersheet');
+  if(!d){d=document.createElement('dialog');d.className='sheet trailersheet';d.id='trailersheet';d.setAttribute('aria-label','Trailer');
+    d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()});
+    d.addEventListener('close',()=>{const f=d.querySelector('iframe');if(f)f.src='about:blank'});document.body.appendChild(d)}
+  d.innerHTML=`<button type="button" class="close" data-close aria-label="Close">✕</button><h2>${esc(title)}</h2>
+    <div class="tvid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(title)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="tsrc"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer">Open in YouTube →</a></p>`;
+  d.showModal();
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-trailer]');if(b){ev.preventDefault();openTrailer(b.dataset.trailer,b.dataset.ttl||'Trailer')}});
 
 // ---------- Views ----------
 function viewHead(){
