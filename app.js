@@ -1124,8 +1124,11 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{i
 // which keeps its own storage apart from Safari (email links always open in Safari,
 // so a link can't sign the app in). The emailed link still works in a browser.
 // Every step shows its status right under its own button, so you can see what happened.
+// A warning triangle for problems, so an amber status never relies on a bare "!".
+const WARN='<svg class="fi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 function stat(id,kind,text){
-  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:''); el.textContent=text||'';
+  const el=$(id); el.hidden=!text; el.className='fstat'+(kind?' '+kind:'');
+  if(kind==='err'&&text){el.innerHTML=WARN+'<span></span>';el.lastChild.textContent=text} else el.textContent=text||'';
 }
 function busy(btn,on,label){
   const b=$(btn); if(on){b.dataset.label=b.textContent;b.textContent=label;b.disabled=true}
@@ -1335,7 +1338,7 @@ function openCard(id){
   const el=document.querySelector(`.card[data-ev="${CSS.escape(id)}"]:not(.feature)`)||document.querySelector(`.heart[data-id="${CSS.escape(id)}"]`)?.closest('li,details');
   if(el){const det=el.closest('details');if(det)det.open=true;if(el.classList.contains('card')){el.classList.add('open','flash');const m=el.querySelector('.more');if(m){m.setAttribute('aria-expanded','true');m.textContent='Less'}setTimeout(()=>el.classList.remove('flash'),1600)}scrollToEl(el,true)}
 }
-// ---------- Your taste: one calm page, a section per kind of outing ----------
+// ---------- Taste Profile: one calm page, a section per kind of outing ----------
 // Each section opens with "here's what we think you like", prefilled from what we already know,
 // so nothing is required. Venues sit with the taste they belong to: for movies they're a filter
 // (your 3 theaters); everywhere else they're only a nudge (♥ favorite or ✕ skip), never a filter.
@@ -1401,21 +1404,22 @@ function setProfile(k,patch){
   queueSave();
 }
 // Saving is automatic, a moment after each change. No Save button to remember.
+function tsSay(kind,html){const el=$('ts-msg'); el.hidden=!html; el.className='fstat ts-msg'+(kind?' '+kind:''); el.innerHTML=html?(kind==='ok'?'<span aria-hidden="true">✓</span> ':kind==='err'?WARN:'')+`<span>${html}</span>`:''}
 function queueSave(){
-  clearTimeout(tsTimer); $('ts-msg').textContent='Saving…';
+  clearTimeout(tsTimer); tsSay('busy','Saving…');
   tsTimer=setTimeout(pushTaste,700);
 }
 async function pushTaste(){
   const dirty=Object.keys(TASTE).filter(k=>TASTE[k]&&TASTE[k].dirty);
-  if(!dirty.length){$('ts-msg').textContent='';return}
-  if(!enabled){$('ts-msg').textContent='Saved on this device (preview).';return}
-  if(!session){$('ts-msg').innerHTML='Saved on this device. <button type="button" class="linkbtn" data-signin>Sign in</button> so it reaches your picks.';return}
+  if(!dirty.length){tsSay('','');return}
+  if(!enabled){tsSay('ok','Saved on this device (preview).');return}
+  if(!session){tsSay('ok','Saved on this device. <button type="button" class="linkbtn" data-signin>Sign in</button> so it reaches your picks.');return}
   try{
     await api('taste?on_conflict=email,kind',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
       body:JSON.stringify(dirty.map(k=>({kind:k,profile:TASTE[k].profile,updated_at:TASTE[k].updated_at})))});
     dirty.forEach(k=>{delete TASTE[k].dirty}); keepTaste();
-    $('ts-msg').textContent='Saved. Picks use it from the next refresh (Monday or Thursday morning).';
-  }catch(e){$('ts-msg').textContent='Saved on this device. The shared database couldn’t take it yet, so it’ll try again next time.'}
+    tsSay('ok','Saved. Picks use it from the next refresh (Monday or Thursday morning).');
+  }catch(e){tsSay('err','Saved on this device. The shared database couldn’t take it yet, so it’ll try again next time.')}
 }
 async function loadTaste(){
   if(!enabled||!session) return;
@@ -1535,29 +1539,42 @@ function venueBlock(k){
     <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
     <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div></div>`;
 }
-function extrasBlock(k){
-  const p=tprof(k);
-  if(k==='music'){
-    const sp=p.spotify;
-    return `<details class="more-info ts-more"><summary>Add more (optional): your Spotify file</summary><div>
-      ${sp&&sp.plays?`<p class="ts-ok">✓ Read ${sp.plays.toLocaleString()} plays. Top artists: ${sp.top.slice(0,6).map(a=>esc(a[0])).join(', ')}.</p>`:''}
-      <p>Your file is read right here. Only your top artists are kept, never the listening history.</p>
-      <label class="filebtn"><input type="file" data-tsfile="music" accept=".zip,.json,application/json,application/zip" multiple><span>Choose Spotify file</span></label>
-      <ol class="ts-steps"><li>On spotify.com, open <b>Account</b>, then <b>Privacy settings</b>.</li><li>Request <b>Extended streaming history</b> (best) or <b>Account data</b>. Spotify emails it in a few days.</li><li>Upload the zip as is.</li></ol>
-      <p class="small">Screenshots of your Liked Songs work too: send them to Claude in the project chat.</p></div></details>`;
-  }
-  if(k==='movies'){
-    const n=p.rated;
-    return `<details class="more-info ts-more"${tsParsed?' open':''}><summary>Add more (optional): IMDb or Letterboxd</summary><div>
-      ${n?`<p class="ts-ok">✓ ${n} rated films from ${esc((p.sources||[]).join(' and ')||'your file')}.</p>`:''}
-      <p>Your file is read right here. Only a short summary is saved (titles, ratings, genres, directors).</p>
-      <label class="filebtn"><input type="file" data-tsfile="movies" accept=".csv,.zip,text/csv,application/zip,application/x-zip-compressed" multiple><span>Choose file</span></label>
-      <ol class="ts-steps"><li><b>IMDb</b> (on a computer): your name, then <b>Your ratings</b>, then <b>⋮</b> and <b>Export</b>. Download the CSV from imdb.com/exports.</li><li><b>Letterboxd</b>: Settings, then <b>Data</b>, then <b>Export your data</b>. Upload the zip as is.</li></ol>
-      <label class="small" for="ts-link">Or paste your profile link</label>
-      <input type="url" id="ts-link" class="ts-in" placeholder="letterboxd.com/you or imdb.com/user/ur…" autocomplete="off" value="${esc(p.link||'')}">
-      <p class="small">Screenshots work too: send them to Claude in the project chat.</p></div></details>`;
-  }
-  return '';
+// Uploads: a visible card at the top of Music and Movies, so it's clear you can add a file.
+// It shows what you've uploaded before (the upload log) and its own status: busy, ✓ done, or a problem,
+// in the same green / amber style as the password and sign-in steps.
+const UPICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>';
+let tsUp=null; // {k, kind:'busy'|'ok'|'err', text}
+const UPCOPY={
+  music:{t:'Upload your Spotify history',s:'The richest way in. We read what you actually play and add your most-played artists.',btn:'Choose Spotify file',src:'Spotify',
+    accept:'.zip,.json,application/json,application/zip',
+    how:'<li>On spotify.com, open <b>Account</b>, then <b>Privacy settings</b>.</li><li>Request <b>Extended streaming history</b> (best) or <b>Account data</b>. Spotify emails it in a few days.</li><li>Upload the zip as is.</li>'},
+  movies:{t:'Upload your IMDb or Letterboxd ratings',s:'The richest way in. Your ratings tell us which films and directors you love, so picks can name them.',btn:'Choose file',src:'IMDb or Letterboxd',
+    accept:'.csv,.zip,text/csv,application/zip,application/x-zip-compressed',
+    how:'<li><b>IMDb</b> (on a computer): your name, then <b>Your ratings</b>, then <b>⋮</b> and <b>Export</b>. Download the CSV from imdb.com/exports.</li><li><b>Letterboxd</b>: Settings, then <b>Data</b>, then <b>Export your data</b>. Upload the zip as is.</li>'}
+};
+function upDate(iso){const d=new Date(iso);return isNaN(d)?'':`${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`}
+function uploadLog(k){
+  const p=tprof(k); let log=Array.isArray(p.uploads)?p.uploads.slice():[];
+  // Uploads made before the log existed still count.
+  if(!log.length&&k==='music'&&p.spotify&&p.spotify.plays) log=[{at:TASTE.music.updated_at,what:`Spotify · ${p.spotify.plays.toLocaleString()} plays`}];
+  if(!log.length&&k==='movies'&&p.rated) log=[{at:TASTE.movies.updated_at,what:`${(p.sources||[]).join(' and ')||'Ratings'} · ${p.rated} rated films`}];
+  return log.slice(-4).reverse();
+}
+function uploadCard(k){
+  const c=UPCOPY[k]; if(!c) return '';
+  const log=uploadLog(k), st=tsUp&&tsUp.k===k?tsUp:null;
+  const p=tprof(k), top=k==='music'&&p.spotify&&p.spotify.top?p.spotify.top.slice(0,5).map(a=>a[0]):k==='movies'&&p.loved?p.loved.slice(0,4).map(x=>x[0]):[];
+  return `<section class="upcard${log.length?' has':''}" data-tsdrop="${k}" aria-labelledby="up-h">
+    <div class="up-top"><span class="up-i">${log.length?'<b aria-hidden="true">✓</b>':UPICON}</span>
+      <div class="up-t"><h3 id="up-h">${log.length?esc(c.t).replace('Upload your','Your'):esc(c.t)}</h3><p>${log.length?'Upload a newer file any time. We’ll keep the picks in step.':esc(c.s)}</p></div></div>
+    <div class="up-act"><label class="filebtn up-btn"><input type="file" data-tsfile="${k}" accept="${c.accept}" multiple>${UPICON}<span>${log.length?'Upload a newer file':esc(c.btn)}</span></label><span class="up-drop">or drop it here</span></div>
+    ${st?`<p class="fstat ${st.kind}" role="status" aria-live="polite">${st.kind==='ok'?'<span aria-hidden="true">✓</span> ':st.kind==='err'?WARN:''}<span>${st.text}</span></p>`:''}
+    ${log.length?`<div class="uplog"><h4>Upload log</h4><ol>${log.map(u=>`<li><span class="ul-d">${esc(upDate(u.at))}</span><span>${esc(u.what)}${u.added?` · added ${u.added}`:''}</span></li>`).join('')}</ol>
+      ${top.length?`<p class="small">${k==='music'?'Your most-played':'Films you loved'}: ${top.map(esc).join(', ')}</p>`:''}</div>`:''}
+    <details class="up-how"><summary>How to get the file</summary><ol class="ts-steps">${c.how}</ol>
+      <p class="small">Your file is read right here on your device. Only a short summary is saved, never the file. Screenshots work too: send them to Claude in the project chat.</p></details>
+    ${k==='movies'?`<label class="small up-l" for="ts-link">Or paste your Letterboxd or IMDb profile link</label><input type="url" id="ts-link" class="ts-in" placeholder="letterboxd.com/you or imdb.com/user/ur…" autocomplete="off" value="${esc(p.link||'')}">`:''}
+  </section>`;
 }
 function sportsBlock(){
   const on=new Set(teamsOf());
@@ -1568,11 +1585,11 @@ function sportsBlock(){
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sports'?sportsBlock():chipList(k)}${venueBlock(k)}${extrasBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${uploadCard(k)}${k==='sports'?sportsBlock():chipList(k)}${venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
-  tsParsed=null; $('ts-msg').textContent='';
+  tsParsed=null; tsUp=null; tsSay('','');
   renderTaste(); $('tastesheet').showModal();
   const cur=$('ts-nav').querySelector('[aria-current="true"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'center'});
   await loadTaste(); if($('tastesheet').open&&!tsBusy) renderTaste();
@@ -1609,29 +1626,40 @@ $('tastesheet').addEventListener('change',async ev=>{
   if(t.id==='ts-link'){
     let link=t.value.trim();
     if(link){if(!/^https?:\/\//i.test(link)) link='https://'+link;
-      if(!/^https:\/\/(www\.|m\.)?(letterboxd\.com|imdb\.com)\//i.test(link)){$('ts-msg').textContent='That link should be a Letterboxd or IMDb profile.';return}}
+      if(!/^https:\/\/(www\.|m\.)?(letterboxd\.com|imdb\.com)\//i.test(link)){tsSay('err','That link should be a Letterboxd or IMDb profile.');return}}
     setProfile('movies',{link}); return;
   }
   const kind=t.dataset.tsfile; if(!kind) return;
-  const files=[...t.files]; if(!files.length) return;
-  tsBusy=true; $('ts-msg').textContent='Reading…';
+  const files=[...t.files]; t.value=''; handleUpload(kind,files);
+});
+// Shared by the file picker and drag-and-drop.
+async function handleUpload(kind,files){
+  if(!files.length) return;
+  const at=new Date().toISOString(), log=Array.isArray(tprof(kind).uploads)?tprof(kind).uploads:[];
+  tsBusy=true; tsUp={k:kind,kind:'busy',text:'Reading your file…'}; tsRerender();
   try{
     if(kind==='music'){
       const sp=buildSpotify(await readUploads(files,/\.json$/i));
       if(!sp.plays) throw new Error('empty');
       const have=new Set(likesOf('music').map(x=>x.toLowerCase()));
       const add=(sp.recent.length?sp.recent:sp.top).slice(0,12).map(a=>a[0]).filter(a=>!have.has(a.toLowerCase()));
-      setProfile('music',{spotify:sp,likes:[...likesOf('music'),...add]});
-      tsRerender(); $('ts-msg').textContent=`Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artists you play a lot`:''}. Saving…`; queueSave();
+      setProfile('music',{spotify:sp,likes:[...likesOf('music'),...add],uploads:[...log,{at,what:`Spotify · ${sp.plays.toLocaleString()} plays`,added:add.length?`${add.length} artist${add.length===1?'':'s'}`:''}].slice(-8)});
+      tsUp={k:kind,kind:'ok',text:`<b>Uploaded.</b> Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artist${add.length===1?'':'s'} you play a lot to your list`:''}.`};
     } else {
       const pr=buildTaste(await readUploads(files,/\.csv$/i));
       if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
-      tsParsed=pr; setProfile('movies',pr); tsRerender(); $('ts-msg').textContent=`Read ${pr.rated} rated films. Saving…`; queueSave();
+      tsParsed=pr;
+      setProfile('movies',Object.assign({},pr,{uploads:[...log,{at,what:`${pr.sources.join(' and ')||'Ratings'} · ${pr.rated} rated films`}].slice(-8)}));
+      tsUp={k:kind,kind:'ok',text:`<b>Uploaded.</b> Read ${pr.rated} rated films${pr.watchlist.length?` and ${pr.watchlist.length} on your watchlist`:''}.`};
     }
   }catch(e){
-    $('ts-msg').textContent=e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.';
-  }finally{tsBusy=false}
-});
+    tsUp={k:kind,kind:'err',text:e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.'};
+  }finally{tsBusy=false; tsRerender()}
+}
+// Drag a file onto the upload card (laptop).
+$('tastesheet').addEventListener('dragover',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(!z) return; ev.preventDefault(); z.classList.add('over')});
+$('tastesheet').addEventListener('dragleave',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(z&&!z.contains(ev.relatedTarget)) z.classList.remove('over')});
+$('tastesheet').addEventListener('drop',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(!z) return; ev.preventDefault(); z.classList.remove('over'); handleUpload(z.dataset.tsdrop,[...ev.dataTransfer.files])});
 $('tastesheet').addEventListener('close',()=>{if(tsTimer){clearTimeout(tsTimer);pushTaste()} renderMovies()});
 document.addEventListener('click',ev=>{
   const o=ev.target.closest('[data-taste-open]');
