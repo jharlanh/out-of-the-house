@@ -361,6 +361,7 @@ function card(e0,ctx='c'){
       ${own&&e.listed?`<div class="listed">Venue listing: ${esc(e.listed)}</div>`:''}
       <h3>${esc(e.title)}</h3>
       <div class="meta">${meta}</div>
+      ${evLinks(e,'sm')}
       <div class="badges">${planSlot(e.id,ctx!=='r')}${b.html}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
       ${mineX&&mineX.note?`<p class="mynote"><span aria-hidden="true">📝</span> ${esc(mineX.note)}</p>`:''}
@@ -420,6 +421,7 @@ function renderCurated(){
         <h2>${esc(t.title)}</h2>
         <p class="fmeta">${esc(t.venue)}${t.hood?', '+esc(t.hood):''}${t.drive?' · '+esc(t.drive)+' drive':''}${t.price?' · '+esc(t.price==='TBC'?'Price TBC':t.price):''}</p>
         <p class="fwhy">${esc(first.c.why||t.why)}</p>
+        ${evLinks(t)}
         ${actions(t,true)}
       </div>
       ${nope(t)}${heart(t,'f')}
@@ -433,6 +435,7 @@ function renderCurated(){
         <h3>${esc(x.e.title)}</h3>
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
+        ${evLinks(x.e,'sm tl')}
         ${nope(x.e)}${heart(x.e,'t')}
       </article>`).join('')}</div>`:''}`;
 }
@@ -815,6 +818,15 @@ function filmLinks(f,cls){
   const im=tt?`<a class="flk im" href="https://www.imdb.com/title/${esc(f.imdb)}/" target="_blank" rel="noopener noreferrer" aria-label="${esc(f.title)} on IMDb"><b>IMDb</b></a>`:'';
   return `<span class="flinks${cls?' '+cls:''}">${tr}${im}</span>`;
 }
+// The film behind any movie card: the film itself, a film event that names it, or one whose title contains it.
+function filmFor(e){
+  if(!e) return null;
+  if(e.kind==='film'||e.imdb||e.yt) return e;
+  if(e.cat!=='film'||typeof FILMS==='undefined') return null;
+  const t=(e.title||'').toLowerCase();
+  return FILMS.find(f=>e.film&&(f.fid===e.film||f.id===e.film))||FILMS.find(f=>t.includes((f.short||f.title||'').toLowerCase()))||null;
+}
+const evLinks=(e,cls)=>{const f=filmFor(e);return f?filmLinks(f,cls):''};
 function openTrailer(id,title){
   let d=$('trailersheet');
   if(!d){d=document.createElement('dialog');d.className='sheet trailersheet';d.id='trailersheet';d.setAttribute('aria-label','Trailer');
