@@ -229,9 +229,10 @@ function badges(e){
   const all=[];
   if(e.booknow||e.limited) all.push(['book',e.limited&&!e.booknow?'Going fast':'Book now']);
   const tb=tasteBadge(e); if(tb) all.push(tb);
-  if(!e.ok) all.push(['un',e.date?'On the radar':'Unconfirmed']);
-  const shown=all.slice(0,2), dropped=all.slice(2).map(b=>b[0]);
-  return {html:shown.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:dropped.includes('un')};
+  // One word for one state everywhere (Harlan, Nov 29, 2026). With Midweek on the date line there are
+  // at most three badges, so none is ever cut.
+  if(!e.ok) all.push(['un','Unconfirmed']);
+  return {html:all.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:false};
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
 // Every category uses the same H / E / EH! badges. "Favorite" is a must-know (something you named),
@@ -394,16 +395,34 @@ function eyebrow(e){
   if(e.reddit) bits.push(`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`);
   return `<div class="eyebrow">${bits.join(' · ')}</div>`;
 }
+// ---------- The card model: one place decides what every single-event card shows ----------
+// The #1 pick, the pick tiles, feed cards, Further out, Saved and search all draw from cardModel(), so a rule
+// changes once and every card follows (Harlan, Nov 29, 2026). Sizes only change layout and how much is truncated.
+// Grouped things (a film with many showtimes, a team with many games) keep their own layout but reuse the
+// same pieces: dates (dayLabel), Booked?, Calendar, Share and ✕ (rowActs, nope).
+// CARD_PARTS lists what each size must show; checkCards() (tests/cards.mjs) fails if one is missing.
+const CARD_PARTS={
+  hero:['date','title','place','badges','why','heart','nope','go','cal','share','book'],
+  tile:['date','title','place','badges','why','heart','nope','cal','share','book'],
+  card:['date','title','place','badges','why','heart','nope','go','cal','share','book']
+};
+function cardModel(e0,why){
+  const e=mineView(e0), own=e!==e0, x=details.get(e0.id), iso=e.iso||evISO(e), d=dt(iso), b=badges(e);
+  const yours=own?(booked.has(e.id)?'Your tickets':'Your plan'):'';
+  return {e0,e,own,iso,d,
+    // The date line: your own date and time win over the listing's; Midweek always rides along.
+    when:own?`${yours}: ${dayLabel(d)}${e.time?' · '+e.time:''}`:withMonth(e.when,d),
+    big:`${own?`<span class="yours">${yours} ·</span> `:''}${bigDate(e)}`,
+    mw:mwTag(e), pen:whenSlot(e0.id),
+    listed:own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:'',
+    tags:pickTags(e), place:placeLine(e), badges:`${planSlot(e.id)}${b.html}`,
+    why:why||e.why||'', match:matchBox(e), spot:spotifyLink(e,1), links:evLinks(e,'sm'),
+    note:x&&x.note?noteLine(x):''};
+}
 function card(e0,ctx='c'){
-  const e=mineView(e0), mineX=details.get(e0.id);
-  const b=badges(e), iso=e.iso||evISO(e), d=dt(iso);
-  const price=e.price?(e.price==='TBC'?'Price TBC':esc(e.price)):'';
-  const own=e!==e0;
-  const whenTxt=own?`${booked.has(e.id)?'Your tickets':'Your plan'}: ${dayLabel(d)}${e.time?' · '+e.time:''}`
-    :withMonth(e.when,d);
-  const meta=[esc(e.venue)+(e.hood?` · ${esc(e.hood)}`:''),e.drive?esc(e.drive.replace(/^~/,'~'))+' drive':'',e.valley?'<span class="vl">Valley</span>':''].filter(Boolean).join(' · ');
-  const extra=[price&&`<span class="price">${price}${e.sub?` <small>${esc(e.sub)}</small>`:''}</span>`, e.onsale&&`<span>${esc(e.onsale)}</span>`, b.unconfirmedText&&'<i>not yet confirmed</i>'].filter(Boolean).join('<span class="dot">·</span>');
-  const why=e.why||'';
+  const m=cardModel(e0), e=m.e, d=m.d;
+  const extra=[e.sub&&`<span class="price"><small>${esc(e.sub)}</small></span>`, e.onsale&&`<span>${esc(e.onsale)}</span>`].filter(Boolean).join('<span class="dot">·</span>');
+  const why=m.why;
   return `<article class="card" id="ev-${esc(e.id)}-${ctx}" data-ev="${esc(e.id)}">
     <div class="poster" style="background:${POSTER[e.cat]||POSTER.stage}" aria-hidden="true">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[e.cat]||ICONS.stage}</svg>
@@ -412,19 +431,19 @@ function card(e0,ctx='c'){
     ${dateBlock(e,'tm')}
     <div class="body">
       ${scoresOn()?`<div class="eyrow">${eyebrow(e)}${scoreChip(e0,ctx)}</div>${scoreBox(e0,ctx)}`:eyebrow(e)}
-      <div class="when${own?' own':''}">${esc(whenTxt)}${mwTag(e)}${ctx!=='r'?' '+whenSlot(e0.id):''}</div>
-      ${own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:''}
+      <div class="when${m.own?' own':''}">${esc(m.when)}${m.mw}${ctx!=='r'?' '+m.pen:''}</div>
+      ${m.listed}
       <h3>${esc(e.title)}</h3>
-      <div class="meta">${meta}</div>
-      ${evLinks(e,'sm')}
-      <div class="badges">${planSlot(e.id)}${b.html}</div>
+      <div class="meta">${m.place}</div>
+      ${m.links}
+      <div class="badges">${m.badges}</div>
       ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
-      ${mineX&&mineX.note?noteLine(mineX):''}
-      ${matchBox(e)}
+      ${m.note}
+      ${m.match}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
     </div>
-    ${ctx==='sv'?'':nope(e)}${heart(e,ctx)}
+    ${ctx==='sv'?'':nope(e0)}${heart(e0,ctx)}
   </article>`;
 }
 // Book now = flagged on the event or listed in the Book now panel.
@@ -585,12 +604,6 @@ function rankingBox(){
     return `${line}<li class="rrow${x.pick?'':' out'}"><details><summary><b class="rn">${x.s.must?'📌':i+1}</b><span class="rt"><b>${esc(x.e.title)}</b><small>${esc(CATS[x.e.cat]||x.e.cat)} · ${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</small></span><b class="rs">${x.adj}</b></summary><div class="scbd">${scoreParts(x.e)}</div></details></li>`}).join('');
   return `<details class="ranking" data-key="${key}"${open?' open':''}><summary><span class="testing">Testing</span> Ranking: every card, by score <small>${RANK.length} cards · tap one for its points</small></summary><ol class="rlist">${rows}</ol></details>`;
 }
-// The #1 pick and the tiles use the same badge rule as every feed card (badges(): Book now, H / E / EH!,
-// Midweek, Unconfirmed), plus the plan pill. Unconfirmed always shows on a pick (Harlan, Nov 28).
-function pickBadges(e,cls){
-  const b=badges(e), un=b.unconfirmedText?`<span class="badge un${cls?' '+cls:''}">Unconfirmed</span>`:'';
-  return `<div class="badges pbadges">${planSlot(e.id)}${b.html.replace(/class="badge un"/,`class="badge un${cls?' '+cls:''}"`)}${un}</div>`;
-}
 function bigDate(e,mw){
   const d=dt(e.iso), t=shortTime(e);
   return `${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}${t?` <span>· ${esc(t)}</span>`:''}${mw?mwTag(e):''}`;
@@ -600,7 +613,7 @@ function renderCurated(){
   if(!isAll()){$('curated').hidden=true;return}
   if(!list.length){const cu=caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
   $('curated').hidden=false;
-  const [first,...rest]=list, t=first.e;
+  const [first,...rest]=list, t=first.e, m=cardModel(t,first.c.why);
   $('curated').innerHTML=`
     <article class="feature" data-ev="${esc(t.id)}">
       <div class="fposter" style="background:${POSTER[t.cat]||POSTER.stage}" aria-hidden="true">
@@ -608,30 +621,34 @@ function renderCurated(){
       </div>
       <div class="txt">
         <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}${pickTags(t)}${tileScore(t)}</div>
-        <div class="bigdate">${bigDate(t,1)}</div>
-        ${pickBadges(t)}
+        <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
+        ${m.listed}
+        <div class="badges pbadges">${m.badges}</div>
         <h2>${esc(t.title)}</h2>
-        <p class="fmeta">${placeLine(t)}</p>
-        <p class="fwhy">${esc(first.c.why||t.why)}</p>
-        ${spotifyLink(t)}
+        <p class="fmeta">${m.place}</p>
+        <p class="fwhy">${esc(m.why)}</p>
+        ${m.note}
+        ${m.match}
         ${evLinks(t)}
-        ${actions(t,true)}
+        ${actions(m.e,true)}
       </div>
       ${nope(t,1)}${heart(t,'f')}
     </article>
-    ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>`
+    ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>(m=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
         <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}${pickTags(x.e)}${tileScore(x.e)}</div>
-        <div class="bigdate">${bigDate(x.e,1)}</div>
-        ${pickBadges(x.e,'tun')}
+        <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
+        <div class="badges pbadges">${m.badges}</div>
         <h3>${esc(x.e.title)}</h3>
-        <div class="tv">${placeLine(x.e)}</div>
-        <p class="tw">${esc(x.c.why||x.e.why)}</p>
-        ${spotifyLink(x.e,1)}
+        <div class="tv">${m.place}</div>
+        <p class="tw">${esc(m.why)}</p>
+        ${m.note}
+        ${m.spot}
         ${evLinks(x.e,'sm tl')}
+        ${rowActs(m.e)}
         ${nope(x.e,1)}${heart(x.e,'t')}
-      </article>`).join('')}</div>`:''}${caughtUp(list.length)}${rankingBox()}`;
+      </article>`)(cardModel(x.e,x.c.why))).join('')}</div>`:''}${caughtUp(list.length)}${rankingBox()}`;
 }
 // In the score view the hero and tiles show their score too; the full breakdown is in the Ranking list.
 const tileScore=e=>scoresOn()&&SC.has(e.id)?` <span class="tscore">${S(e).must?'📌':(RANK.find(r=>r.e.id===e.id)||{adj:S(e).total}).adj}</span>`:'';
@@ -2706,6 +2723,9 @@ function start(){
   pull();
   loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
 }
+// Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
+if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
+  showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')}};
 (async()=>{
   renderWait(); showSplash();
   if(await boot()) start();

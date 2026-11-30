@@ -1255,3 +1255,17 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 
 .match.plain{background:transparent;padding:0}
 .match.plain .spot{margin-top:4px}
+/* One card model (Nov 29, 2026): picks show the same pieces as feed cards. */
+.feature .match{display:block;max-width:620px}
+.feature .match.plain{background:transparent;padding:0}
+.bigdate .yours{font-weight:700;opacity:.8}
+.bigdate .wslot{text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:600;position:relative;z-index:2}
+.tile .racts,.tile .mynote,.tile .listed{position:relative;z-index:2}
+.tile .racts{margin-top:6px;padding-right:40px}
+.tile .mynote{font-size:12.5px}
+.feature .match{color:var(--fg)}
+.feature .match.plain{color:inherit}
+.tile{padding-bottom:12px}
+.tile .racts{margin-top:auto;padding-top:6px;padding-right:44px}
+.tile .nope{bottom:12px}
+@media (min-width:700px){.tile{padding-bottom:14px}}
