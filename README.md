@@ -14,9 +14,10 @@ A small static site of vetted LA picks for two, with a heart shortlist that sync
 
 Replace `data/events.json` and push. Keep each event's `id` stable (it is derived from week + title) so hearts carry over.
 Each event: `wk`, `cat`, `title`, `day`, `d`, `mon`, `when`, `venue`, `hood`, `drive`, `price`, `ok`, `why`, `url`, `valley`,
-optional `sub`, `find`, `limited`, `midweek`, `match: {t: "liked"|"like", why}`, `reddit` (the subreddit the tip came from, e.g. "r/SFV"; shows an orange "Reddit tip" tag. Only set it when the pick came from a Reddit tip, and still confirm it on the official page).
+optional `sub`, `find`, `limited`, `midweek`, `match` / `ematch: {t: "fav"|"liked"|"like", n (1-3, for "like"), why, src}` (Harlan / Emily, any category), `guess: {h: 0-3, e: 0-3}` (fit when there is no match), `oneoff`, `waitlist`, `soldout`, `reddit` (the subreddit the tip came from, e.g. "r/SFV"; shows an orange "Reddit tip" tag. Only set it when the pick came from a Reddit tip, and still confirm it on the official page).
 Categories: music, comedy, beach, sports, museum, books, outdoors, food, holiday, stage, film (special screenings: Q&As, 35mm/70mm, one-night-only), market, pets (dog adoption).
 Events in week `w0`, or with `midweek: true`, get the Midweek tag.
+Pick score: with `"scoring": 1` at the top level, the site scores every event (taste fit for both people, then one-off, weekend, Valley, confirmed, live hearts and hides) and picks the top 7 itself; `curated` then only supplies tag and why copy. Must-knows (`t: "fav"`) are always top picks. Dog events are scored like any other category. Harlan's account can turn on a score view (person icon, then "Show pick scores").
 
 ## Security model
 

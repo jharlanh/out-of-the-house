@@ -230,9 +230,11 @@ function badges(e){
   return {html:shown.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:dropped.includes('un')};
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
-const likeLabel=(m,e)=>e&&e.cat==='film'?(e.seen?`Seen · you gave it ${e.seen}`:m.t==='liked'?'Strong match':'Might like'):m.t==='liked'?'Liked':'Might like';
-// Movies use the same H / E / EH! badges, with a film mark instead of a note.
-const sym=e=>e.cat==='film'?'🎬':'♪';
+// Every category uses the same H / E / EH! badges. "Favorite" is a must-know (something you named),
+// "Liked" a strong match, "Might like" a related one.
+const likeLabel=(m,e)=>e&&e.cat==='film'?(e.seen?`Seen · you gave it ${e.seen}`:m.t==='fav'?'Favorite':m.t==='liked'?'Strong match':'Might like'):m.t==='fav'?'Favorite':m.t==='liked'?'Liked':'Might like';
+// The mark says what kind of taste it matched: a note for music, a film strip for movies, a star for the rest.
+const sym=e=>e.cat==='film'?'🎬':e.cat==='music'?'♪':'★';
 function tasteBadge(e){
   const s=sym(e);
   if(e.match&&e.ematch) return ['mt both',s+' EH! · Both of you'];
@@ -396,7 +398,7 @@ function card(e0,ctx='c'){
     </div>
     ${dateBlock(e,'tm')}
     <div class="body">
-      ${eyebrow(e)}
+      ${scoresOn()?`<div class="eyrow">${eyebrow(e)}${scoreChip(e0,ctx)}</div>${scoreBox(e0,ctx)}`:eyebrow(e)}
       <div class="when${own?' own':''}">${esc(whenTxt)}${ctx!=='r'?' '+whenSlot(e0.id):''}</div>
       ${own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:''}
       <h3>${esc(e.title)}</h3>
@@ -451,9 +453,8 @@ function actions(e,hero){
 const PICKS_MAX=7;
 function curatedAll(){
   const today=todayISO(), c=DATA.curated||[];
-  return [...c.filter(x=>!x.spare),...c.filter(x=>x.spare)].map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&x.e.cat!=='pets'&&upcoming(x.e,today));
+  return [...c.filter(x=>!x.spare),...c.filter(x=>x.spare)].map(c=>({c,e:EVENTS.find(x=>x.title===c.title)})).filter(x=>x.e&&upcoming(x.e,today));
 }
-function curatedList(){return curatedAll().filter(x=>!gone(x.e)).slice(0,+DATA.picksMax||PICKS_MAX)}
 // When you've cleared or hidden more picks than there are spares: say so, instead of showing weaker ones.
 function nextRefresh(){
   const d=new Date(); d.setHours(0,0,0,0);
@@ -461,10 +462,113 @@ function nextRefresh(){
   return 'soon';
 }
 function caughtUp(n){
-  const all=curatedAll(), out=all.filter(x=>gone(x.e));
+  // With the pick score: cards that would have made it (must-knows, or a fit of 2+) but were cleared or hidden.
+  const all=scored()?EVENTS.filter(e=>upcoming(e,todayISO())).map(e=>({e,s:scoreOf(e,null)})).filter(x=>x.s.must||Math.max(x.s.H,x.s.E)>=2):curatedAll(), out=all.filter(x=>gone(x.e));
   if(n>=(+DATA.picksMax||PICKS_MAX)||!out.length) return '';
   const cl=out.filter(x=>isCleared(x.e)).length;
   return `<div class="caughtup"><span class="cu-ico" aria-hidden="true">✓</span><div><p><b>You’re caught up on top picks.</b> No filler here: new picks arrive ${esc(nextRefresh())}.</p>${cl?`<button type="button" class="cu-btn" data-do="saved">${cl===1?'The one':'The '+cl} you cleared ${cl===1?'is':'are'} in Saved<span aria-hidden="true"> →</span></button>`:''}</div></div>`;
+}
+// ---------- Pick score ----------
+// Every card in the next 2 weeks gets a score from both of your taste profiles, plus a few practical things.
+// Each refresh, Claude fills the inputs on every event in events.json:
+//   match / ematch {t:'fav'|'liked'|'like', n:1-3 for 'like', why, src}: Harlan's / Emily's taste.
+//     fav   = must-know: something either of you named, a top-tier artist, a tracked comic or author. Always a top pick.
+//     liked = strong: an artist you really play, a director from your 8+ ratings, one of your teams.
+//     like  = related, with n for how close (3 very close, 1 loosely).
+//   guess {h:0-3, e:0-3}: Claude's own read when that person has no taste data for the category. Counts less than data.
+//   oneoff, find, waitlist, soldout: the practical flags.
+// The site adds it all up here, live, so a heart or a hide counts the moment it's tapped.
+// DATA.scoring=1 turns this on; older data falls back to the hand-written list in DATA.curated.
+const W={fit:10,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
+const LVL={fav:3,liked:3,like:2}, LVLNAME={fav:'favorite',liked:'strong match',like:'related'};
+const fitN=m=>m?Math.max(0,Math.min(3,m.t==='like'&&m.n!=null?+m.n:(LVL[m.t]??2))):0;
+const isMust=e=>!!((e.match&&e.match.t==='fav')||(e.ematch&&e.ematch.t==='fav'));
+const scored=()=>DATA.scoring>=1;
+let SC=new Map(), RANK=[];
+// Your own hides and hearts, by category: a pattern nudges the whole category a little.
+function leanOf(){
+  const h={},l={};
+  hidden.forEach((t,id)=>{if(isPickKey(id)) return; const e=BYID.get(id); if(e&&e.cat) h[e.cat]=(h[e.cat]||0)+1});
+  mine.forEach(id=>{const e=BYID.get(id); if(e&&e.cat) l[e.cat]=(l[e.cat]||0)+1});
+  return {h,l};
+}
+function scoreOf(e,lean){
+  const parts=[], add=(k,v,note)=>parts.push([k,v,note||'']);
+  const g=e.guess||{}, nm=x=>x?LVLNAME[x.t]||'match':'';
+  const H=e.match?fitN(e.match):Math.max(0,Math.min(3,+g.h||0)), E=e.ematch?fitN(e.ematch):Math.max(0,Math.min(3,+g.e||0));
+  add('Harlan fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
+  add('Emily fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
+  if(H>=2&&E>=2) add('Both of you',W.both);
+  if(e.oneoff) add('One-off',W.oneoff);
+  if(e.find) add('Hidden find',W.find);
+  const iso=e.iso||evISO(e); if([0,5,6].includes(dt(iso).getDay())) add('Weekend',W.weekend);
+  const mins=+((String(e.drive||'').match(/\d+/)||[99])[0]);
+  if(e.valley) add('Valley',W.valley); else if(mins<=20) add('Close by',W.near);
+  if(e.ok) add('Confirmed',W.ok);
+  if(e.soldout) add('Sold out',W.soldout); else if(e.waitlist) add('Waitlist only',W.waitlist);
+  const theirs=[...(others.get(e.id)||[])].filter(n=>n&&n!==me);
+  if(theirs.length) add(`${theirs[0]} hearted it`,W.partner);
+  if(lean){
+    const nh=lean.h[e.cat]||0, nl=lean.l[e.cat]||0, lab=(CATS[e.cat]||e.cat).toLowerCase();
+    if(nh>2) add(`You hid ${nh} ${lab}`,Math.max(W.catHideMax,(nh-2)*W.catHide));
+    if(nl) add(`You hearted ${nl} ${lab}`,Math.min(W.catHeartMax,nl*W.catHeart));
+  }
+  return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e),H,E};
+}
+const S=e=>SC.get(e.id)||scoreOf(e,null);
+// Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
+// category losing 6 so one kind of outing can't take all 7. Only cards at 20+ that fit one of you can be a
+// top pick: on a thin week the list gets shorter instead of padded.
+function computeRank(){
+  SC=new Map(); RANK=[];
+  if(!scored()) return;
+  const today=todayISO(), lean=leanOf();
+  const pool=EVENTS.filter(e=>upcoming(e,today)&&!gone(e)).map(e=>{const s=scoreOf(e,lean);SC.set(e.id,s);return {e,s,adj:s.total,rep:0}});
+  // The repeat penalty only counts cards that actually made the picks.
+  const cnt={}, ok=x=>x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2);
+  let n=0; const take=x=>{RANK.push(x); x.pick=n<W.picks&&ok(x); if(x.pick){n++;cnt[x.e.cat]=(cnt[x.e.cat]||0)+1}};
+  pool.filter(x=>x.s.must).sort((a,b)=>b.s.total-a.s.total).forEach(take);
+  const rest=pool.filter(x=>!x.s.must);
+  while(rest.length){
+    let bi=0,bv=-1e9; rest.forEach((x,i)=>{const v=x.s.total+W.repeat*(cnt[x.e.cat]||0); if(v>bv){bv=v;bi=i}});
+    const [x]=rest.splice(bi,1); x.adj=bv; x.rep=bv-x.s.total; take(x);
+  }
+  // Picks first, then everything else in score order, so the Ranking list's cutoff line is honest.
+  RANK=[...RANK.filter(x=>x.pick),...RANK.filter(x=>!x.pick)];
+}
+function pickText(x){
+  const old=(DATA.curated||[]).find(c=>c.title===x.e.title)||{};
+  const name=x.s.must&&((x.e.match&&x.e.match.t==='fav')?x.e.match:x.e.ematch);
+  return {tag:x.e.tag||old.tag||(x.s.must?'Must-know':CATS[x.e.cat]||'Pick'),why:x.e.pickWhy||old.why||x.e.why||(name&&name.why)||''};
+}
+function curatedList(){
+  const today=todayISO();
+  if(scored()) return RANK.filter(x=>x.pick).map(x=>({c:pickText(x),e:x.e}));
+  return curatedAll().filter(x=>!gone(x.e)).slice(0,+DATA.picksMax||PICKS_MAX);
+}
+function refreshPicks(){computeRank(); CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}))}
+// Score view, for testing: only Harlan's account (and the preview build), and only when switched on.
+const LSC='la-scores';
+const canScore=()=>scored()&&(/^harlan/i.test(me||'')||!!DEMO);
+const scoresOn=()=>canScore()&&store.get(LSC)==='1';
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+function scoreParts(e){
+  const s=S(e), x=RANK.find(r=>r.e.id===e.id), max=Math.max(30,...s.parts.map(p=>Math.abs(p[1])));
+  const rows=s.parts.map(([k,v,n])=>`<div class="r"><span>${esc(k)}${n?` <small>${esc(n)}</small>`:''}</span><i class="${v<0?'neg':''}" style="width:${Math.max(3,Math.round(Math.abs(v)/max*100))}%"></i><b>${sgn(v)}</b></div>`);
+  if(x&&x.rep) rows.push(`<div class="r"><span>Repeat ${esc((CATS[e.cat]||e.cat).toLowerCase())} in the picks</span><i class="neg" style="width:${Math.round(Math.abs(x.rep)/max*100)}%"></i><b>${sgn(x.rep)}</b></div>`);
+  const pos=x?RANK.indexOf(x)+1:0;
+  return `${rows.join('')}<div class="sctot"><span>${s.must?'📌 Must-know, always a top pick':`Score${pos?` · #${pos} of ${RANK.length}`:''}`}</span><span>${x?x.adj:s.total}</span></div>`;
+}
+const scoreChip=(e,ctx)=>scoresOn()&&SC.has(e.id)?`<button type="button" class="scchip" data-scfor="sc-${esc(e.id)}-${ctx}" aria-expanded="false" aria-controls="sc-${esc(e.id)}-${ctx}" title="Pick score">${S(e).must?'📌 ':''}${(RANK.find(r=>r.e.id===e.id)||{adj:S(e).total}).adj}</button>`:'';
+const scoreBox=(e,ctx)=>scoresOn()&&SC.has(e.id)?`<div class="scbd" id="sc-${esc(e.id)}-${ctx}" hidden>${scoreParts(e)}</div>`:'';
+function rankingBox(){
+  if(!scoresOn()||!RANK.length) return '';
+  const key='ranking', open=OPEN.has(key); let cut=false;
+  const rows=RANK.map((x,i)=>{
+    const line=!x.pick&&!cut&&(cut=true)?'<li class="rcut" aria-hidden="true">Top picks end here</li>':'';
+    const d=dt(x.e.iso||evISO(x.e));
+    return `${line}<li class="rrow${x.pick?'':' out'}"><details><summary><b class="rn">${x.s.must?'📌':i+1}</b><span class="rt"><b>${esc(x.e.title)}</b><small>${esc(CATS[x.e.cat]||x.e.cat)} · ${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</small></span><b class="rs">${x.adj}</b></summary><div class="scbd">${scoreParts(x.e)}</div></details></li>`}).join('');
+  return `<details class="ranking" data-key="${key}"${open?' open':''}><summary><span class="testing">Testing</span> Ranking: every card, by score <small>${RANK.length} cards · tap one for its points</small></summary><ol class="rlist">${rows}</ol></details>`;
 }
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
@@ -473,7 +577,7 @@ function bigDate(e){
 function renderCurated(){
   const list=curatedList();
   if(!isAll()){$('curated').hidden=true;return}
-  if(!list.length){const cu=caughtUp(0);$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
+  if(!list.length){const cu=caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
   $('curated').hidden=false;
   const [first,...rest]=list, t=first.e;
   $('curated').innerHTML=`
@@ -482,7 +586,7 @@ function renderCurated(){
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t.cat]||ICONS.stage}</svg>
       </div>
       <div class="txt">
-        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}</div>
+        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}${tileScore(t)}</div>
         <div class="bigdate">${bigDate(t)}${t.ok?'':' <span class="badge un">Unconfirmed</span>'}</div>
         ${planSlot(t.id)}
         <h2>${esc(t.title)}</h2>
@@ -496,7 +600,7 @@ function renderCurated(){
     ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
-        <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}</div>
+        <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}${tileScore(x.e)}</div>
         <div class="bigdate">${bigDate(x.e)}</div>${x.e.ok?'':'<span class="badge un tun">Unconfirmed</span>'}
         ${planSlot(x.e.id)}
         <h3>${esc(x.e.title)}</h3>
@@ -504,8 +608,10 @@ function renderCurated(){
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
         ${evLinks(x.e,'sm tl')}
         ${nope(x.e,1)}${heart(x.e,'t')}
-      </article>`).join('')}</div>`:''}${caughtUp(list.length)}`;
+      </article>`).join('')}</div>`:''}${caughtUp(list.length)}${rankingBox()}`;
 }
+// In the score view the hero and tiles show their score too; the full breakdown is in the Ranking list.
+const tileScore=e=>scoresOn()&&SC.has(e.id)?` <span class="tscore">${S(e).must?'📌':(RANK.find(r=>r.e.id===e.id)||{adj:S(e).total}).adj}</span>`:'';
 
 // ---------- Filters ----------
 // Three kinds of control, each with its own look:
@@ -904,6 +1010,9 @@ function openTrailer(id,title){
     <p class="tsrc"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer">Open in YouTube →</a></p>`;
   d.showModal();
 }
+// Score view: tap a card's score to open its breakdown.
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-scfor]'); if(!b) return; ev.preventDefault(); ev.stopPropagation();
+  const box=$(b.dataset.scfor); if(!box) return; box.hidden=!box.hidden; b.setAttribute('aria-expanded',String(!box.hidden))},true);
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-trailer]');if(b){ev.preventDefault();openTrailer(b.dataset.trailer,b.dataset.ttl||'Trailer')}});
 
 // ---------- Views ----------
@@ -913,13 +1022,13 @@ function viewHead(){
   if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
-    const n=EVENTS.filter(e=>e.cat!=='pets'&&!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
+    const n=EVENTS.filter(e=>!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     const fm=FILMS.filter(f=>!gone(f)&&showsOf(f).length).length;
     $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
-    const L=LATER.filter(e=>e.cat!=='pets'&&!gone(e)&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
+    const L=LATER.filter(e=>!gone(e)&&(e.end||e.date)>=today), G=GAMES.filter(g=>g.date>end);
     const last=[...L.map(e=>e.date),...G.map(g=>g.date)].sort().pop();
     const range=last?`Through ${MONTHS[+last.slice(5,7)-1]}`:'';
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
@@ -931,7 +1040,8 @@ function viewHead(){
 }
 function render(){
   if(LOAD!=='ready'){renderWait();return}
-  CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
+  refreshPicks();
+  {const t=$('sc-tog'); if(t){t.hidden=!canScore(); $('sc-on').checked=scoresOn()}}
   renderChips(); renderTabs(); viewHead();
   const searching=!!query.trim();
   document.body.dataset.tab=searching?'search':tab;
@@ -977,13 +1087,9 @@ function renderNow(){
   const today=todayISO(), end=windowEnd();
   const evs=EVENTS.filter(e=>upcoming(e,today)&&matches(e));
   const games=GAMES.filter(g=>g.date>=today&&g.date<=end&&gameMatches(g));
-  // Dogs follow the big-category rule (like games and movies): in All, one dog card per week section at most,
-  // the best fit (weekend, then Valley, then soonest). The rest fold into that day's "Also:" line.
-  const dogFold=new Set();
-  if(isAll()){const seen=new Set(), wkd=e=>[0,5,6].includes(dt(e.iso).getDay())?0:1;
-    evs.filter(e=>e.cat==='pets').sort((a,b)=>wkd(a)-wkd(b)||(b.valley?1:0)-(a.valley?1:0)||(a.iso<b.iso?-1:1)).forEach(e=>{if(seen.has(e.wk))dogFold.add(e.id);else seen.add(e.wk)})}
-  const days=new Map(), dayOf=k=>{if(!days.has(k))days.set(k,{e:[],g:[],d:[]});return days.get(k)};
-  evs.forEach(e=>dayOf(e.iso)[dogFold.has(e.id)?'d':'e'].push(e));
+  // Dog events are treated like everything else (Harlan, Nov 29, 2026): no folding, no special rules.
+  const days=new Map(), dayOf=k=>{if(!days.has(k))days.set(k,{e:[],g:[]});return days.get(k)};
+  evs.forEach(e=>dayOf(e.iso).e.push(e));
   games.forEach(g=>dayOf(g.date).g.push(g));
   const keys=[...days.keys()].sort();
   // Which weekend section a day belongs to: the week most of its events carry, else the previous day's.
@@ -1002,7 +1108,9 @@ function renderNow(){
   // In "All", each day shows its 3 strongest cards, then starred games and the top movie, then "+N more".
   // Filters and search still show everything.
   const cap=isAll()&&!query.trim()?3:99;
-  const score=e=>{const c=CUR.get(e.id);let n=c?100-c.rank*10:0;
+  // Top picks lead their day; then the pick score (or, on older data, a simple taste-and-logistics count).
+  const score=e=>{const c=CUR.get(e.id);let n=c?1000-c.rank*10:0;
+    if(scored()) return n+S(e).total;
     [e.match,e.ematch].forEach(m=>{if(m)n+=m.t==='liked'?6:3});
     if(e.find)n+=2; if(isBookNow(e))n+=2; if(e.ok)n+=1; if(e.valley)n+=1; return n};
   const anytime=tms.anytime.length?`<div class="day anytime"><h3 class="dayhead"><span>Movies, anytime this week</span><small>${tms.anytime.length===1?'no set showtime':'no set showtimes'}</small></h3>${tms.anytime.map(m=>m.html).join('')}</div>`:'';
@@ -1023,7 +1131,7 @@ function renderNow(){
           ${tm&&tm.day===k?tm.html:''}
           ${extra.length?`<div class="grid moregrid" id="${mk}"${open?'':' hidden'}>${extra.map(e=>card(e)).join('')}</div>
           <button type="button" class="dmore" data-more="${mk}" aria-expanded="${open}" aria-controls="${mk}">${open?'Show fewer':`+ ${extra.length} more on ${dname}`}</button>`:''}
-          ${plain.length||x.d.length?`<details class="alsog" data-key="g-${k}"${OPEN.has('g-'+k)?' open':''}><summary>Also: ${[...plain.map(g=>`${esc((TEAMS[g.team]||{short:g.team}).short)} ${g.away?'at':'vs.'} ${esc(g.opp)}${g.time?' · '+esc(g.time):''}`),...(x.d.length?[`${x.d.length} dog adoption event${x.d.length===1?'':'s'}`]:[])].join(', ')}</summary>${plain.length?`<ul class="glist solo daygames" aria-label="Home games">${plain.map(g=>gameRow(g,'d')).join('')}</ul>`:''}${x.d.length?`<div class="grid">${x.d.map(e=>card(e)).join('')}</div>`:''}</details>`:''}
+          ${plain.length?`<details class="alsog" data-key="g-${k}"${OPEN.has('g-'+k)?' open':''}><summary>Also: ${plain.map(g=>`${esc((TEAMS[g.team]||{short:g.team}).short)} ${g.away?'at':'vs.'} ${esc(g.opp)}${g.time?' · '+esc(g.time):''}`).join(', ')}</summary><ul class="glist solo daygames" aria-label="Home games">${plain.map(g=>gameRow(g,'d')).join('')}</ul></details>`:''}
         </div>`}).join('')}
     </section>`;
   }).join('');
@@ -1071,16 +1179,12 @@ function renderLater(){
   if(!list.length&&!glist.length){$('later').innerHTML=emptyFilter('further out');return}
   const groups=new Map(), ggroups=new Map();
   list.forEach(e=>{const k=e.date.slice(0,7);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
-  // Same dog rule as the 2-week feed: in All, one dog card per month; the rest fold into "Also:".
-  const dogsAlso=new Map();
-  if(isAll()) groups.forEach((evs,k)=>{const d=evs.filter(e=>e.cat==='pets');if(d.length>1){const rest=d.slice(1);dogsAlso.set(k,rest);groups.set(k,evs.filter(e=>!rest.includes(e)))}});
   glist.forEach(g=>{const k=g.date.slice(0,7);if(!ggroups.has(k))ggroups.set(k,[]);ggroups.get(k).push(g)});
   const keys=[...new Set([...groups.keys(),...ggroups.keys()])].sort();
   $('later').innerHTML=keys.map(k=>{
     const [y,m]=k.split('-'), evs=groups.get(k)||[], gs=ggroups.get(k)||[];
     return `<section class="month" aria-labelledby="m-${k}"><h2 id="m-${k}">${MONTHS[+m-1]} <span>${y}</span></h2>
       ${evs.length?`<h3 class="hg">Picks</h3><div class="grid">${evs.map(e=>card(e,'l')).join('')}</div>`:''}
-      ${dogsAlso.has(k)?`<details class="alsog" data-key="dl-${k}"${OPEN.has('dl-'+k)?' open':''}><summary>Also: ${dogsAlso.get(k).length} more dog adoption event${dogsAlso.get(k).length===1?'':'s'}</summary><div class="grid">${dogsAlso.get(k).map(e=>card(e,'l')).join('')}</div></details>`:''}
       ${gs.length?`<h3 class="hg">Home games</h3><div class="teams">${teamBlocks(gs,'in '+MONTHS[+m-1])}</div>`:''}</section>`;
   }).join('')+hiddenLink();
 }
@@ -1529,6 +1633,7 @@ document.querySelectorAll('[data-sp-signin]').forEach(b=>b.addEventListener('cli
 document.querySelectorAll('[data-sp-link]').forEach(b=>b.addEventListener('click',()=>{openSheet();note('Enter your email, then tap “Email me a sign-in link”.');setTimeout(()=>$('email').focus(),50)}));
 function openSheet(){const s=$('sheet');if(!s.open){s.showModal();}}
 $('acct').addEventListener('click',openSheet);
+$('sc-on').addEventListener('change',ev=>{store.set(LSC,ev.target.checked?'1':'0'); render(); toast(ev.target.checked?'Pick scores on. Tap a score to see its points.':'Pick scores off.')});
 $('sheet-close').addEventListener('click',()=>$('sheet').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()}));
 // Two ways in. A password works everywhere, including an iPhone home-screen app,
@@ -1815,7 +1920,7 @@ function openCard(id){
 // when signed in. The Monday and Thursday refresh reads it. Raw exports never leave the device.
 const TKINDS=[
   ['music','Music','music'],['movies','Movies','film'],['sports','Sports','sports'],
-  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['sources','Sources','news']
+  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['dogs','Dogs','pets'],['sources','Sources','news']
 ];
 // What we already know, from the taste files and Harlan's answers. Emily's is a sketch until she adds hers.
 const SEED={
@@ -1828,7 +1933,7 @@ const SEED={
   },
   emily:{
     music:['La Oreja de Van Gogh','Depeche Mode','Bomba Estéreo','K-Earth 101 oldies','Latin pop-rock (not reggaeton)'],
-    movies:[], stage:[], comedy:[], books:[]
+    movies:[], stage:[], comedy:[], books:[], dogs:[]
   }
 };
 const SPORTS=[['dodgers','Dodgers'],['kings','Kings'],['ducks','Ducks'],['lakers','Lakers'],['lafc','LAFC'],['galaxy','Galaxy'],['bananas','Savannah Bananas'],
@@ -1847,6 +1952,7 @@ const TCOPY={
   stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
   comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
   books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
+  dogs:{h:'Dogs you’d love to meet',add:'Add a breed or kind of dog',lede:'Adoption events with these breeds (or sizes, or ages) score higher in your picks, like any other favorite.'},
   sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
 };
 const LTS='la-taste', LMT='la-movie-taste';
@@ -1991,7 +2097,7 @@ function chipList(k){
   return `<div class="ts-blk">
     <div class="ts-h"><h3>${esc(c.h)}</h3>${isGuess(k)&&likes.length?'<span class="guess">Our guess</span>':''}</div>
     ${likes.length?`<ul class="tlikes" aria-label="${esc(c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}">${bell}<span>${esc(x)}</span><button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-      :`<p class="muted small ts-empty">${k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
+      :`<p class="muted small ts-empty">${k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
     <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="80" placeholder="${esc(c.add)}…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
   </div>`;
 }
@@ -2279,7 +2385,7 @@ function ingest(data){
   });}
   [...EVENTS,...LATER,...GAMES,...FILMS].forEach(e=>BYID.set(e.id,e));
   IDS=new Set(BYID.keys());
-  curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}));
+  refreshPicks();
 }
 // Pull-to-refresh (ptr.js) calls this: fresh events and hearts, redrawn in place, so the page
 // doesn't blank out and reload. Your tab, filters and search stay as they were.
