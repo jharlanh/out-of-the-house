@@ -475,11 +475,12 @@ function caughtUp(n){
 //     fav   = must-know: something either of you named, a top-tier artist, a tracked comic or author. Always a top pick.
 //     liked = strong: an artist you really play, a director from your 8+ ratings, one of your teams.
 //     like  = related, with n for how close (3 very close, 1 loosely).
+//     hot:true = that artist, or the favorite a related act is compared to, is on repeat lately (+6).
 //   guess {h:0-3, e:0-3}: Claude's own read when that person has no taste data for the category. Counts less than data.
 //   oneoff, find, waitlist, soldout: the practical flags.
 // The site adds it all up here, live, so a heart or a hide counts the moment it's tapped.
 // DATA.scoring=1 turns this on; older data falls back to the hand-written list in DATA.curated.
-const W={fit:10,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
+const W={fit:10,hot:6,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
 const LVL={fav:3,liked:3,like:2}, LVLNAME={fav:'favorite',liked:'strong match',like:'related'};
 const fitN=m=>m?Math.max(0,Math.min(3,m.t==='like'&&m.n!=null?+m.n:(LVL[m.t]??2))):0;
 const isMust=e=>!!((e.match&&e.match.t==='fav')||(e.ematch&&e.ematch.t==='fav'));
@@ -499,6 +500,8 @@ function scoreOf(e,lean){
   add('Harlan fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
   add('Emily fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
   if(H>=2&&E>=2) add('Both of you',W.both);
+  // Recent listening: the artist (or the favorite a related act is like) is on repeat for one of you lately.
+  if((e.match&&e.match.hot)||(e.ematch&&e.ematch.hot)) add('On repeat lately',W.hot);
   if(e.oneoff) add('One-off',W.oneoff);
   if(e.find) add('Hidden find',W.find);
   const iso=e.iso||evISO(e); if([0,5,6].includes(dt(iso).getDay())) add('Weekend',W.weekend);
@@ -1987,7 +1990,7 @@ function saveLikes(k,list,mine=[]){
 // Music: Spotify plays (the last 2 years count double). Movies: directors of the films you rated 8+.
 // Books, comedy, stage, sports, dogs: profile.top, built when you upload a file in that section.
 // ✕ on a row ("don't use this") is kept in profile.topSkip and the refresh honors it too.
-const TOPN=15;
+const TOPN=15, ONREPEAT=4;
 function topOf(k){
   const p=tprof(k); let t=null;
   if(k==='music'&&p.spotify&&((p.spotify.top||[]).length||(p.spotify.liked||[]).length)){
@@ -1998,8 +2001,14 @@ function topOf(k){
     t={src:'Spotify',what:'artists',how:v2?'Ranked by plays, leaning on now: the last 12 months count triple, the last 90 days even more, and every liked song adds to it.':'Ranked by plays. Recent plays (the last 2 years) count double.',
       items:names.map(n=>{const a=all.get(n)||0, r=rec.get(n)||0, q=m3.get(n)||0, l=lk.get(n)||0;
         const w=v2?a+2*r+4*q+15*l:a+2*r;
-        const note=[a?`${fmt(a)} plays`:r?`${fmt(r)} plays`:'',r&&a?`${fmt(r)} ${v2?'this year':'recent'}`:'',l?`${l} liked song${l===1?'':'s'}`:''].filter(Boolean).join(' · ');
+        const note=[a?`${fmt(a)} plays`:r?`${fmt(r)} plays this year`:'',r&&a?`${fmt(r)} ${v2?'this year':'recent'}`:'',q&&(hot.has(n)||!a)?`${fmt(q)} in the last 90 days`:'',l?`${l} liked song${l===1?'':'s'}`:''].filter(Boolean).join(' · ');
         return {n,w,note,hot:v2&&hot.has(n)}}).sort((x,y)=>y.w-x.w)};
+    // Hold up to 4 of the top 15 for what you're playing now (your last 90 days), so a new obsession
+    // shows up even before its play count catches up with your all-time favorites.
+    if(v2){const res=(sp.lately||[]).map(x=>x[0]).filter(n=>t.items.findIndex(x=>x.n===n)>=TOPN-ONREPEAT).slice(0,ONREPEAT);
+      if(res.length){const pick=new Set(res), rest=t.items.filter(x=>!pick.has(x.n));
+        t.items=[...rest.slice(0,TOPN-res.length),...t.items.filter(x=>pick.has(x.n)).map(x=>Object.assign(x,{hot:true,held:true})),...rest.slice(TOPN-res.length)]}
+      t.how+=' Up to 4 spots are held for what you’ve had on repeat in the last 90 days.'}
   } else if(k==='movies'&&Array.isArray(p.directors)&&p.directors.length){
     t={src:(p.sources||[]).join(' and ')||'your ratings',what:'directors',how:'Ranked by how many of their films you rated 8 or more.',
       items:p.directors.map(([n,c])=>({n,w:c,note:`${c} film${c===1?'':'s'} you rated 8+`}))};
