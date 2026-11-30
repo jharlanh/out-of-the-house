@@ -1,354 +1,90 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "scoring": 1,
- "headline": "Thanksgiving weekend through Dec 6",
- "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough, assuming holiday-light traffic. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Nov 26, 2026. Check the event's own page before you go, since plans change.",
+ "headline": "This week through Dec 13",
+ "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
+ "footer": "Compiled Mon Nov 30, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
-   "id": "w1",
-   "name": "Thanksgiving weekend",
-   "range": "Fri Nov 27 – Sun Nov 29",
-   "note": "Solid, but it leans DTLA. Avoid Hollywood on Sunday because of the parade."
-  },
-  {
    "id": "w0",
-   "name": "Weeknights (midweek)",
+   "name": "This week (midweek)",
    "range": "Mon Nov 30 – Thu Dec 3",
-   "note": "Every card here has a Midweek tag. Only worth it if the night is truly special."
+   "note": "Every card here is a weeknight. Tuesday has Bill Burr at the Comedy Store."
   },
   {
    "id": "w2",
    "name": "Dec 4–6",
    "range": "Fri Dec 4 – Sun Dec 6",
-   "note": "The stronger weekend, and very Valley-heavy."
+   "note": "Strong and very Valley-heavy: tree lighting, markets, Elfton, Edward Scissorhands."
+  },
+  {
+   "id": "w3",
+   "name": "Weeknights (midweek)",
+   "range": "Mon Dec 7 – Thu Dec 10",
+   "note": "Unusually good for weeknights: Dave Attell, Kamasi Washington, a Last Bookstore comedy night and Billy Bob Thornton up the street."
+  },
+  {
+   "id": "w4",
+   "name": "Dec 11–13",
+   "range": "Fri Dec 11 – Sun Dec 13",
+   "note": "A beach weekend for Emily (boat parade, fireworks), a big KROQ show and Jackalope in Burbank."
   }
  ],
  "curated": [
   {
-   "title": "Bike the Strand + Sand Snowman Contest",
+   "title": "Bill Burr in Adam Ray’s “Santa’s Last Ride”",
+   "tag": "Must-know comedy",
+   "why": "Bill Burr, your must-know comic, is billed at the Comedy Store Tuesday. The club shows a low-ticket warning, so book this morning. (His Dec 4 Dynasty Typewriter set is already sold out.)"
+  },
+  {
+   "title": "Book Club Comedy Hour: “The Stupidest Angel”",
+   "tag": "Books + comedy",
+   "why": "Comedians riffing on a Christopher Moore Christmas novel at the Last Bookstore in Studio City. It’s your favorite kind of night out, ten minutes from home."
+  },
+  {
+   "title": "KROQ Almost Acoustic Christmas: Foo Fighters, Weezer, Interpol & more",
+   "tag": "Big night",
+   "why": "Interpol (26 plays of “Evil”) and Foo Fighters on one bill, plus Weezer and Sublime. A one-night 2000s mixtape for charity."
+  },
+  {
+   "title": "Jim James: solo acoustic “Wowed Out” tour",
+   "tag": "Intimate show",
+   "why": "You’ve played Jim James and My Morning Jacket 27 times between them. Hearing that voice alone in a Glendale church is rare."
+  },
+  {
+   "title": "Manhattan Beach Holiday Fireworks",
    "tag": "Beach day",
-   "why": "Your wife’s favorite kind of day: bikes on The Strand, ocean air, and a goofy sand-snowman contest. Stay for lunch on the pier and you’ve got a whole Saturday. (The contest is listed on a local guide, so check the city calendar.)"
+   "why": "For Emily: an afternoon on the sand and fireworks over the ocean. You hearted the Manhattan Beach stroll, and this is the bigger night out there."
   },
   {
-   "title": "Tonight at the Improv: Ray Romano & friends",
-   "tag": "Big-name comedy",
-   "why": "You love comedy, and this is a TV legend doing a club set. It’s the same night as Rockin’ Disco, so pick one."
+   "title": "Dave Attell",
+   "tag": "Comedy",
+   "why": "One of the great club comics in the Comedy Store Main Room. Tuesday is sold out and Monday is going."
   },
   {
-   "title": "Chelsea Handler & Friends",
-   "tag": "Comedy, tomorrow night",
-   "why": "A stacked lineup this Saturday. Make a night of it with dinner on Melrose first."
-  },
-  {
-   "title": "Ronboy’s Rockin’ Disco (benefit)",
-   "tag": "Music + a good cause",
-   "why": "Adam Granduciel of The War on Drugs is the closest you’ll get to The National or Bon Iver live this month, plus Joel Kim Booster doing comedy. Small room, good cause."
+   "title": "Kamasi Washington",
+   "tag": "Midweek special",
+   "why": "His first Disney Hall show in a decade. Big, spiritual jazz in the best room in town."
   },
   {
    "title": "The Bad Plus: Farewell Concert",
-   "tag": "Worth a weeknight",
-   "why": "Their last LA show ever, 20 minutes away in the Valley. They’re the trio that covered Radiohead. If you do one midweek thing, make it this."
+   "tag": "Last chance",
+   "why": "Their last LA show ever, in the Valley, and they cover Radiohead. You hearted it."
   },
   {
-   "title": "Thundercat: Distracted AF Tour",
-   "tag": "Hometown show",
-   "why": "You play Thundercat, and he's the bassist behind the Mac Miller albums you keep coming back to (“Blue World” 18 times). LA's own, playing at home."
+   "title": "King Harbor Holiday Boat Parade",
+   "tag": "Beach day",
+   "spare": true,
+   "why": "Lit boats in Redondo’s harbor at dusk, after a beach afternoon. Emily’s kind of Saturday."
   },
   {
-   "title": "Cliff Booth on 35mm at the Vista",
-   "tag": "Your top movie pick",
-   "why": "Fincher directing, Tarantino writing, Brad Pitt starring: your top-rated corner of movies in one film, on 35mm. The Vista plays it daily, with 2 and 6:45 PM shows on the weekend."
+   "title": "An Evening with Billy Bob Thornton",
+   "tag": "Five minutes away",
+   "spare": true,
+   "why": "Stories and Q&A in a tiny Sherman Oaks theater. Easy weeknight, no driving."
   }
  ],
  "events": [
-  {
-   "wk": "w1",
-   "cat": "books",
-   "title": "Studio City Library book sale",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 9:30 AM–12:30 PM",
-   "venue": "Studio City Library",
-   "hood": "Studio City",
-   "drive": "~10 min",
-   "price": "Free",
-   "ok": true,
-   "why": "Cheap used books ten minutes away. An easy start to Small Business Saturday.",
-   "url": "https://www.lapl.org/events/friends-studio-city-library-book-sale-0",
-   "valley": true,
-   "id": "w1-studio-city-library-book-sale",
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "names": []
-  },
-  {
-   "wk": "w1",
-   "cat": "books",
-   "title": "Miriam Posner: \"Seeing Like a Supply Chain\"",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 6:30 PM",
-   "venue": "Village Well Books",
-   "hood": "Culver City",
-   "drive": "~30 min",
-   "price": "Free",
-   "sub": "RSVP",
-   "ok": false,
-   "why": "A design-and-tech book launch at a lovely indie shop. Seen on book listings, not yet on the store’s own page.",
-   "url": "https://villagewell.com/events/6699520261128",
-   "valley": false,
-   "id": "w1-miriam-posner-seeing-like-a-supply-chain",
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "oneoff": true
-  },
-  {
-   "wk": "w1",
-   "cat": "film",
-   "title": "Blade Runner + 2049 on 35mm",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 4 PM, 21+ party 10 PM",
-   "venue": "Los Angeles Theatre",
-   "hood": "DTLA",
-   "drive": "~30 min",
-   "price": "$15+",
-   "ok": false,
-   "why": "Film prints in a 1931 movie palace. The venue site wouldn’t load, so check before buying.",
-   "url": "https://www.losangelestheatre.com/",
-   "valley": false,
-   "id": "w1-blade-runner-2049-on-35mm",
-   "guess": {
-    "h": 2,
-    "e": 0
-   },
-   "oneoff": true
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "Bailey Drew, Ava Sassaman, Jonah Carter",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 8 PM",
-   "venue": "Kulak’s Woodshed",
-   "hood": "North Hollywood",
-   "drive": "~10 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "A 49-seat singer-songwriter room, basically in your backyard.",
-   "url": "https://kulakswoodshed.com/calendar/",
-   "valley": true,
-   "id": "w1-bailey-drew-ava-sassaman-jonah-carter",
-   "guess": {
-    "h": 1,
-    "e": 0
-   },
-   "names": [
-    "Bailey Drew",
-    "Ava Sassaman",
-    "Jonah Carter"
-   ]
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "Alexandra Savior",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 8 PM",
-   "venue": "Scribble",
-   "hood": "Highland Park",
-   "drive": "~30 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "Smoky, cinematic songwriter in a tiny York Blvd room. Listed on an aggregator only, so check before going.",
-   "url": "https://happeningnext.com/event/alexandra-savior-night-2-eid3a0e6ke0fb",
-   "valley": false,
-   "match": {
-    "t": "like",
-    "why": "Moody, widescreen pop in the Lana Del Rey vein. Lana is one of your most-played artists this past year, and you’ve played a couple of Alexandra’s songs too.",
-    "n": 2
-   },
-   "id": "w1-alexandra-savior",
-   "spotify": {
-    "song": "Can't Help Myself",
-    "artist": "Alexandra Savior",
-    "url": "https://open.spotify.com/track/4deGKv9FPq1G0JDsXhqQPe",
-    "src": "played",
-    "plays": 3
-   },
-   "guess": {
-    "e": 0
-   }
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "Time Warp LA (techno festival)",
-   "day": "FRI",
-   "d": "27",
-   "mon": "NOV",
-   "when": "Fri Nov 27 + Sat Nov 28 · 2 PM–2 AM",
-   "venue": "ACE Mission Studios",
-   "hood": "Boyle Heights edge, east of DTLA",
-   "drive": "~30 min",
-   "price": "TBC",
-   "sub": "single or 2-day",
-   "ok": true,
-   "why": "The German techno institution’s first LA edition. Friday has Gerd Janson b2b Julya Karma, HAAi and Tiga.",
-   "url": "https://timewarpla.frontgatetickets.com/",
-   "valley": false,
-   "match": {
-    "t": "like",
-    "why": "Friday had HAAi (you’ve played “Baby, We’re Ascending” eight times). Saturday is harder techno, more of a stretch from DJ Koze and Four Tet.",
-    "n": 1
-   },
-   "id": "w1-time-warp-la-techno-festival",
-   "spotify": {
-    "song": "Baby, We're Ascending",
-    "artist": "HAAi",
-    "url": "https://open.spotify.com/track/3Nn6tQg6gYqCMZR0IpiiFJ",
-    "src": "played",
-    "plays": 8
-   },
-   "guess": {
-    "e": 0
-   },
-   "oneoff": true,
-   "names": []
-  },
-  {
-   "wk": "w1",
-   "cat": "comedy",
-   "title": "Chelsea Handler & Friends",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 9:30 PM (7 PM show is waitlist)",
-   "venue": "Hollywood Improv",
-   "hood": "Melrose",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Chelsea Handler with Natasha Leggero, Dulce Sloan and more. The 7 PM show adds Sarah Silverman but is already waitlist-only.",
-   "url": "https://improv.com/hollywood/event/chelsea+handler+%26+friends+ft.+natasha+leggero%2c+yamaneika+saunders%2c+megan+gailey%2c+dulce+sloan%2c+rebecca+corry%2c+nikki+bon%2c+ainsley+bailey/14396674/",
-   "valley": false,
-   "id": "w1-chelsea-handler-friends",
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "names": [
-    "Chelsea Handler"
-   ]
-  },
-  {
-   "wk": "w1",
-   "cat": "comedy",
-   "title": "Water Tower with John C. Reilly",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · doors 7, show 8 PM",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$40",
-   "ok": true,
-   "why": "John C. Reilly singing old-time songs with a string band, with the kind of loose banter Largo is famous for. Very LA, very one-off.",
-   "url": "https://wl.seetickets.us/event/water-tower-with-john-c-reilly/710115",
-   "valley": false,
-   "find": true,
-   "id": "w1-water-tower-with-john-c-reilly",
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "oneoff": true,
-   "names": [
-    "John C. Reilly"
-   ]
-  },
-  {
-   "wk": "w1",
-   "cat": "outdoors",
-   "title": "Wild Creatures Walk",
-   "day": "SUN",
-   "d": "29",
-   "mon": "NOV",
-   "when": "Sun Nov 29 · 11:30 AM",
-   "venue": "Stough Canyon Nature Center",
-   "hood": "Burbank",
-   "drive": "~20 min",
-   "price": "TBC",
-   "sub": "register via Burbank Parks",
-   "ok": false,
-   "why": "A guided hour in the Verdugos, a better reason to hike than \"a hike.\"",
-   "url": "https://sfvlocal.com/events/e/wild-creatures-walk-920c10",
-   "valley": true,
-   "id": "w1-wild-creatures-walk",
-   "guess": {
-    "h": 2,
-    "e": 1
-   }
-  },
-  {
-   "wk": "w1",
-   "cat": "museum",
-   "title": "Saturday night at the Getty",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · open until 9 PM",
-   "venue": "Getty Center",
-   "hood": "Brentwood",
-   "drive": "~20 min",
-   "price": "Free",
-   "sub": "timed reservation; parking free after 6 PM Sat",
-   "ok": true,
-   "why": "Catch \"Instante/revelación: Moments in Mexican Photography\" with sunset views and almost no crowd.",
-   "url": "https://www.getty.edu/visit/center/",
-   "valley": false,
-   "id": "w1-saturday-night-at-the-getty",
-   "guess": {
-    "h": 1,
-    "e": 1
-   }
-  },
-  {
-   "wk": "w1",
-   "cat": "food",
-   "title": "Smorgasburg holiday opener",
-   "day": "SUN",
-   "d": "29",
-   "mon": "NOV",
-   "when": "Sun Nov 29 · 10 AM–4 PM",
-   "venue": "ROW DTLA",
-   "hood": "Arts District",
-   "drive": "~30 min",
-   "price": "Free",
-   "sub": "entry",
-   "ok": true,
-   "why": "Food stalls plus a makers’ market for gifts. \"Beersgiving\" edition.",
-   "url": "https://rowdtla.com/events/smorgasburg-for-the-holidays",
-   "valley": false,
-   "id": "w1-smorgasburg-holiday-opener",
-   "guess": {
-    "h": 1,
-    "e": 2
-   }
-  },
   {
    "wk": "w0",
    "cat": "books",
@@ -398,7 +134,8 @@
    "guess": {
     "h": 1,
     "e": 0
-   }
+   },
+   "names": []
   },
   {
    "wk": "w0",
@@ -437,7 +174,7 @@
    "venue": "Hollywood Improv, The Lab",
    "hood": "Melrose",
    "drive": "~25 min",
-   "price": "TBC",
+   "price": "TBC · wait list",
    "sub": "waitlist only",
    "ok": true,
    "why": "Ali Wong testing new material in a tiny room. Join the waitlist; these rarely open up, but when they do it’s special.",
@@ -448,7 +185,8 @@
     "h": 2,
     "e": 1
    },
-   "waitlist": true
+   "waitlist": true,
+   "names": []
   },
   {
    "wk": "w0",
@@ -472,7 +210,8 @@
     "h": 1,
     "e": 2
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w0",
@@ -496,7 +235,8 @@
     "h": 1,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w0",
@@ -554,7 +294,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w0",
@@ -590,7 +331,8 @@
    "guess": {
     "e": 0
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
@@ -613,7 +355,8 @@
    "guess": {
     "h": 0,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -635,7 +378,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -657,7 +401,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -680,7 +425,8 @@
    "guess": {
     "h": 0,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -765,7 +511,8 @@
    },
    "guess": {
     "e": 0
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -836,7 +583,8 @@
    },
    "guess": {
     "e": 0
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -861,7 +609,8 @@
     "h": 1,
     "e": 0
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
@@ -884,7 +633,8 @@
     "h": 1,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
@@ -908,12 +658,13 @@
     "h": 2,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
    "cat": "comedy",
-   "title": "Tonight at the Improv: Ray Romano & friends",
+   "title": "Tonight at the Improv: Iliza Shlesinger & friends",
    "day": "FRI",
    "d": "4",
    "mon": "DEC",
@@ -921,18 +672,21 @@
    "venue": "Hollywood Improv",
    "hood": "Melrose",
    "drive": "~25 min",
-   "price": "TBC",
+   "price": "From $37.58",
    "ok": true,
-   "why": "Ray Romano headlining a club set, with Melissa Villaseñor and Ron Funches. A big name in a small room.",
+   "why": "Ray Romano is no longer named on this show (the Improv page now lists Iliza Shlesinger, Adam Ray, Melissa Villaseñor, Ron Funches and \"very special guests\"). Still a stacked Friday lineup in the main room. Ray Romano is back at the Improv Tue Dec 15 with Nikki Glaser and Jay Leno (see Further out).",
    "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+ray+romano%2c+adam+ray%2c+melissa+villasenor%2c+ron+funches%2c+brian+monarch%2c+leah+knauer+and+very+special+guests/15054713/",
    "valley": false,
    "id": "w2-tonight-at-the-improv-ray-romano-friends",
    "guess": {
-    "h": 3,
+    "h": 2,
     "e": 1
    },
    "names": [
-    "Ray Romano"
+    "Iliza Shlesinger",
+    "Adam Ray",
+    "Melissa Villaseñor",
+    "Ron Funches"
    ]
   },
   {
@@ -961,7 +715,8 @@
    },
    "guess": {
     "h": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -988,7 +743,8 @@
    },
    "guess": {
     "h": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -1011,7 +767,8 @@
     "h": 1,
     "e": 2
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
@@ -1033,7 +790,8 @@
    "guess": {
     "h": 0,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w0",
@@ -1054,7 +812,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w0",
@@ -1075,7 +834,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -1096,7 +856,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -1117,7 +878,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w2",
@@ -1138,50 +900,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
-  },
-  {
-   "wk": "w1",
-   "cat": "pets",
-   "title": "Amazing Dogs Rescue adoption day",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 11 AM–1 PM",
-   "venue": "Petco, W Victory Blvd",
-   "hood": "Burbank",
-   "drive": "~10 min",
-   "price": "Free to visit · adoption fees vary",
-   "ok": true,
-   "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
-   "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
-   "valley": true,
-   "guess": {
-    "h": 1,
-    "e": 1
-   }
-  },
-  {
-   "wk": "w1",
-   "cat": "film",
-   "title": "Stop Making Sense at the Aero",
-   "day": "SAT",
-   "d": "28",
-   "mon": "NOV",
-   "when": "Sat Nov 28 · 7:30 PM",
-   "venue": "Aero Theatre",
-   "hood": "Santa Monica",
-   "drive": "~35 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Talking Heads in the concert film people call the best ever made, on a big screen with a crowd. Radiohead named themselves after a Talking Heads song, so this is your family tree.",
-   "url": "https://www.americancinematheque.com/",
-   "valley": false,
-   "guess": {
-    "h": 2,
-    "e": 1
    },
-   "oneoff": true
+   "names": []
   },
   {
    "wk": "w0",
@@ -1223,7 +943,8 @@
    "guess": {
     "e": 0
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w2",
@@ -1304,37 +1025,30 @@
    "id": "w2-cliff-booth-on-35mm-the-vista-late-show",
    "guess": {
     "e": 0
-   }
-  }
- ],
- "panels": [
-  {
-   "title": "Good to know",
-   "html": "<ol>\n        <li><b>Hollywood parade, Sun Nov 29.</b> Hollywood Blvd closes Sat at 12:01 AM, with wider closures Sun 6 AM to about 10 PM.</li>\n        <li><b>USC vs UCLA</b> is at the Rose Bowl Sat at noon. Skip Pasadena that day.</li>\n        <li><b>Venues with nothing in the window:</b> the Hollywood Bowl and Greek Theatre are off-season (the Greek's next shows are in 2027), and the Roxy's next listing is Jingle Bell on Dec 9. Grateful Shred at the Bellwether (Dec 4–5) was left off as more jam band than your taste.</li>\n        <li><b>Museum closures:</b> MOCA, the Broad, the Hammer, the Getty and the Academy Museum were all closed on Thanksgiving. LACMA is closed Wednesdays, and the Broad is closed Mondays.</li>\n        <li><b>Thursday Dec 3 is stacked:</b> The Bad Plus, Deap Vally, Reel Big Fish, the Squirrel Nut Zippers and MOCA ArtNight are all that night.</li>\n        <li><b>Music matches:</b> none of your 16 favorites has an LA show through March that I could find. José González is touring Europe and Australia, Grace Ives is opening arena dates elsewhere, and DJ Koze lists no 2026 dates. Cards marked ♪ are close relatives, each with the reason.</li>\n        <li><b>Baseball</b> is quiet. A \"Dodgers holiday festival\" story turned out to be from 2020.</li>\n        <li><b>Prices marked TBC</b> are mostly Ticketmaster shows whose pages wouldn't load.</li>\n        <li><b>Budget and hard no's</b> are still blank in project settings. Filling them in sharpens the next list.</li>\n        <li><b>The Hellp at the Fonda (Dec 4–6)</b> is expected to sell out all three nights. It isn’t a pick for your taste, so it has no card. <a href=\"https://www.axs.com/events/1497645/the-hellp-tickets\">Tickets on AXS</a> if you want it anyway.</li>\n      </ol>"
+   },
+   "names": []
   },
   {
-   "title": "Sources",
-   "html": "<p><b>Reached:</b> Discover LA, TTDILA, OnesToWatch, Resident, GetUrTix, SFV Local, My Valley Pass, LA Literature, Book Club Chat, and official venue pages (Soraya, Troubadour, Regent, Colony, Echo, Kulak's, Montalbán, Galleria, Dynasty Typewriter, Vroman's, ROW DTLA, Street Food Cinema). Venue calendars: Troubadour, Wiltern, Palladium, Bellwether, Roxy, Hollywood Bowl, Greek. Museum sites: LACMA, The Broad, MOCA, Hammer, Getty, Academy Museum.</p>\n      <p><b>Venue calendars that didn't load:</b> Hollywood Forever's events page returned an error, and Cinespia showed no dated screenings, so nothing there is confirmed.</p>\n      <p><b>Not reached:</b> Reddit (r/LosAngeles, r/SFV, r/AskLosAngeles), Do LA, We Like LA, Secret LA, TimeOut, Thrillist, curatedla, BucketListers, LAMag, Meetup, MomsLA.</p>"
-  }
- ],
- "later": [
-  {
+   "id": "later-2026-12-09-why-at-the-masonic-lodge",
+   "wk": "w3",
    "cat": "music",
    "title": "WHY? at the Masonic Lodge",
-   "date": "2026-12-09",
-   "when": "Wed · time TBC",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7 PM",
    "venue": "Masonic Lodge at Hollywood Forever",
    "hood": "Hollywood",
-   "why": "Off-kilter indie in the cemetery’s candlelit lodge. If you like The Books and Menomena, this is your lane.",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Off-kilter indie in the cemetery’s candlelit Masonic Lodge, with Kitty Ray opening. If you like The Books and Menomena, this is your lane.",
    "url": "https://hollywoodforever.com/event/why/",
-   "onsale": "Check venue",
-   "midweek": true,
-   "ok": false,
+   "valley": false,
    "match": {
     "t": "liked",
     "why": "You’ve played “This Ole King” 35 times. Same quiet, odd-pop corner as Pinback."
    },
-   "drive": "",
    "spotify": {
     "song": "This Ole King",
     "artist": "WHY?",
@@ -1344,35 +1058,563 @@
    },
    "names": [
     "WHY?"
-   ]
+   ],
+   "midweek": true,
+   "guess": {
+    "e": 0
+   }
   },
   {
+   "id": "later-2026-12-11-best-friends-holiday-foster-open-house",
+   "wk": "w4",
    "cat": "pets",
    "title": "Best Friends Holiday Foster Open House",
-   "date": "2026-12-11",
-   "when": "Fri · 5–7 PM",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 5–7 PM",
    "venue": "Best Friends Pet Adoption Center",
    "hood": "West LA",
+   "drive": "~30 min",
+   "price": "Free",
+   "ok": true,
    "why": "Not an adoption day: it's for people thinking about fostering a dog over the holidays, a no-commitment way to start.",
    "url": "https://bestfriends.org/los-angeles",
-   "onsale": "Free",
-   "ok": true,
-   "drive": "~30 min"
+   "valley": false,
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "names": []
   },
   {
+   "id": "later-2026-12-12-amazing-dogs-rescue-adoption-day",
+   "wk": "w4",
    "cat": "pets",
    "title": "Amazing Dogs Rescue adoption day",
-   "date": "2026-12-12",
-   "when": "Sat · 11 AM–1 PM",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 11 AM–1 PM",
    "venue": "Petco, W Victory Blvd",
    "hood": "Burbank",
+   "drive": "~10 min",
+   "price": "Free to visit",
+   "ok": true,
    "why": "Ten minutes from home. Amazing Dogs Rescue brings adoptable dogs to the Burbank Petco; reserve a dog on their site first if one catches your eye, since only reserved dogs are guaranteed to be there.",
    "url": "https://amazingdogsrescue.org/adoption-event/burbank-ca/",
-   "onsale": "Free to visit",
-   "ok": true,
-   "drive": "~10 min",
-   "valley": true
+   "valley": true,
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "names": []
   },
+  {
+   "wk": "w0",
+   "cat": "comedy",
+   "title": "Bill Burr in Adam Ray’s “Santa’s Last Ride”",
+   "day": "TUE",
+   "d": "1",
+   "mon": "DEC",
+   "when": "Tue Dec 1 · 8 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC · low ticket warning",
+   "ok": true,
+   "why": "Bill Burr, on your must-know list, billed in the Main Room with Adam Ray’s holiday show. The club flags low tickets, so this is the one to grab today.",
+   "url": "https://thecomedystore.com/calendar/show/4570/2026-12-01t200000-0800-adam-rays-holiday-bonanza",
+   "valley": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "match": {
+    "t": "fav",
+    "why": "Bill Burr is on your must-know list.",
+    "src": "Taste Profile · Comedy"
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Bill Burr",
+    "Adam Ray"
+   ],
+   "limited": true,
+   "id": "w0-bill-burr-in-adam-ray-s-santa-s-last-ride"
+  },
+  {
+   "wk": "w0",
+   "cat": "comedy",
+   "title": "The Comedy Store Presents: Jay Leno, Andrew Santino, David Spade & more",
+   "day": "THU",
+   "d": "3",
+   "mon": "DEC",
+   "when": "Thu Dec 3 · 8 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "A stacked Main Room night: Jay Leno, Andrew Santino, Iliza Shlesinger, David Spade and Sheng Wang. Santino is a regular on Bill Burr’s podcast circuit.",
+   "url": "https://thecomedystore.com/calendar/show/4831/2026-12-03t200000-0800-the-comedy-store-presents",
+   "valley": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 1,
+    "why": "Andrew Santino works the same blunt, podcast-bred lane as Bill Burr and Shane Gillis.",
+    "src": "Taste Profile · Comedy (Bill Burr, Shane Gillis)"
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Jay Leno",
+    "Andrew Santino",
+    "Iliza Shlesinger",
+    "David Spade",
+    "Sheng Wang"
+   ],
+   "id": "w0-the-comedy-store-presents-jay-leno-andrew-santino-david-spade-more"
+  },
+  {
+   "wk": "w2",
+   "cat": "pets",
+   "title": "Burbank Animal Shelter meet & greet",
+   "day": "SAT",
+   "d": "5",
+   "mon": "DEC",
+   "when": "Sat Dec 5 · 9 AM–12 PM",
+   "venue": "DeBell Golf Course",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Burbank’s own shelter brings adoptable dogs up to the DeBell course: ten minutes from home, with a hilltop view, then coffee in Burbank after.",
+   "url": "https://sfvlocal.com/events/e/burbank-animal-shelter-meet-and-greet-e96ca0",
+   "valley": true,
+   "new": "2026-11-30",
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "id": "w2-burbank-animal-shelter-meet-greet",
+   "names": []
+  },
+  {
+   "wk": "w3",
+   "cat": "comedy",
+   "title": "Dave Attell",
+   "day": "MON",
+   "d": "7",
+   "mon": "DEC",
+   "when": "Mon Dec 7 · 8 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC · low ticket warning",
+   "ok": true,
+   "why": "A comic’s comic and one of the great club headliners, in the Main Room. His Tuesday show is already sold out and Monday shows a low-ticket warning.",
+   "url": "https://thecomedystore.com/calendar/show/4637/2026-12-07t200000-0800-dave-attell",
+   "valley": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "Old-school, no-filter club comedy, like Bill Burr. Attell and Burr came up in the same New York rooms.",
+    "src": "Taste Profile · Comedy (Bill Burr)"
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Dave Attell"
+   ],
+   "limited": true,
+   "id": "w3-dave-attell"
+  },
+  {
+   "wk": "w3",
+   "cat": "music",
+   "title": "Kamasi Washington",
+   "day": "TUE",
+   "d": "8",
+   "mon": "DEC",
+   "when": "Tue Dec 8 · 8 PM",
+   "venue": "Walt Disney Concert Hall",
+   "hood": "Downtown",
+   "drive": "~30 min",
+   "price": "From $101",
+   "ok": true,
+   "why": "LA’s jazz giant in Disney Hall, his first LA show there in a decade. The sound of that room with his big band is a rare thing.",
+   "url": "https://www.laphil.com/events/instances/sv7wtcct/2026-12-08/kamasi-washington-29mjhmnq",
+   "valley": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "You’ve played “Street Fighter Mas” 4 times, and he’s Thundercat’s longtime collaborator (you have Thundercat in your plays).",
+    "src": "Spotify: 4 plays"
+   },
+   "spotify": {
+    "song": "Street Fighter Mas",
+    "artist": "Kamasi Washington",
+    "url": "https://open.spotify.com/track/2kTWcP2fid9TKLdcRuiAq4",
+    "src": "played",
+    "plays": 4
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Kamasi Washington"
+   ],
+   "oneoff": true,
+   "id": "w3-kamasi-washington"
+  },
+  {
+   "wk": "w3",
+   "cat": "books",
+   "title": "Book Club Comedy Hour: “The Stupidest Angel”",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7–9 PM",
+   "venue": "The Last Bookstore Studio City",
+   "hood": "Studio City",
+   "drive": "~10 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Comedians riff on Christopher Moore’s Christmas novel at the Last Bookstore in Studio City, ten minutes from home. It’s exactly the bookstore-plus-comedy night you named as a favorite outing.",
+   "url": "https://www.eventbrite.com/e/book-club-comedy-hour-featuring-the-stupidest-angel-by-christopher-moore-tickets-2003529210803",
+   "valley": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "names": [
+    "Christopher Moore"
+   ],
+   "find": true,
+   "id": "w3-book-club-comedy-hour-the-stupidest-angel"
+  },
+  {
+   "wk": "w3",
+   "cat": "books",
+   "title": "Chad Harbach: “The Brightness!”",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7 PM",
+   "venue": "Barnes & Noble at The Grove",
+   "hood": "Fairfax",
+   "drive": "~25 min",
+   "price": "Free",
+   "ok": false,
+   "why": "The author of The Art of Fielding, the great baseball novel, with his long-awaited second book. A literary novelist and baseball in one evening. (Listed on Book Club Chat; B&N’s page wouldn’t load, so check before you go.)",
+   "url": "https://stores.barnesandnoble.com/event/9780062225042-0",
+   "valley": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "names": [
+    "Chad Harbach"
+   ],
+   "id": "w3-chad-harbach-the-brightness"
+  },
+  {
+   "wk": "w3",
+   "cat": "stage",
+   "title": "An Evening with Billy Bob Thornton",
+   "day": "THU",
+   "d": "10",
+   "mon": "DEC",
+   "when": "Thu Dec 10 · 8 PM",
+   "venue": "The Whitefire Theatre",
+   "hood": "Sherman Oaks",
+   "drive": "~5 min",
+   "price": "$50",
+   "ok": true,
+   "why": "An hour of stories and Q&A with Billy Bob Thornton in a tiny Ventura Blvd theater, five minutes from home.",
+   "url": "https://sfvlocal.com/events/e/an-evening-with-billy-bob-thornton-bcb16b",
+   "valley": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "names": [
+    "Billy Bob Thornton"
+   ],
+   "oneoff": true,
+   "discover": true,
+   "discoverWhy": "Nothing in your profile points to an actor Q&A, but a movie star telling stories in a 100-seat room on Ventura Blvd is a very LA, very close one-off.",
+   "id": "w3-an-evening-with-billy-bob-thornton"
+  },
+  {
+   "wk": "w4",
+   "cat": "comedy",
+   "title": "Comedy Night at Anheuser-Busch",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · doors 7 PM, show 8 PM",
+   "venue": "Anheuser-Busch Brewery",
+   "hood": "Van Nuys",
+   "drive": "~15 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Stand-up inside the Van Nuys brewery, raising money for the Valley’s first Rose Parade float. Local comics, cold beer, and it sells out every year.",
+   "url": "https://tickets.myvalleypass.com/e/comedy-night-at-anheuser-busch-fall-2026",
+   "valley": true,
+   "new": "2026-11-30",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "names": [
+    "David Rosenberg",
+    "Alexis Prigo",
+    "Shannon Klein",
+    "Luz Pazos",
+    "Paul Moomjean"
+   ],
+   "find": true,
+   "id": "w4-comedy-night-at-anheuser-busch"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Jim James: solo acoustic “Wowed Out” tour",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · time TBC",
+   "venue": "Glendale Presbyterian Church",
+   "hood": "Glendale",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "My Morning Jacket’s singer alone with a guitar in a Glendale church, with Jenny O. opening. That voice in that room is the whole point.",
+   "url": "https://dice.fm/event/avr8ax-jim-james-solo-acoustic-wowed-out-tour-11th-dec-glendale-presbyterian-church-glendale-tickets?lng=en-US",
+   "valley": false,
+   "new": "2026-11-30",
+   "match": {
+    "t": "liked",
+    "why": "You’ve played his “No Secrets” 13 times and My Morning Jacket’s “Big Decisions” 14 times.",
+    "src": "Spotify: 27 plays"
+   },
+   "spotify": {
+    "song": "No Secrets",
+    "artist": "Jim James",
+    "url": "https://open.spotify.com/track/7sCZ72mmlOCjoUQJisJLSJ",
+    "src": "played",
+    "plays": 13
+   },
+   "guess": {
+    "e": 0
+   },
+   "names": [
+    "Jim James"
+   ],
+   "id": "w4-jim-james-solo-acoustic-wowed-out-tour"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "KROQ Almost Acoustic Christmas: Foo Fighters, Weezer, Interpol & more",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · time TBC",
+   "venue": "Kia Forum",
+   "hood": "Inglewood",
+   "drive": "~35 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "Foo Fighters, Weezer, Sublime, Interpol, Joyce Manor and the Linda Lindas in one night, for charity. Your 2000s-indie soft spot, in an arena.",
+   "url": "https://www.ticketmaster.com/event/0900655BD381EF41",
+   "valley": false,
+   "new": "2026-11-30",
+   "match": {
+    "t": "liked",
+    "why": "You’ve played Interpol’s “Evil” 26 times, and Foo Fighters’ “Best of You” 17.",
+    "src": "Spotify: 26 plays"
+   },
+   "spotify": {
+    "song": "Evil",
+    "artist": "Interpol",
+    "url": "https://open.spotify.com/track/4absiGHMelB8eH976ytjBj",
+    "src": "played",
+    "plays": 26
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Foo Fighters",
+    "Weezer",
+    "Interpol",
+    "Sublime"
+   ],
+   "id": "w4-kroq-almost-acoustic-christmas-foo-fighters-weezer-interpol-more"
+  },
+  {
+   "wk": "w4",
+   "cat": "beach",
+   "title": "King Harbor Holiday Boat Parade",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · parade 5:30 PM",
+   "venue": "King Harbor",
+   "hood": "Redondo Beach",
+   "drive": "~50 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Lit-up boats in Redondo’s harbor at dusk, with a holiday market and ugly-sweater contest during the day. Dinner on the pier after.",
+   "url": "https://khyc.org/",
+   "valley": false,
+   "new": "2026-11-30",
+   "ematch": {
+    "t": "liked",
+    "why": "A day at the beach and harbor that ends with boat lights. Beach things are her favorite.",
+    "src": "Your answers: beach things"
+   },
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "id": "w4-king-harbor-holiday-boat-parade"
+  },
+  {
+   "wk": "w4",
+   "cat": "market",
+   "title": "Jackalope Art Fair",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 10 AM–5 PM (also Sun)",
+   "venue": "San Fernando Blvd",
+   "hood": "Downtown Burbank",
+   "drive": "~15 min",
+   "price": "Free",
+   "ok": false,
+   "why": "170+ independent artists on Burbank’s main street. You hearted the Small Wonders and animators’ markets, so this is that, much bigger. (Hours from the fair’s usual schedule; check the site.)",
+   "url": "https://www.jackalopeartfair.com/burbank",
+   "valley": true,
+   "new": "2026-11-30",
+   "end": "2026-12-13",
+   "guess": {
+    "h": 1,
+    "e": 2
+   },
+   "names": [],
+   "id": "w4-jackalope-art-fair"
+  },
+  {
+   "wk": "w4",
+   "cat": "museum",
+   "title": "Opening: Hidden Worlds, the films of LAIKA",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · museum hours",
+   "venue": "Academy Museum",
+   "hood": "Miracle Mile",
+   "drive": "~25 min",
+   "price": "Museum admission",
+   "ok": true,
+   "why": "Opening weekend for the Coraline and Kubo studio’s first big show: the actual puppets and handmade sets, up close.",
+   "url": "https://www.academymuseum.org/exhibitions/hidden-worlds-the-films-of-laika",
+   "valley": false,
+   "new": "2026-11-30",
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "discover": true,
+   "discoverWhy": "Stop-motion isn’t in either profile, but seeing the hand-built sets from Coraline in person is a design-nerd treat.",
+   "id": "w4-opening-hidden-worlds-the-films-of-laika"
+  },
+  {
+   "wk": "w4",
+   "cat": "beach",
+   "title": "Manhattan Beach Holiday Fireworks",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 3–8 PM",
+   "venue": "Manhattan Beach Pier",
+   "hood": "Manhattan Beach",
+   "drive": "~45 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Fireworks over the ocean by the pier, after an afternoon on the sand. You hearted the Manhattan Beach holiday stroll; this is the bigger night out there.",
+   "url": "https://experiencemb.com/calendar/38th-annual-skechers-manhattan-beach-holiday-fireworks",
+   "valley": false,
+   "new": "2026-11-30",
+   "ematch": {
+    "t": "liked",
+    "why": "Fireworks over the water at the beach. Beach things are her favorite.",
+    "src": "Your answers: beach things"
+   },
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "id": "w4-manhattan-beach-holiday-fireworks"
+  },
+  {
+   "wk": "w4",
+   "cat": "comedy",
+   "title": "Patton Oswalt and Friends",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 8 PM",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40",
+   "ok": true,
+   "why": "Patton working out new material in Largo’s 280-seat room: no phones, no drink minimum, and surprise friends.",
+   "url": "https://wl.seetickets.us/event/patton-oswalt-and-friends/705199?afflky=LargoAtTheCoronet",
+   "valley": false,
+   "new": "2026-11-30",
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "names": [
+    "Patton Oswalt"
+   ],
+   "id": "w4-patton-oswalt-and-friends"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Good to know",
+   "html": "<ol>\n<li><b>Bill Burr has two LA dates this week.</b> Tue Dec 1 at the Comedy Store (Adam Ray’s holiday show, low tickets: it’s your top pick) and Fri Dec 4, “Bill Burr and Friends” at Dynasty Typewriter, which is already sold out. No other LA dates for him, Shane Gillis, Jeff Arcuri or Geoffrey Asmus through spring. Asmus is at the Comedy Store La Jolla Dec 10–13 if a San Diego night appeals.</li>\n<li><b>Ray Romano left the Dec 4 Improv show you hearted.</b> The page now lists Iliza Shlesinger and friends. He’s confirmed Tue Dec 15 with Nikki Glaser and Jay Leno (in Further out).</li>\n<li><b>Ali Wong (Wed Dec 2) is wait-list only</b> at the Improv now.</li>\n<li><b>Sold out:</b> Krampus Night at the Philosophical Research Society (Dec 12), The Jayhawks at the Bellwether (Dec 12) and Dave Attell’s Tuesday show (Dec 8). Cliff Booth at the New Bev is sold out online Nov 30, Dec 1, 2 and 5, with some tickets at the door.</li>\n<li><b>Chad Harbach</b> (The Art of Fielding) reads Wed Dec 9 at B&N The Grove. B&N’s page wouldn’t load, so it’s marked unconfirmed.</li>\n<li><b>Also on, not picked:</b> Elf the Musical at the Pantages (Dec 1–13), Candide with Patti LuPone at LA Opera (through Dec 13), the LA Kings’ Elf Night vs Vancouver (Sat Dec 12, in the games list), and the Marina del Rey boat parade (also Dec 12).</li>\n<li><b>Prices marked TBC</b> are mostly Ticketmaster and DICE shows whose pages block automated reading.</li>\n</ol>"
+  },
+  {
+   "title": "Sources",
+   "html": "<p><b>Reached:</b> We Like LA, Secret LA, TimeOut, LAMag (and its December guide), DoLA, Discover LA (weekend and Coming Soon), SFV Local, My Valley Pass, Book Club Chat, LA Literature, Live Talks LA. Venue calendars: Troubadour, Wiltern, Palladium, Bellwether, Hollywood Forever, Hollywood Bowl/LA Phil, Greek, Comedy Store, Laugh Factory, Hollywood Improv, Largo, Dynasty Typewriter. Museums: LACMA, The Broad, MOCA, Hammer, Getty, Academy Museum. Movies: New Beverly, American Cinematheque, Laemmle. Dogs and beach: Amazing Dogs Rescue, VBAS, LA Animal Services, Best Friends, Wags & Walks, Pasadena Humane, Manhattan Beach calendar.</p>\n<p><b>Partly read:</b> The Roxy and Hollywood Forever list by script (Roxy showed nothing), the Vista’s session list showed only October dates, ALOUD’s upcoming list didn’t render, UCB had no dated shows, Flappers showed only October, CicLAvia showed no dated events.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Thrillist, Meetup, BucketListers, Ticketmaster, DICE, Barnes & Noble event pages. The Starlight (Studio City) has no calendar we could find.</p>"
+  }
+ ],
+ "later": [
   {
    "id": "later-2026-12-14-sam-wasson-on-frank-capra",
    "cat": "books",
@@ -1391,6 +1633,44 @@
    ]
   },
   {
+   "cat": "comedy",
+   "title": "Jess Hopkins & Friends: Nikki Glaser, Anthony Jeselnik, Craig Robinson",
+   "date": "2026-12-14",
+   "when": "Mon · 7:15 PM",
+   "venue": "Hollywood Improv",
+   "hood": "Melrose",
+   "why": "Anthony Jeselnik and Nikki Glaser on one bill in the Improv main room. Jeselnik is also the one interviewing Chuck Palahniuk in January.",
+   "url": "https://improv.com/hollywood/event/jess+hopkins+%26+friends+ft.+jess+hopkins%2c+nikki+glaser%2c+anthony+jeselnik%2c+craig+robinson+and+more+tba/14384644/",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "names": [
+    "Anthony Jeselnik",
+    "Nikki Glaser",
+    "Craig Robinson"
+   ],
+   "drive": "~25 min"
+  },
+  {
+   "cat": "comedy",
+   "title": "Demetri Martin",
+   "date": "2026-12-14",
+   "when": "Mon · 8 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "why": "Deadpan one-liners and drawings on a big pad. Smart, odd and clean, a good one for both of you.",
+   "url": "https://thecomedystore.com/calendar/show/4837/2026-12-14t200000-0800-demetri-martin",
+   "onsale": "On sale",
+   "ok": false,
+   "new": "2026-11-30",
+   "midweek": true,
+   "names": [
+    "Demetri Martin"
+   ],
+   "drive": "~20 min"
+  },
+  {
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
@@ -1403,6 +1683,26 @@
    "onsale": "Free, timed entry; check the Getty for hours",
    "ok": false,
    "end": "2027-03-14"
+  },
+  {
+   "cat": "comedy",
+   "title": "Tonight at the Improv: Ray Romano, Nikki Glaser, Jay Leno",
+   "date": "2026-12-15",
+   "when": "Tue · 7:30 PM",
+   "venue": "Hollywood Improv",
+   "hood": "Melrose",
+   "why": "You hearted Ray Romano’s Dec 4 show, and he’s no longer named on it. Here he is, confirmed, with Nikki Glaser and Jay Leno.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+ray+romano%2c+jay+leno%2c+brian+monarch+and+very+special+guests/14390444/",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "names": [
+    "Ray Romano",
+    "Nikki Glaser",
+    "Jay Leno"
+   ],
+   "drive": "~25 min"
   },
   {
    "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
@@ -1452,13 +1752,13 @@
    "cat": "comedy",
    "title": "Gary Gulman",
    "date": "2027-01-09",
-   "when": "Sat · 7 PM",
+   "when": "Sat · 7 PM (also Sun Jan 10)",
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "why": "One of the best joke writers working, in LA's most intimate comedy room: 280 seats, no phones, no drink minimum.",
    "url": "https://wl.seetickets.us/event/gary-gulmans-7th-hour/708057?afflky=LargoAtTheCoronet",
-   "onsale": "Seen on ticket listings; check Largo",
-   "ok": false
+   "onsale": "On sale · $50",
+   "ok": true
   },
   {
    "id": "later-2027-01-09-conan-o-brien-the-vigodas",
@@ -1644,8 +1944,8 @@
    "hood": "Beverly Grove",
    "why": "Patton working out new material in his home room. Largo nights with him sell out fast and feel like a secret.",
    "url": "https://wl.seetickets.us/event/patton-oswalt-and-friends/706346?afflky=LargoAtTheCoronet",
-   "onsale": "Seen on ticket listings; check Largo",
-   "ok": false,
+   "onsale": "On sale · $40",
+   "ok": true,
    "midweek": true
   },
   {
@@ -1760,6 +2060,25 @@
    "onsale": "Free with RSVP",
    "ok": true,
    "midweek": true
+  },
+  {
+   "cat": "comedy",
+   "title": "David Cross: Fake Joy",
+   "date": "2027-02-18",
+   "when": "Thu · 8 PM",
+   "venue": "The Bellwether",
+   "hood": "Westlake",
+   "why": "David Cross touring a new hour, with Shane Torres opening. Sharp, angry, very funny, in a 1,500-cap room.",
+   "url": "https://thebellwetherla.com/events/david-cross-270218",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "names": [
+    "David Cross",
+    "Shane Torres"
+   ],
+   "drive": "~25 min"
   },
   {
    "cat": "music",
@@ -1888,6 +2207,29 @@
     "Vacations",
     "twen"
    ]
+  },
+  {
+   "cat": "music",
+   "title": "Herbie Hancock",
+   "date": "2027-03-26",
+   "when": "Fri · 8 PM",
+   "venue": "Walt Disney Concert Hall",
+   "hood": "Downtown",
+   "why": "A living legend at 86, in the best-sounding room in LA.",
+   "url": "https://www.laphil.com/events/herbie-hancock-ehhhmhaq",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "spotify": {
+    "song": "Rockit",
+    "artist": "Herbie Hancock",
+    "url": "https://open.spotify.com/track/2nWHzbBWBOePUvAImQv2So",
+    "src": "top"
+   },
+   "names": [
+    "Herbie Hancock"
+   ],
+   "drive": "~30 min"
   },
   {
    "id": "later-2027-03-30-operation-mincemeat",
@@ -2028,6 +2370,35 @@
    ]
   },
   {
+   "cat": "music",
+   "title": "An Alleged Evening with Conor Oberst",
+   "date": "2027-04-28",
+   "when": "Wed · 8 PM",
+   "venue": "The Bellwether",
+   "hood": "Westlake",
+   "why": "Bright Eyes’ songwriter alone on a big stage: confessional folk in the same emotional key as The National and Bon Iver.",
+   "url": "https://thebellwetherla.com/events/conor-oberst-270428",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "names": [
+    "Conor Oberst"
+   ],
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "Raw, literate folk-rock in the lane of Bon Iver and The National, two of your favorites."
+   },
+   "spotify": {
+    "song": "Cape Canaveral",
+    "artist": "Conor Oberst",
+    "url": "https://open.spotify.com/track/0sWOuD3msbQ8cIi4qK4mfR",
+    "src": "top"
+   },
+   "drive": "~25 min"
+  },
+  {
    "cat": "beach",
    "title": "BeachLife Festival",
    "date": "2027-04-30",
@@ -2053,6 +2424,37 @@
    "url": "https://www.dolbytheatre.com/events/details/jimmy_o_yang",
    "onsale": "Seen on a listings site; check the venue",
    "ok": false
+  },
+  {
+   "cat": "music",
+   "title": "Michael Shannon & Jason Narducy play R.E.M.’s “Document”",
+   "date": "2027-05-01",
+   "when": "Sat · 7:30 PM",
+   "venue": "The Bellwether",
+   "hood": "Westlake",
+   "why": "The actor Michael Shannon fronting a band that plays all of R.E.M.’s Document. A strange, great one-off.",
+   "url": "https://thebellwetherla.com/events/michael-shannon-jason-narducy-and-friends-270501",
+   "onsale": "On sale",
+   "ok": true,
+   "new": "2026-11-30",
+   "match": {
+    "t": "like",
+    "n": 1,
+    "why": "You’ve played R.E.M.’s “Losing My Religion” 4 times."
+   },
+   "spotify": {
+    "song": "Losing My Religion",
+    "artist": "R.E.M.",
+    "url": "https://open.spotify.com/track/31AOj9sFz2gM0O3hMARRBx",
+    "src": "played",
+    "plays": 4
+   },
+   "names": [
+    "Michael Shannon",
+    "Jason Narducy"
+   ],
+   "oneoff": true,
+   "drive": "~25 min"
   },
   {
    "cat": "music",
@@ -2095,6 +2497,35 @@
    "names": [
     "Maybe Happy Ending"
    ]
+  },
+  {
+   "cat": "music",
+   "title": "An Evening with Wilco",
+   "date": "2027-05-08",
+   "when": "Sat · 8 PM",
+   "venue": "Greek Theatre",
+   "hood": "Griffith Park",
+   "why": "Wilco under the trees at the Greek on a May night, a full evening with no opener.",
+   "url": "https://www.lagreektheatre.com/event/an-evening-with-wilco-wilcoworld-tour-2027/224/",
+   "onsale": "Check venue",
+   "ok": true,
+   "new": "2026-11-30",
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "You’ve played “If I Ever Was a Child” 4 times; same warm, wry indie as The National."
+   },
+   "spotify": {
+    "song": "If I Ever Was a Child",
+    "artist": "Wilco",
+    "url": "https://open.spotify.com/track/1tZ5ctX3Q1P6QZJ1bR25sd",
+    "src": "played",
+    "plays": 4
+   },
+   "names": [
+    "Wilco"
+   ],
+   "drive": "~25 min"
   },
   {
    "id": "later-2027-05-10-david-sedaris",
@@ -2184,6 +2615,36 @@
   },
   {
    "cat": "music",
+   "title": "Damien Rice",
+   "date": "2027-05-25",
+   "when": "Tue · 8 PM",
+   "venue": "Greek Theatre",
+   "hood": "Griffith Park",
+   "why": "Damien Rice rarely tours. Hushed, aching songs outdoors at the Greek.",
+   "url": "https://www.lagreektheatre.com/event/damien-rice/217/",
+   "onsale": "Check venue",
+   "ok": true,
+   "new": "2026-11-30",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 3,
+    "why": "Same hushed, intimate folk as José González, one of your favorites."
+   },
+   "spotify": {
+    "song": "The Blower's Daughter",
+    "artist": "Damien Rice",
+    "url": "https://open.spotify.com/track/4B2lJinAkeNLSJjcq3dg8Q",
+    "src": "top"
+   },
+   "names": [
+    "Damien Rice"
+   ],
+   "booknow": true,
+   "drive": "~25 min"
+  },
+  {
+   "cat": "music",
    "title": "The B-52s: July 4th Fireworks at the Bowl",
    "date": "2027-07-02",
    "end": "2027-07-04",
@@ -2262,24 +2723,6 @@
  ],
  "laterIntro": "The longer view, about 12 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
  "games": [
-  {
-   "team": "ducks",
-   "date": "2026-11-27",
-   "opp": "Los Angeles Kings",
-   "time": "1 PM",
-   "venue": "Honda Center, Anaheim",
-   "url": "https://www.nhl.com/ducks/schedule",
-   "note": "Freeway Faceoff, the Ducks’ annual day-after-Thanksgiving game."
-  },
-  {
-   "team": "kings",
-   "date": "2026-11-28",
-   "opp": "Anaheim Ducks",
-   "time": "6 PM",
-   "venue": "Crypto.com Arena, DTLA",
-   "url": "https://www.nhl.com/kings/tickets",
-   "note": "Freeway Faceoff, the local rivalry, on a Saturday night."
-  },
   {
    "team": "ducks",
    "date": "2026-12-01",
@@ -3271,7 +3714,7 @@
    "note": "Last home game of the regular season."
   }
  ],
- "windowEnd": "2026-12-06",
+ "windowEnd": "2026-12-13",
  "teamNotes": {
   "lakers": "Partial list: these are the home games named in team and press announcements. The full schedule is on the Lakers site.",
   "dodgers": "Preliminary 2027 schedule (subject to MLB's new labor deal). Only the home series the Dodgers have announced are listed; times, promos and the rest of April through September fill in when the club itemizes them.",
@@ -3279,8 +3722,8 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-11-28",
-  "through": "2026-12-06",
+  "updated": "2026-11-30",
+  "through": "2026-12-13",
   "theaters": [
    {
     "id": "regal-galleria",
@@ -4053,31 +4496,56 @@
      ]
     },
     "imdb": "tt38077943"
+   },
+   {
+    "title": "Black Christmas",
+    "year": "1974",
+    "dir": "Bob Clark",
+    "runtime": "1h 38m",
+    "rating": "R",
+    "genre": "horror",
+    "imdb": "tt0071222",
+    "id": "black-christmas"
+   },
+   {
+    "title": "Elf",
+    "year": "2003",
+    "dir": "Jon Favreau",
+    "runtime": "1h 37m",
+    "rating": "PG",
+    "genre": "comedy",
+    "imdb": "tt0319343",
+    "id": "elf"
+   },
+   {
+    "title": "Violent Night 2",
+    "year": "2026",
+    "dir": "Tommy Wirkola",
+    "runtime": "",
+    "rating": "",
+    "genre": "action",
+    "id": "violent-night-2"
+   },
+   {
+    "title": "Tight Lettuce",
+    "year": "2026",
+    "runtime": "",
+    "rating": "",
+    "genre": "comedy",
+    "id": "tight-lettuce"
+   },
+   {
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": "2001",
+    "dir": "Peter Jackson",
+    "runtime": "2h 58m",
+    "rating": "PG-13",
+    "genre": "fantasy",
+    "imdb": "tt0120737",
+    "id": "lotr-fellowship"
    }
   ],
   "shows": [
-   {
-    "film": "batman-returns",
-    "th": "newbev",
-    "date": "2026-11-29",
-    "times": [
-     "2 PM"
-    ],
-    "tag": "Family matinee",
-    "fmt": "35mm"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-11-29",
-    "times": [
-     "6:30 PM"
-    ],
-    "fmt": "35mm",
-    "sold": [
-     "6:30 PM"
-    ]
-   },
    {
     "film": "cliff-booth",
     "th": "newbev",
@@ -4088,7 +4556,8 @@
     "fmt": "35mm",
     "sold": [
      "7:30 PM"
-    ]
+    ],
+    "note": "Sold out online; some tickets at the door"
    },
    {
     "film": "cliff-booth",
@@ -4100,7 +4569,8 @@
     "fmt": "35mm",
     "sold": [
      "7:30 PM"
-    ]
+    ],
+    "note": "Sold out online; some tickets at the door"
    },
    {
     "film": "cliff-booth",
@@ -4112,7 +4582,8 @@
     "fmt": "35mm",
     "sold": [
      "7:30 PM"
-    ]
+    ],
+    "note": "Sold out online; some tickets at the door"
    },
    {
     "film": "cliff-booth",
@@ -4142,7 +4613,8 @@
     "fmt": "35mm",
     "sold": [
      "7 PM"
-    ]
+    ],
+    "note": "Sold out online; some tickets at the door"
    },
    {
     "film": "cliff-booth",
@@ -4194,32 +4666,6 @@
     "fmt": "35mm"
    },
    {
-    "film": "station-west",
-    "th": "vista",
-    "date": "2026-11-29",
-    "times": [
-     "10 AM"
-    ],
-    "tag": "Matinee",
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-11-29",
-    "times": [
-     "2 PM",
-     "6:45 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
-    "sold": [
-     "2 PM",
-     "6:45 PM"
-    ]
-   },
-   {
     "film": "cliff-booth",
     "th": "vista",
     "date": "2026-11-30",
@@ -4344,23 +4790,6 @@
     "tag": "Matinee",
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "excalibur",
-    "th": "egyptian",
-    "date": "2026-11-29",
-    "times": [
-     "10 AM"
-    ],
-    "tag": "45th"
-   },
-   {
-    "film": "virgin-suicides",
-    "th": "aero",
-    "date": "2026-11-29",
-    "times": [
-     "1 PM"
-    ]
    },
    {
     "film": "everest-other-side",
@@ -4526,9 +4955,155 @@
    {
     "film": "hexed",
     "th": "amc-citywalk"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-07",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-08",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-09",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-10",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-11",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-12",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "newbev",
+    "date": "2026-12-13",
+    "times": [
+     "6:30 PM"
+    ],
+    "fmt": "35mm"
+   },
+   {
+    "film": "hateful-eight",
+    "th": "newbev",
+    "date": "2026-12-11",
+    "times": [
+     "11:59 PM"
+    ],
+    "tag": "Midnight",
+    "fmt": "35mm"
+   },
+   {
+    "film": "black-christmas",
+    "th": "newbev",
+    "date": "2026-12-11",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "black-christmas",
+    "th": "newbev",
+    "date": "2026-12-12",
+    "times": [
+     "11:59 PM"
+    ],
+    "tag": "Midnight",
+    "fmt": "35mm"
+   },
+   {
+    "film": "elf",
+    "th": "newbev",
+    "date": "2026-12-12",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Family matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "elf",
+    "th": "newbev",
+    "date": "2026-12-13",
+    "times": [
+     "2 PM"
+    ],
+    "tag": "Family matinee",
+    "fmt": "35mm"
+   },
+   {
+    "film": "violent-night-2",
+    "th": "aero",
+    "date": "2026-12-01",
+    "times": [
+     "7:30 PM"
+    ],
+    "tag": "Q&A",
+    "note": "Advance screening, Q&A with Tommy Wirkola and writers Josh Miller and Pat Casey",
+    "url": "https://www.americancinematheque.com/now-showing/violent-night-2-12-01-2026/"
+   },
+   {
+    "film": "tight-lettuce",
+    "th": "losfeliz3",
+    "date": "2026-12-11",
+    "times": [
+     "7 PM"
+    ],
+    "tag": "Q&A",
+    "note": "U.S. premiere, Q&A with Harrison Houde and Dakota Daulby",
+    "url": "https://www.americancinematheque.com/now-showing/tight-lettuce-12-11-2026/"
+   },
+   {
+    "film": "lotr-fellowship",
+    "th": "aero",
+    "date": "2026-12-13",
+    "times": [
+     "5 PM"
+    ],
+    "tag": "Live podcast",
+    "note": "House of R live taping with Mallory Rubin and Joanna Robinson; costumes encouraged",
+    "url": "https://www.americancinematheque.com/now-showing/house-of-r-presents-the-lord-of-the-rings-the-fellowship-of-the-ring-12-13-2026/"
    }
   ],
-  "note": "Picks re-ranked Sat Nov 28 evening from Harlan's IMDb ratings (100 films). Times are from each theater's own page, read Sat Nov 28. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "Times read Mon Nov 30 from the New Beverly schedule (through Dec 13) and the American Cinematheque homepage. The Vista’s session list only showed old October dates today, so its Cliff Booth times are carried over from the Nov 29 check (Dec 5 is the one you booked); check the Vista before going. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -4565,48 +5140,53 @@
  },
  "booknow": [
   {
+   "id": "w0-bill-burr-in-adam-ray-s-santa-s-last-ride",
+   "title": "Bill Burr in Adam Ray’s “Santa’s Last Ride”",
+   "note": "Bill Burr, Tue Dec 1. The Comedy Store shows a low-ticket warning.",
+   "tix": "https://thecomedystore.com/calendar/show/4570/2026-12-01t200000-0800-adam-rays-holiday-bonanza"
+  },
+  {
    "id": "w0-the-bad-plus-farewell-concert",
-   "title": "The Bad Plus farewell",
-   "when": "Thu Dec 3 · 8 PM",
-   "note": "Already marked limited availability on the Soraya’s site.",
+   "title": "The Bad Plus: Farewell Concert",
+   "note": "Their last LA show ever.",
    "tix": "https://thesoraya.org/whats-on/en/the-bad-plus-farewell-concert/"
   },
   {
    "id": "w2-elfton-the-troubies",
    "title": "Elfton (the Troubies)",
-   "when": "Fri Dec 4 – Sun Dec 6",
-   "note": "Online-only, non-refundable tickets, and the run ends Dec 20.",
+   "note": "Troubies holiday shows sell out.",
    "tix": "https://www.colonytheatre.org/elfton"
   },
   {
-   "id": "later-2026-12-09-why-at-the-masonic-lodge",
-   "title": "WHY?, Masonic Lodge at Hollywood Forever",
-   "when": "Wed Dec 9 · time TBC",
-   "note": "Off-kilter indie in the cemetery’s lodge. Unconfirmed, so check the venue first.",
-   "tix": "https://hollywoodforever.com/event/why/",
-   "tixLabel": "Check venue"
+   "id": "w3-dave-attell",
+   "title": "Dave Attell",
+   "note": "Tuesday is sold out; Monday shows a low-ticket warning.",
+   "tix": "https://thecomedystore.com/calendar/show/4637/2026-12-07t200000-0800-dave-attell"
+  },
+  {
+   "id": "w4-kroq-almost-acoustic-christmas-foo-fighters-weezer-interpol-more",
+   "title": "KROQ Almost Acoustic Christmas",
+   "note": "Arena charity show with a huge bill; good seats go first.",
+   "tix": "https://www.ticketmaster.com/event/0900655BD381EF41"
   },
   {
    "id": "w1-lord-huron-wiltern",
-   "title": "Lord Huron, Wiltern",
-   "when": "Jan 10–12 · 3 nights",
-   "note": "“An Evening With” format, $100–400. A close cousin of Bon Iver and Fleet Foxes, in a small room for them.",
+   "title": "Lord Huron: An Evening With",
+   "when": "3 nights",
+   "note": "Three Wiltern nights, Jan 10–12.",
    "tix": "https://www.ticketmaster.com/an-evening-with-lord-huron-los-angeles-california-01-10-2027/event/090064FDB5118E0D"
   },
   {
-   "id": "later-2027-02-10-helado-negro",
-   "title": "Helado Negro, UCLA Nimoy Theater",
-   "when": "Wed Feb 10",
-   "note": "Same warm, bilingual hush as Sufjan Stevens, on his label. Seen on a listings site only, so unconfirmed.",
-   "tix": "https://cap.ucla.edu/",
-   "tixLabel": "Check venue"
+   "id": "later-sylvan-esso-wiltern",
+   "title": "Sylvan Esso",
+   "note": "One of your top five all-time. You hearted it.",
+   "tix": "https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194"
   },
   {
-   "id": "later-sylvan-esso-wiltern",
-   "title": "Sylvan Esso, Wiltern",
-   "when": "Fri Feb 26 · time TBC",
-   "note": "One of your most-played artists ever, in a 1,850-cap room.",
-   "tix": "https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194"
+   "id": "later-2027-05-25-damien-rice",
+   "title": "Damien Rice",
+   "note": "He rarely tours; one Greek night.",
+   "tix": "https://www.lagreektheatre.com/event/damien-rice/217/"
   }
  ]
 }
