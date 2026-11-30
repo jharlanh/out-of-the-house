@@ -1974,13 +1974,50 @@ try{if(!TASTE.movies){const m=JSON.parse(store.get(LMT)||'null');if(m&&m.profile
 const who=()=>/^emily/i.test(me||'')?'emily':'harlan';
 const tprof=k=>(TASTE[k]&&TASTE[k].profile)||{};
 const keepTaste=()=>store.set(LTS,JSON.stringify(TASTE));
+// "Your list" is only what you chose. What we learn from an upload lives apart, in topOf(k),
+// so the picks can tell "you said so" (counts most) from "your data suggests it".
 function likesOf(k){
   const p=tprof(k);
   if(Array.isArray(p.likes)) return p.likes;
-  if(k==='movies'){const fromFile=[...(p.favs||[]),...(p.loved||[]).slice(0,6).map(x=>x[0])];
-    const typed=String((p.typed||{}).favorites||'').split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
-    const mix=[...new Set([...typed,...fromFile])]; if(mix.length) return mix.slice(0,16)}
+  const typed=k==='movies'?String((p.typed||{}).favorites||'').split(/[,\n]/).map(s=>s.trim()).filter(Boolean):[];
+  if(typed.length) return typed.slice(0,16);
+  // With an upload, the ranked list below replaces our guess: no prefill pretending to be yours.
+  if(topOf(k)) return [];
   return (SEED[who()]||SEED.harlan)[k]||[];
+}
+// Where each name in "Your list" came from. No entry means you typed it (or kept it on purpose);
+// 'guess' means it was our prefill and you left it in, so it counts as a like, not a must-know.
+const fromOf=k=>Object.assign({},tprof(k).from||{});
+function saveLikes(k,list,mine=[]){
+  const from=fromOf(k);
+  if(isGuess(k)) likesOf(k).forEach(n=>{from[n.toLowerCase()]='guess'});
+  mine.forEach(n=>{delete from[String(n).toLowerCase()]});
+  const keep=new Set(list.map(n=>n.toLowerCase())); Object.keys(from).forEach(x=>{if(!keep.has(x)) delete from[x]});
+  setProfile(k,{likes:list,from});
+}
+// ----- What we use from your uploads: a ranked list per section -----
+// Music: Spotify plays (the last 2 years count double). Movies: directors of the films you rated 8+.
+// Books, comedy, stage, sports, dogs: profile.top, built when you upload a file in that section.
+// ✕ on a row ("don't use this") is kept in profile.topSkip and the refresh honors it too.
+const TOPN=15;
+function topOf(k){
+  const p=tprof(k); let t=null;
+  if(k==='music'&&p.spotify&&Array.isArray(p.spotify.top)&&p.spotify.top.length){
+    const all=new Map(p.spotify.top), rec=new Map(p.spotify.recent||[]);
+    const names=[...new Set([...all.keys(),...rec.keys()])];
+    t={src:'Spotify',what:'artists',how:'Ranked by plays. Recent plays (the last 2 years) count double.',
+      items:names.map(n=>{const a=all.get(n)||0, r=rec.get(n)||0;
+        return {n,w:a+2*r,note:a?`${a.toLocaleString()} plays${r?` · ${r.toLocaleString()} recent`:''}`:`${r.toLocaleString()} recent plays`}}).sort((x,y)=>y.w-x.w)};
+  } else if(k==='movies'&&Array.isArray(p.directors)&&p.directors.length){
+    t={src:(p.sources||[]).join(' and ')||'your ratings',what:'directors',how:'Ranked by how many of their films you rated 8 or more.',
+      items:p.directors.map(([n,c])=>({n,w:c,note:`${c} film${c===1?'':'s'} you rated 8+`}))};
+  } else if(p.top&&Array.isArray(p.top.items)&&p.top.items.length){
+    t={src:p.top.src||'your file',what:p.top.what||'names',how:p.top.how||'',items:p.top.items.map(([n,note,w])=>({n,note,w}))};
+  }
+  if(!t) return null;
+  const skip=new Set((p.topSkip||[]).map(x=>String(x).toLowerCase()));
+  t.skipped=t.items.filter(x=>skip.has(x.n.toLowerCase())); t.items=t.items.filter(x=>!skip.has(x.n.toLowerCase()));
+  return t;
 }
 const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
 const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
@@ -2098,18 +2135,90 @@ function buildSpotify(sources){
   const top=m=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,60);
   return {plays,top:top(all),recent:top(recent).slice(0,30)};
 }
+// Books: Goodreads ("Export Library"), StoryGraph ("Export StoryGraph Library") or Libby ("Timeline", CSV or JSON).
+// One row per author: books read, average stars, recent reads, and what's on the to-read shelf.
+function buildBooks(sources){
+  const A=new Map(), src=new Set(), seen=new Set(), cut=new Date(Date.now()-730*864e5).toISOString().slice(0,10);
+  const day=d=>{d=String(d||'').trim().replace(/\//g,'-'); const m=d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:(isNaN(Date.parse(d))?'':new Date(d).toISOString().slice(0,10))};
+  const add=(author,title,o)=>{
+    author=String(author||'').replace(/\s+/g,' ').trim(); if(!author||/^unknown/i.test(author)) return;
+    const key=author.toLowerCase()+'|'+String(title||'').toLowerCase(); if(seen.has(key)) return; seen.add(key);
+    const a=A.get(author)||{n:author,read:0,want:0,stars:[],recent:0}; A.set(author,a);
+    if(o.read){a.read++; if(o.stars) a.stars.push(o.stars); if(o.date&&o.date>=cut) a.recent++} else if(o.want) a.want++;
+  };
+  for(const {name,text} of sources){
+    if(/\.json$/i.test(name)){let j; try{j=JSON.parse(text)}catch(_){continue}
+      const tl=Array.isArray(j)?j:(j&&j.timeline)||[]; if(!tl.length) continue; src.add('Libby');
+      tl.forEach(r=>add(r.author||(r.title&&r.title.author),(r.title&&r.title.text)||r.title,{read:true,date:day(r.timestamp?new Date(r.timestamp).toISOString():'')})); continue}
+    const rows=parseCSV(text); if(!rows.length) continue; const h=Object.keys(rows[0]), lc=Object.fromEntries(h.map(x=>[x.toLowerCase(),x]));
+    if(h.includes('Exclusive Shelf')){src.add('Goodreads');
+      rows.forEach(r=>{const sh=r['Exclusive Shelf'], done=sh==='read'||(+r['Read Count']>0&&sh!=='to-read');
+        add(r.Author,r.Title,{read:done||sh==='currently-reading',want:sh==='to-read',stars:+r['My Rating']||0,date:day(r['Date Read'])})})}
+    else if(h.includes('Read Status')&&h.includes('Authors')){src.add('StoryGraph');
+      rows.forEach(r=>{const st=r['Read Status']; String(r.Authors||'').split(',').forEach(au=>add(au,r.Title,{read:st==='read'||st==='currently-reading',want:st==='to-read',stars:+r['Star Rating']||0,date:day(r['Last Date Read']||String(r['Dates Read']||'').split('-').pop())}))})}
+    else if(lc.author&&lc.activity){src.add('Libby');
+      rows.forEach(r=>add(r[lc.author],r[lc.title],{read:/borrow|return|finish|listen|read/i.test(r[lc.activity]),date:day(r[lc.timestamp]||'')}))}
+  }
+  const items=[...A.values()].map(a=>{const avg=a.stars.length?a.stars.reduce((x,y)=>x+y,0)/a.stars.length:0;
+    const w=a.read*2+a.stars.reduce((x,y)=>x+Math.max(0,y-3),0)+a.recent+a.want*.5;
+    const note=[a.read?`${a.read} read`:'',avg?`avg ${avg.toFixed(1).replace(/\.0$/,'')}★`:'',a.recent?`${a.recent} recent`:'',a.want?`${a.want} to read`:''].filter(Boolean).join(' · ');
+    return [a.n,note,Math.round(w*10)/10]}).filter(x=>x[2]>0).sort((x,y)=>y[2]-x[2]||x[0].localeCompare(y[0])).slice(0,60);
+  return {src:[...src].join(' and ')||'your file',what:'authors',how:'Ranked by books read, how you rated them, and what you read lately.',items,count:seen.size};
+}
+// Comedy: Netflix viewing history (Account, then Profile, then Viewing activity, then Download all).
+// A stand-up special shows up as "Comic Name: Special Title", with no season or episode, so we count those.
+function buildNetflix(sources){
+  const C=new Map(); let rows=0;
+  for(const {text} of sources){
+    const r=parseCSV(text); if(!r.length||!('Title' in r[0])||!('Date' in r[0])) continue;
+    r.forEach(x=>{rows++; const m=String(x.Title||'').match(/^([^:]{4,40}): ([^:]{2,80})$/); if(!m) return;
+      const who=m[1].trim(), what=m[2].trim();
+      if(/season|episode|chapter|series|volume|vol\.|part \d|collection/i.test(what)) return;
+      if(!/^[A-Z][\p{L}'.-]+( [A-Z][\p{L}'.-]+){1,3}$/u.test(who)||/^(The|A|An|My|Our|Inside|Live|Love|How|Why|What) /.test(who)) return;
+      const c=C.get(who)||new Set(); c.add(what); C.set(who,c)});
+  }
+  if(!rows) return null;
+  const items=[...C].map(([n,s])=>[n,`${s.size} special${s.size===1?'':'s'} · ${[...s].slice(0,2).join(', ')}`,s.size]).sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0])).slice(0,60);
+  return {src:'Netflix',what:'comics',how:'Stand-up specials you watched, by comic. Tap ✕ on anything that isn’t a comic.',items,count:rows};
+}
+// Anything else: a plain list or a spreadsheet (one name per line, or a column called name, title,
+// artist, author, comic, team, show or breed). Names that repeat rank higher.
+function buildList(sources,k){
+  const C=new Map(); let n=0;
+  const bump=v=>{v=String(v||'').replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').replace(/\s+/g,' ').trim(); if(!v||v.length>80) return; n++;
+    const key=v.toLowerCase(), c=C.get(key)||{n:v,c:0}; c.c++; C.set(key,c)};
+  for(const {name,text} of sources){
+    if(/\.csv$/i.test(name)||/,/.test(text.split(/\r?\n/)[0]||'')){const r=parseCSV(text); if(!r.length) continue;
+      const h=Object.keys(r[0]), col=h.find(x=>/^(name|title|artist|author|comic|comedian|performer|team|show|breed)s?$/i.test(x.trim()))||h.find(x=>/name|title|artist|author|comic|team|show|breed/i.test(x))||h[0];
+      r.forEach(x=>bump(x[col]))}
+    else text.split(/\r?\n/).forEach(bump);
+  }
+  let items=[...C.values()];
+  if(k==='sports'){ // Only names that match a team we know, so a tick can follow.
+    items=items.map(x=>{const t=SPORTS.find(([id,l])=>x.n.toLowerCase().includes(l.toLowerCase())||l.toLowerCase().includes(x.n.toLowerCase()));return t?{n:t[1],c:x.c}:null}).filter(Boolean);
+    const m=new Map(); items.forEach(x=>m.set(x.n,(m.get(x.n)||0)+x.c)); items=[...m].map(([nm,c])=>({n:nm,c}));
+  }
+  return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs'}[k]||'names',
+    how:'Names that come up more often rank higher.',count:n,
+    items:items.sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,60).map(x=>[x.n,x.c>1?`${x.c} times in your file`:'In your file',x.c])};
+}
 
 // ----- Drawing the page -----
 function tsNav(){
   $('ts-nav').innerHTML=TKINDS.map(([k,l,ic])=>`<button type="button" class="ts-tab" data-tskind="${k}" aria-current="${k===tsKind}"><span class="ti" aria-hidden="true">${SVG(ICONS[ic],18)}</span><span>${esc(l)}</span>${isGuess(k)?'':'<i class="tdot" aria-label="(edited)"></i>'}</button>`).join('');
 }
+const MINE={music:'Your artists',movies:'Your films and directors',stage:'Your shows',comedy:'Your comics',books:'Your authors and topics',dogs:'Your dogs'};
 function chipList(k){
-  const c=TCOPY[k], likes=likesOf(k);
+  const c=TCOPY[k], likes=likesOf(k), guess=isGuess(k), from=fromOf(k), t=topOf(k);
   const bell=c.track?'<span class="bell" aria-hidden="true">🔔</span>':'';
-  return `<div class="ts-blk">
-    <div class="ts-h"><h3>${esc(c.h)}</h3>${isGuess(k)&&likes.length?'<span class="guess">Our guess</span>':''}</div>
-    ${likes.length?`<ul class="tlikes" aria-label="${esc(c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}">${bell}<span>${esc(x)}</span><button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-      :`<p class="muted small ts-empty">${k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
+  const g=n=>guess||from[n.toLowerCase()]==='guess';
+  const kept=!guess&&likes.some(n=>from[n.toLowerCase()]==='guess');
+  return `<div class="ts-blk mineblk">
+    <div class="ts-h"><h3>${guess&&likes.length?esc(c.h):esc(MINE[k]||c.h)}</h3>${guess&&likes.length?'<span class="guess">Our guess</span>':'<span class="srcpill you">From you</span>'}</div>
+    <p class="muted small mine-sub">${guess&&likes.length?'Our starting guess. Remove what’s off, or add your own: names you add count most.':`Typed by you. These count most${c.track?': we check every name for LA dates each Monday and Thursday':': a show by anyone here makes your top picks'}.`}</p>
+    ${likes.length?`<ul class="tlikes" aria-label="${esc(MINE[k]||c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}${!guess&&g(x)?' kept':''}">${bell}${!guess&&g(x)?`<button type="button" class="tl-n" data-tsmine="${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
+      :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
+    ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept: they count as a like, not a must-know. Tap one to make it yours.</p>':''}
     <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="80" placeholder="${esc(c.add)}…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
   </div>`;
 }
@@ -2133,12 +2242,24 @@ function venueBlock(k){
 const UPICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>';
 let tsUp=null; // {k, kind:'busy'|'ok'|'err', text}
 const UPCOPY={
-  music:{t:'Upload your Spotify history',s:'The richest way in. We read what you actually play and add your most-played artists.',btn:'Choose Spotify file',src:'Spotify',
+  music:{t:'Upload your Spotify history',s:'The richest way in. We rank the artists you actually play and show you the list we use.',btn:'Choose Spotify file',src:'Spotify',
     accept:'.zip,.json,application/json,application/zip',
     how:'<li>On spotify.com, open <b>Account</b>, then <b>Privacy settings</b>.</li><li>Request <b>Extended streaming history</b> (best) or <b>Account data</b>. Spotify emails it in a few days.</li><li>Upload the zip as is.</li>'},
   movies:{t:'Upload your IMDb or Letterboxd ratings',s:'The richest way in. Your ratings tell us which films and directors you love, so picks can name them.',btn:'Choose file',src:'IMDb or Letterboxd',
     accept:'.csv,.zip,text/csv,application/zip,application/x-zip-compressed',
-    how:'<li><b>IMDb</b> (on a computer): your name, then <b>Your ratings</b>, then <b>⋮</b> and <b>Export</b>. Download the CSV from imdb.com/exports.</li><li><b>Letterboxd</b>: Settings, then <b>Data</b>, then <b>Export your data</b>. Upload the zip as is.</li>'}
+    how:'<li><b>IMDb</b> (on a computer): your name, then <b>Your ratings</b>, then <b>⋮</b> and <b>Export</b>. Download the CSV from imdb.com/exports.</li><li><b>Letterboxd</b>: Settings, then <b>Data</b>, then <b>Export your data</b>. Upload the zip as is.</li>'},
+  books:{t:'Upload your Goodreads library',s:'We rank the authors you read and rate highest, and check each one for LA talks.',btn:'Choose Goodreads file',src:'Goodreads, StoryGraph or Libby',
+    accept:'.csv,.json,.zip,text/csv,application/json,application/zip',
+    how:'<li><b>Goodreads</b> (on a computer): <b>My Books</b>, then <b>Import and export</b> under Tools, then <b>Export Library</b>. Upload the CSV.</li><li><b>StoryGraph</b>: your profile, then <b>Manage account</b>, then <b>Export StoryGraph Library</b>.</li><li><b>Libby</b> (audiobooks too): <b>Shelf</b>, then <b>Timeline</b>, then <b>Actions</b> and <b>Export timeline</b> as a spreadsheet.</li>'},
+  comedy:{t:'Upload your Netflix viewing history',s:'We find the stand-up specials you watched and rank the comics, then check each one for LA dates.',btn:'Choose Netflix file',src:'Netflix or a list',
+    accept:'.csv,.txt,text/csv,text/plain',
+    how:'<li>On netflix.com, open <b>Account</b>, then <b>Profiles</b>, your profile, and <b>Viewing activity</b>.</li><li>Scroll down and tap <b>Download all</b>. Upload that CSV.</li><li>Or upload any list of comics, one per line.</li>'},
+  stage:{t:'Upload a list of shows',s:'Any list works: shows you’ve seen, a notes file, a spreadsheet. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One show, company or kind of show per line, or a spreadsheet with a <b>Title</b> or <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  sports:{t:'Upload a list of games or teams',s:'A spreadsheet of games you’ve been to, or a plain list. We count the teams and you can tick them.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One team or game per line, or a spreadsheet with a <b>Team</b> column.</li><li>Ticket apps don’t offer an export, so a quick list from your order history works best.</li>'},
+  dogs:{t:'Upload a list of dogs',s:'Breeds, sizes or ages, one per line. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One breed, size or age per line, or a spreadsheet with a <b>Breed</b> column.</li>'}
 };
 function upDate(iso){const d=new Date(iso);return isNaN(d)?'':`${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`}
 function uploadLog(k){
@@ -2148,19 +2269,42 @@ function uploadLog(k){
   if(!log.length&&k==='movies'&&p.rated) log=[{at:TASTE.movies.updated_at,what:`${(p.sources||[]).join(' and ')||'Ratings'} · ${p.rated} rated films`}];
   return log.slice(-4).reverse();
 }
+const DATAICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>';
+let topOpen=new Set(); // sections where "Show all" is open
+// The ranked list from your upload: what the picks lean on, kept apart from what you typed.
+function topList(k,t){
+  const mine=new Set(likesOf(k).map(x=>x.toLowerCase())), on=k==='sports'?new Set(teamsOf().map(id=>(SPORTS.find(s=>s[0]===id)||[])[1])):null;
+  const open=topOpen.has(k), rows=open?t.items:t.items.slice(0,TOPN);
+  const row=(x,i)=>{const have=on?on.has(x.n):mine.has(x.n.toLowerCase());
+    return `<li><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(x.n)}</b>${x.note?`<small>${esc(x.note)}</small>`:''}</span>
+      <span class="tr-act">${have?`<span class="tr-in" title="${on?'Ticked':'In your list'}">✓ ${on?'Ticked':'Yours'}</span>`:`<button type="button" class="tr-add" data-topadd="${esc(x.n)}" aria-label="Add ${esc(x.n)} to your list">+</button>`}<button type="button" class="tr-x" data-topskip="${esc(x.n)}" aria-label="Don’t use ${esc(x.n)}">✕</button></span></li>`};
+  return `<div class="topblk">
+    <div class="ts-h"><h4>${open||t.items.length<=TOPN?`All ${t.items.length}`:`Top ${TOPN}`} ${esc(t.what)} we use</h4><span class="srcpill data">${DATAICON}From your data</span></div>
+    ${t.how?`<p class="muted small tb-how">${esc(t.how)}</p>`:''}
+    ${t.items.length?`<ol class="toplist">${rows.map(row).join('')}</ol>`:'<p class="muted small">Nothing we could use came out of this file yet.</p>'}
+    ${t.items.length>TOPN?`<button type="button" class="linkbtn tb-more" data-topall="${k}" aria-expanded="${open}">${open?`Show top ${TOPN} only`:`Show all ${t.items.length}`}</button>`:''}
+    ${t.skipped.length?`<p class="small muted tb-skip">Not using: ${t.skipped.map(x=>`<button type="button" class="linkbtn" data-topunskip="${esc(x.n)}" aria-label="Use ${esc(x.n)} again">${esc(x.n)} ↺</button>`).join(', ')}</p>`:''}
+    <p class="small muted tb-key"><b>+</b> moves one into your list, so it counts most. <b>✕</b> tells us to stop using it.</p>
+  </div>`;
+}
 function uploadCard(k){
   const c=UPCOPY[k]; if(!c) return '';
-  const log=uploadLog(k), st=tsUp&&tsUp.k===k&&!(tsUp.kind==='ok'&&Date.now()-tsUp.at>OK_MS)?tsUp:null;
-  const p=tprof(k), top=k==='music'&&p.spotify&&p.spotify.top?p.spotify.top.slice(0,5).map(a=>a[0]):k==='movies'&&p.loved?p.loved.slice(0,4).map(x=>x[0]):[];
-  return `<section class="upcard${log.length?' has':''}" data-tsdrop="${k}" aria-labelledby="up-h">
-    <div class="up-top"><span class="up-i">${log.length?'<b aria-hidden="true">✓</b>':UPICON}</span>
-      <div class="up-t"><h3 id="up-h">${log.length?esc(c.t).replace('Upload your','Your'):esc(c.t)}</h3><p>${log.length?'Upload a newer file any time. We’ll keep the picks in step.':esc(c.s)}</p></div></div>
-    <div class="up-act"><label class="filebtn up-btn"><input type="file" data-tsfile="${k}" accept="${c.accept}" multiple>${UPICON}<span>${log.length?'Upload a newer file':esc(c.btn)}</span></label><span class="up-drop">or drop it here</span></div>
+  const log=uploadLog(k), st=tsUp&&tsUp.k===k&&!(tsUp.kind==='ok'&&Date.now()-tsUp.at>OK_MS)?tsUp:null, t=topOf(k);
+  const p=tprof(k), has=!!(log.length||t);
+  const sum=k==='music'&&p.spotify&&p.spotify.plays?`${p.spotify.plays.toLocaleString()} plays`:k==='movies'&&p.rated?`${p.rated} rated films`:p.top&&p.top.count?`${p.top.count.toLocaleString()} ${k==='books'?'books':p.top.src==='Netflix'?'titles watched':'lines'}`:'';
+  const last=log[0];
+  const loved=k==='movies'&&p.loved?p.loved.slice(0,4).map(x=>x[0]):[];
+  return `<section class="upcard${has?' has':''}" data-tsdrop="${k}" aria-labelledby="up-h">
+    <div class="up-top"><span class="up-i">${has?DATAICON.replace(/14/g,'20'):UPICON}</span>
+      <div class="up-t"><h3 id="up-h">${has?`From your ${esc(t?t.src:c.src)}`:esc(c.t)}</h3><p>${has?`${sum?esc(sum):'Uploaded'}${last&&last.at?`, uploaded ${esc(upDate(last.at))}`:''}. Upload a newer file any time.`:esc(c.s)}</p></div></div>
+    ${t?topList(k,t):''}
+    ${loved.length?`<p class="small up-loved">Films you loved: ${loved.map(esc).join(', ')}</p>`:''}
+    <div class="up-act"><label class="filebtn up-btn"><input type="file" data-tsfile="${k}" accept="${c.accept}" multiple>${UPICON}<span>${has?'Upload a newer file':esc(c.btn)}</span></label><span class="up-drop">or drop it here</span></div>
     ${st?`<p class="fstat ${st.kind}" role="status" aria-live="polite">${st.kind==='ok'?'<span aria-hidden="true">✓</span> ':st.kind==='err'?WARN:''}<span>${st.text}</span></p>`:''}
-    ${log.length?`<div class="uplog"><h4>Upload log</h4><ol>${log.map(u=>`<li><span class="ul-d">${esc(upDate(u.at))}</span><span>${esc(u.what)}${u.added?` · added ${u.added}`:''}</span></li>`).join('')}</ol>
-      ${top.length?`<p class="small">${k==='music'?'Your most-played':'Films you loved'}: ${top.map(esc).join(', ')}</p>`:''}</div>`:''}
-    <details class="up-how"><summary>How to get the file</summary><ol class="ts-steps">${c.how}</ol>
-      <p class="small">Your file is read right here on your device. Only a short summary is saved, never the file. Screenshots work too: send them to Claude in the project chat.</p></details>
+    <details class="up-how"><summary>${log.length?'Upload log and how to get the file':'How to get the file'}</summary>
+      ${log.length?`<div class="uplog"><ol>${log.map(u=>`<li><span class="ul-d">${esc(upDate(u.at))}</span><span>${esc(u.what)}${u.added?` · added ${u.added}`:''}</span></li>`).join('')}</ol></div>`:''}
+      <ol class="ts-steps">${c.how}</ol>
+      <p class="small">Your file is read right here on your device. Only the short ranked list is saved, never the file. Screenshots work too: send them to Claude in the project chat.</p></details>
     ${k==='movies'?`<label class="small up-l" for="ts-link">Or paste your Letterboxd or IMDb profile link</label><input type="url" id="ts-link" class="ts-in" placeholder="letterboxd.com/you or imdb.com/user/ur…" autocomplete="off" value="${esc(p.link||'')}">`:''}
   </section>`;
 }
@@ -2273,7 +2417,7 @@ async function addSource(raw,idx){
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():uploadCard(k)+(k==='sports'?sportsBlock():chipList(k))+venueBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -2291,7 +2435,17 @@ $('tastesheet').addEventListener('click',ev=>{
   const tab=t.closest('[data-tskind]'); if(tab){tsKind=tab.dataset.tskind; renderTaste(); $('ts-body').closest('dialog').scrollTop=0; tab.focus(); return}
   const sd=t.closest('[data-srcdel]'); if(sd){const l=[...srcList()]; const [gone]=l.splice(+sd.dataset.srcdel,1); setProfile('sources',{added:l}); sayAdd('',''); tsRerender('#src-add'); if(gone) toast(`Removed ${gone.name||gone.host}`); return}
   const sr=t.closest('[data-srcre]'); if(sr){addSource('',+sr.dataset.srcre); return}
-  const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); setProfile(tsKind,{likes:l}); tsRerender('#ts-add'); return}
+  const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
+  const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
+  const ta=t.closest('[data-topadd]'); if(ta){const n=ta.dataset.topadd;
+    if(tsKind==='sports'){const id=(SPORTS.find(x=>x[1]===n)||[])[0]; if(id){const s=new Set(teamsOf()); s.add(id); setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))})}}
+    else saveLikes(tsKind,[...likesOf(tsKind).filter(x=>x.toLowerCase()!==n.toLowerCase()),n].slice(-60),[n]);
+    tsRerender(); toast(`Added ${n} to your list`); return}
+  const tk=t.closest('[data-topskip]'); if(tk){const n=tk.dataset.topskip, sk=tprof(tsKind).topSkip||[];
+    setProfile(tsKind,{topSkip:[...sk.filter(x=>x.toLowerCase()!==n.toLowerCase()),n]}); tsRerender(); toast(`We’ll stop using ${n}`); return}
+  const tu=t.closest('[data-topunskip]'); if(tu){const n=tu.dataset.topunskip.toLowerCase();
+    setProfile(tsKind,{topSkip:(tprof(tsKind).topSkip||[]).filter(x=>x.toLowerCase()!==n)}); tsRerender(); return}
+  const tl=t.closest('[data-topall]'); if(tl){const k=tl.dataset.topall; topOpen.has(k)?topOpen.delete(k):topOpen.add(k); tsRerender(`[data-topall="${k}"]`); return}
   const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
     setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
   const vn=t.closest('[data-tsven]'); if(vn){const n=vn.dataset.tsven, v=venuesOf(tsKind);
@@ -2310,7 +2464,7 @@ $('tastesheet').addEventListener('submit',ev=>{
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   const v=f.querySelector('input').value.trim().replace(/\s+/g,' ').slice(0,80); if(!v) return;
   const l=likesOf(tsKind).filter(x=>x.toLowerCase()!==v.toLowerCase()); l.push(v);
-  setProfile(tsKind,{likes:l.slice(-60)}); tsRerender('#ts-add');
+  saveLikes(tsKind,l.slice(-60),[v]); tsRerender('#ts-add');
 });
 $('tastesheet').addEventListener('change',async ev=>{
   const t=ev.target;
@@ -2332,19 +2486,28 @@ async function handleUpload(kind,files){
     if(kind==='music'){
       const sp=buildSpotify(await readUploads(files,/\.json$/i));
       if(!sp.plays) throw new Error('empty');
-      const have=new Set(likesOf('music').map(x=>x.toLowerCase()));
-      const add=(sp.recent.length?sp.recent:sp.top).slice(0,12).map(a=>a[0]).filter(a=>!have.has(a.toLowerCase()));
-      setProfile('music',{spotify:sp,likes:[...likesOf('music'),...add],uploads:[...log,{at,what:`Spotify · ${sp.plays.toLocaleString()} plays`,added:add.length?`${add.length} artist${add.length===1?'':'s'}`:''}].slice(-8)});
-      tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Read ${sp.plays.toLocaleString()} plays${add.length?` and added ${add.length} artist${add.length===1?'':'s'} you play a lot to your list`:''}.`};
-    } else {
+      // Your most-played artists go in the ranked list, not into "Your artists": that list stays yours.
+      setProfile('music',{spotify:sp,uploads:[...log,{at,what:`Spotify · ${sp.plays.toLocaleString()} plays`}].slice(-8)});
+      tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Read ${sp.plays.toLocaleString()} plays. Your top artists are below.`};
+    } else if(kind==='movies'){
       const pr=buildTaste(await readUploads(files,/\.csv$/i));
       if(!pr.rated&&!pr.favs.length&&!pr.watchlist.length) throw new Error('empty');
       tsParsed=pr;
       setProfile('movies',Object.assign({},pr,{uploads:[...log,{at,what:`${pr.sources.join(' and ')||'Ratings'} · ${pr.rated} rated films`}].slice(-8)}));
       tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Read ${pr.rated} rated films${pr.watchlist.length?` and ${pr.watchlist.length} on your watchlist`:''}.`};
+    } else {
+      const src=await readUploads(files,/\.(csv|json|txt)$/i);
+      let top=kind==='books'?buildBooks(src):null;
+      if(kind==='comedy'){const nf=buildNetflix(src); if(nf&&nf.items.length) top=nf}
+      if(!top||!top.items.length) top=buildList(src,kind);
+      if(!top.items.length) throw new Error('empty');
+      const {items,src:from,what,how,count}=top;
+      setProfile(kind,{top:{src:from,what,how,count,at,items},uploads:[...log,{at,what:`${from[0].toUpperCase()+from.slice(1)} · ${items.length} ${what}`}].slice(-8)});
+      tsUp={k:kind,kind:'ok',at:Date.now(),text:`<b>Uploaded.</b> Found ${items.length} ${what}. The top ones are below.`};
     }
   }catch(e){
-    tsUp={k:kind,kind:'err',text:e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.'};
+    tsUp={k:kind,kind:'err',text:e.message==='big'?'That file is too big.':kind==='music'?'Couldn’t find plays in that file. Use the zip Spotify emails you.':kind==='movies'?'Couldn’t read that file. Try the CSV from IMDb’s Export, or the Letterboxd zip.'
+      :kind==='books'?'Couldn’t find books in that file. Try the CSV from Goodreads’ Export Library.':'Couldn’t find any names in that file. Try a CSV, or a text file with one name per line.'};
   }finally{
     tsBusy=false; tsRerender();
     // Let the "Uploaded" confirmation fade; the upload log below keeps the lasting record.

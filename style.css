@@ -1198,3 +1198,45 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .caughtup .cu-btn{margin:6px 0 -6px -2px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--accent-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .caughtup .cu-btn:hover{text-decoration:underline}
 .caughtup .cu-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:6px}
+
+/* ---------- Taste Profile: "Your list" vs "From your data" (Nov 30) ----------
+   What you typed is a row of chips, tagged "From you". What we learned from an upload is a
+   numbered, ranked list inside its upload card, tagged "From your data". Different shapes on
+   purpose, so you can tell at a glance which is which. */
+.srcpill{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--body);letter-spacing:.02em;text-transform:uppercase;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.srcpill.you{background:var(--accent-soft);color:var(--accent-text)}
+.srcpill.data{background:var(--chip);color:var(--soft)}
+.mine-sub{margin:4px 0 0}
+.tlike.kept{background:transparent;outline:1.5px dashed var(--accent-2);outline-offset:-1.5px}
+.tlike .tl-n{width:auto;height:auto;min-height:36px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.tlike .tl-n:hover{background:none;text-decoration:underline}
+.kept-key{margin:8px 0 0}
+.topblk{display:grid;gap:6px;padding-top:2px}
+.topblk .ts-h h4{margin:0;font:800 15px var(--display);color:var(--title)}
+.tb-how{margin:0}
+.toplist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:0}
+.toplist li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:52px;padding:4px 0;border-top:1px solid var(--line);break-inside:avoid}
+.toplist li:first-child{border-top:0}
+.tr-n{font:800 13px var(--display);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.toplist li:nth-child(-n+3) .tr-n{color:var(--accent-text)}
+.tr-b{display:grid;min-width:0}
+.tr-b b{font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.tr-b small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.tr-act{display:flex;align-items:center;gap:2px}
+.tr-add,.tr-x{width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 17px var(--body);cursor:pointer;display:grid;place-items:center}
+.tr-add{color:var(--accent-text);font-size:22px;font-weight:500}
+.tr-add:hover{background:var(--accent-soft)}
+.tr-x{font-size:13px}
+.tr-x:hover{background:var(--chip);color:var(--fg)}
+.tr-in{font-size:12px;font-weight:600;color:var(--match-fg);white-space:nowrap;padding-right:4px}
+.tb-more{justify-self:start;min-height:44px;font-weight:700}
+.tb-skip,.tb-key{margin:0}
+.tb-skip .linkbtn{min-height:32px}
+.up-loved{margin:0;color:var(--muted)}
+.upcard.has .up-i svg{width:20px;height:20px}
+.up-how .uplog{margin:6px 0 8px}
+@media (min-width:760px){
+  .toplist{display:block;columns:2;column-gap:28px}
+  .toplist li:nth-child(n){border-top:0;border-bottom:1px solid var(--line)}
+  .topblk .ts-h h4{font-size:16px}
+}
