@@ -1325,3 +1325,8 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .tile.wide .tw{-webkit-line-clamp:3}
   .tile.wide .racts{margin-top:4px;padding-right:0}
 }
+
+/* Legibility fix (Nov 30, 2026): the date line greys or whitens every span in it, which turned the
+   yellow Midweek pill's text white on the red #1 card. Pills on the date line keep their own ink. */
+.bigdate .badge.mw,.feature .bigdate .badge.mw{color:var(--mid-fg)}
+.bigdate .badge.un,.feature .bigdate .badge.un{color:var(--warn-fg)}
