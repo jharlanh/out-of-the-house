@@ -521,11 +521,126 @@ const fitN=m=>m?Math.max(0,Math.min(3,m.t==='like'&&m.n!=null?+m.n:(LVL[m.t]??2)
 const isMust=e=>!!((e.match&&e.match.t==='fav')||(e.ematch&&e.ematch.t==='fav'));
 const scored=()=>DATA.scoring>=1;
 let SC=new Map(), RANK=[];
-// Your own hides and hearts, by category: a pattern nudges the whole category a little.
+// ---------- What your hearts and bookings teach us ----------
+// Each heart and booking saves a snapshot (title, kind, the artist/comic/author/director, genre, day) in
+// Supabase, so it still counts after the event drops off the list. 🎟 Booked counts most, and for both of you
+// (it's a shared outing); ✓✓ Both in next; a single ♥ least. They lift OTHER cards with the same people
+// (and, for films, the same genre lately). They never lift the card itself, and something you've already
+// been to never comes back as a pick. Older saves fade: full weight for 4 months, half to a year, then gone.
+// Kept small on purpose (at most +9 per person and +12 per card) so it sharpens the picks instead of taking them over.
+const SIGLV={1:'♥ Hearted',2:'✓✓ Both in',3:'🎟 Booked'};
+const LW={name:3,nameMax:9,cardMax:12,genre:2,went:-40,fresh:120,fade:365};
+let SIG=null; // {hearts:[{id,who,mine,title,cat,names,genre,day,at}], booked:[{id,by,title,…}]} from get_signals
+const NAMECUT=/\s*(?::|\(| – | — )\s*/;
+const isoOK=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
+function namesOf(e){
+  if(!e) return [];
+  if(Array.isArray(e.names)) return e.names.map(n=>String(n||'').trim()).filter(Boolean).slice(0,6);
+  if(e.kind==='film') return [...String(e.dir||'').split(/\s*(?:,|&| and )\s*/),...String(e.cast||'').split(/\s*,\s*/).slice(0,1)].map(s=>s.trim()).filter(Boolean).slice(0,4);
+  if(['music','comedy','books'].includes(e.cat)){const n=String(e.title||'').split(NAMECUT)[0].trim(); return n?[n]:[]}
+  return [];
+}
+function snapOf(e){
+  if(!e) return {};
+  const d=e.iso||(e.kind==='film'?'':evISO(e));
+  return {title:String(e.title||'').slice(0,200),cat:e.cat||null,names:namesOf(e),genre:e.genre?String(e.genre).slice(0,40):null,event_day:isoOK(d)?d:null};
+}
+// Every heart and booking we know about: the server's history plus what's on this device right now.
+function signalList(){
+  const m=new Map(), get=(id,s)=>{let x=m.get(id); if(!x){x={id,hearts:new Set(),booked:false,at:'',title:'',cat:'',names:[],genre:'',day:''};m.set(id,x)}
+    if(s){if(s.title&&!x.title)x.title=s.title; if(s.cat&&!x.cat)x.cat=s.cat; if(Array.isArray(s.names)&&s.names.length&&!x.names.length)x.names=s.names;
+      if(s.genre&&!x.genre)x.genre=s.genre; if(isoOK(s.day)&&!x.day)x.day=s.day; if(s.at&&(!x.at||s.at>x.at))x.at=s.at}
+    return x};
+  if(SIG){(SIG.hearts||[]).forEach(h=>get(h.id,h).hearts.add(h.mine?me:(h.who||'?'))); (SIG.booked||[]).forEach(b=>{get(b.id,b).booked=true})}
+  mine.forEach(id=>get(id).hearts.add(me)); others.forEach((n,id)=>n.forEach(w=>get(id).hearts.add(w))); booked.forEach(id=>{get(id).booked=true});
+  if(DEMO&&Array.isArray(DEMO.signals)) DEMO.signals.forEach(s=>{const x=get(s.id,s); (s.hearts||[]).forEach(w=>x.hearts.add(w==='me'?me:w)); if(s.booked) x.booked=true});
+  // Fill the snapshot from the listing while the event is still on it.
+  m.forEach(x=>{const e=BYID.get(x.id); if(!e) return; const s=snapOf(e);
+    x.title=x.title||s.title; x.short=e.short||''; x.cat=x.cat||s.cat; if(!x.names.length) x.names=s.names; x.genre=x.genre||s.genre||''; x.day=x.day||s.event_day||''; x.kind=e.kind});
+  return [...m.values()].filter(x=>x.title);
+}
+const ageDays=iso=>{const t=Date.parse(iso); return isNaN(t)?0:Math.max(0,(Date.now()-t)/864e5)};
+const fadeOf=x=>{const a=ageDays(x.at||x.day); return a<=LW.fresh?1:a<=LW.fade?0.5:0};
+// When you've been: your own date if you set one, else the listing's day.
+// A film runs for weeks, so without your own date we wait 2 weeks after booking before calling it seen:
+// tickets you just bought never knock it out of the picks before you've gone.
+function wentDay(x){const d=details.get(x.id); if(d&&d.day) return d.day; if(x.kind==='film'||x.cat==='film') return isoOK((x.at||'').slice(0,10))?isoAdd(x.at.slice(0,10),14):''; return x.day}
+// What one person's saves say, by name, genre and kind of outing.
+function learnedFor(person,list){
+  const L={names:new Map(),genres:new Map(),cats:new Map(),own:new Map(),seen:[],seenNames:new Map(),n:0};
+  if(!person) return L;
+  const today=todayISO(), all=people.length?people:[person];
+  (list||signalList()).forEach(x=>{
+    const mineH=x.hearts.has(person), lvl=x.booked&&all.includes(person)?3:mineH&&x.hearts.size>=2?2:mineH?1:0;
+    if(x.booked){const w=wentDay(x); if(isoOK(w)&&w<today){L.seen.push({id:x.id,cat:x.cat,day:w,keys:[x.title,x.short].map(tnorm).filter(t=>t.length>3)});
+      x.names.forEach(n=>{const k=n.toLowerCase(), o=L.seenNames.get(k); if(!o||w>o.day) L.seenNames.set(k,{n,day:w,cat:x.cat})})}}
+    if(!lvl) return;
+    const f=fadeOf(x); if(!f) return; const w=lvl*f; L.n++;
+    if(x.cat){L.cats.set(x.cat,(L.cats.get(x.cat)||0)+w); L.own.set(x.id,w)}
+    x.names.forEach(n=>{const k=n.toLowerCase(), o=L.names.get(k)||{n,w:0,lvl:0,ids:new Set(),from:[],cat:x.cat};
+      o.ids.add(x.id); o.from.push({title:x.title,lvl,day:x.day||(x.at||'').slice(0,10),w});
+      if(lvl>o.lvl) o.lvl=lvl;
+      o.w=Math.min(3,Math.max(...o.from.map(y=>y.w))+0.5*(o.from.length-1)); L.names.set(k,o)});
+    if(x.genre&&(x.cat==='film')){const k=x.genre.toLowerCase(), o=L.genres.get(k)||{n:x.genre,w:0,ids:new Set()}; o.ids.add(x.id); o.w+=w; L.genres.set(k,o)}
+  });
+  return L;
+}
+const personOf=re=>people.find(n=>re.test(n||''))||(re.test(me||'')?me:'');
+// Both of you, worked out once per ranking. Your own ✕ on a learned name (Taste Profile) is honored.
+let LEARN=null;
+function learnAll(){
+  const list=signalList(), h=personOf(/^harlan/i), e=personOf(/^emily/i);
+  LEARN={h:h?learnedFor(h,list):null,e:e?learnedFor(e,list):null,me:learnedFor(me,list)};
+  const skip=new Set(); TKINDS.forEach(([k])=>(tprof(k).topSkip||[]).forEach(n=>skip.add(String(n).toLowerCase())));
+  const mineL=/^emily/i.test(me||'')?LEARN.e:LEARN.h;
+  [mineL,LEARN.me].forEach(L=>L&&skip.forEach(k=>L.names.delete(k)));
+  return LEARN;
+}
+// Been there: what repeats depends on the kind of outing (Harlan, Nov 30: "for movies it wouldn't make
+// sense to repeat, but a favorite comedian back in two months, I'd still want to see").
+// never: the same film, exhibition or stage production is never a pick again once you've been.
+// cool: performers (music, comedy, author talks) come back, and having seen them lifts them. Only a date
+// within a few weeks of the one you saw (books: 6 months, it's the same book tour) is held back as likely
+// the same set. year: festivals, markets and holiday events are the same thing again until next year.
+// always: games, adoption days, beach and bike days repeat freely.
+const REPEAT={film:['never'],museum:['never'],stage:['never'],music:['cool',42],comedy:['cool',42],books:['cool',180],
+  holiday:['year',300],market:['year',300],food:['year',300],outdoors:['year',300],sports:['always'],pets:['always'],beach:['always']};
+const daysBetween=(a,b)=>Math.round((dt(a)-dt(b))/864e5);
+const wkAgo=d=>{const w=Math.max(1,Math.round(d/7)); return d<10?`${d} day${d===1?'':'s'}`:`${w} week${w===1?'':'s'}`};
+// Returns why this card is held back from the picks, or ''. It stays in the feed and in Saved either way.
+function wentTo(e){
+  if(!e||!LEARN||e.kind==='game') return '';
+  const [rule,days]=REPEAT[e.cat]||['year',300]; if(rule==='always') return '';
+  const L=LEARN.me, when=e.iso||evISO(e)||todayISO(), t=tnorm(e.title), ks=[t,tnorm(e.short)].filter(k=>k.length>3);
+  const same=L.seen.filter(x=>x.id===e.id||x.keys.includes(t)||(e.cat==='film'&&x.cat==='film'&&x.keys.some(k=>ks.some(y=>y.includes(k)||k.includes(y)))))
+    .sort((a,b)=>b.day.localeCompare(a.day))[0];
+  if(same){
+    if(rule==='never') return e.cat==='film'?'You’ve seen this one':'You’ve been';
+    const d=daysBetween(when,same.day); if(d<days) return rule==='cool'?`You saw this ${wkAgo(d)} earlier, likely the same set`:'You went this year';
+    return '';
+  }
+  if(rule==='cool') for(const n of namesOf(e)){const o=L.seenNames.get(n.toLowerCase()); if(o&&o.cat===e.cat){const d=daysBetween(when,o.day); if(d>=0&&d<days) return `You saw ${o.n} ${wkAgo(d)} earlier, likely the same set`}}
+  return '';
+}
+function learnedParts(e,add){
+  if(!LEARN||wentTo(e)) return;
+  let room=LW.cardMax;
+  [['h','Harlan'],['e','Emily']].forEach(([k,label])=>{
+    if(room<=0) return;
+    const L=LEARN[k]; if(!L) return;
+    let best=null; namesOf(e).forEach(n=>{const o=L.names.get(n.toLowerCase()); if(o&&!o.ids.has(e.id)&&(!best||o.w>best.w)) best=o});
+    if(best){const last=best.from.slice().sort((a,b)=>b.w-a.w)[0];
+      const v=Math.min(LW.nameMax,room,Math.round(best.w*LW.name)); room-=v;
+      add(`${label} ${best.lvl===3?'booked':best.lvl===2?'was both-in on':'hearted'} ${best.n} before`,v,`${SIGLV[last.lvl]} · ${last.title}`); return}
+    if(e.kind==='film'&&e.genre){const g=L.genres.get(String(e.genre).toLowerCase()); if(g&&!g.ids.has(e.id)){const v=Math.min(LW.genre,room); room-=v; add(`${label} saved a ${g.n} film lately`,v)}}
+  });
+}
+// Your own hides, and your saves (hearts and bookings, past ones too), by category: a pattern nudges the
+// whole category a little. Saves count ♥ 1, ✓✓ 2, 🎟 3 points, fading with age like the names above.
 function leanOf(){
   const h={},l={};
   hidden.forEach((t,id)=>{if(isPickKey(id)) return; const e=BYID.get(id); if(e&&e.cat) h[e.cat]=(h[e.cat]||0)+1});
-  mine.forEach(id=>{const e=BYID.get(id); if(e&&e.cat) l[e.cat]=(l[e.cat]||0)+1});
+  learnAll(); LEARN.me.cats.forEach((w,c)=>{l[c]=w});
   return {h,l};
 }
 function scoreOf(e,lean){
@@ -547,11 +662,13 @@ function scoreOf(e,lean){
   const theirs=[...(others.get(e.id)||[])].filter(n=>n&&n!==me);
   if(theirs.length) add(`${theirs[0]} hearted it`,W.partner);
   if(lean){
-    const nh=lean.h[e.cat]||0, nl=lean.l[e.cat]||0, lab=(CATS[e.cat]||e.cat).toLowerCase();
+    const nh=lean.h[e.cat]||0, nl=Math.max(0,(lean.l[e.cat]||0)-((LEARN&&LEARN.me.own.get(e.id))||0)), lab=(CATS[e.cat]||e.cat).toLowerCase();
     if(nh>2) add(`You hid ${nh} ${lab}`,Math.max(W.catHideMax,(nh-2)*W.catHide));
-    if(nl) add(`You hearted ${nl} ${lab}`,Math.min(W.catHeartMax,nl*W.catHeart));
+    if(nl>=0.5) add(`Saves in ${lab}`,Math.min(W.catHeartMax,Math.round(nl*W.catHeart)),`${Math.round(nl*10)/10} pts from other cards · ♥ 1, ✓✓ 2, 🎟 3`);
+    learnedParts(e,add);
   }
-  return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e),H,E};
+  const went=lean?wentTo(e):''; if(went) add(went,LW.went,'not a pick this time');
+  return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e)&&!went,went,H,E};
 }
 const S=e=>SC.get(e.id)||scoreOf(e,null);
 // Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
@@ -563,7 +680,7 @@ function computeRank(){
   const today=todayISO(), lean=leanOf();
   const pool=EVENTS.filter(e=>upcoming(e,today)&&!gone(e)).map(e=>{const s=scoreOf(e,lean);SC.set(e.id,s);return {e,s,adj:s.total,rep:0}});
   // The repeat penalty only counts cards that actually made the picks.
-  const cnt={}, ok=x=>x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2);
+  const cnt={}, ok=x=>!x.s.went&&(x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2));
   let n=0; const take=x=>{RANK.push(x); x.pick=n<W.picks&&ok(x); if(x.pick){n++;cnt[x.e.cat]=(cnt[x.e.cat]||0)+1}};
   pool.filter(x=>x.s.must).sort((a,b)=>b.s.total-a.s.total).forEach(take);
   const rest=pool.filter(x=>!x.s.must);
@@ -576,7 +693,7 @@ function computeRank(){
   // It takes the place of the lowest-scoring pick that isn't a must-know, and never a sold-out card.
   const picks=RANK.filter(x=>x.pick);
   if(!picks.some(x=>x.e.discover)){
-    const d=RANK.filter(x=>!x.pick&&x.e.discover&&!x.e.soldout).sort((a,b)=>b.s.total-a.s.total)[0];
+    const d=RANK.filter(x=>!x.pick&&x.e.discover&&!x.e.soldout&&!x.s.went).sort((a,b)=>b.s.total-a.s.total)[0];
     const out=picks.length>=W.picks?[...picks].reverse().find(x=>!x.s.must):null;
     if(d&&(picks.length<W.picks||out)){ if(out&&picks.length>=W.picks) out.pick=false; d.pick=true; d.disc=true }
   }
@@ -977,8 +1094,8 @@ function renderMovies(){
   const box=$('movies');
   const onlyTaste=sel.has('taste')&&!sel.has('valley')&&!sel.has('midweek')&&!catKeys().length;
   const live=FILMS.filter(f=>!gone(f)&&showsOf(f).length);
-  let picks=live.filter(f=>f.pick).sort((a,b)=>a.pick-b.pick).slice(0,3);
-  if(onlyTaste) picks=live.filter(tasteOK).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
+  let picks=live.filter(f=>f.pick&&!wentTo(f)).sort((a,b)=>a.pick-b.pick).slice(0,3);
+  if(onlyTaste) picks=live.filter(f=>tasteOK(f)&&!wentTo(f)).sort((a,b)=>(a.pick||9)-(b.pick||9)).slice(0,3);
   if(!FILMS.length||!(sel.has('film')||onlyTaste)||(onlyTaste&&!picks.length)||!live.length){box.hidden=true;box.innerHTML='';return}
   myTh=myTh.filter(id=>THEATERS.has(id));
   const allThs=MOV.theaters.map(t=>[t,live.map(f=>[f,showsOf(f).filter(x=>x.th===t.id)]).filter(x=>x[1].length)]).filter(x=>x[1].length);
@@ -1018,7 +1135,7 @@ function renderMovies(){
 function topMovies(keys){
   const live=FILMS.filter(f=>!gone(f)&&showsOf(f).length);
   const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!gone(e)&&(e.title||'').toLowerCase().includes(k))};
-  const picks=live.filter(x=>x.pick&&!inFeed(x)).sort((a,b)=>a.pick-b.pick);
+  const picks=live.filter(x=>x.pick&&!inFeed(x)&&!wentTo(x)).sort((a,b)=>a.pick-b.pick);
   if(!picks.length||!keys.length) return {dated:null,anytime:[]};
   const built=picks.map(f=>topMovie(keys,f,live.length));
   return {dated:built.find(m=>m.day)||null,anytime:built.filter(m=>!m.day).slice(0,2)};
@@ -1487,6 +1604,21 @@ async function api(path,opts={}){
 }
 const planSig=()=>JSON.stringify([[...mine].sort(),[...others].map(([k,v])=>[k,[...v].sort()]).sort(),[...booked].sort(),me]);
 function saveLocal(){store.set(LS,JSON.stringify([...mine]));store.set(LSB,JSON.stringify([...booked]))}
+// Every heart and booking with its snapshot, past ones included, for the taste we learn. Rows saved before
+// the snapshot existed get filled in from the listing while the event is still on it (yours, or any booking).
+let sigSeen='';
+async function pullSignals(){
+  try{
+    const r=await api('rpc/get_signals',{method:'POST',body:'{}'});
+    if(!r) return; SIG=r; snapCols=true;
+    const fill=[...(r.hearts||[]).filter(h=>h.mine).map(h=>['hearts',h]),...(r.booked||[]).map(b=>['booked',b])].filter(([,x])=>!x.title&&BYID.has(x.id)).slice(0,40);
+    for(const [t,x] of fill){const sn=snapOf(BYID.get(x.id)); if(!sn.title) continue;
+      try{await api(`${t}?event_id=eq.${encodeURIComponent(x.id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(sn)}); Object.assign(x,sn,{day:sn.event_day})}catch(_){break}}
+    const sig=JSON.stringify(r); if(sig===sigSeen) return; sigSeen=sig;
+    if(!query.trim()){const y=scrollY;render();window.scrollTo({top:y})}
+    if($('tastesheet').open&&!tsBusy) tsRerender();
+  }catch(_){/* learn.sql not run yet: we learn from what's on the list right now */}
+}
 async function pull(){
   if(!enabled||!session) return;
   try{
@@ -1500,6 +1632,7 @@ async function pull(){
     mine=nm; others=no; booked=new Set((r.booked||[]).filter(id=>IDS.has(id))); me=r.me||'';
     if(Array.isArray(r.people)) people=r.people.filter(Boolean);
     if(r.booked_by&&typeof r.booked_by==='object') bookedBy=new Map(Object.entries(r.booked_by));
+    pullSignals();
     let hchanged=false;
     try{
       const hs=await api('hidden?select=event_id,title');
@@ -1654,10 +1787,17 @@ function replayForMe(){
   },300);
 }
 // table is 'hearts' (yours only: the database won't let you add or remove someone else's) or 'booked' (shared).
+let snapCols=null; // learn.sql run? null = not known yet
 async function push(table,id,on){
   if(!enabled||!session) return;
   try{
-    if(on) await api(table,{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({event_id:id})});
+    if(on){
+      // With a snapshot (title, kind, names, genre, day) so it keeps teaching your taste after the event is over.
+      // Until the snapshot columns exist (learn.sql), the plain row still saves.
+      const h={Prefer:'resolution=ignore-duplicates,return=minimal'}, sn=snapOf(BYID.get(id));
+      if(snapCols!==false&&sn.title){try{await api(table,{method:'POST',headers:h,body:JSON.stringify(Object.assign({event_id:id},sn))}); snapCols=true; return}catch(e){if(e.message!=='http-400') throw e; snapCols=false}}
+      await api(table,{method:'POST',headers:h,body:JSON.stringify({event_id:id})});
+    }
     else await api(table+'?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
   }catch(e){note('That change is saved in this browser only. The shared list couldn’t be updated.')}
 }
@@ -2351,7 +2491,7 @@ function chipList(k){
     <div class="ts-h"><h3>${guess&&likes.length?esc(c.h):esc(MINE[k]||c.h)}</h3>${guess&&likes.length?'<span class="guess">Our guess</span>':'<span class="srcpill you">From you</span>'}</div>
     <p class="muted small mine-sub">${guess&&likes.length?'Our starting guess. Remove what’s off, or add your own: names you add count most.':`Typed by you. These count most${c.track?': we check every name for LA dates each Monday and Thursday':': a show by anyone here makes your top picks'}.`}</p>
     ${likes.length?`<ul class="tlikes" aria-label="${esc(MINE[k]||c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}${!guess&&g(x)?' kept':''}">${bell}${!guess&&g(x)?`<button type="button" class="tl-n" data-tsmine="${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-      :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it and we’ll learn from what you heart.'}</p>`}
+      :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it: we learn from what you heart and book (below).'}</p>`}
     ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept: they count as a like, not a must-know. Tap one to make it yours.</p>':''}
     <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
   </div>`;
@@ -2549,10 +2689,37 @@ async function addSource(raw,idx){
   const now=[...srcList()], j=now.findIndex(y=>y.url===list[idx].url); if(j>=0){now[j]=x; setProfile('sources',{added:now})}
   if($('tastesheet').open&&tsKind==='sources') tsRerender();
 }
+// ----- What your hearts and bookings taught us: a ranked list per section, under "From your data" -----
+const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],dogs:['pets']};
+const LVWORD={1:'Hearted',2:'Both in',3:'Booked'}, LVICON={1:'♥',2:'✓✓',3:'🎟'};
+let learnOpen=new Set();
+function learnedBlock(k){
+  const cats=K2CAT[k]; if(!cats) return '';
+  const L=learnedFor(me,signalList()), p=tprof(k), skip=new Set((p.topSkip||[]).map(x=>String(x).toLowerCase()));
+  const mine=new Set(likesOf(k).map(x=>x.toLowerCase()));
+  const all=[...L.names.values()].filter(o=>cats.includes(o.cat)).sort((a,b)=>b.w-a.w||b.lvl-a.lvl||a.n.localeCompare(b.n));
+  const items=all.filter(o=>!skip.has(o.n.toLowerCase())), skipped=all.filter(o=>skip.has(o.n.toLowerCase()));
+  const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',dogs:'dogs'}[k];
+  const open=learnOpen.has(k), rows=open?items:items.slice(0,TOPN);
+  const row=(o,i)=>{const f=o.from.slice().sort((a,b)=>b.lvl-a.lvl||String(b.day).localeCompare(String(a.day))), top=f[0], more=f.length-1;
+    const note=`${LVICON[top.lvl]} ${LVWORD[top.lvl]}${top.title.toLowerCase()!==o.n.toLowerCase()?`: ${top.title}`:''}${isoOK(top.day)?` · ${upDate(top.day)}`:''}${more?` · +${more} more`:''}`;
+    const have=mine.has(o.n.toLowerCase());
+    return `<li class="lv${top.lvl}"><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(o.n)}</b><small>${esc(note)}</small></span>
+      <span class="tr-act">${have?'<span class="tr-in" title="In your list">✓ Yours</span>':`<button type="button" class="tr-add" data-topadd="${esc(o.n)}" aria-label="Add ${esc(o.n)} to your list">+</button>`}<button type="button" class="tr-x" data-topskip="${esc(o.n)}" aria-label="Don’t use ${esc(o.n)}">✕</button></span></li>`};
+  const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',dogs:'adoption event'}[k];
+  return `<section class="upcard learncard${items.length?' has':''}" aria-labelledby="lc-h-${k}">
+    <div class="ts-h"><h4 id="lc-h-${k}">From what you saved and booked</h4><span class="srcpill data">${DATAICON}From your data</span></div>
+    ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ✓✓ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
+    <ol class="toplist">${rows.map(row).join('')}</ol>
+    ${items.length>TOPN?`<button type="button" class="linkbtn tb-more" data-learnall="${k}" aria-expanded="${open}">${open?`Show top ${TOPN} only`:`Show all ${items.length}`}</button>`:''}`
+    :`<p class="muted small">Nothing yet. Heart or book a ${esc(noun)} and the ${esc(what)} show up here, so their next date ranks higher.</p>`}
+    ${skipped.length?`<p class="small muted tb-skip">Not using: ${skipped.map(o=>`<button type="button" class="linkbtn" data-topunskip="${esc(o.n)}" aria-label="Use ${esc(o.n)} again">${esc(o.n)} ↺</button>`).join(', ')}</p>`:''}
+  </section>`;
+}
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+venueBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -2580,6 +2747,7 @@ $('tastesheet').addEventListener('click',ev=>{
     setProfile(tsKind,{topSkip:[...sk.filter(x=>x.toLowerCase()!==n.toLowerCase()),n]}); tsRerender(); toast(`We’ll stop using ${n}`); return}
   const tu=t.closest('[data-topunskip]'); if(tu){const n=tu.dataset.topunskip.toLowerCase();
     setProfile(tsKind,{topSkip:(tprof(tsKind).topSkip||[]).filter(x=>x.toLowerCase()!==n)}); tsRerender(); return}
+  const la=t.closest('[data-learnall]'); if(la){const k=la.dataset.learnall; learnOpen.has(k)?learnOpen.delete(k):learnOpen.add(k); tsRerender(`[data-learnall="${k}"]`); return}
   if(t.closest('[data-spconnect]')){spConnect(); return}
   const tl=t.closest('[data-topall]'); if(tl){const k=tl.dataset.topall; topOpen.has(k)?topOpen.delete(k):topOpen.add(k); tsRerender(`[data-topall="${k}"]`); return}
   const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
