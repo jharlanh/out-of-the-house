@@ -271,9 +271,13 @@ function because(m){
     return `<div class="bec-g">${head}<div class="bec-films">${fresh.map(([t,r,id])=>imdbA('bec-t',imdbUrl(String(t),id),`${t}${r?`, you gave it ${r}`:''}, on IMDb`,`<i>${esc(t)}</i>${r?`<em>${esc(r)}</em>`:''}`,` style="--tb:linear-gradient(150deg,${tileBg(String(t))})" title="${esc(t)}${r?` · you gave it ${esc(r)}`:''}"`)).join('')}</div></div>`}).join('')}</div>`;
 }
 // One song to sample the act: the track you've played most, else their most popular.
-function spotifyLink(e){
+// The same link on every music card: full size on feed cards and the #1 pick, a compact chip on the small pick tiles.
+function spotifyLink(e,compact){
   const s=e.spotify;
   if(!s||!/^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]+$/.test(s.url||'')||!s.song) return '';
+  if(compact) return `<a class="spot sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(s.song)} by ${esc(s.artist||'')} on Spotify">
+    <i class="spot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i>
+    <span class="spot-txt"><b>${esc(s.song)}</b><small>${s.src==='played'?'Your most-played':'Their top song'} · Spotify</small></span></a>`;
   const sub=s.note?s.note:s.src==='played'?`Your most-played${s.plays?` · ${s.plays} plays`:''}`:'Their most popular song';
   return `<a class="spot" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(s.song)} by ${esc(s.artist||'')} on Spotify">
     <i class="spot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i>
@@ -570,6 +574,12 @@ function rankingBox(){
     return `${line}<li class="rrow${x.pick?'':' out'}"><details><summary><b class="rn">${x.s.must?'📌':i+1}</b><span class="rt"><b>${esc(x.e.title)}</b><small>${esc(CATS[x.e.cat]||x.e.cat)} · ${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</small></span><b class="rs">${x.adj}</b></summary><div class="scbd">${scoreParts(x.e)}</div></details></li>`}).join('');
   return `<details class="ranking" data-key="${key}"${open?' open':''}><summary><span class="testing">Testing</span> Ranking: every card, by score <small>${RANK.length} cards · tap one for its points</small></summary><ol class="rlist">${rows}</ol></details>`;
 }
+// The #1 pick and the tiles use the same badge rule as every feed card (badges(): Book now, H / E / EH!,
+// Midweek, Unconfirmed), plus the plan pill. Unconfirmed always shows on a pick (Harlan, Nov 28).
+function pickBadges(e,cls){
+  const b=badges(e), un=b.unconfirmedText?`<span class="badge un${cls?' '+cls:''}">Unconfirmed</span>`:'';
+  return `<div class="badges pbadges">${planSlot(e.id)}${b.html.replace(/class="badge un"/,`class="badge un${cls?' '+cls:''}"`)}${un}</div>`;
+}
 function bigDate(e){
   const d=dt(e.iso), t=shortTime(e);
   return `${DOW[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3).toUpperCase()} ${d.getDate()}${t?` <span>· ${esc(t)}</span>`:''}`;
@@ -587,11 +597,12 @@ function renderCurated(){
       </div>
       <div class="txt">
         <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}${tileScore(t)}</div>
-        <div class="bigdate">${bigDate(t)}${t.ok?'':' <span class="badge un">Unconfirmed</span>'}</div>
-        ${planSlot(t.id)}
+        <div class="bigdate">${bigDate(t)}</div>
+        ${pickBadges(t)}
         <h2>${esc(t.title)}</h2>
         <p class="fmeta">${esc(t.venue)}${t.hood?', '+esc(t.hood):''}${t.drive?' · '+esc(t.drive)+' drive':''}${t.price?' · '+esc(t.price==='TBC'?'Price TBC':t.price):''}</p>
         <p class="fwhy">${esc(first.c.why||t.why)}</p>
+        ${spotifyLink(t)}
         ${evLinks(t)}
         ${actions(t,true)}
       </div>
@@ -601,11 +612,12 @@ function renderCurated(){
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
         <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}${tileScore(x.e)}</div>
-        <div class="bigdate">${bigDate(x.e)}</div>${x.e.ok?'':'<span class="badge un tun">Unconfirmed</span>'}
-        ${planSlot(x.e.id)}
+        <div class="bigdate">${bigDate(x.e)}</div>
+        ${pickBadges(x.e,'tun')}
         <h3>${esc(x.e.title)}</h3>
         <div class="tv">${esc(x.e.venue)}${x.e.hood?', '+esc(x.e.hood):''}</div>
         <p class="tw">${esc(x.c.why||x.e.why)}</p>
+        ${spotifyLink(x.e,1)}
         ${evLinks(x.e,'sm tl')}
         ${nope(x.e,1)}${heart(x.e,'t')}
       </article>`).join('')}</div>`:''}${caughtUp(list.length)}${rankingBox()}`;

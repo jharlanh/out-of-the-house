@@ -205,6 +205,16 @@ section.wk{margin-top:30px}
 .pl.bk{background:var(--fg);color:var(--bg)}
 .feature .plan,.tile .plan{margin:2px 0}
 .tile .plan{position:relative;z-index:2;pointer-events:none}
+/* Picks show the same badges as feed cards, and music picks keep their Spotify link (above the tile's tap area). */
+.pbadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}
+.pbadges:empty{display:none}
+.feature .pbadges .plan,.tile .pbadges .plan{margin:0}
+.feature .spot{max-width:440px}
+.tile .spot{position:relative;z-index:2}
+.spot.sm{margin-top:6px;min-height:44px;padding:6px 10px 6px 6px;gap:8px}
+.spot.sm .spot-play{width:30px;height:30px}
+.spot.sm .spot-txt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot.sm .spot-txt small{font-size:11.5px}
 .badge.mw{background:var(--mid);color:var(--mid-fg)}
 .badge.un{background:var(--warn-bg);color:var(--warn-fg)}
 .why{margin:6px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
