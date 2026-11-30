@@ -561,8 +561,10 @@ function signalList(){
 }
 const ageDays=iso=>{const t=Date.parse(iso); return isNaN(t)?0:Math.max(0,(Date.now()-t)/864e5)};
 const fadeOf=x=>{const a=ageDays(x.at||x.day); return a<=LW.fresh?1:a<=LW.fade?0.5:0};
-// When you've been: your own date if you set one, else the listing's day (films: the day you booked it).
-function wentDay(x){const d=details.get(x.id); if(d&&d.day) return d.day; if(x.kind==='film'||x.cat==='film') return (x.at||'').slice(0,10); return x.day}
+// When you've been: your own date if you set one, else the listing's day.
+// A film runs for weeks, so without your own date we wait 2 weeks after booking before calling it seen:
+// tickets you just bought never knock it out of the picks before you've gone.
+function wentDay(x){const d=details.get(x.id); if(d&&d.day) return d.day; if(x.kind==='film'||x.cat==='film') return isoOK((x.at||'').slice(0,10))?isoAdd(x.at.slice(0,10),14):''; return x.day}
 // What one person's saves say, by name, genre and kind of outing.
 function learnedFor(person,list){
   const L={names:new Map(),genres:new Map(),cats:new Map(),own:new Map(),seen:[],seenNames:new Map(),n:0};
