@@ -1784,9 +1784,12 @@ function textPartner(id){
 }
 // A link from that text (#ev-<id>) opens Saved and scrolls to the booked card. Held through sign-in.
 function deepLink(){
+  if(location.hash==='#taste'){try{sessionStorage.setItem('ooth-open','@taste')}catch(_){} history.replaceState(null,'',location.pathname+location.search)}
   const m=/^#ev-(.+)$/.exec(location.hash||''); let id=m?decodeURIComponent(m[1]):'';
   if(id){try{sessionStorage.setItem('ooth-open',id)}catch(_){} history.replaceState(null,'',location.pathname+location.search)}
   else{try{id=sessionStorage.getItem('ooth-open')||''}catch(_){}}
+  // A "fill in your Taste Profile" text (#taste) opens the Taste Profile once you're signed in.
+  if(id==='@taste'){if(enabled&&!session) return; try{sessionStorage.removeItem('ooth-open')}catch(_){} openTaste(); return}
   if(!id||!BYID.has(id)||(enabled&&!session)) return;
   try{sessionStorage.removeItem('ooth-open')}catch(_){}
   if(!inPlans(id)){openCard(id);return}
@@ -2264,6 +2267,104 @@ function topOf(k){
 }
 const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
 const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
+
+// ----- How filled in your profile is: two slots per section, typed and your data -----
+// Typed: names you chose yourself (our kept guesses don't count), or teams you ticked.
+// Your data: anything uploaded that we rank from (Spotify, IMDb or Letterboxd, Goodreads, Netflix, or any list).
+// Sources is a different kind of section, so it isn't counted. 7 sections x 2 = 14 slots.
+const PKINDS=['music','movies','sports','stage','comedy','books','dogs'];
+function hasTyped(k){
+  const p=tprof(k);
+  if(k==='sports') return Array.isArray(p.teams)&&p.teams.length>0;
+  if(Array.isArray(p.likes)){const fr=p.from||{}; if(p.likes.some(n=>fr[String(n).toLowerCase()]!=='guess')) return true}
+  return k==='movies'&&!!String((p.typed||{}).favorites||'').trim();
+}
+const hasData=k=>!!topOf(k);
+// The order we suggest filling the gaps in: the slots that sharpen picks most come first.
+const NEXTS=[['music','d','Upload your Spotify history so concert picks know what you play'],['books','d','Add Goodreads so we catch author talks'],
+  ['comedy','t','Name the comics you love so we catch their LA dates'],['music','t','Type a few artists you love: they count most'],
+  ['movies','d','Upload your IMDb or Letterboxd ratings'],['sports','t','Tick the teams you follow'],['books','t','Name authors you love so we catch their talks'],
+  ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films or directors you love'],
+  ['stage','t','Name a few shows or kinds of show you love'],['dogs','t','Name breeds you’d love to meet'],['stage','d','Add a list of shows you’ve seen'],
+  ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
+function progressOf(){
+  const S={}; PKINDS.forEach(k=>{S[k]={t:hasTyped(k),d:hasData(k)}});
+  const n=PKINDS.reduce((a,k)=>a+(S[k].t?1:0)+(S[k].d?1:0),0), miss=x=>!S[x[0]][x[1]];
+  // One nudge at a time, in the meter: an empty section first, then the rest.
+  const next=NEXTS.find(x=>miss(x)&&!S[x[0]].t&&!S[x[0]].d)||NEXTS.find(miss)||null;
+  return {S,n,of:PKINDS.length*2,next};
+}
+const strengthName=n=>n>=14?'Complete':n>=12?'Almost there':n>=8?'Strong':n>=4?'Getting there':'Just started';
+// A ring per section: empty, half (one of two) or full with a check. One symbol, one meaning: the suggested
+// next step lives only in the meter (Harlan found a + in the nav confusing next to empty rings).
+function ringSVG(v){
+  const r=6.5, c=+(2*Math.PI*r).toFixed(2), f=v===2?c:v===1?c/2:0;
+  return `<svg class="pring" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="${r}" class="pr-t"/>${f?`<circle cx="9" cy="9" r="${r}" class="pr-f" stroke-dasharray="${f} ${c}" transform="rotate(-90 9 9)"/>`:''}${v===2?'<path d="M6 9.2l2 2 4-4.2" class="pr-c"/>':''}</svg>`;
+}
+function ringFor(k,P){
+  if(!P.S[k]) return '';
+  const v=(P.S[k].t?1:0)+(P.S[k].d?1:0);
+  return `<span class="pwrap" aria-label="(${v===2?'complete':v===1?'half done':'empty'})">${ringSVG(v)}</span>`;
+}
+// The partner's progress comes from rpc/taste_progress: counts only, never their names or lists.
+let PARTNER_P=null;
+async function loadPartnerProgress(){
+  if(!enabled||!session) return;
+  try{const r=await api('rpc/taste_progress',{method:'POST',body:'{}'}); PARTNER_P=Array.isArray(r)&&r.length?r[0]:null}catch(_){PARTNER_P=null}
+}
+function partnerN(x){if(!x) return 0; const t=new Set(x.typed||[]), d=new Set(x.data||[]); return PKINDS.reduce((a,k)=>a+(t.has(k)?1:0)+(d.has(k)?1:0),0)}
+let meterOpen=null;
+function meterBlock(){
+  const P=progressOf(), pn=PARTNER_P&&(PARTNER_P.name||partnerName()), pN=partnerN(PARTNER_P);
+  const done=P.n>=P.of;
+  const em=pn?`<p class="pm-em"><b>${esc(pn)}</b> ${pN} of ${P.of}${pN<P.of?` · <button type="button" class="linkbtn" data-textp>Text ${esc(pn)}</button>`:' ✓'}</p>`:'';
+  if(done) return `<section class="pmeter done" aria-label="Profile strength"><p class="pm-h"><span>${ringSVG(2)} Your profile is complete</span><small>${P.n} of ${P.of}</small></p>${em}</section>`;
+  const nx=P.next;
+  return `<section class="pmeter" aria-label="Profile strength">
+    <p class="pm-h"><span>Your profile: ${strengthName(P.n)}</span><small>${P.n} of ${P.of}</small></p>
+    <div class="pm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${P.of}" aria-valuenow="${P.n}" aria-label="${P.n} of ${P.of} filled in"><i style="width:${Math.max(4,Math.round(P.n/P.of*100))}%"></i></div>
+    ${nx?`<div class="pm-next"><span class="pplus" aria-hidden="true">+</span><span>Next: ${esc(nx[2])}</span><button type="button" class="pm-go" data-pnext="${nx[0]}:${nx[1]}">Add</button></div>`:''}
+    ${em}
+  </section>`;
+}
+// Inside each section: what's in and what's missing, as two pills you can tap.
+function slotStrip(k){
+  const P=progressOf(); if(!P.S[k]) return '';
+  const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
+  const t=P.S[k].t, d=P.S[k].d, tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
+  return `<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
+}
+function textPartnerTaste(){
+  const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
+  const url=`${location.origin}${location.pathname}#taste`;
+  const body=`${pn?pn+', can':'Can'} you fill in your Out’n’about Taste Profile? It makes our picks sharper for both of us: ${url}`;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  location.href=`sms:${ios?'&':'?'}body=${encodeURIComponent(body)}`;
+}
+// ----- Names: matching that ignores capitals, accents and punctuation, plus "Did you mean" for near-misses -----
+const nkey=s=>norm(s);
+function editDist(a,b){
+  if(Math.abs(a.length-b.length)>2) return 9;
+  let prev=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const cur=[i]; for(let j=1;j<=b.length;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur}
+  return prev[b.length];
+}
+// A typed name that's the same as a name in your data apart from accents or a slip of a letter or two
+// gets a "Did you mean" with your data's spelling. Short names need an exact match, so "Oxis" never becomes "Onis".
+function nearMisses(k){
+  const t=topOf(k); if(!t) return [];
+  const p=tprof(k), likes=Array.isArray(p.likes)?p.likes:[], data=t.items.map(x=>x.n), ok=new Set(data);
+  const out=[];
+  for(const n of likes){
+    if(ok.has(n)) continue;
+    const a=nkey(n); if(!a) continue;
+    let best=null, bd=9;
+    for(const m of data){const b=nkey(m); if(!b) continue; const d=a===b?0:a.length>=7?editDist(a,b):9; if(d<bd){bd=d;best=m}}
+    if(best&&bd<=2&&!likes.includes(best)) out.push([n,best]);
+    if(out.length>=3) break;
+  }
+  return out;
+}
 const venuesOf=k=>Object.assign({fav:[],avoid:[]},tprof(k).venues||{});
 function setProfile(k,patch){
   const p=Object.assign({},tprof(k),patch,{by:me||'',v:2});
@@ -2502,7 +2603,9 @@ function buildList(sources,k){
 
 // ----- Drawing the page -----
 function tsNav(){
-  $('ts-nav').innerHTML=TKINDS.map(([k,l,ic])=>`<button type="button" class="ts-tab" data-tskind="${k}" aria-current="${k===tsKind}"><span class="ti" aria-hidden="true">${SVG(ICONS[ic],18)}</span><span>${esc(l)}</span>${isGuess(k)?'':'<i class="tdot" aria-label="(edited)"></i>'}</button>`).join('');
+  const P=progressOf();
+  $('ts-nav').innerHTML=TKINDS.map(([k,l,ic])=>`<button type="button" class="ts-tab" data-tskind="${k}" aria-current="${k===tsKind}"><span class="ti" aria-hidden="true">${SVG(ICONS[ic],18)}</span><span>${esc(l)}</span>${ringFor(k,P)}</button>`).join('');
+  $('ts-meter').innerHTML=meterBlock();
 }
 const MINE={music:'Your artists',movies:'Your films and directors',stage:'Your shows',comedy:'Your comics',books:'Your authors and topics',dogs:'Your dogs'};
 function chipList(k){
@@ -2516,6 +2619,7 @@ function chipList(k){
     ${likes.length?`<ul class="tlikes" aria-label="${esc(MINE[k]||c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}${!guess&&g(x)?' kept':''}">${bell}${!guess&&g(x)?`<button type="button" class="tl-n" data-tsmine="${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
       :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it: we learn from what you heart and book (below).'}</p>`}
     ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept: they count as a like, not a must-know. Tap one to make it yours.</p>':''}
+    ${nearMisses(k).map(([a,b])=>`<p class="fstat dym"><span>Did you mean <b>${esc(b)}</b>? That’s how your ${esc(t.src)} spells it.</span><button type="button" class="linkbtn" data-dym="${esc(a)}" data-dymto="${esc(b)}">Use ${esc(b)}</button></p>`).join('')}
     <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
   </div>`;
 }
@@ -2570,9 +2674,9 @@ const DATAICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stro
 let topOpen=new Set(); // sections where "Show all" is open
 // The ranked list from your upload: what the picks lean on, kept apart from what you typed.
 function topList(k,t){
-  const fr=fromOf(k), mine=new Set(likesOf(k).map(x=>x.toLowerCase()).filter(x=>fr[x]!=='guess')), on=k==='sports'?new Set(teamsOf().map(id=>(SPORTS.find(s=>s[0]===id)||[])[1])):null;
+  const fr=fromOf(k), mine=new Set(likesOf(k).filter(x=>fr[x.toLowerCase()]!=='guess').map(nkey)), on=k==='sports'?new Set(teamsOf().map(id=>(SPORTS.find(s=>s[0]===id)||[])[1])):null;
   const open=topOpen.has(k), rows=open?t.items:t.items.slice(0,TOPN);
-  const row=(x,i)=>{const have=on?on.has(x.n):mine.has(x.n.toLowerCase());
+  const row=(x,i)=>{const have=on?on.has(x.n):mine.has(nkey(x.n));
     return `<li><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(x.n)}${x.hot?' <i class="tr-hot">On repeat</i>':''}</b>${x.note?`<small>${esc(x.note)}</small>`:''}</span>
       <span class="tr-act">${have?`<span class="tr-in" title="${on?'Ticked':'In your list'}">✓ ${on?'Ticked':'Yours'}</span>`:`<button type="button" class="tr-add" data-topadd="${esc(x.n)}" aria-label="Add ${esc(x.n)} to your list">+</button>`}<button type="button" class="tr-x" data-topskip="${esc(x.n)}" aria-label="Don’t use ${esc(x.n)}">✕</button></span></li>`};
   return `<div class="topblk">
@@ -2719,7 +2823,7 @@ let learnOpen=new Set();
 function learnedBlock(k){
   const cats=K2CAT[k]; if(!cats) return '';
   const L=learnedFor(me,signalList()), p=tprof(k), skip=new Set((p.topSkip||[]).map(x=>String(x).toLowerCase()));
-  const mine=new Set(likesOf(k).map(x=>x.toLowerCase()));
+  const mine=new Set(likesOf(k).map(nkey));
   const all=[...L.names.values()].filter(o=>cats.includes(o.cat)).sort((a,b)=>b.w-a.w||b.lvl-a.lvl||a.n.localeCompare(b.n));
   const items=all.filter(o=>!skip.has(o.n.toLowerCase())), skipped=all.filter(o=>skip.has(o.n.toLowerCase()));
   const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',dogs:'dogs'}[k];
@@ -2742,14 +2846,23 @@ function learnedBlock(k){
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
   tsParsed=null; tsUp=null; srcMsg=null; tsSay('','');
   renderTaste(); $('tastesheet').showModal();
   const cur=$('ts-nav').querySelector('[aria-current="true"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'center'});
-  await loadTaste(); if($('tastesheet').open&&!tsBusy) renderTaste();
+  await Promise.all([loadTaste(),loadPartnerProgress()]); if($('tastesheet').open&&!tsBusy) renderTaste();
+}
+// "Add" on the meter, or a + pill: open that section and bring its box or upload card into view.
+function goSlot(k,slot){
+  if(!TCOPY[k]) return;
+  tsKind=k; renderTaste();
+  const tab=$('ts-nav').querySelector(`[data-tskind="${k}"]`); if(tab) tab.scrollIntoView({block:'nearest',inline:'center'});
+  const sh=$('tastesheet'), el=slot==='d'?sh.querySelector(`[data-tsdrop="${k}"]`):k==='sports'?sh.querySelector('.tteams'):sh.querySelector('#ts-add');
+  if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(el.id==='ts-add') el.focus({preventScroll:true}); else{el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600)}}
 }
 function tsRerender(focusSel){
   const b=$('ts-body'), y=b.closest('dialog').scrollTop; renderTaste(); b.closest('dialog').scrollTop=y;
@@ -2758,13 +2871,17 @@ function tsRerender(focusSel){
 $('tastesheet').addEventListener('click',ev=>{
   const t=ev.target;
   const tab=t.closest('[data-tskind]'); if(tab){tsKind=tab.dataset.tskind; renderTaste(); $('ts-body').closest('dialog').scrollTop=0; tab.focus(); return}
+  const pnx=t.closest('[data-pnext]'); if(pnx){const [k,slot]=pnx.dataset.pnext.split(':'); goSlot(k,slot); return}
+  if(t.closest('[data-textp]')){textPartnerTaste(); return}
+  const dy=t.closest('[data-dym]'); if(dy){const a=dy.dataset.dym, b=dy.dataset.dymto, l=likesOf(tsKind).map(x=>x===a?b:x);
+    saveLikes(tsKind,[...new Set(l)],[b]); tsRerender(); toast(`Changed to ${b}`); return}
   const sd=t.closest('[data-srcdel]'); if(sd){const l=[...srcList()]; const [gone]=l.splice(+sd.dataset.srcdel,1); setProfile('sources',{added:l}); sayAdd('',''); tsRerender('#src-add'); if(gone) toast(`Removed ${gone.name||gone.host}`); return}
   const sr=t.closest('[data-srcre]'); if(sr){addSource('',+sr.dataset.srcre); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
   const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
   const ta=t.closest('[data-topadd]'); if(ta){const n=ta.dataset.topadd;
     if(tsKind==='sports'){const id=(SPORTS.find(x=>x[1]===n)||[])[0]; if(id){const s=new Set(teamsOf()); s.add(id); setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))})}}
-    else saveLikes(tsKind,[...likesOf(tsKind).filter(x=>x.toLowerCase()!==n.toLowerCase()),n].slice(-60),[n]);
+    else saveLikes(tsKind,[...likesOf(tsKind).filter(x=>nkey(x)!==nkey(n)),n].slice(-60),[n]);
     tsRerender(); toast(`Added ${n} to your list`); return}
   const tk=t.closest('[data-topskip]'); if(tk){const n=tk.dataset.topskip, sk=tprof(tsKind).topSkip||[];
     setProfile(tsKind,{topSkip:[...sk.filter(x=>x.toLowerCase()!==n.toLowerCase()),n]}); tsRerender(); toast(`We’ll stop using ${n}`); return}
@@ -2791,10 +2908,10 @@ $('tastesheet').addEventListener('submit',ev=>{
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   // Paste a whole list at once: commas, semicolons or new lines split it into names.
   const vs=[...new Set(f.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,80)).filter(Boolean))]; if(!vs.length) return;
-  const low=new Set(vs.map(x=>x.toLowerCase()));
+  const low=new Set(vs.map(nkey));
   // Typing your own names into our starting guess replaces the guess: the list becomes only yours.
   // (Removing a guess with ✕ keeps the rest, marked as guesses.)
-  const l=[...(isGuess(tsKind)?[]:likesOf(tsKind)).filter(x=>!low.has(x.toLowerCase())),...vs];
+  const l=[...(isGuess(tsKind)?[]:likesOf(tsKind)).filter(x=>!low.has(nkey(x))),...vs];
   saveLikes(tsKind,l.slice(-60),vs); tsRerender('#ts-add'); if(vs.length>1) toast(`Added ${vs.length} to your list`);
 });
 $('tastesheet').addEventListener('change',async ev=>{
@@ -3011,7 +3128,8 @@ function start(){
 }
 // Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
-  showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')}};
+  showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
+  openTaste:k=>openTaste(k),setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
 (async()=>{
   renderWait(); showSplash();
   if(await boot()) start();
