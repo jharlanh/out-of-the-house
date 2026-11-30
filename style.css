@@ -1240,6 +1240,10 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .toplist li:nth-child(n){border-top:0;border-bottom:1px solid var(--line)}
   .topblk .ts-h h4{font-size:16px}
 }
+.tr-hot{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--mid);color:var(--mid-fg);font:700 10.5px var(--body);font-style:normal;letter-spacing:.03em;text-transform:uppercase;vertical-align:2px}
+.sp-act{align-items:center}
+.sp-btn{margin:0;min-height:48px;padding:0 20px;border-radius:999px;background:#1ed760;color:#0b0b0b;font-weight:700;border:0;cursor:pointer}
+.sp-act .small{flex:1;min-width:180px}
 
 /* Card consistency (Nov 29, 2026): Midweek on the date line; rows get Calendar, Share, Booked? and ✕ like cards. */
 .badge.mwd{font-size:10.5px;padding:1px 7px;margin-left:4px;vertical-align:1px;letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:700}
