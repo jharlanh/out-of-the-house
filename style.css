@@ -1230,3 +1230,9 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .toplist li:nth-child(n){border-top:0;border-bottom:1px solid var(--line)}
   .topblk .ts-h h4{font-size:16px}
 }
+/* Taste Profile: what your hearts and bookings taught us (Nov 30, 2026). Solid edge: nothing to drop here. */
+.learncard{border-style:solid;border-color:var(--line);background:var(--surface);gap:8px}
+.learncard .ts-h h4{margin:0;font:800 15px var(--display);color:var(--title)}
+.learncard>p{margin:0}
+.learncard .lv3 .tr-b small{color:var(--accent-text);font-weight:600}
+@media (min-width:760px){.learncard .ts-h h4{font-size:16px}.learncard .toplist{display:grid;columns:auto}.learncard .toplist li:nth-child(n){border-bottom:0;border-top:1px solid var(--line)}.learncard .toplist li:first-child{border-top:0}}

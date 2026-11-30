@@ -82,7 +82,8 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": []
   },
   {
    "wk": "w1",
@@ -151,7 +152,12 @@
    "guess": {
     "h": 1,
     "e": 0
-   }
+   },
+   "names": [
+    "Bailey Drew",
+    "Ava Sassaman",
+    "Jonah Carter"
+   ]
   },
   {
    "wk": "w1",
@@ -219,7 +225,8 @@
    "guess": {
     "e": 0
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": []
   },
   {
    "wk": "w1",
@@ -241,7 +248,10 @@
    "guess": {
     "h": 3,
     "e": 1
-   }
+   },
+   "names": [
+    "Chelsea Handler"
+   ]
   },
   {
    "wk": "w1",
@@ -265,7 +275,10 @@
     "h": 2,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": [
+    "John C. Reilly"
+   ]
   },
   {
    "wk": "w1",
@@ -358,7 +371,11 @@
     "h": 2,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": [
+    "Jim Shepard",
+    "Alex Edelman"
+   ]
   },
   {
    "wk": "w0",
@@ -403,7 +420,11 @@
    "guess": {
     "h": 3,
     "e": 1
-   }
+   },
+   "names": [
+    "Patton Oswalt",
+    "David Spade"
+   ]
   },
   {
    "wk": "w0",
@@ -508,7 +529,10 @@
    "guess": {
     "h": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": [
+    "Squirrel Nut Zippers"
+   ]
   },
   {
    "wk": "w0",
@@ -679,7 +703,10 @@
     "h": 1,
     "e": 1
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": [
+    "Edward Scissorhands in Concert"
+   ]
   },
   {
    "wk": "w2",
@@ -702,7 +729,10 @@
    "guess": {
     "h": 1,
     "e": 1
-   }
+   },
+   "names": [
+    "The Troubies"
+   ]
   },
   {
    "wk": "w2",
@@ -770,7 +800,11 @@
    "guess": {
     "e": 0
    },
-   "oneoff": true
+   "oneoff": true,
+   "names": [
+    "Adam Granduciel",
+    "Jenny O."
+   ]
   },
   {
    "wk": "w2",
@@ -896,7 +930,10 @@
    "guess": {
     "h": 3,
     "e": 1
-   }
+   },
+   "names": [
+    "Ray Romano"
+   ]
   },
   {
    "wk": "w2",
@@ -1304,7 +1341,10 @@
     "url": "https://open.spotify.com/track/0ziwLF4VclAgOuwyJbk4eX",
     "src": "played",
     "plays": 35
-   }
+   },
+   "names": [
+    "WHY?"
+   ]
   },
   {
    "cat": "pets",
@@ -1345,7 +1385,10 @@
    "url": "https://booksoup.com/event/2026-12-14/sam-wasson-discusses-signs-frank-capra-life",
    "onsale": "Check Book Soup",
    "ok": false,
-   "midweek": true
+   "midweek": true,
+   "names": [
+    "Sam Wasson"
+   ]
   },
   {
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
@@ -1428,7 +1471,10 @@
    "why": "Conan fronting his own band in a club. Rare, loose and funny, and nothing like seeing him on a screen.",
    "url": "https://thebellwetherla.com/events/conan-obrien-the-vigodas-270109",
    "onsale": "Seen on a ticket listing; check the venue",
-   "ok": false
+   "ok": false,
+   "names": [
+    "Conan O’Brien"
+   ]
   },
   {
    "id": "w1-lord-huron-wiltern",
@@ -1478,7 +1524,11 @@
     "url": "https://open.spotify.com/track/4WTWDVzmzugCDdIOLhwjQS",
     "src": "played",
     "plays": 79
-   }
+   },
+   "names": [
+    "Grace Ives",
+    "Olivia Rodrigo"
+   ]
   },
   {
    "id": "later-2027-01-15-dinela-restaurant-week",
@@ -1517,7 +1567,10 @@
     "url": "https://open.spotify.com/track/5vtRk4rYxiy4cj95cmJ5Ma",
     "src": "played",
     "plays": 68
-   }
+   },
+   "names": [
+    "Modest Mouse"
+   ]
   },
   {
    "id": "later-2027-01-20-chuck-palahniuk-with-anthony-jeselnik",
@@ -1532,7 +1585,11 @@
    "onsale": "Ticketed on Eventbrite, on sale now",
    "ok": true,
    "midweek": true,
-   "booknow": true
+   "booknow": true,
+   "names": [
+    "Chuck Palahniuk",
+    "Anthony Jeselnik"
+   ]
   },
   {
    "cat": "music",
@@ -1631,7 +1688,11 @@
    "url": "https://booksoup.com/event/2027-02-04/mark-lonow",
    "onsale": "Free with RSVP",
    "ok": true,
-   "midweek": true
+   "midweek": true,
+   "names": [
+    "Mark Lonow",
+    "Paula Poundstone"
+   ]
   },
   {
    "cat": "music",
@@ -1768,7 +1829,10 @@
    "ematch": {
     "t": "might",
     "why": "Classic Cuban son and bolero: Latin music with no reggaeton in sight."
-   }
+   },
+   "names": [
+    "Buena Vista Social Club"
+   ]
   },
   {
    "cat": "music",
@@ -1819,7 +1883,11 @@
     "artist": "Vacations",
     "url": "https://open.spotify.com/track/0JIMT9gzLIIz0esKLyjbKf",
     "src": "top"
-   }
+   },
+   "names": [
+    "Vacations",
+    "twen"
+   ]
   },
   {
    "id": "later-2027-03-30-operation-mincemeat",
@@ -1833,7 +1901,10 @@
    "url": "https://www.broadwayinhollywood.com/events",
    "onsale": "On sale via Broadway in Hollywood",
    "ok": true,
-   "end": "2027-04-18"
+   "end": "2027-04-18",
+   "names": [
+    "Operation Mincemeat"
+   ]
   },
   {
    "id": "later-2027-04-01-michelle-wolf",
@@ -1896,7 +1967,8 @@
     "url": "https://open.spotify.com/track/3McBKxKZLXbE4czUezk5QG",
     "src": "played",
     "plays": 18
-   }
+   },
+   "names": []
   },
   {
    "cat": "books",
@@ -1910,7 +1982,8 @@
    "why": "The biggest book festival in the country: author talks, signings and food trucks. Free entry; the indoor talks need free tickets that go fast. Same weekend as Coachella weekend 2.",
    "url": "https://secretlosangeles.com/los-angeles-event-guide-calendar/",
    "onsale": "Free; talk tickets usually released in April",
-   "ok": false
+   "ok": false,
+   "names": []
   },
   {
    "cat": "sports",
@@ -1949,7 +2022,10 @@
     "url": "https://open.spotify.com/track/2IOFZdYYkFxEHVz1w34PoL",
     "src": "played",
     "plays": 3
-   }
+   },
+   "names": [
+    "Harry Styles"
+   ]
   },
   {
    "cat": "beach",
@@ -2015,7 +2091,10 @@
    "url": "https://www.broadwayinhollywood.com/events",
    "onsale": "On sale via Broadway in Hollywood",
    "ok": true,
-   "end": "2027-05-23"
+   "end": "2027-05-23",
+   "names": [
+    "Maybe Happy Ending"
+   ]
   },
   {
    "id": "later-2027-05-10-david-sedaris",
@@ -2043,7 +2122,11 @@
    "url": "https://www.ticketnews.com/2026/11/deftones-announce-23-date-north-american-tour-for-2027/",
    "onsale": "On sale since Nov 19",
    "ok": true,
-   "midweek": true
+   "midweek": true,
+   "names": [
+    "Deftones",
+    "Knocked Loose"
+   ]
   },
   {
    "cat": "music",
@@ -2068,7 +2151,10 @@
     "url": "https://open.spotify.com/track/2EWnKuspetOzgfBtmaNZvJ",
     "src": "played",
     "plays": 24
-   }
+   },
+   "names": [
+    "Agnes Obel"
+   ]
   },
   {
    "id": "later-silversun-pickups-wiltern",
