@@ -64,3 +64,13 @@ A film's heart id is `film-<film id>`, so keep film ids stable between refreshes
 
 Each person picks up to 3 theaters in the app ("Pick your theaters" inside the group). That choice is saved in the browser (`la-theaters` in localStorage), not in Supabase, so it is per device for now.
 - `supabase/taste.sql`: "Your taste" (person icon, then Your taste), one row per person per section: music, movies, sports, stage, comedy, books. Each row's `profile` holds `likes` (kept or added names), `venues` ({fav, avoid}), sports `teams`, music `spotify` (top artists from an uploaded export) and the movie fields. Exports are read in the browser and only a summary is saved, never the raw file. Every section starts prefilled with a guess (`SEED` in app.js), and it autosaves. Only you can see your own.
+
+## Card check
+
+Every card for a single event (the #1 pick, pick tiles, feed, Further out, Saved, search) is drawn from one card model, `cardModel()` in `app.js`. Grouped rows (a film's showtimes, a team's games) reuse the same pieces. Before merging a design change, run:
+
+```
+node tests/cards.mjs
+```
+
+It opens the site in preview mode and fails if any card is missing a required piece (date with month, Midweek, badges, why line, Spotify, heart, ✕, Calendar, Share, Booked?). The required pieces per card size are `CARD_PARTS` in `app.js`. It needs Playwright with Chromium.
