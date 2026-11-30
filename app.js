@@ -225,14 +225,18 @@ function midweek(e){
 // Midweek is a fact about the date, so it sits on the date line of every card instead of competing
 // for one of the two badge slots, where it used to get cut (Harlan, Nov 29, 2026).
 const mwTag=e=>midweek(e)?' <span class="badge mw mwd">Midweek</span>':'';
+const COMPASS='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>';
 function badges(e){
   const all=[];
   if(e.booknow||e.limited) all.push(['book',e.limited&&!e.booknow?'Going fast':'Book now']);
   const tb=tasteBadge(e); if(tb) all.push(tb);
   // One word for one state everywhere (Harlan, Nov 29, 2026). With Midweek on the date line there are
   // at most three badges, so none is ever cut.
+  // Discovery: outside both of your profiles on purpose. A compass in the brand blue, so it reads as
+  // "new territory" and can't be mistaken for a taste match (green H, purple E) or Midweek (yellow).
+  if(e.discover&&!tb) all.push(['disc','Something new',COMPASS]);
   if(!e.ok) all.push(['un','Unconfirmed']);
-  return {html:all.map(b=>`<span class="badge ${b[0]}">${esc(b[1])}</span>`).join(''),unconfirmedText:false};
+  return {html:all.map(b=>`<span class="badge ${b[0]}">${b[2]||''}${esc(b[1])}</span>`).join(''),unconfirmedText:false};
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
 // Every category uses the same H / E / EH! badges. "Favorite" is a must-know (something you named),
@@ -512,7 +516,7 @@ function caughtUp(n){
 //     hot:true = that artist, or the favorite a related act is compared to, is on repeat lately (+6).
 //   guess {h:0-3, e:0-3}: Claude's own read when that person has no taste data for the category. Counts less than data.
 //   oneoff, find, waitlist, soldout: the practical flags.
-//   discover:true (+ discoverWhy): outside both profiles but worth a look. One of the 7 is held for the best of these.
+//   discover:true (+ discoverWhy): outside both profiles but worth a look. The best one shows as an 8th card under the 7.
 // The site adds it all up here, live, so a heart or a hide counts the moment it's tapped.
 // DATA.scoring=1 turns this on; older data falls back to the hand-written list in DATA.curated.
 const W={fit:10,hot:6,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
@@ -520,7 +524,7 @@ const LVL={fav:3,liked:3,like:2}, LVLNAME={fav:'favorite',liked:'strong match',l
 const fitN=m=>m?Math.max(0,Math.min(3,m.t==='like'&&m.n!=null?+m.n:(LVL[m.t]??2))):0;
 const isMust=e=>!!((e.match&&e.match.t==='fav')||(e.ematch&&e.ematch.t==='fav'));
 const scored=()=>DATA.scoring>=1;
-let SC=new Map(), RANK=[];
+let SC=new Map(), RANK=[], DISC=null;
 // ---------- What your hearts and bookings teach us ----------
 // Each heart and booking saves a snapshot (title, kind, the artist/comic/author/director, genre, day) in
 // Supabase, so it still counts after the event drops off the list. 🎟 Booked counts most, and for both of you
@@ -675,7 +679,7 @@ const S=e=>SC.get(e.id)||scoreOf(e,null);
 // category losing 6 so one kind of outing can't take all 7. Only cards at 20+ that fit one of you can be a
 // top pick: on a thin week the list gets shorter instead of padded.
 function computeRank(){
-  SC=new Map(); RANK=[];
+  SC=new Map(); RANK=[]; DISC=null;
   if(!scored()) return;
   const today=todayISO(), lean=leanOf();
   const pool=EVENTS.filter(e=>upcoming(e,today)&&!gone(e)).map(e=>{const s=scoreOf(e,lean);SC.set(e.id,s);return {e,s,adj:s.total,rep:0}});
@@ -688,22 +692,18 @@ function computeRank(){
     let bi=0,bv=-1e9; rest.forEach((x,i)=>{const v=x.s.total+W.repeat*(cnt[x.e.cat]||0); if(v>bv){bv=v;bi=i}});
     const [x]=rest.splice(bi,1); x.adj=bv; x.rep=bv-x.s.total; take(x);
   }
-  // Discovery slot: one of the 7 is held for something outside both taste profiles (the refresh tags
-  // candidates `discover`, in any category), so the picks don't narrow to what you already know.
-  // It takes the place of the lowest-scoring pick that isn't a must-know, and never a sold-out card.
-  const picks=RANK.filter(x=>x.pick);
-  if(!picks.some(x=>x.e.discover)){
-    const d=RANK.filter(x=>!x.pick&&x.e.discover&&!x.e.soldout&&!x.s.went).sort((a,b)=>b.s.total-a.s.total)[0];
-    const out=picks.length>=W.picks?[...picks].reverse().find(x=>!x.s.must):null;
-    if(d&&(picks.length<W.picks||out)){ if(out&&picks.length>=W.picks) out.pick=false; d.pick=true; d.disc=true }
-  }
+  // Discovery card: the 7 picks stay true taste matches. The best card from outside both taste profiles
+  // (the refresh tags candidates `discover`, in any category) rides along as an 8th, narrower card under
+  // them, so the picks don't narrow to what you already know. Never a sold-out card, never one already a pick.
+  DISC=RANK.filter(x=>!x.pick&&x.e.discover&&!x.e.soldout&&!x.s.went).sort((a,b)=>b.s.total-a.s.total)[0]||null;
+  if(DISC) DISC.disc=true;
   // Picks first, then everything else in score order, so the Ranking list's cutoff line is honest.
-  RANK=[...RANK.filter(x=>x.pick&&!x.disc),...RANK.filter(x=>x.pick&&x.disc),...RANK.filter(x=>!x.pick)];
+  RANK=[...RANK.filter(x=>x.pick),...RANK.filter(x=>!x.pick)];
 }
 function pickText(x){
   const old=(DATA.curated||[]).find(c=>c.title===x.e.title)||{};
   const name=x.s.must&&((x.e.match&&x.e.match.t==='fav')?x.e.match:x.e.ematch);
-  return {tag:x.disc||x.e.discover?'Something new':x.e.tag||old.tag||(x.s.must?'Must-know':CATS[x.e.cat]||'Pick'),why:(x.e.discover&&x.e.discoverWhy)||x.e.pickWhy||old.why||x.e.why||(name&&name.why)||''};
+  return {tag:x.disc||x.e.discover?(CATS[x.e.cat]||'Pick'):x.e.tag||old.tag||(x.s.must?'Must-know':CATS[x.e.cat]||'Pick'),why:(x.e.discover&&x.e.discoverWhy)||x.e.pickWhy||old.why||x.e.why||(name&&name.why)||''};
 }
 function curatedList(){
   const today=todayISO();
@@ -741,7 +741,7 @@ function bigDate(e,mw){
 function renderCurated(){
   const list=curatedList();
   if(!isAll()){$('curated').hidden=true;return}
-  if(!list.length){const cu=caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
+  if(!list.length){const cu=discCard()+caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
   $('curated').hidden=false;
   const [first,...rest]=list, t=first.e, m=cardModel(t,first.c.why);
   $('curated').innerHTML=`
@@ -778,7 +778,30 @@ function renderCurated(){
         ${evLinks(x.e,'sm tl')}
         ${rowActs(m.e)}
         ${nope(x.e,1)}${heart(x.e,'t')}
-      </article>`)(cardModel(x.e,x.c.why))).join('')}</div>`:''}${caughtUp(list.length)}${rankingBox()}`;
+      </article>`)(cardModel(x.e,x.c.why))).join('')}</div>`:''}${discCard()}${caughtUp(list.length)}${rankingBox()}`;
+}
+// The 8th card: one thing from outside your usual, full width and narrower than a pick, with no rank number.
+function discCard(){
+  if(!DISC||!scored()) return '';
+  const e=DISC.e, m=cardModel(e,pickText(DISC).why);
+  return `<article class="tile wide" data-ev="${esc(e.id)}">
+      <a class="tilelink" href="#ev-${esc(e.id)}-c" data-jump="${esc(e.id)}"><span class="vh">Open ${esc(e.title)}</span></a>
+      <div class="wl">
+        <div class="rank">Outside your usual · ${esc(CATS[e.cat]||'Pick')}${pickTags(e)}${tileScore(e)}</div>
+        <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
+        <div class="badges pbadges">${m.badges}</div>
+        <h3>${esc(e.title)}</h3>
+        <div class="tv">${m.place}</div>
+      </div>
+      <div class="wr">
+        <p class="tw">${esc(m.why)}</p>
+        ${m.note}
+        ${m.spot}
+        ${evLinks(e,'sm tl')}
+        ${rowActs(m.e)}
+      </div>
+      ${nope(e,1)}${heart(e,'t')}
+    </article>`;
 }
 // In the score view the hero and tiles show their score too; the full breakdown is in the Ranking list.
 const tileScore=e=>scoresOn()&&SC.has(e.id)?` <span class="tscore">${S(e).must?'📌':(RANK.find(r=>r.e.id===e.id)||{adj:S(e).total}).adj}</span>`:'';

@@ -1279,3 +1279,19 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .tile .racts{margin-top:auto;padding-top:6px;padding-right:44px}
 .tile .nope{bottom:12px}
 @media (min-width:700px){.tile{padding-bottom:14px}}
+/* Discovery cue: brand-blue compass tag. Blue is the one badge colour not used for a taste match. */
+.badge.disc{gap:5px;background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-2) 55%,transparent)}
+.feature .badge.disc{background:rgba(128,216,245,.18);color:#bfeaff;box-shadow:inset 0 0 0 1px rgba(128,216,245,.6)}
+
+/* The 8th card: one thing from outside your usual. Full width, narrower than a pick, no rank number. */
+.tile.wide{margin-top:10px}
+.tile.wide .wl,.tile.wide .wr{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile.wide .rank{color:var(--muted)}
+.tile.wide .tw{-webkit-line-clamp:2}
+@media (min-width:700px){
+  .tile.wide{margin-top:16px;flex-direction:row;gap:28px;align-items:stretch;padding:14px 16px}
+  .tile.wide .wl{flex:1 1 0;gap:5px}
+  .tile.wide .wr{flex:1.3 1 0;gap:5px;justify-content:center;padding-right:44px}
+  .tile.wide .tw{-webkit-line-clamp:3}
+  .tile.wide .racts{margin-top:4px;padding-right:0}
+}
