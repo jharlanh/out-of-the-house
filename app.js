@@ -251,7 +251,8 @@ function matchBox(e){
   if(e.match&&e.match.why) rows.push(`<span><b class="h">${s} H · Harlan · ${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
   if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${s} E · Emily · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
   const sp=spotifyLink(e);
-  return rows.length||sp?`<div class="match">${rows.join('')}${sp}</div>`:'';
+  // A concert with no taste match still gets its song, but in a plain box: green is only for your matches.
+  return rows.length||sp?`<div class="match${rows.length?'':' plain'}">${rows.join('')}${sp}</div>`:'';
 }
 // Movies: the people or themes behind a match, each with the rated films that prove it.
 const TILE=['#2a0b10,#b8323c','#0d2b45,#2f6f9f','#1f2a12,#6b8e23','#3b1d4a,#8a4fbf','#4a2a0a,#c07a1c','#10302c,#2a8c7e'];
