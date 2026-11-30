@@ -1188,14 +1188,14 @@ function topMovie(keys,f,n){
   </details>`};
 }
 
-// Trailer and IMDb for a film. A YouTube id we've confirmed comes from the studio's own channel plays
-// in the app; otherwise Trailer opens the film's IMDb videos page. Only exact IMDb ids (tt…), never a search.
+// Trailer and IMDb for a film. Trailer only appears when we have a confirmed YouTube id (studio or
+// distributor channel), and it always plays in the in-app player. No id, no Trailer button: it never
+// sends you off-site. IMDb uses exact title ids (tt…) only, never a search.
 const okTT=f=>/^tt\d{7,9}$/.test(f.imdb||''), okYT=f=>/^[\w-]{11}$/.test(f.yt||'');
 function filmLinks(f,cls){
   const tt=okTT(f), yt=okYT(f); if(!tt&&!yt) return '';
   const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
-  const tr=yt?`<button type="button" class="flk tr" data-trailer="${esc(f.yt)}" data-ttl="${esc(f.title)}">${play}Trailer</button>`
-    :`<a class="flk tr" href="https://www.imdb.com/title/${esc(f.imdb)}/videogallery/" target="_blank" rel="noopener noreferrer">${play}Trailer</a>`;
+  const tr=yt?`<button type="button" class="flk tr" data-trailer="${esc(f.yt)}" data-ttl="${esc(f.title)}">${play}Trailer</button>`:'';
   const im=tt?`<a class="flk im" href="https://www.imdb.com/title/${esc(f.imdb)}/" target="_blank" rel="noopener noreferrer" aria-label="${esc(f.title)} on IMDb"><b>IMDb</b></a>`:'';
   return `<span class="flinks${cls?' '+cls:''}">${tr}${im}</span>`;
 }
