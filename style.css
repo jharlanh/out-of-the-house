@@ -205,6 +205,16 @@ section.wk{margin-top:30px}
 .pl.bk{background:var(--fg);color:var(--bg)}
 .feature .plan,.tile .plan{margin:2px 0}
 .tile .plan{position:relative;z-index:2;pointer-events:none}
+/* Picks show the same badges as feed cards, and music picks keep their Spotify link (above the tile's tap area). */
+.pbadges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}
+.pbadges:empty{display:none}
+.feature .pbadges .plan,.tile .pbadges .plan{margin:0}
+.feature .spot{max-width:440px}
+.tile .spot{position:relative;z-index:2}
+.spot.sm{margin-top:6px;min-height:44px;padding:6px 10px 6px 6px;gap:8px}
+.spot.sm .spot-play{width:30px;height:30px}
+.spot.sm .spot-txt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot.sm .spot-txt small{font-size:11.5px}
 .badge.mw{background:var(--mid);color:var(--mid-fg)}
 .badge.un{background:var(--warn-bg);color:var(--warn-fg)}
 .why{margin:6px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1234,3 +1244,32 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .sp-act{align-items:center}
 .sp-btn{margin:0;min-height:48px;padding:0 20px;border-radius:999px;background:#1ed760;color:#0b0b0b;font-weight:700;border:0;cursor:pointer}
 .sp-act .small{flex:1;min-width:180px}
+
+/* Card consistency (Nov 29, 2026): Midweek on the date line; rows get Calendar, Share, Booked? and ✕ like cards. */
+.badge.mwd{font-size:10.5px;padding:1px 7px;margin-left:4px;vertical-align:1px;letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:700}
+.racts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;grid-template-columns:none}
+.racts .act.ic{width:40px;height:36px;min-height:36px}
+.racts .bkgrp{margin-left:auto}
+.gside{display:flex;flex-direction:column;align-items:center;gap:2px;align-self:start}
+.gside .heart{position:relative}
+.gside .nope{position:static;width:40px;height:40px}
+.frow .nope{top:50px;right:0;width:40px;height:40px}
+.fpick .when{display:block;color:var(--accent-text);font:600 12.5px/1.35 var(--body);margin:2px 0}
+.fpick .racts{margin-top:10px}
+
+.match.plain{background:transparent;padding:0}
+.match.plain .spot{margin-top:4px}
+/* One card model (Nov 29, 2026): picks show the same pieces as feed cards. */
+.feature .match{display:block;max-width:620px}
+.feature .match.plain{background:transparent;padding:0}
+.bigdate .yours{font-weight:700;opacity:.8}
+.bigdate .wslot{text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:600;position:relative;z-index:2}
+.tile .racts,.tile .mynote,.tile .listed{position:relative;z-index:2}
+.tile .racts{margin-top:6px;padding-right:40px}
+.tile .mynote{font-size:12.5px}
+.feature .match{color:var(--fg)}
+.feature .match.plain{color:inherit}
+.tile{padding-bottom:12px}
+.tile .racts{margin-top:auto;padding-top:6px;padding-right:44px}
+.tile .nope{bottom:12px}
+@media (min-width:700px){.tile{padding-bottom:14px}}
