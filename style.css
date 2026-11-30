@@ -1230,3 +1230,4 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .toplist li:nth-child(n){border-top:0;border-bottom:1px solid var(--line)}
   .topblk .ts-h h4{font-size:16px}
 }
+.tr-hot{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--mid);color:var(--mid-fg);font:700 10.5px var(--body);font-style:normal;letter-spacing:.03em;text-transform:uppercase;vertical-align:2px}
