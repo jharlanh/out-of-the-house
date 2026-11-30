@@ -478,6 +478,7 @@ function caughtUp(n){
 //     hot:true = that artist, or the favorite a related act is compared to, is on repeat lately (+6).
 //   guess {h:0-3, e:0-3}: Claude's own read when that person has no taste data for the category. Counts less than data.
 //   oneoff, find, waitlist, soldout: the practical flags.
+//   discover:true (+ discoverWhy): outside both profiles but worth a look. One of the 7 is held for the best of these.
 // The site adds it all up here, live, so a heart or a hide counts the moment it's tapped.
 // DATA.scoring=1 turns this on; older data falls back to the hand-written list in DATA.curated.
 const W={fit:10,hot:6,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
@@ -536,13 +537,22 @@ function computeRank(){
     let bi=0,bv=-1e9; rest.forEach((x,i)=>{const v=x.s.total+W.repeat*(cnt[x.e.cat]||0); if(v>bv){bv=v;bi=i}});
     const [x]=rest.splice(bi,1); x.adj=bv; x.rep=bv-x.s.total; take(x);
   }
+  // Discovery slot: one of the 7 is held for something outside both taste profiles (the refresh tags
+  // candidates `discover`, in any category), so the picks don't narrow to what you already know.
+  // It takes the place of the lowest-scoring pick that isn't a must-know, and never a sold-out card.
+  const picks=RANK.filter(x=>x.pick);
+  if(!picks.some(x=>x.e.discover)){
+    const d=RANK.filter(x=>!x.pick&&x.e.discover&&!x.e.soldout).sort((a,b)=>b.s.total-a.s.total)[0];
+    const out=picks.length>=W.picks?[...picks].reverse().find(x=>!x.s.must):null;
+    if(d&&(picks.length<W.picks||out)){ if(out&&picks.length>=W.picks) out.pick=false; d.pick=true; d.disc=true }
+  }
   // Picks first, then everything else in score order, so the Ranking list's cutoff line is honest.
-  RANK=[...RANK.filter(x=>x.pick),...RANK.filter(x=>!x.pick)];
+  RANK=[...RANK.filter(x=>x.pick&&!x.disc),...RANK.filter(x=>x.pick&&x.disc),...RANK.filter(x=>!x.pick)];
 }
 function pickText(x){
   const old=(DATA.curated||[]).find(c=>c.title===x.e.title)||{};
   const name=x.s.must&&((x.e.match&&x.e.match.t==='fav')?x.e.match:x.e.ematch);
-  return {tag:x.e.tag||old.tag||(x.s.must?'Must-know':CATS[x.e.cat]||'Pick'),why:x.e.pickWhy||old.why||x.e.why||(name&&name.why)||''};
+  return {tag:x.disc||x.e.discover?'Something new':x.e.tag||old.tag||(x.s.must?'Must-know':CATS[x.e.cat]||'Pick'),why:(x.e.discover&&x.e.discoverWhy)||x.e.pickWhy||old.why||x.e.why||(name&&name.why)||''};
 }
 function curatedList(){
   const today=todayISO();
@@ -1993,19 +2003,25 @@ function saveLikes(k,list,mine=[]){
 const TOPN=15, ONREPEAT=4;
 function topOf(k){
   const p=tprof(k); let t=null;
-  if(k==='music'&&p.spotify&&((p.spotify.top||[]).length||(p.spotify.liked||[]).length)){
+  if(k==='music'&&p.spotify&&((p.spotify.top||[]).length||(p.spotify.liked||[]).length||p.spotify.live)){
     const sp=p.spotify, v2=sp.v>=2, all=new Map(sp.top||[]), rec=new Map(sp.recent||[]), m3=new Map(sp.lately||[]), lk=new Map(sp.liked||[]);
-    const hot=new Set((sp.lately||[]).slice(0,10).map(x=>x[0]));
-    const names=[...new Set([...all.keys(),...rec.keys(),...m3.keys(),...lk.keys()])];
+    const lv=sp.live||null, rk=l=>new Map((l||[]).map((n,i)=>[n,i+1]));
+    const S4=rk(lv&&lv.short), S6=rk(lv&&lv.medium), SL=rk(lv&&lv.long), FR=new Map((lv&&lv.fresh)||[]), FO=new Set((lv&&lv.followed)||[]);
+    // "On repeat" = your last 90 days of plays, or with a live connection, Spotify's own last-4-weeks top 10.
+    const hot=new Set(lv&&lv.short&&lv.short.length?lv.short.slice(0,10):(sp.lately||[]).slice(0,10).map(x=>x[0]));
+    const names=[...new Set([...all.keys(),...rec.keys(),...m3.keys(),...lk.keys(),...S4.keys(),...S6.keys(),...SL.keys()])];
     const fmt=n=>n.toLocaleString();
-    t={src:'Spotify',what:'artists',how:v2?'Ranked by plays, leaning on now: the last 12 months count triple, the last 90 days even more, and every liked song adds to it.':'Ranked by plays. Recent plays (the last 2 years) count double.',
+    t={src:'Spotify',what:'artists',how:lv&&!all.size?'Ranked from Spotify’s own lists of your top artists (4 weeks, 6 months, a year), plus your liked songs and follows.':v2?'Ranked by plays, leaning on now: the last 12 months count triple, the last 90 days even more, and every liked song adds to it.':'Ranked by plays. Recent plays (the last 2 years) count double.',
       items:names.map(n=>{const a=all.get(n)||0, r=rec.get(n)||0, q=m3.get(n)||0, l=lk.get(n)||0;
-        const w=v2?a+2*r+4*q+15*l:a+2*r;
-        const note=[a?`${fmt(a)} plays`:r?`${fmt(r)} plays this year`:'',r&&a?`${fmt(r)} ${v2?'this year':'recent'}`:'',q&&(hot.has(n)||!a)?`${fmt(q)} in the last 90 days`:'',l?`${l} liked song${l===1?'':'s'}`:''].filter(Boolean).join(' · ');
+        const pts=(m,top)=>m.has(n)?Math.round(top*(51-m.get(n))/50):0;
+        // No play counts come over a live connection, so a rank earns points instead: #1 of the year is
+        // worth about what 500 plays are, #1 of the last 4 weeks or 6 months about 300.
+        const w=(v2?a+2*r+4*q+15*l:a+2*r)+pts(SL,a?150:500)+pts(S6,300)+pts(S4,300)+10*(FR.get(n)||0)+(FO.has(n)?40:0);
+        const note=[S4.has(n)&&S4.get(n)<=20?`#${S4.get(n)} this month`:'',!a&&S6.has(n)?`#${S6.get(n)} in 6 months`:'',!a&&SL.has(n)?`#${SL.get(n)} this year`:'',a?`${fmt(a)} plays`:r?`${fmt(r)} plays this year`:'',r&&a?`${fmt(r)} ${v2?'this year':'recent'}`:'',q&&(hot.has(n)||!a)?`${fmt(q)} in the last 90 days`:'',l?`${l} liked song${l===1?'':'s'}`:''].filter(Boolean).join(' · ');
         return {n,w,note,hot:v2&&hot.has(n)}}).sort((x,y)=>y.w-x.w)};
     // Hold up to 4 of the top 15 for what you're playing now (your last 90 days), so a new obsession
     // shows up even before its play count catches up with your all-time favorites.
-    if(v2){const res=(sp.lately||[]).map(x=>x[0]).filter(n=>t.items.findIndex(x=>x.n===n)>=TOPN-ONREPEAT).slice(0,ONREPEAT);
+    if(v2){const res=(lv&&lv.short&&lv.short.length?lv.short:(sp.lately||[]).map(x=>x[0])).filter(n=>t.items.findIndex(x=>x.n===n)>=TOPN-ONREPEAT).slice(0,ONREPEAT);
       if(res.length){const pick=new Set(res), rest=t.items.filter(x=>!pick.has(x.n));
         t.items=[...rest.slice(0,TOPN-res.length),...t.items.filter(x=>pick.has(x.n)).map(x=>Object.assign(x,{hot:true,held:true})),...rest.slice(TOPN-res.length)]}
       t.how+=' Up to 4 spots are held for what you’ve had on repeat in the last 90 days.'}
@@ -2142,6 +2158,53 @@ function buildSpotify(sources){
   use.forEach(([a,ts])=>{bump(all,a); if(ts>=c1) bump(y1,a); if(ts>=c3) bump(m3,a)});
   const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n);
   return {v:2,plays:use.length,through:last.slice(0,10),top:top(all,60),recent:top(y1,40),lately:top(m3,20),liked:top(liked,60),likedSongs:[...liked.values()].reduce((x,y)=>x+y,0)};
+}
+// ----- Connect Spotify (live): sign in once and we read your top artists and liked songs directly -----
+// Uses Spotify's sign-in for browser apps (PKCE): no password or secret ever touches this site, and the
+// pass Spotify hands back is used once, right here, then thrown away. To refresh, tap Connect again.
+// What Spotify gives: your top 50 artists over ~4 weeks, ~6 months and ~1 year (ranked, no play counts),
+// the artists you follow, and your liked songs. Kept: names and ranks only, in profile.spotify.live.
+const SPID=CFG.SPOTIFY_CLIENT_ID||'', SPSCOPE='user-top-read user-library-read user-follow-read';
+const spRedirect=()=>location.origin+location.pathname;
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function spConnect(){
+  const ver=b64u(crypto.getRandomValues(new Uint8Array(48))), st=b64u(crypto.getRandomValues(new Uint8Array(12)));
+  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+  store.set('sp-pkce',JSON.stringify({ver,st,at:Date.now()}));
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SPID,response_type:'code',redirect_uri:spRedirect(),code_challenge_method:'S256',code_challenge:ch,scope:SPSCOPE,state:st});
+}
+async function spGet(tok,url){
+  const r=await fetch(url,{headers:{Authorization:'Bearer '+tok},signal:AbortSignal.timeout(20000)});
+  if(!r.ok) throw new Error('sp-'+r.status); return r.json();
+}
+// Runs on load when Spotify sends you back with ?code=…
+async function spReturn(){
+  const q=new URLSearchParams(location.search), code=q.get('code'), err=q.get('error'); let pk=null;
+  try{pk=JSON.parse(store.get('sp-pkce')||'null')}catch(_){}
+  if(!pk||(!code&&!err)||q.get('state')!==pk.st) return;
+  store.set('sp-pkce',''); history.replaceState(null,'',location.pathname+location.hash);
+  tsKind='music'; await openTaste('music');
+  if(err){tsUp={k:'music',kind:'err',text:'Spotify wasn’t connected: you cancelled, or Spotify said no. Nothing changed.'}; tsRerender(); return}
+  tsBusy=true; tsUp={k:'music',kind:'busy',text:'Reading your Spotify…'}; tsRerender();
+  try{
+    const tr=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({grant_type:'authorization_code',code,redirect_uri:spRedirect(),client_id:SPID,code_verifier:pk.ver})});
+    if(!tr.ok) throw new Error('token-'+tr.status);
+    const tok=(await tr.json()).access_token, API='https://api.spotify.com/v1/me';
+    const tops={}; for(const r of ['short_term','medium_term','long_term']) tops[r]=((await spGet(tok,`${API}/top/artists?time_range=${r}&limit=50`)).items||[]).map(a=>a.name);
+    let followed=[]; try{followed=(((await spGet(tok,`${API}/following?type=artist&limit=50`)).artists||{}).items||[]).map(a=>a.name)}catch(_){}
+    // Liked songs, newest first: up to 1,000, counted per artist; the newest 200 also count as "lately".
+    const liked=new Map(), fresh=new Map(); let url=`${API}/tracks?limit=50`, n=0;
+    try{ while(url&&n<1000){const pg=await spGet(tok,url); (pg.items||[]).forEach(it=>{const a=it.track&&it.track.artists&&it.track.artists[0]&&it.track.artists[0].name; if(!a) return; n++;
+        liked.set(a,(liked.get(a)||0)+1); if(n<=200) fresh.set(a,(fresh.get(a)||0)+1)}); url=pg.next} }catch(_){ if(!n) throw _ }
+    const top=(m,k)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,k);
+    const at=new Date().toISOString(), prev=tprof('music').spotify||{}, log=Array.isArray(tprof('music').uploads)?tprof('music').uploads:[];
+    const sp=Object.assign({},prev,{v:2,liked:top(liked,60),likedSongs:n,live:{at,short:tops.short_term,medium:tops.medium_term,long:tops.long_term,followed,fresh:top(fresh,30)}});
+    setProfile('music',{spotify:sp,uploads:[...log,{at,what:`Spotify connected · ${tops.long_term.length} top artists and ${n.toLocaleString()} liked songs`}].slice(-8)});
+    tsUp={k:'music',kind:'ok',at:Date.now(),text:`<b>Connected.</b> Read your top artists and ${n.toLocaleString()} liked songs. Tap Refresh from Spotify any time to update.`};
+  }catch(e){ console.warn('spotify',e);
+    tsUp={k:'music',kind:'err',text:/403/.test(e.message)?'Spotify said this account isn’t on the app’s allowed list yet. Add the email under User Management in the Spotify developer dashboard, then try again.':'Couldn’t read from Spotify just now. Nothing changed. Try Connect again in a minute.'};
+  }finally{tsBusy=false; tsRerender()}
 }
 // Books: Goodreads ("Export Library"), StoryGraph ("Export StoryGraph Library") or Libby ("Timeline", CSV or JSON).
 // One row per author: books read, average stars, recent reads, and what's on the to-read shelf.
@@ -2299,7 +2362,7 @@ function uploadCard(k){
   const c=UPCOPY[k]; if(!c) return '';
   const log=uploadLog(k), st=tsUp&&tsUp.k===k&&!(tsUp.kind==='ok'&&Date.now()-tsUp.at>OK_MS)?tsUp:null, t=topOf(k);
   const p=tprof(k), has=!!(log.length||t);
-  const sum=k==='music'&&p.spotify&&(p.spotify.plays||p.spotify.likedSongs)?[p.spotify.plays?`${p.spotify.plays.toLocaleString()} plays`:'',p.spotify.likedSongs?`${p.spotify.likedSongs.toLocaleString()} liked songs`:''].filter(Boolean).join(' and '):k==='movies'&&p.rated?`${p.rated} rated films`:p.top&&p.top.count?`${p.top.count.toLocaleString()} ${k==='books'?'books':p.top.src==='Netflix'?'titles watched':'lines'}`:'';
+  const sum=k==='music'&&p.spotify&&(p.spotify.plays||p.spotify.likedSongs)?[p.spotify.plays?`${p.spotify.plays.toLocaleString()} plays`:'',p.spotify.likedSongs?`${p.spotify.likedSongs.toLocaleString()} liked songs`:''].filter(Boolean).join(' and '):k==='movies'&&p.rated?`${p.rated} rated films`:k==='music'&&p.spotify&&p.spotify.live?'Connected':p.top&&p.top.count?`${p.top.count.toLocaleString()} ${k==='books'?'books':p.top.src==='Netflix'?'titles watched':'lines'}`:'';
   const last=log[0];
   const loved=k==='movies'&&p.loved?p.loved.slice(0,4).map(x=>x[0]):[];
   return `<section class="upcard${has?' has':''}" data-tsdrop="${k}" aria-labelledby="up-h">
@@ -2307,6 +2370,7 @@ function uploadCard(k){
       <div class="up-t"><h3 id="up-h">${has?`From your ${esc(t?t.src:c.src)}`:esc(c.t)}</h3><p>${has?`${sum?esc(sum):'Uploaded'}${last&&last.at?`, uploaded ${esc(upDate(last.at))}`:''}. Upload a newer file any time.`:esc(c.s)}</p></div></div>
     ${t?topList(k,t):''}
     ${loved.length?`<p class="small up-loved">Films you loved: ${loved.map(esc).join(', ')}</p>`:''}
+    ${k==='music'&&SPID?`<div class="up-act sp-act"><button type="button" class="pbtn sp-btn" data-spconnect>${p.spotify&&p.spotify.live?'Refresh from Spotify':'Connect Spotify'}</button><span class="small muted">${p.spotify&&p.spotify.live?`Last read ${esc(upDate(p.spotify.live.at))}. `:''}Live and up to date: your top artists right now, plus liked songs. The file below adds full play counts.</span></div>`:''}
     <div class="up-act"><label class="filebtn up-btn"><input type="file" data-tsfile="${k}" accept="${c.accept}" multiple>${UPICON}<span>${has?'Upload a newer file':esc(c.btn)}</span></label><span class="up-drop">or drop it here</span></div>
     ${st?`<p class="fstat ${st.kind}" role="status" aria-live="polite">${st.kind==='ok'?'<span aria-hidden="true">✓</span> ':st.kind==='err'?WARN:''}<span>${st.text}</span></p>`:''}
     <details class="up-how"><summary>${log.length?'Upload log and how to get the file':'How to get the file'}</summary>
@@ -2453,6 +2517,7 @@ $('tastesheet').addEventListener('click',ev=>{
     setProfile(tsKind,{topSkip:[...sk.filter(x=>x.toLowerCase()!==n.toLowerCase()),n]}); tsRerender(); toast(`We’ll stop using ${n}`); return}
   const tu=t.closest('[data-topunskip]'); if(tu){const n=tu.dataset.topunskip.toLowerCase();
     setProfile(tsKind,{topSkip:(tprof(tsKind).topSkip||[]).filter(x=>x.toLowerCase()!==n)}); tsRerender(); return}
+  if(t.closest('[data-spconnect]')){spConnect(); return}
   const tl=t.closest('[data-topall]'); if(tl){const k=tl.dataset.topall; topOpen.has(k)?topOpen.delete(k):topOpen.add(k); tsRerender(`[data-topall="${k}"]`); return}
   const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
     setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
@@ -2688,6 +2753,7 @@ function start(){
   deepLink();
   pull();
   loadTaste().then(()=>{if(tab==='now'&&!query.trim())renderMovies()});
+  if(SPID) spReturn();
 }
 (async()=>{
   renderWait(); showSplash();
