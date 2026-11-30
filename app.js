@@ -847,7 +847,7 @@ function timeChips(items,t,max,avail){
   const out=`<a class="tchip out" href="${safeUrl((items.find(x=>x.url)||{}).url||t.url)}" target="_blank" rel="noopener noreferrer">${chips.length?'All times':'Playing this week · Times'} →</a>`;
   if(!chips.length) return out;
   const shown=chips.slice(0,max), more=chips.length-shown.length;
-  return shown.map(c=>`<a class="tchip${wkend(c.x.date)?' we':''}${c.sold?' sold':''}${c.x.tag?' sp':''}" href="${safeUrl(c.x.url||t.url)}" target="_blank" rel="noopener noreferrer"${c.x.note?` title="${esc(c.x.note)}"`:''}><b>${sday(c.x.date)}</b>${c.tm?' '+esc(c.tm):''}${c.x.tag?` <i>${esc(c.x.tag)}</i>`:''}${c.sold?'<span class="vh"> (sold out)</span>':''}</a>`).join('')+(more?`<a class="tchip out" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">+${more} more →</a>`:'');
+  return shown.map(c=>`<a class="tchip${wkend(c.x.date)?' we':''}${c.sold?' sold':''}${c.x.tag?' sp':''}" href="${safeUrl(c.x.url||t.url)}" target="_blank" rel="noopener noreferrer"${c.x.note?` title="${esc(c.x.note)}"`:''}><b>${sday(c.x.date)}</b>${c.tm?' · '+esc(c.tm):''}${c.x.tag?` <i>${esc(c.x.tag)}</i>`:''}${c.sold?'<span class="vh"> (sold out)</span>':''}</a>`).join('')+(more?`<a class="tchip out" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">+${more} more →</a>`:'');
 }
 function showNotes(items){
   const n=[...new Set(items.filter(x=>x.note).map(x=>x.note))];
