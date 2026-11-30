@@ -1563,12 +1563,22 @@ function directions(e){
   const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   window.open(apple?`https://maps.apple.com/?q=${q}`:`https://www.google.com/maps/search/?api=1&query=${q}`,'_blank','noopener');
 }
+// One Share for every card. It sends a link to the card itself on Out'n'about (opens, scrolls to and
+// highlights it, with ♥ and Booked? right there), plus the date, venue, why line and the official ticket
+// link in the message, so it still works for anyone who isn't signed in. On phones it's the native share
+// sheet (Emily sits at the top of it once you've texted her); on a laptop the message is copied.
+const cardLink=id=>`${location.origin}${location.pathname}#ev-${encodeURIComponent(id)}${me?'&from='+encodeURIComponent(me):''}`;
+const firstLine=s=>{s=String(s||'').trim();const m=/^(.{20,}?[.!?])(\s|$)/.exec(s);return(m?m[1]:s).slice(0,160)};
+function shareText(e){
+  const v=mineView(e), d=dt(v.iso), t=v.time||shortTime(v);
+  const when=`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${t?' · '+t:''}`;
+  const tix=/^https:/.test(e.url||'')?e.url:'';
+  return [e.title,[when,e.venue].filter(Boolean).join(' · '),e.why&&firstLine(e.why),tix&&'Tickets: '+tix].filter(Boolean).join('\n');
+}
 async function share(e){
-  const d=dt(e.iso), line=`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${shortTime(e)?' · '+shortTime(e):''} · ${e.venue||''}`;
-  const text=`${e.title}\n${line}${e.why?'\n'+e.why:''}`;
-  const url=/^https:/.test(e.url||'')?e.url:location.href;
+  const url=cardLink(e.id), text=shareText(e);
   if(navigator.share){try{await navigator.share({title:e.title,text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Copied, ready to paste into a text.')}catch(_){toast('Couldn’t copy. Long-press the Tickets link to share it.')}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Card link copied, ready to paste.')}catch(_){toast('Couldn’t copy. Long-press the Tickets link to share it.')}
 }
 
 // ---------- Toast ----------
@@ -1777,7 +1787,7 @@ function textPartner(id){
   const e=BYID.get(id); if(!e) return;
   const v=mineView(e), d=dt(v.iso), t=v.time||shortTime(v);
   const when=`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${t?' at '+t:''}`;
-  const url=`${location.origin}${location.pathname}#ev-${encodeURIComponent(id)}`;
+  const url=cardLink(id);
   const body=`${me||'I'} booked ${e.title} for ${when} 🎟 Check out the details here: ${url}`;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   location.href=`sms:${ios?'&':'?'}body=${encodeURIComponent(body)}`;
@@ -1785,13 +1795,16 @@ function textPartner(id){
 // A link from that text (#ev-<id>) opens Saved and scrolls to the booked card. Held through sign-in.
 function deepLink(){
   if(location.hash==='#taste'){try{sessionStorage.setItem('ooth-open','@taste')}catch(_){} history.replaceState(null,'',location.pathname+location.search)}
-  const m=/^#ev-(.+)$/.exec(location.hash||''); let id=m?decodeURIComponent(m[1]):'';
-  if(id){try{sessionStorage.setItem('ooth-open',id)}catch(_){} history.replaceState(null,'',location.pathname+location.search)}
-  else{try{id=sessionStorage.getItem('ooth-open')||''}catch(_){}}
+  // #ev-<id>&from=<name>: a shared card. "from" only shapes the hello toast.
+  const m=/^#ev-([^&]+)(?:&from=([^&]*))?$/.exec(location.hash||''); let id=m?decodeURIComponent(m[1]):'', from='';
+  if(id){from=m[2]?decodeURIComponent(m[2]).slice(0,30):'';try{sessionStorage.setItem('ooth-open',id);sessionStorage.setItem('ooth-from',from)}catch(_){} history.replaceState(null,'',location.pathname+location.search)}
+  else{try{id=sessionStorage.getItem('ooth-open')||'';from=sessionStorage.getItem('ooth-from')||''}catch(_){}}
   // A "fill in your Taste Profile" text (#taste) opens the Taste Profile once you're signed in.
   if(id==='@taste'){if(enabled&&!session) return; try{sessionStorage.removeItem('ooth-open')}catch(_){} openTaste(); return}
-  if(!id||!BYID.has(id)||(enabled&&!session)) return;
-  try{sessionStorage.removeItem('ooth-open')}catch(_){}
+  if(!id||(enabled&&!session)) return;
+  try{sessionStorage.removeItem('ooth-open');sessionStorage.removeItem('ooth-from')}catch(_){}
+  if(!BYID.has(id)){toast('That one has already happened or come off the list.');return}
+  if(from&&from!==me) setTimeout(()=>toast(`💌 ${from} sent you this one.`),700);
   if(!inPlans(id)){openCard(id);return}
   if(tab!=='saved'||query) go('saved');
   const el=document.querySelector(`#view-saved .card[data-ev="${CSS.escape(id)}"]`);
