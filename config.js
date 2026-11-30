@@ -4,5 +4,8 @@
 // Never put the service_role key here.
 window.OOTH_CONFIG = {
   SUPABASE_URL: "https://igbdgbqxagxfppxeshjr.supabase.co",
+  // Spotify "Connect" button: the Client ID of your Spotify developer app (public, safe to publish).
+  // Leave it empty and the button stays hidden.
+  SPOTIFY_CLIENT_ID: "",
   SUPABASE_ANON_KEY: "sb_publishable_daNaVCSfYS7wm2QVqqHJQA_jQ48QrbP"
 };
