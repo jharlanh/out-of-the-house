@@ -1180,6 +1180,41 @@
    "id": "w0-the-comedy-store-presents-jay-leno-andrew-santino-david-spade-more"
   },
   {
+   "wk": "w0",
+   "cat": "comedy",
+   "title": "Tonight at the Improv: Sebastian Maniscalco, Jay Leno & friends",
+   "day": "TUE",
+   "d": "1",
+   "mon": "DEC",
+   "when": "Tue Dec 1 · 7:30 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Sebastian Maniscalco, an arena headliner, dropping into a 400-seat club with Jay Leno, Iliza Shlesinger and Andrew Santino (the Santino who runs in Bill Burr’s podcast circle), plus “very special guests.” It’s the same night as Bill Burr at the Store, so this is the backup if Burr is gone.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+sebastian+maniscalco%2c+jay+leno%2c+iliza+shlesinger%2c+andrew+santino%2c+brian+monarch%2c+eric+freedman%2c+and+very+special+guests/14390434/",
+   "valley": false,
+   "new": "2026-12-01",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 1,
+    "why": "Andrew Santino works the same blunt, podcast-bred lane as Bill Burr and Shane Gillis.",
+    "src": "Taste Profile · Comedy (Bill Burr, Shane Gillis)"
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [
+    "Sebastian Maniscalco",
+    "Jay Leno",
+    "Iliza Shlesinger",
+    "Andrew Santino"
+   ],
+   "id": "w0-tonight-at-the-improv-sebastian-maniscalco-jay-leno-friends"
+  },
+  {
    "wk": "w2",
    "cat": "pets",
    "title": "Burbank Animal Shelter meet & greet",
