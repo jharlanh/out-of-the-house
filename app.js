@@ -226,6 +226,12 @@ function midweek(e){
 // for one of the two badge slots, where it used to get cut (Harlan, Nov 29, 2026).
 const mwTag=e=>midweek(e)?' <span class="badge mw mwd">Midweek</span>':'';
 const COMPASS='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>';
+// Just added: the refresh stamps `new` with the date a card first appeared, and the tag shows that day and
+// the two after it (Harlan, Dec 1, 2026), so a short-notice find stands out without a separate list.
+function justAdded(e){
+  if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(String(e.new||''))) return false;
+  const d=Math.round((dt(todayISO())-dt(e.new))/864e5); return d>=0&&d<=2;
+}
 function badges(e){
   const all=[];
   if(e.booknow||e.limited) all.push(['book',e.limited&&!e.booknow?'Going fast':'Book now']);
@@ -236,6 +242,7 @@ function badges(e){
   // "new territory" and can't be mistaken for a taste match (green H, purple E) or Midweek (yellow).
   if(e.discover&&!tb) all.push(['disc','Something new',COMPASS]);
   if(!e.ok) all.push(['un','Unconfirmed']);
+  if(justAdded(e)) all.push(['new','Just added']);
   return {html:all.map(b=>`<span class="badge ${b[0]}">${b[2]||''}${esc(b[1])}</span>`).join(''),unconfirmedText:false};
 }
 // Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
@@ -519,7 +526,7 @@ function caughtUp(n){
 //   discover:true (+ discoverWhy): outside both profiles but worth a look. The best one shows as an 8th card under the 7.
 // The site adds it all up here, live, so a heart or a hide counts the moment it's tapped.
 // DATA.scoring=1 turns this on; older data falls back to the hand-written list in DATA.curated.
-const W={fit:10,hot:6,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7};
+const W={fit:10,hot:6,guess:7,both:8,oneoff:8,find:5,weekend:6,valley:4,near:2,ok:3,waitlist:-10,soldout:-30,partner:10,catHide:-3,catHideMax:-10,catHeart:2,catHeartMax:10,repeat:-6,min:20,picks:7,learnedMax:2};
 const LVL={fav:3,liked:3,like:2}, LVLNAME={fav:'favorite',liked:'strong match',like:'related'};
 const fitN=m=>m?Math.max(0,Math.min(3,m.t==='like'&&m.n!=null?+m.n:(LVL[m.t]??2))):0;
 const isMust=e=>!!((e.match&&e.match.t==='fav')||(e.ematch&&e.ematch.t==='fav'));
@@ -665,14 +672,16 @@ function scoreOf(e,lean){
   if(e.soldout) add('Sold out',W.soldout); else if(e.waitlist) add('Waitlist only',W.waitlist);
   const theirs=[...(others.get(e.id)||[])].filter(n=>n&&n!==me);
   if(theirs.length) add(`${theirs[0]} hearted it`,W.partner);
+  // Points that come from what you've hearted or booked before, kept apart so the picks can cap them.
+  let learned=0; const addL=(k,v,note)=>{if(v>0) learned+=v; add(k,v,note)};
   if(lean){
     const nh=lean.h[e.cat]||0, nl=Math.max(0,(lean.l[e.cat]||0)-((LEARN&&LEARN.me.own.get(e.id))||0)), lab=(CATS[e.cat]||e.cat).toLowerCase();
     if(nh>2) add(`You hid ${nh} ${lab}`,Math.max(W.catHideMax,(nh-2)*W.catHide));
-    if(nl>=0.5) add(`Saves in ${lab}`,Math.min(W.catHeartMax,Math.round(nl*W.catHeart)),`${Math.round(nl*10)/10} pts from other cards · ♥ 1, ✓✓ 2, 🎟 3`);
-    learnedParts(e,add);
+    if(nl>=0.5) addL(`Saves in ${lab}`,Math.min(W.catHeartMax,Math.round(nl*W.catHeart)),`${Math.round(nl*10)/10} pts from other cards · ♥ 1, ✓✓ 2, 🎟 3`);
+    learnedParts(e,addL);
   }
   const went=lean?wentTo(e):''; if(went) add(went,LW.went,'not a pick this time');
-  return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e)&&!went,went,H,E};
+  return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e)&&!went,went,H,E,learned};
 }
 const S=e=>SC.get(e.id)||scoreOf(e,null);
 // Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
@@ -684,8 +693,14 @@ function computeRank(){
   const today=todayISO(), lean=leanOf();
   const pool=EVENTS.filter(e=>upcoming(e,today)&&!gone(e)).map(e=>{const s=scoreOf(e,lean);SC.set(e.id,s);return {e,s,adj:s.total,rep:0}});
   // The repeat penalty only counts cards that actually made the picks.
+  // Learned-signal cap (Harlan, Nov 30, written as a rule Dec 1, 2026): at most 2 of the 7 picks may be there
+  // mainly because of past hearts or bookings, meaning they'd fall under the 20-point bar without those points.
+  // Must-knows never count toward it. A capped card stays in the feed and in the Ranking list.
   const cnt={}, ok=x=>!x.s.went&&(x.s.must||(x.adj>=W.min&&Math.max(x.s.H,x.s.E)>=2));
-  let n=0; const take=x=>{RANK.push(x); x.pick=n<W.picks&&ok(x); if(x.pick){n++;cnt[x.e.cat]=(cnt[x.e.cat]||0)+1}};
+  const byLearn=x=>!x.s.must&&x.s.learned>0&&x.adj-x.s.learned<W.min;
+  let n=0, nl=0; const take=x=>{RANK.push(x); x.pick=n<W.picks&&ok(x);
+    if(x.pick&&byLearn(x)){if(nl>=W.learnedMax){x.pick=false;x.capped=true} else nl++}
+    if(x.pick){n++;cnt[x.e.cat]=(cnt[x.e.cat]||0)+1}};
   pool.filter(x=>x.s.must).sort((a,b)=>b.s.total-a.s.total).forEach(take);
   const rest=pool.filter(x=>!x.s.must);
   while(rest.length){
@@ -720,6 +735,7 @@ function scoreParts(e){
   const s=S(e), x=RANK.find(r=>r.e.id===e.id), max=Math.max(30,...s.parts.map(p=>Math.abs(p[1])));
   const rows=s.parts.map(([k,v,n])=>`<div class="r"><span>${esc(k)}${n?` <small>${esc(n)}</small>`:''}</span><i class="${v<0?'neg':''}" style="width:${Math.max(3,Math.round(Math.abs(v)/max*100))}%"></i><b>${sgn(v)}</b></div>`);
   if(x&&x.rep) rows.push(`<div class="r"><span>Repeat ${esc((CATS[e.cat]||e.cat).toLowerCase())} in the picks</span><i class="neg" style="width:${Math.round(Math.abs(x.rep)/max*100)}%"></i><b>${sgn(x.rep)}</b></div>`);
+  if(x&&x.capped) rows.push(`<div class="r"><span>Not a pick: 2 picks already come mainly from your saves <small>${x.s.learned} of its points are from past hearts and bookings</small></span><i class="neg" style="width:3%"></i><b>cap</b></div>`);
   const pos=x?RANK.indexOf(x)+1:0;
   return `${rows.join('')}<div class="sctot"><span>${s.must?'📌 Must-know, always a top pick':`Score${pos?` · #${pos} of ${RANK.length}`:''}`}</span><span>${x?x.adj:s.total}</span></div>`;
 }
@@ -1464,7 +1480,9 @@ function renderRail(){
 }
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
-  $('howto').innerHTML=`<p>${esc(DATA.intro||'')}</p><ol class="legendlist"><li><span class="badge book">Book now</span> likely to sell out</li><li><span class="badge mt">♪ H · Liked</span> an artist Harlan plays (“Might like” = close to his taste)</li><li><span class="badge mt em">♪ E · Liked</span> the same for Emily</li><li><span class="badge mt both">♪ EH! · Both of you</span> a music match for both of you</li><li><span class="badge mt">🎬 H · Liked</span> a movie that fits your taste (same H, E and EH! letters)</li><li><span class="pl int">♥ E interested</span> one of you hearted it</li><li><span class="pl both">✓✓ Both in</span> you both hearted it</li><li><span class="pl bk">🎟 Booked</span> tickets in hand</li><li><span class="badge mw">Midweek</span> Monday to Thursday</li><li><span class="badge un">Unconfirmed</span> listed somewhere, not yet on the official page</li><li>★ Top pick: one of this week’s seven</li></ol>`;
+  // "How this works" is fixed text, not refresh copy (Harlan, Dec 1, 2026: every label has a written rule,
+  // and the intro only changes through a preview). Each line says the rule behind the label in plain words.
+  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">★ H · Favorite</span><span class="lt">someone Harlan named in his Taste Profile. Always a top pick</span></li><li><span class="badge mt">♪ H · Liked</span><span class="lt">an artist he plays, a team he follows, a director he rates highly</span></li><li><span class="badge mt">★ H · Might like</span><span class="lt">close to one of those</span></li><li><span class="badge mt em">♪ E · Liked</span><span class="lt">the same labels, for Emily</span></li><li><span class="badge mt both">♪ EH! · Both of you</span><span class="lt">fits you both. ♪ music, 🎬 film, ★ everything else</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><span class="pl int">♥ E interested</span><span class="lt">one of you hearted it</span></li><li><span class="pl both">✓✓ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
