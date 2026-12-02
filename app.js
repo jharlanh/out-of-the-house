@@ -1600,22 +1600,25 @@ function directions(e){
   const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   window.open(apple?`https://maps.apple.com/?q=${q}`:`https://www.google.com/maps/search/?api=1&query=${q}`,'_blank','noopener');
 }
-// One Share for every card. It sends a link to the card itself on Out'n'about (opens, scrolls to and
-// highlights it, with ♥ and Booked? right there), plus the date, venue, why line and the official ticket
-// link in the message, so it still works for anyone who isn't signed in. On phones it's the native share
-// sheet (Emily sits at the top of it once you've texted her); on a laptop the message is copied.
-const cardLink=id=>`${location.origin}${location.pathname}#ev-${encodeURIComponent(id)}${me?'&from='+encodeURIComponent(me):''}`;
-const firstLine=s=>{s=String(s||'').trim();const m=/^(.{20,}?[.!?])(\s|$)/.exec(s);return(m?m[1]:s).slice(0,160)};
-function shareText(e){
-  const v=mineView(e), d=dt(v.iso), t=v.time||shortTime(v);
-  const when=`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${t?' · '+t:''}`;
-  const tix=/^https:/.test(e.url||'')?e.url:'';
-  return [e.title,[when,e.venue].filter(Boolean).join(' · '),e.why&&firstLine(e.why),tix&&'Tickets: '+tix].filter(Boolean).join('\n');
+// One Share for every card, and it sends one thing: the link to that event's own page on Out'n'about
+// (e/<id>, built on every refresh by tools/share-pages.mjs). iMessage turns that link into a single rich
+// card with the title, date and venue in our colors. Tapping it opens the card in the app if you're signed in;
+// anyone else sees a small public page with the date, venue and a Tickets button. No text, no ticket link:
+// every extra link becomes another preview bubble. On phones it's the native share sheet; on a laptop it's copied.
+const siteBase=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+const cardLink=id=>`${siteBase()}e/${encodeURIComponent(id)}${me?'#from='+encodeURIComponent(me):''}`;
+// What the share page and its preview image say. Public facts only: never hearts, bookings or the why line.
+function shareInfo(e){
+  const d=dt(e.iso), t=e.kind==='game'?(e.when||''):shortTime(e);
+  const day=`${DOWL[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`;
+  const when=e.kind==='film'?(e.when||day):day+(t?' · '+t:'');
+  return {id:e.id,title:e.title,cat:CATS[e.cat]||'',when,venue:e.venue||'',hood:e.hood||'',price:e.price||'',
+    url:/^https:/.test(e.url||'')?e.url:''};
 }
 async function share(e){
-  const url=cardLink(e.id), text=shareText(e);
-  if(navigator.share){try{await navigator.share({title:e.title,text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Card link copied, ready to paste.')}catch(_){toast('Couldn’t copy. Long-press the Tickets link to share it.')}
+  const url=cardLink(e.id);
+  if(navigator.share){try{await navigator.share({url});return}catch(err){if(err&&err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Card link copied, ready to paste.')}catch(_){toast('Couldn’t copy the link. Try again.')}
 }
 
 // ---------- Toast ----------
@@ -1826,7 +1829,7 @@ function textPartner(id){
   const v=mineView(e), d=dt(v.iso), t=v.time||shortTime(v);
   const when=`${DOWL[d.getDay()]} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${t?' at '+t:''}`;
   const url=cardLink(id);
-  const body=`${me||'I'} booked ${e.title} for ${when} 🎟 Check out the details here: ${url}`;
+  const body=`${me||'I'} booked ${e.title} for ${when} 🎟 ${url}`;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   location.href=`sms:${ios?'&':'?'}body=${encodeURIComponent(body)}`;
 }
@@ -3352,7 +3355,7 @@ function start(){
   if(SPID) spReturn();
 }
 // Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
-if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
+if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
   showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
   showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,
   openTaste:k=>openTaste(k),setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
