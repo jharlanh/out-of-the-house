@@ -1397,6 +1397,37 @@
    "id": "w3-an-evening-with-billy-bob-thornton"
   },
   {
+   "wk": "w3",
+   "cat": "comedy",
+   "title": "Comedy Crush: Nikki Glaser, Iliza Shlesinger & friends",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7:30 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Just added: Nikki Glaser and Iliza Shlesinger drop into the Improv main room on a Wednesday, with Ron Funches, Justine Marino and Avery Pearson. Glaser's fresh off her HBO special and arena tour, so a club-size set from her is the rare part.",
+   "url": "https://improv.com/hollywood/event/%2ajust+added+nikki+glaser+%26+iliza%2a+comedy+crush+ft.+ron+funches%2c+justine+marino%2c+avery+pearson+%2b+huge+guests/14247844/",
+   "valley": false,
+   "midweek": true,
+   "new": "2026-12-02",
+   "id": "w3-comedy-crush-nikki-glaser-iliza-shlesinger-friends",
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "names": [
+    "Nikki Glaser",
+    "Iliza Shlesinger",
+    "Ron Funches",
+    "Justine Marino",
+    "Avery Pearson"
+   ]
+  },
+  {
    "wk": "w4",
    "cat": "comedy",
    "title": "Comedy Night at Anheuser-Busch",
