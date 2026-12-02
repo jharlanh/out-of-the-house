@@ -1336,3 +1336,49 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .legendlist li{flex-wrap:wrap}
 .legendlist li>.lt{flex:1 1 160px;min-width:0;color:var(--muted)}
 .legendlist .lk{white-space:nowrap}
+
+/* ---------- Trip mode (Dec 2, 2026): the ⌖ place pill, its sheet, the waiting state, Saved place chips ---------- */
+.brand{margin-right:0}
+.placebtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;max-width:48vw;padding:0 12px 0 10px;margin-right:auto;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font:700 15px var(--body);cursor:pointer;white-space:nowrap}
+.placebtn svg{flex:none}
+.placebtn #place-l{overflow:hidden;text-overflow:ellipsis}
+.placebtn .cv{opacity:.55;font-size:10px}
+.placebtn:not(.on) .cv{display:none}
+.placebtn.on{background:var(--accent-2);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .placebtn.on{color:#1b1c1e}}
+:root[data-theme="dark"] .placebtn.on{color:#1b1c1e}
+.placebtn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+@media (max-width:759px){body.trip .brand>span{display:none}}
+.tripband{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:16px;padding:10px 12px 10px 14px;margin:4px 0 18px;font-size:14px;line-height:1.4}
+.tripband>svg{flex:none;color:var(--accent-text)}
+.tripband>span{flex:1 1 200px;min-width:0}
+.tripband .pbtn{margin:0 0 0 auto}
+.tw-ok{margin:4px 0 10px}
+.tripwait{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:20px 20px 22px;margin-bottom:24px}
+.tripwait h2{font:800 20px/1.2 var(--display);margin:18px 0 4px}
+.tripwait p{margin:0;color:var(--soft)}
+.tw-steps{margin:10px 0 0;padding-left:1.3em;display:grid;gap:4px;color:var(--fg)}
+.tw-fine{font-size:13px;margin-top:12px!important;color:var(--muted)!important}
+.tripsheet h3{font:800 17px var(--display);margin:18px 0 8px}
+.tp-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.tp-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:500 15px var(--body);text-align:left;cursor:pointer}
+.tp-row.on .tp-n{font-weight:700}
+.tp-row small{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
+.tp-ck{color:var(--accent-text);font-weight:700}
+.tp-here{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--accent-2);border-radius:14px;background:none;color:var(--accent-text);font:600 15px var(--body);cursor:pointer;text-align:left}
+.tp-here small{margin-left:auto;color:var(--muted);font-weight:500}
+#tp-place{font:16px var(--body);height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.tp-lab{font:700 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.tp-segs{display:flex;flex-wrap:wrap;gap:6px}
+.tp-seg{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font:600 14px var(--body);cursor:pointer}
+.tp-seg[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
+.tp-dates{display:flex;gap:10px;flex-wrap:wrap}
+.tp-dates label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.tp-dates input{font:15px var(--body);height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.tp-help{font-size:13px;color:var(--muted);margin:0!important;line-height:1.45}
+#tp-go{margin-top:8px}
+.svplaces{margin-bottom:6px}
+@media (min-width:760px){
+  .placebtn{margin-right:0;height:40px}
+  dialog.tripsheet{margin:auto;border-radius:22px;max-width:460px}
+}
