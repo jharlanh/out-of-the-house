@@ -2793,6 +2793,21 @@ const OTHERWAY=[
   ['BucketListers','bucketlisters.com','Its LA page errors.'],['MomsLA','momsla.com','Mostly kid-focused, so it’s skipped.']
 ];
 const srcList=()=>Array.isArray(tprof('sources').added)?tprof('sources').added:[];
+// ----- Sources by place (Dec 2, 2026; Harlan chose option 1) -----
+// Taste belongs to you and goes everywhere; sources belong to a place. Each source you add carries
+// place: 'la' (also when missing, for older ones), 'all' (Everywhere: checked on every trip) or a trip
+// place's key ("palo alto, ca"), so a source added for Palo Alto is there again on your next visit.
+// Trip runs write what they read into the trip feed's `sources` [{name,url,what,ok,note}], shown here as
+// "Found on your trip". The place chips appear once there's a trip; with none, Sources looks as before.
+let srcPlace='la';
+const placeKey=t=>String(placeName(t)).trim().toLowerCase();
+const srcPlaceOf=x=>x.place||'la';
+function srcPlaces(){
+  const seen=new Map();
+  for(const t of TRIPS){const k=placeKey(t); if(!seen.has(k)) seen.set(k,{key:k,label:placeShort(t),trips:[]}); seen.get(k).trips.push(t)}
+  return [...seen.values()];
+}
+const tripSourcesFor=key=>{const out=[];for(const p of srcPlaces()) if(p.key===key) for(const t of p.trips){const d=TRIPDATA.get(t.id); if(d&&Array.isArray(d.sources)) out.push({t,list:d.sources})} return out};
 const hostOf=u=>{try{return new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(_){return ''}};
 const sameSite=(a,b)=>!!a&&!!b&&(a===b||a.endsWith('.'+b)||b.endsWith('.'+a));
 let srcMsg=null, srcFade=null; // the latest add's result: {kind:'busy'|'ok'|'err', html}
@@ -2809,27 +2824,41 @@ function srcStatus(x){
   if(x.status==='pending') return `<p class="small muted">${esc(x.why||'Not checked yet. We’ll check it on the next refresh and show the result here.')}</p>${run}`;
   return `<div class="fstat err">${WARN}<span><b>${x.status==='warn'?'Added, with a catch.':'Not working yet.'}</b> ${esc(x.why||'')}${x.fix?`<br><b>Try:</b> ${esc(x.fix)}`:''}</span></div>${run}`;
 }
+function placeChipsSrc(){
+  const ps=srcPlaces(); if(!ps.length) return '';
+  if(srcPlace!=='la'&&srcPlace!=='all'&&!ps.some(p=>p.key===srcPlace)) srcPlace='la';
+  const c=(k,l)=>`<button type="button" class="chip" data-srcpl="${esc(k)}" aria-pressed="${srcPlace===k}">${l}</button>`;
+  return `<div class="chips srcplaces" role="group" aria-label="Sources for">${c('la','LA')}${ps.map(p=>c(p.key,'📍 '+esc(p.label))).join('')}${c('all','Everywhere')}</div>`;
+}
+function foundBlock(){
+  if(srcPlace==='la'||srcPlace==='all') return '';
+  const got=tripSourcesFor(srcPlace); if(!got.length) return `<div class="ts-blk"><div class="ts-h"><h3>Found on your trip</h3></div><p class="muted small ts-empty">Your trip search lists the sources it read here once its picks are ready.</p></div>`;
+  return got.map(({t,list})=>`<div class="ts-blk"><div class="ts-h"><h3>Found on your trip</h3><span class="muted small">${esc(tripRange(t))}</span></div>
+    <ul class="srcfound">${list.map(x=>`<li><span class="sf-n">${x.url?`<a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.name||hostOf(x.url))}</a>`:`<b>${esc(x.name||'')}</b>`}<small>${esc([x.what,x.note].filter(Boolean).join(' · '))}</small></span><span class="sf-st ${x.ok?'ok':'no'}">${x.ok?'✓ Worked':'⚠ Blocked'}</span></li>`).join('')}</ul></div>`).join('');
+}
 function sourcesBlock(){
-  const mine=srcList(), m=srcMsg;
+  const all=srcList(), m=srcMsg, multi=srcPlaces().length>0;
+  const here=multi?srcPlace:'la', mine=all.map((x,i)=>[x,i]).filter(([x])=>!multi||srcPlaceOf(x)===here);
+  const pl=here==='la'?'LA':here==='all'?'every trip':((srcPlaces().find(p=>p.key===here)||{}).label||'this place');
   const builtin=BUILTIN.map(([g,l])=>`<li><b>${esc(g)}</b><span>${l.map(x=>esc(x[0])).join(', ')}</span></li>`).join('');
   const n=BUILTIN.reduce((a,[,l])=>a+l.length,0);
-  return `<div class="ts-blk">
-    <div class="ts-h"><h3>Add a source</h3></div>
-    <form class="tadd" data-srcadd><label class="vh" for="src-add">A publication or site’s link</label><input id="src-add" class="ts-in" type="text" inputmode="url" maxlength="300" placeholder="Paste a link, like independent.co.uk" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="pbtn ghost"${m&&m.kind==='busy'?' disabled':''}>Add</button></form>
-    <p class="muted small">We open it once right away to check we can read it, and say so either way.</p>
+  return `${multi?placeChipsSrc():''}<div class="ts-blk">
+    <div class="ts-h"><h3>Add a source${multi?` for ${esc(pl)}`:''}</h3></div>
+    <form class="tadd" data-srcadd><label class="vh" for="src-add">A publication or site’s link</label><input id="src-add" class="ts-in" type="text" inputmode="url" maxlength="300" placeholder="${here==='la'||!multi?'Paste a link, like independent.co.uk':here==='all'?'A national site, like nytimes.com':`A local site for ${esc(pl)}`}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="pbtn ghost"${m&&m.kind==='busy'?' disabled':''}>Add</button></form>
+    <p class="muted small">${here==='all'?'Everywhere sources are checked on every trip and in LA. ':''}We open it once right away to check we can read it, and say so either way.</p>
     ${m?`<p class="fstat src-msg ${m.kind}" role="status" aria-live="polite">${m.kind==='ok'?'<span aria-hidden="true">✓</span> ':m.kind==='err'?WARN:''}<span>${m.html}</span></p>`:''}
   </div>
   <div class="ts-blk"><div class="ts-h"><h3>${esc(TCOPY.sources.h)}</h3>${mine.length?`<span class="muted small">${mine.length}</span>`:''}</div>
-    ${mine.length?`<ul class="srclist">${mine.map((x,i)=>`<li class="src">
+    ${mine.length?`<ul class="srclist">${mine.map(([x,i])=>`<li class="src">
       <div class="src-top"><span class="src-n"><b>${esc(x.name||x.host)}</b><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name&&x.name!==x.host?x.host:'Open site')}</a></span>
         <span class="src-act">${x.status!=='ok'?`<button type="button" class="linkbtn small" data-srcre="${i}">Check again</button>`:''}<button type="button" class="src-x" data-srcdel="${i}" aria-label="Remove ${esc(x.name||x.host)}">✕</button></span></div>
       ${srcStatus(x)}</li>`).join('')}</ul>`
       :'<p class="muted small ts-empty">None yet. A favorite magazine, newsletter, venue or neighborhood blog all work.</p>'}
   </div>
-  <div class="ts-blk"><div class="ts-h"><h3>What we already read</h3><span class="muted small">${n}+ sources</span></div>
+  ${foundBlock()}${here!=='la'?'':`<div class="ts-blk"><div class="ts-h"><h3>What we already read</h3><span class="muted small">${n}+ sources</span></div>
     <details class="src-all"><summary>See the list</summary><ul class="srcgroups">${builtin}</ul>
       <h4>Read another way, or skipped</h4><ul class="srcgroups">${OTHERWAY.map(([nm,,w])=>`<li><b>${esc(nm)}</b><span>${esc(w)}</span></li>`).join('')}</ul></details>
-  </div>`;
+  </div>`}`;
 }
 async function checkSource(url){
   const t=await token(); if(!t) throw new Error('signed-out');
@@ -2845,11 +2874,12 @@ async function addSource(raw,idx){
     const host=hostOf(v);
     if(!/\./.test(v)||/\s/.test(v)||!host){
       sayAdd('err',`<b>We need the site’s link to read it.</b> “${esc(v.slice(0,60))}” could be a few different sites. <br><b>Try:</b> open it in your browser and paste the address, like independent.co.uk.`); tsRerender('#src-add'); return}
-    for(const [,l] of BUILTIN) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
+    const place=srcPlaces().length?srcPlace:'la';
+    if(place==='la'||place==='all') for(const [,l] of BUILTIN) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
     for(const [nm,d,w] of OTHERWAY) if(sameSite(host,d)){sayAdd('err',`<b>${esc(nm)} can’t be read automatically.</b> ${esc(w)}`); tsRerender('#src-add'); return}
-    if(list.some(x=>sameSite(x.host,host)&&x.url.replace(/\/$/,'')===(/^https?:/i.test(v)?v:'https://'+v).replace(/\/$/,''))){sayAdd('ok',`<b>Already on your list.</b>`); tsRerender('#src-add'); return}
-    if(list.length>=25){sayAdd('err','<b>That’s 25 sources, the most we keep.</b> <br><b>Try:</b> remove one you don’t use first.'); tsRerender('#src-add'); return}
-    list.push({url:/^https?:\/\//i.test(v)?v:'https://'+v,host,name:host,at:new Date().toISOString(),status:'pending'});
+    if(list.some(x=>srcPlaceOf(x)===place&&sameSite(x.host,host)&&x.url.replace(/\/$/,'')===(/^https?:/i.test(v)?v:'https://'+v).replace(/\/$/,''))){sayAdd('ok',`<b>Already on your list.</b>`); tsRerender('#src-add'); return}
+    if(list.length>=40){sayAdd('err','<b>That’s 40 sources, the most we keep.</b> <br><b>Try:</b> remove one you don’t use first.'); tsRerender('#src-add'); return}
+    list.push(Object.assign({url:/^https?:\/\//i.test(v)?v:'https://'+v,host,name:host,at:new Date().toISOString(),status:'pending'},place==='la'?{}:{place,placeLabel:place==='all'?'Everywhere':((srcPlaces().find(p=>p.key===place)||{}).label||'')}));
     idx=list.length-1;
   }
   const x=Object.assign({},list[idx]);
@@ -2868,7 +2898,7 @@ async function addSource(raw,idx){
       :signedOut?'<b>Saved on this device, not checked.</b> <br><b>Try:</b> <button type="button" class="linkbtn" data-signin>sign in</button>, then tap Check again.'
       :'<b>Saved, but we couldn’t run the check just now.</b> Your connection or our checker hiccuped. <br><b>Try:</b> tap Check again in a minute. If it still fails, the next refresh checks it anyway and shows the result here.');
   }
-  const now=[...srcList()], j=now.findIndex(y=>y.url===list[idx].url); if(j>=0){now[j]=x; setProfile('sources',{added:now})}
+  const now=[...srcList()], j=now.findIndex(y=>y.url===list[idx].url&&srcPlaceOf(y)===srcPlaceOf(list[idx])); if(j>=0){now[j]=x; setProfile('sources',{added:now})}
   if($('tastesheet').open&&tsKind==='sources') tsRerender();
 }
 // ----- What your hearts and bookings taught us: a ranked list per section, under "From your data" -----
@@ -2930,6 +2960,7 @@ $('tastesheet').addEventListener('click',ev=>{
   if(t.closest('[data-textp]')){textPartnerTaste(); return}
   const dy=t.closest('[data-dym]'); if(dy){const a=dy.dataset.dym, b=dy.dataset.dymto, l=likesOf(tsKind).map(x=>x===a?b:x);
     saveLikes(tsKind,[...new Set(l)],[b]); tsRerender(); toast(`Changed to ${b}`); return}
+  const sp=t.closest('[data-srcpl]'); if(sp){srcPlace=sp.dataset.srcpl; sayAdd('',''); tsRerender(); return}
   const sd=t.closest('[data-srcdel]'); if(sd){const l=[...srcList()]; const [gone]=l.splice(+sd.dataset.srcdel,1); setProfile('sources',{added:l}); sayAdd('',''); tsRerender('#src-add'); if(gone) toast(`Removed ${gone.name||gone.host}`); return}
   const sr=t.closest('[data-srcre]'); if(sr){addSource('',+sr.dataset.srcre); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
@@ -3159,7 +3190,12 @@ function tripBand(){
   const t=activeTrip(); if(!t||tab==='saved'||query.trim()) return '';
   let ok='';
   if(tripReady===t.id){tripReady='';ok=`<p class="fstat ok tw-ok" role="status"><span class="fi" aria-hidden="true">✓</span><span><b>Your ${esc(placeShort(t))} picks are ready.</b></span></p>`;setTimeout(()=>{const x=document.querySelector('.tw-ok');if(x){x.classList.add('fading');setTimeout(()=>x.remove(),600)}},4000)}
-  return ok+`<div class="tripband">${SVG(XHAIR,18)}<span><b>Trip mode.</b> Hearts and your taste work the same. Your LA picks are one tap away.</span><button type="button" class="pbtn ghost sm" data-trip="">Back to LA</button></div>`;
+  return ok+`<div class="tripband">${SVG(XHAIR,18)}<span><b>Trip mode.</b> Hearts and your taste work the same. Your LA picks are one tap away.${tripSrcLine(t)}</span><button type="button" class="pbtn ghost sm" data-trip="">Back to LA</button></div>`;
+}
+function tripSrcLine(t){
+  const d=TRIPDATA.get(t.id); if(!d) return '';
+  const k=placeKey(t), found=Array.isArray(d.sources)?d.sources.length:0, mine=srcList().filter(x=>srcPlaceOf(x)===k).length, n=found+mine;
+  return ` <button type="button" class="linkbtn tb-src" data-tripsrc="${esc(k)}">${n?`${n} source${n===1?'':'s'} · See or add`:'Add a local source'}</button>`;
 }
 // The search starts the moment the request is saved (Supabase fires the trip-search task) and takes
 // about 25 minutes. The amber box gives a clock time, then says so plainly if it runs long.
@@ -3183,7 +3219,7 @@ function renderTripWait(){
   </section>`;
 }
 // The sheet: home and past trips first, then a new search.
-let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:'',mode:'here'};
 function weekendRange(){
   const d=new Date(todayISO()+'T12:00:00'), w=d.getDay();
   // "Through Sunday": from today, since you're already there, to the coming Sunday.
@@ -3206,10 +3242,11 @@ function renderTripSheet(){
     <ul class="tp-list" aria-label="Your places">${row('','🏠','LA','Home · your weekly picks',!at)}${trips.map(t=>row(t.id,'📍',t.place,`${tripRange(t)} · ${TRIPDATA.has(t.id)?'Ready':'Working on it'}`,at&&at.id===t.id)).join('')}</ul>
     ${signed?`<form id="tp-form" novalidate>
       <h3>New search</h3>
-      <button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>
+      <div class="tp-segs tp-where" role="group" aria-label="Where">${`<button type="button" class="tp-seg" data-tm="here" aria-pressed="${tsDraft.mode!=='else'}">${SVG(XHAIR,14)} Where I am</button><button type="button" class="tp-seg" data-tm="else" aria-pressed="${tsDraft.mode==='else'}">Somewhere else</button>`}</div>
+      ${tsDraft.mode==='else'?'':`<button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>`}
       <p class="fstat" id="tp-stat" role="status" aria-live="polite" hidden></p>
-      <label class="vh" for="tp-place">City, hotel or address</label>
-      <input type="text" id="tp-place" placeholder="${tsDraft.lat!=null?'Hotel or neighborhood (optional)':'Or type a city, hotel or address'}" autocomplete="off" enterkeyhint="go" maxlength="120">
+      <label class="vh" for="tp-place">${tsDraft.mode==='else'?'City or zip code':'Hotel or neighborhood'}</label>
+      <input type="text" id="tp-place" placeholder="${tsDraft.mode==='else'?'City or zip code, like Santa Barbara or 93101':tsDraft.lat!=null?'Hotel or neighborhood (optional)':'Or type a city, hotel or address'}" autocomplete="off" ${tsDraft.mode==='else'?'autocapitalize="words" ':''}enterkeyhint="go" maxlength="120">
       <div class="tp-lab">When</div>
       <div class="tp-segs">${seg('tw','today','Today')}${seg('tw','weekend','Through Sunday')}${seg('tw','pick','Pick dates')}</div>
       <div class="tp-dates" ${tsDraft.when==='pick'?'':'hidden'}><label>From <input type="date" id="tp-from" min="${today}" value="${esc(tsDraft.from||today)}"></label><label>To <input type="date" id="tp-to" min="${today}" value="${esc(tsDraft.to||tsDraft.from||today)}"></label></div>
@@ -3223,32 +3260,34 @@ function renderTripSheet(){
 }
 function openTripSheet(){
   renderTripSheet(); $('tripsheet').showModal();
-  if((session||DEMO)&&tsDraft.lat==null&&!activeTrip()) locate();
+  if((session||DEMO)&&tsDraft.lat==null&&tsDraft.mode!=='else'&&!activeTrip()) locate();
 }
 function locate(){
   if(!navigator.geolocation){tripSay('err','⚠ This browser can’t share your location. Type the place instead.');return}
   tripSay('busy','Finding where you are…');
   // City level only: two decimals is about a kilometer.
-  navigator.geolocation.getCurrentPosition(p=>{const x=$('tp-place');tsDraft.text=x?x.value:'';tsDraft.lat=Math.round(p.coords.latitude*100)/100;tsDraft.lng=Math.round(p.coords.longitude*100)/100;renderTripSheet();tripSay('ok','✓ Got where you are. Add your hotel or neighborhood if you like, then tap Find.')},
+  navigator.geolocation.getCurrentPosition(p=>{const x=$('tp-place');tsDraft.text=x?x.value:'';tsDraft.mode='here';tsDraft.lat=Math.round(p.coords.latitude*100)/100;tsDraft.lng=Math.round(p.coords.longitude*100)/100;renderTripSheet();tripSay('ok','✓ Got where you are. Add your hotel or neighborhood if you like, then tap Find.')},
     ()=>tripSay('err','⚠ Location is off for this site. Type the place instead, or allow location in your browser settings.'),{maximumAge:600000,timeout:10000});
 }
 function tripSay(kind,html){const s=$('tp-stat');if(!s)return;s.hidden=!html;s.className='fstat '+(kind||'');s.innerHTML=html||''}
 async function submitTrip(ev){
   ev.preventDefault();
   const text=($('tp-place').value||'').trim().slice(0,120);
+  if(tsDraft.mode==='else'&&!text){tripSay('err','Type a city or zip code.');$('tp-place').focus();return}
   if(!text&&tsDraft.lat==null){tripSay('err','Type a place, or tap “Use where I am now”.');$('tp-place').focus();return}
   if(tsDraft.when==='pick'){tsDraft.from=$('tp-from').value;tsDraft.to=$('tp-to').value}
   const [a,b]=tripDates();
   if(!a||!b||b<a){tripSay('err','The end date needs to be on or after the start date.');return}
   if(daysBetween(b,a)>14){tripSay('err','Keep it to two weeks or less.');return}
-  const row={place:text||'Near you',lat:tsDraft.lat,lng:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
+  const far=tsDraft.mode==='else';
+  const row={place:text||'Near you',lat:far?null:tsDraft.lat,lng:far?null:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
   $('tp-go').disabled=true; tripSay('busy','Saving your search…');
   try{
     let saved;
     if(DEMO) saved=Object.assign({id:'demo-'+Date.now(),created_at:new Date().toISOString()},row);
     else{const r=await api('trips',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});saved=r&&r[0]}
     if(!saved) throw new Error('no-row');
-    TRIPS=[saved,...TRIPS.filter(t=>t.id!==saved.id)]; tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+    TRIPS=[saved,...TRIPS.filter(t=>t.id!==saved.id)]; tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:'',mode:'here'};
     $('tripsheet').close(); setTrip(saved.id);
   }catch(e){
     $('tp-go').disabled=false;
@@ -3259,12 +3298,14 @@ $('placebtn').addEventListener('click',openTripSheet);
 $('tripsheet').addEventListener('click',ev=>{
   const r=ev.target.closest('[data-trip]'); if(r){$('tripsheet').close();setTrip(r.dataset.trip);return}
   const w=ev.target.closest('[data-tw]'); if(w){tsDraft.text=$('tp-place').value;tsDraft.when=w.dataset.tw;renderTripSheet();return}
+  const m=ev.target.closest('[data-tm]'); if(m){tsDraft.text=$('tp-place').value;tsDraft.mode=m.dataset.tm;if(tsDraft.mode==='else'){tsDraft.lat=tsDraft.lng=null;tsDraft.text='';renderTripSheet();tripSay('','');$('tp-place').focus()}else{renderTripSheet();if(tsDraft.lat==null)locate()}return}
   const f=ev.target.closest('[data-tf]'); if(f){tsDraft.text=$('tp-place').value;tsDraft.far=+f.dataset.tf;renderTripSheet();return}
   if(ev.target.closest('#tp-signin')){$('tripsheet').close();openSheet();return}
   if(ev.target.closest('#tp-here')) locate();
 });
 $('tripsheet').addEventListener('submit',ev=>{if(ev.target.id==='tp-form')submitTrip(ev)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('.tripband [data-trip]');if(b)setTrip('')});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]');if(b){srcPlace=b.dataset.tripsrc;Promise.resolve(openTaste('sources')).then(()=>setTimeout(()=>{const d=$('tastesheet'),c=d.querySelector('.srcplaces'),tabs=d.querySelector('[data-tskind]');if(c){const bar=tabs?tabs.parentElement.getBoundingClientRect().height:0;d.scrollTop+=c.getBoundingClientRect().top-d.getBoundingClientRect().top-bar-16}},60))}});
 
 // ---------- Loading, and the "pin went for a walk" screen ----------
 // Until events.json is in, the tabs show a loading state, never empty states: an empty list

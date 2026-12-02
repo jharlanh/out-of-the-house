@@ -1382,3 +1382,18 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
   .placebtn{margin-right:0;height:40px}
   dialog.tripsheet{margin:auto;border-radius:22px;max-width:460px}
 }
+
+/* Sources by place (Dec 2, 2026): place chips at the top of Taste Profile → Sources, and the
+   "N sources · See or add" link on the trip band. */
+.srcplaces{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.srcplaces .chip{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font:600 14px var(--body);cursor:pointer}
+.srcplaces .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
+.tripband .tb-src{display:inline-block;padding:6px 0}
+.srcfound{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.srcfound li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.srcfound li:first-child{border-top:0}
+.sf-n{flex:1;min-width:0;display:grid}
+.sf-n a,.sf-n b{font-weight:600;color:var(--title);text-decoration:none}
+.sf-n small{color:var(--muted);font-size:12.5px}
+.sf-st{flex:none;font:700 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sf-st.ok{background:var(--ok-bg);color:var(--ok-fg)} .sf-st.no{background:var(--warn-bg);color:var(--warn-fg)}
