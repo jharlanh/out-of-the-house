@@ -1242,8 +1242,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-trailer]
 // ---------- Views ----------
 function viewHead(){
   const upd=updatedLine();
-  if(query.trim()){ $('vtitle').textContent='Search'; $('vsub').innerHTML=upd; return }
-  if(tab==='now'){
+  if(query.trim()){ $('tripband').innerHTML=''; $('vtitle').textContent='Search'; $('vsub').innerHTML=upd; return }
+  $('tripband').innerHTML=tripBand();
+  const at=activeTrip();
+  if(tab==='now'&&at){
+    $('vtitle').textContent=`${placeShort(at)} · ${tripRange(at)}`;
+    const n=EVENTS.filter(e=>!gone(e)&&upcoming(e,todayISO())).length;
+    const of=placeName(at)==='Near you'?'where you are':esc(placeName(at));
+    $('vsub').innerHTML=tripWaiting()?`${radiusLine(at)} of ${of} · finding picks now`:`${radiusLine(at)} of ${of} · ${n} picks<span class="dot u">·</span><span class="upd">${upd}</span>`;
+  }else if(tab==='now'){
     $('vtitle').textContent=DATA.headline||'Next 2 weeks';
     const today=todayISO(), end=windowEnd();
     const n=EVENTS.filter(e=>!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
@@ -1271,7 +1278,7 @@ function render(){
   document.body.dataset.tab=searching?'search':tab;
   setStatus('');
   ['view-now','view-later','view-saved','view-search','view-wait'].forEach(v=>$(v).hidden=true);
-  $('days').hidden=searching||tab!=='now';
+  $('days').hidden=searching||tab!=='now'||tripWaiting();
   $('chips').hidden=searching||tab==='saved'; if($('chips').hidden) $('tray').hidden=true;
   if(searching){$('view-search').hidden=false;renderSearch();measureBar();return}
   if(tab!=='saved'&&!isAll()){
@@ -1307,6 +1314,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeTabLens)
 
 // Next 2 weeks: grouped by weekend, then by day, with home games under each day.
 function renderNow(){
+  if(tripWaiting()){renderTripWait();return}
   renderCurated(); renderMovies();
   const today=todayISO(), end=windowEnd();
   const evs=EVENTS.filter(e=>upcoming(e,today)&&matches(e));
@@ -1453,8 +1461,18 @@ function savedChips(items){
   const chip=(k,txt,count,icon='')=>`<button type="button" class="chip" data-svc="${k}" aria-pressed="${k?savedCats.has(k):!savedCats.size}">${icon}${esc(txt)}<span class="n">${count}</span></button>`;
   return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('','All',items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
 }
+// Place chips above the type chips, once saves span two or more places (Harlan, Dec 2, 2026).
+let savedPlace='';
+function placeChips(items){
+  const n=new Map(); items.forEach(e=>{const k=e.place||'la';n.set(k,(n.get(k)||0)+1)});
+  if(n.size<2){savedPlace='';return ''}
+  if(savedPlace&&!n.has(savedPlace)) savedPlace='';
+  const lab=k=>k==='la'?'LA':placeShort(tripRow(k)||{place:'Trip'});
+  const chip=(k,txt,count)=>`<button type="button" class="chip" data-svp="${esc(k)}" aria-pressed="${k===savedPlace}">${k?SVG(k==='la'?'<path d="M3 11 12 4l9 7v9H3z"/>':XHAIR,16):''}${esc(txt)}<span class="n">${count}</span></button>`;
+  return `<div class="chips svchips svplaces" role="group" aria-label="Filter saved by place">${chip('','All places',items.length)}${[...n].map(([k,c])=>chip(k,lab(k),c)).join('')}</div>`;
+}
 function renderSaved(){
-  const all=savedItems(), chips=savedChips(all);
+  const allP=savedItems(), pchips=placeChips(allP), all=savedPlace?allP.filter(e=>(e.place||'la')===savedPlace):allP, chips=pchips+savedChips(all);
   const items=savedCats.size?all.filter(e=>savedCats.has(svCat(e))):all;
   if(!items.length){
     $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ♥♥ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
@@ -1466,6 +1484,7 @@ function renderSaved(){
     return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
 $('view-saved').addEventListener('click',ev=>{
+  const pb=ev.target.closest('[data-svp]'); if(pb){savedPlace=pb.dataset.svp;savedCats.clear();rerender();return}
   const b=ev.target.closest('[data-svc]'); if(!b) return;
   const k=b.dataset.svc;
   if(!k) savedCats.clear(); else if(savedCats.has(k)) savedCats.delete(k); else savedCats.add(k);
@@ -1675,6 +1694,7 @@ async function pullSignals(){
 }
 async function pull(){
   if(!enabled||!session) return;
+  if(await loadTrips()){applyData();if(!query.trim())rerender()}
   try{
     const r=await api('rpc/get_plans',{method:'POST',body:'{}'});
     if(!r) throw new Error('http-403');
@@ -3053,12 +3073,186 @@ function ingest(data){
 // doesn't blank out and reload. Your tab, filters and search stay as they were.
 window.ootRefresh=async()=>{
   if(LOAD!=='ready'){ if(!await boot(true)) throw new Error('down'); start(); return }
-  ingest(await fetchEvents(1));
+  LADATA=await fetchEvents(1); await loadTrips(true); applyData();
   [mine,booked].forEach(set=>[...set].forEach(id=>IDS.has(id)||set.delete(id)));
   {const ok=new Set(filters().map(f=>f[0]));sel=new Set([...sel].filter(k=>ok.has(k)))}
   renderStatic(); render();
   await pull();
 };
+
+// ---------- Trip mode (Dec 2, 2026) ----------
+// Traveling? The ⌖ pill next to the logo sets a place and dates. The site saves the request in
+// Supabase (trips, behind sign-in), a scheduled Claude run finds that area's sources, ranks what's on
+// against the same Taste Profile, and publishes the feed as data/trips/<id>.json, encrypted, because
+// the repo is public and a trip file would say when you're away from home. The key lives in Supabase
+// (trip_key), readable only by the two of you, and is kept in memory, never on the device.
+// Hearts, Both in and Booked work the same; every saved thing knows its place, so Saved can filter by it.
+const XHAIR='<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>';
+let tripReady='', LADATA=null, TRIPS=[], TRIPDATA=new Map(), TRIPKEY='', tripChecked=0;
+let trip=store.get('ootrip')||'';
+const tripRow=id=>TRIPS.find(t=>t.id===id);
+const activeTrip=()=>trip&&(session||DEMO)?tripRow(trip)||null:null;
+const tripWaiting=()=>{const t=activeTrip();return !!t&&!TRIPDATA.has(t.id)};
+const placeName=t=>t?((TRIPDATA.get(t.id)||{}).place||t.place||'Trip'):'LA';
+const placeShort=t=>t?(String(placeName(t)).split(',')[0].trim()||'Trip'):'LA';
+function tripRange(t){
+  const a=dt(t.start_day), b=dt(t.end_day), m=d=>MONTHS[d.getMonth()].slice(0,3);
+  return t.start_day===t.end_day?`${m(a)} ${a.getDate()}`:a.getMonth()===b.getMonth()?`${m(a)} ${a.getDate()} to ${b.getDate()}`:`${m(a)} ${a.getDate()} to ${m(b)} ${b.getDate()}`;
+}
+const radiusLine=t=>t.walk?'Within a 15 min walk':`Within ${t.radius_min>=60?'an hour':t.radius_min+' min'} drive`;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decryptTrip(obj,k){
+  const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(obj.iv)},key,b64(obj.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+// Rows from Supabase, then any finished feeds. Feeds that aren't there yet are tried again on the next
+// minute's check; finished ones every 10 minutes, since a run may refresh a trip.
+async function loadTrips(force){
+  if(DEMO){
+    if(!TRIPS.length&&Array.isArray(DEMO.trips)){TRIPS=DEMO.trips.map(t=>Object.assign({},t));TRIPS.forEach(t=>{if(t.data)TRIPDATA.set(t.id,t.data)})}
+    return false;
+  }
+  if(!enabled||!session) return false;
+  const before=JSON.stringify([TRIPS.map(t=>t.id),[...TRIPDATA.keys()]]);
+  try{
+    TRIPS=(await api('trips?select=id,place,lat,lng,start_day,end_day,radius_min,walk,created_at&order=created_at.desc&limit=20'))||[];
+    if(!TRIPKEY){const k=await api('trip_key?select=k');TRIPKEY=(k&&k[0]&&k[0].k)||''}
+  }catch(_){return false /* trips.sql not run yet */}
+  const old=isoAdd(todayISO(),-30), due=force||Date.now()-tripChecked>600000;
+  if(due) tripChecked=Date.now();
+  for(const t of TRIPS){
+    if(t.end_day<old||!TRIPKEY||(TRIPDATA.has(t.id)&&!due)) continue;
+    try{
+      const r=await fetch(`data/trips/${encodeURIComponent(t.id)}.json?r=${Date.now()}`,{cache:'no-store'});
+      if(!r.ok) continue;
+      TRIPDATA.set(t.id,await decryptTrip(await r.json(),TRIPKEY));
+    }catch(_){/* not published yet, or a bad file: stays "working on it" */}
+  }
+  const at=activeTrip(); if(at&&TRIPDATA.has(at.id)&&!JSON.parse(before)[1].includes(at.id)&&JSON.parse(before)[0].includes(at.id)) tripReady=at.id;
+  return JSON.stringify([TRIPS.map(t=>t.id),[...TRIPDATA.keys()]])!==before;
+}
+// The feed on screen is LA or the active trip; everything else is still registered so hearts and
+// Saved keep working across places. Each item carries its place for the Saved chips.
+function applyData(){
+  const at=activeTrip(), prim=(at&&TRIPDATA.get(at.id))||LADATA;
+  const extra=new Map(), tag=(key)=>e=>{e.place=key};
+  [[LADATA,'la'],...[...TRIPDATA].map(([id,d])=>[d,id])].forEach(([d,key])=>{
+    if(!d||d===prim) return; ingest(d); BYID.forEach(tag(key)); BYID.forEach((e,id)=>extra.set(id,e));
+  });
+  ingest(prim||{events:[]}); BYID.forEach(tag(prim===LADATA?'la':at.id));
+  extra.forEach((e,id)=>{if(!BYID.has(id))BYID.set(id,e)});
+  IDS=new Set(BYID.keys());
+  renderPlaceBtn();
+}
+function setTrip(id){
+  trip=id||''; store.set('ootrip',trip); sel.clear(); saveFilter(); applyData(); renderStatic(); render(); window.scrollTo({top:0});
+}
+function renderPlaceBtn(){
+  const t=activeTrip(), b=$('placebtn'); if(!b) return;
+  b.classList.toggle('on',!!t); $('place-l').textContent=placeShort(t);
+  b.setAttribute('aria-label',t?`Trip mode: ${placeShort(t)}. Change place`:'Location: LA. Plan a trip');
+  document.body.classList.toggle('trip',!!t);
+}
+function tripBand(){
+  const t=activeTrip(); if(!t||tab==='saved'||query.trim()) return '';
+  let ok='';
+  if(tripReady===t.id){tripReady='';ok=`<p class="fstat ok tw-ok" role="status"><span class="fi" aria-hidden="true">✓</span><span><b>Your ${esc(placeShort(t))} picks are ready.</b></span></p>`;setTimeout(()=>{const x=document.querySelector('.tw-ok');if(x){x.classList.add('fading');setTimeout(()=>x.remove(),600)}},4000)}
+  return ok+`<div class="tripband">${SVG(XHAIR,18)}<span><b>Trip mode.</b> Hearts and your taste work the same. Your LA picks are one tap away.</span><button type="button" class="pbtn ghost sm" data-trip="">Back to LA</button></div>`;
+}
+function renderTripWait(){
+  const t=activeTrip();
+  ['curated','movies','extras'].forEach(id=>$(id).innerHTML=''); $('booklink').hidden=true; $('days').innerHTML='';
+  $('sections').innerHTML=`<section class="tripwait">
+    <p class="fstat err tw-box" role="status"><span class="fi" aria-hidden="true">⚠</span><span><b>Working on a new search based on where you are.</b> Check back in a few minutes. It usually takes 20 to 40, and this page fills in on its own.</span></p>
+    <h2>What’s happening</h2>
+    <p>Claude finds ${t.place==='Near you'?'the area’s':esc(placeShort(t))+'’s'} own sources, checks each pick on its official page, and ranks everything by your Taste Profile.</p>
+    <ol class="tw-steps"><li>Find local calendars, venues, bookstores and clubs</li><li>Look for your teams and your artists in town</li><li>Add the classics worth it on a trip: standout food, hikes, museums</li><li>Rank by your taste, with a why line on every pick</li></ol>
+    <p class="tw-fine">Asked ${esc(new Date(t.created_at||Date.now()).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}.</p>
+  </section>`;
+}
+// The sheet: home and past trips first, then a new search.
+let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+function weekendRange(){
+  const d=new Date(todayISO()+'T12:00:00'), w=d.getDay();
+  const start=w===0||w>=5?todayISO():isoAdd(todayISO(),5-w), end=isoAdd(todayISO(),w===0?0:7-w);
+  return [start,end];
+}
+function tripDates(){
+  if(tsDraft.when==='today') return [todayISO(),todayISO()];
+  if(tsDraft.when==='pick') return [tsDraft.from,tsDraft.to||tsDraft.from];
+  return weekendRange();
+}
+function renderTripSheet(){
+  const at=activeTrip(), today=todayISO();
+  const signed=!!(session||DEMO);
+  const row=(id,icon,name,sub,on)=>`<li><button type="button" class="tp-row${on?' on':''}" data-trip="${esc(id)}"><span class="tp-i" aria-hidden="true">${icon}</span><span class="tp-n">${esc(name)}</span><small>${esc(sub)}</small>${on?'<span class="tp-ck" aria-hidden="true">✓</span>':''}</button></li>`;
+  const trips=TRIPS.filter(t=>t.end_day>=isoAdd(today,-7)).slice(0,5);
+  const [a,b]=tripDates();
+  const seg=(k,v,label)=>`<button type="button" class="tp-seg" data-${k}="${v}" aria-pressed="${String(tsDraft[k==='tw'?'when':'far'])===String(v)}">${label}</button>`;
+  $('tp-body').innerHTML=`
+    <ul class="tp-list" aria-label="Your places">${row('','🏠','LA','Home · your weekly picks',!at)}${trips.map(t=>row(t.id,'📍',t.place,`${tripRange(t)} · ${TRIPDATA.has(t.id)?'Ready':'Working on it'}`,at&&at.id===t.id)).join('')}</ul>
+    ${signed?`<form id="tp-form" novalidate>
+      <h3>New search</h3>
+      <button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>
+      <p class="fstat" id="tp-stat" role="status" aria-live="polite" hidden></p>
+      <label class="vh" for="tp-place">City, hotel or address</label>
+      <input type="text" id="tp-place" placeholder="${tsDraft.lat!=null?'Hotel or neighborhood (optional)':'Or type a city, hotel or address'}" autocomplete="off" enterkeyhint="go" maxlength="120">
+      <div class="tp-lab">When</div>
+      <div class="tp-segs">${seg('tw','today','Today')}${seg('tw','weekend','Through Sunday')}${seg('tw','pick','Pick dates')}</div>
+      <div class="tp-dates" ${tsDraft.when==='pick'?'':'hidden'}><label>From <input type="date" id="tp-from" min="${today}" value="${esc(tsDraft.from||today)}"></label><label>To <input type="date" id="tp-to" min="${today}" value="${esc(tsDraft.to||tsDraft.from||today)}"></label></div>
+      <p class="tp-help">${tsDraft.when==='pick'?'Up to two weeks.':`${tripRange({start_day:a,end_day:b})}`}</p>
+      <div class="tp-lab">How far</div>
+      <div class="tp-segs">${seg('tf',15,'Walk · 15 min')}${seg('tf',30,'30 min drive')}${seg('tf',60,'1 hr drive')}</div>
+      <p class="tp-help">From where you’re staying. Something you’d truly love can come from up to an hour away, marked “Worth the drive”.</p>
+      <button type="submit" class="primary" id="tp-go">Find things to do</button>
+    </form>`:`<p class="muted">Sign in first: trips stay private to the two of you.</p><button type="button" class="primary wide" id="tp-signin">Sign in</button>`}`;
+  const p=$('tp-place'); if(p&&tsDraft.text) p.value=tsDraft.text;
+}
+function openTripSheet(){
+  renderTripSheet(); $('tripsheet').showModal();
+  if((session||DEMO)&&tsDraft.lat==null&&!activeTrip()) locate();
+}
+function locate(){
+  if(!navigator.geolocation){tripSay('err','⚠ This browser can’t share your location. Type the place instead.');return}
+  tripSay('busy','Finding where you are…');
+  // City level only: two decimals is about a kilometer.
+  navigator.geolocation.getCurrentPosition(p=>{const x=$('tp-place');tsDraft.text=x?x.value:'';tsDraft.lat=Math.round(p.coords.latitude*100)/100;tsDraft.lng=Math.round(p.coords.longitude*100)/100;renderTripSheet();tripSay('ok','✓ Got where you are. Add your hotel or neighborhood if you like, then tap Find.')},
+    ()=>tripSay('err','⚠ Location is off for this site. Type the place instead, or allow location in your browser settings.'),{maximumAge:600000,timeout:10000});
+}
+function tripSay(kind,html){const s=$('tp-stat');if(!s)return;s.hidden=!html;s.className='fstat '+(kind||'');s.innerHTML=html||''}
+async function submitTrip(ev){
+  ev.preventDefault();
+  const text=($('tp-place').value||'').trim().slice(0,120);
+  if(!text&&tsDraft.lat==null){tripSay('err','Type a place, or tap “Use where I am now”.');$('tp-place').focus();return}
+  if(tsDraft.when==='pick'){tsDraft.from=$('tp-from').value;tsDraft.to=$('tp-to').value}
+  const [a,b]=tripDates();
+  if(!a||!b||b<a){tripSay('err','The end date needs to be on or after the start date.');return}
+  if(daysBetween(b,a)>14){tripSay('err','Keep it to two weeks or less.');return}
+  const row={place:text||'Near you',lat:tsDraft.lat,lng:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
+  $('tp-go').disabled=true; tripSay('busy','Saving your search…');
+  try{
+    let saved;
+    if(DEMO) saved=Object.assign({id:'demo-'+Date.now(),created_at:new Date().toISOString()},row);
+    else{const r=await api('trips',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});saved=r&&r[0]}
+    if(!saved) throw new Error('no-row');
+    TRIPS=[saved,...TRIPS.filter(t=>t.id!==saved.id)]; tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+    $('tripsheet').close(); setTrip(saved.id);
+  }catch(e){
+    $('tp-go').disabled=false;
+    tripSay('err',e.message==='signed-out'?'You’re signed out. Sign in, then try again.':'Couldn’t save the search just now. Check your connection and try again.');
+  }
+}
+$('placebtn').addEventListener('click',openTripSheet);
+$('tripsheet').addEventListener('click',ev=>{
+  const r=ev.target.closest('[data-trip]'); if(r){$('tripsheet').close();setTrip(r.dataset.trip);return}
+  const w=ev.target.closest('[data-tw]'); if(w){tsDraft.text=$('tp-place').value;tsDraft.when=w.dataset.tw;renderTripSheet();return}
+  const f=ev.target.closest('[data-tf]'); if(f){tsDraft.text=$('tp-place').value;tsDraft.far=+f.dataset.tf;renderTripSheet();return}
+  if(ev.target.closest('#tp-signin')){$('tripsheet').close();openSheet();return}
+  if(ev.target.closest('#tp-here')) locate();
+});
+$('tripsheet').addEventListener('submit',ev=>{if(ev.target.id==='tp-form')submitTrip(ev)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.tripband [data-trip]');if(b)setTrip('')});
 
 // ---------- Loading, and the "pin went for a walk" screen ----------
 // Until events.json is in, the tabs show a loading state, never empty states: an empty list
@@ -3128,7 +3322,7 @@ function renderWait(){
 }
 async function boot(again){
   if(again){LOAD='loading';const b=$('retry');if(b){b.disabled=true;b.textContent='Trying…'}}
-  try{ ingest(await fetchEvents()) }
+  try{ LADATA=await fetchEvents(); await loadTrips(true); applyData() }
   catch(_){ LOAD='down'; downLine=(downLine+(again?1:0))%DOWN_LINES.length; renderWait(); if(again)$('retry')?.focus(); return false }
   LOAD='ready'; $('view-wait').hidden=true; $('view-wait').innerHTML='';
   return true;
@@ -3163,6 +3357,7 @@ function start(){
 // Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
   showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
+  showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,
   openTaste:k=>openTaste(k),setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
 (async()=>{
   renderWait(); showSplash();

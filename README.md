@@ -76,3 +76,6 @@ node tests/cards.mjs
 ```
 
 It opens the site in preview mode and fails if any card is missing a required piece (date with month, Midweek, badges, why line, Spotify, heart, ✕, Calendar, Share, Booked?). The required pieces per card size are `CARD_PARTS` in `app.js`. It needs Playwright with Chromium.
+
+## Trip mode
+The ⌖ pill next to the logo sets a place (one tap uses your location, rounded to about a kilometer), dates and how far you'll go. The site saves the request in Supabase `trips` (`supabase/trips.sql`, behind sign-in), and a Claude run answers it by publishing `data/trips/<trip id>.json`. That file is encrypted with the key in Supabase `trip_key` (`tools/trip-encrypt.mjs`), because the repo is public and a trip feed says when you're away. Signed-in members read the key, the site decrypts the feed in memory and shows it in place of the LA feed until "Back to LA". Hearts work the same, and Saved gets a chip per place once saves span two places. Rules for the run: "Trip requests" in `whats-on-instructions.md`.
