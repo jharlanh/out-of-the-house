@@ -37,7 +37,7 @@ begin
   select decrypted_secret into tok from vault.decrypted_secrets where name = 'trip_fire_token' limit 1;
   if tok is null or tok = 'PASTE_TOKEN_HERE' then return new; end if;
   perform net.http_post(
-    url     := 'https://api.anthropic.com/v1/claude_code/routines/trig_01WhTLFuuHaUprBRbgfn9n86/fire',
+    url     := 'https://api.anthropic.com/v1/claude_code/routines/trig_01CHEZAq1ssUA3WXYAUozNeK/fire',
     body    := jsonb_build_object('text', 'Trip request ' || new.id::text),
     headers := jsonb_build_object('Authorization', 'Bearer ' || tok, 'anthropic-version', '2023-06-01',
                  'anthropic-beta', 'experimental-cc-routine-2026-04-01', 'Content-Type', 'application/json'));
