@@ -3183,7 +3183,7 @@ function renderTripWait(){
   </section>`;
 }
 // The sheet: home and past trips first, then a new search.
-let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:'',mode:'here'};
 function weekendRange(){
   const d=new Date(todayISO()+'T12:00:00'), w=d.getDay();
   // "Through Sunday": from today, since you're already there, to the coming Sunday.
@@ -3206,10 +3206,11 @@ function renderTripSheet(){
     <ul class="tp-list" aria-label="Your places">${row('','🏠','LA','Home · your weekly picks',!at)}${trips.map(t=>row(t.id,'📍',t.place,`${tripRange(t)} · ${TRIPDATA.has(t.id)?'Ready':'Working on it'}`,at&&at.id===t.id)).join('')}</ul>
     ${signed?`<form id="tp-form" novalidate>
       <h3>New search</h3>
-      <button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>
+      <div class="tp-segs tp-where" role="group" aria-label="Where">${`<button type="button" class="tp-seg" data-tm="here" aria-pressed="${tsDraft.mode!=='else'}">${SVG(XHAIR,14)} Where I am</button><button type="button" class="tp-seg" data-tm="else" aria-pressed="${tsDraft.mode==='else'}">Somewhere else</button>`}</div>
+      ${tsDraft.mode==='else'?'':`<button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>`}
       <p class="fstat" id="tp-stat" role="status" aria-live="polite" hidden></p>
-      <label class="vh" for="tp-place">City, hotel or address</label>
-      <input type="text" id="tp-place" placeholder="${tsDraft.lat!=null?'Hotel or neighborhood (optional)':'Or type a city, hotel or address'}" autocomplete="off" enterkeyhint="go" maxlength="120">
+      <label class="vh" for="tp-place">${tsDraft.mode==='else'?'City or zip code':'Hotel or neighborhood'}</label>
+      <input type="text" id="tp-place" placeholder="${tsDraft.mode==='else'?'City or zip code, like Santa Barbara or 93101':tsDraft.lat!=null?'Hotel or neighborhood (optional)':'Or type a city, hotel or address'}" autocomplete="off" ${tsDraft.mode==='else'?'autocapitalize="words" ':''}enterkeyhint="go" maxlength="120">
       <div class="tp-lab">When</div>
       <div class="tp-segs">${seg('tw','today','Today')}${seg('tw','weekend','Through Sunday')}${seg('tw','pick','Pick dates')}</div>
       <div class="tp-dates" ${tsDraft.when==='pick'?'':'hidden'}><label>From <input type="date" id="tp-from" min="${today}" value="${esc(tsDraft.from||today)}"></label><label>To <input type="date" id="tp-to" min="${today}" value="${esc(tsDraft.to||tsDraft.from||today)}"></label></div>
@@ -3223,32 +3224,34 @@ function renderTripSheet(){
 }
 function openTripSheet(){
   renderTripSheet(); $('tripsheet').showModal();
-  if((session||DEMO)&&tsDraft.lat==null&&!activeTrip()) locate();
+  if((session||DEMO)&&tsDraft.lat==null&&tsDraft.mode!=='else'&&!activeTrip()) locate();
 }
 function locate(){
   if(!navigator.geolocation){tripSay('err','⚠ This browser can’t share your location. Type the place instead.');return}
   tripSay('busy','Finding where you are…');
   // City level only: two decimals is about a kilometer.
-  navigator.geolocation.getCurrentPosition(p=>{const x=$('tp-place');tsDraft.text=x?x.value:'';tsDraft.lat=Math.round(p.coords.latitude*100)/100;tsDraft.lng=Math.round(p.coords.longitude*100)/100;renderTripSheet();tripSay('ok','✓ Got where you are. Add your hotel or neighborhood if you like, then tap Find.')},
+  navigator.geolocation.getCurrentPosition(p=>{const x=$('tp-place');tsDraft.text=x?x.value:'';tsDraft.mode='here';tsDraft.lat=Math.round(p.coords.latitude*100)/100;tsDraft.lng=Math.round(p.coords.longitude*100)/100;renderTripSheet();tripSay('ok','✓ Got where you are. Add your hotel or neighborhood if you like, then tap Find.')},
     ()=>tripSay('err','⚠ Location is off for this site. Type the place instead, or allow location in your browser settings.'),{maximumAge:600000,timeout:10000});
 }
 function tripSay(kind,html){const s=$('tp-stat');if(!s)return;s.hidden=!html;s.className='fstat '+(kind||'');s.innerHTML=html||''}
 async function submitTrip(ev){
   ev.preventDefault();
   const text=($('tp-place').value||'').trim().slice(0,120);
+  if(tsDraft.mode==='else'&&!text){tripSay('err','Type a city or zip code.');$('tp-place').focus();return}
   if(!text&&tsDraft.lat==null){tripSay('err','Type a place, or tap “Use where I am now”.');$('tp-place').focus();return}
   if(tsDraft.when==='pick'){tsDraft.from=$('tp-from').value;tsDraft.to=$('tp-to').value}
   const [a,b]=tripDates();
   if(!a||!b||b<a){tripSay('err','The end date needs to be on or after the start date.');return}
   if(daysBetween(b,a)>14){tripSay('err','Keep it to two weeks or less.');return}
-  const row={place:text||'Near you',lat:tsDraft.lat,lng:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
+  const far=tsDraft.mode==='else';
+  const row={place:text||'Near you',lat:far?null:tsDraft.lat,lng:far?null:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
   $('tp-go').disabled=true; tripSay('busy','Saving your search…');
   try{
     let saved;
     if(DEMO) saved=Object.assign({id:'demo-'+Date.now(),created_at:new Date().toISOString()},row);
     else{const r=await api('trips',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});saved=r&&r[0]}
     if(!saved) throw new Error('no-row');
-    TRIPS=[saved,...TRIPS.filter(t=>t.id!==saved.id)]; tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
+    TRIPS=[saved,...TRIPS.filter(t=>t.id!==saved.id)]; tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:'',mode:'here'};
     $('tripsheet').close(); setTrip(saved.id);
   }catch(e){
     $('tp-go').disabled=false;
@@ -3259,6 +3262,7 @@ $('placebtn').addEventListener('click',openTripSheet);
 $('tripsheet').addEventListener('click',ev=>{
   const r=ev.target.closest('[data-trip]'); if(r){$('tripsheet').close();setTrip(r.dataset.trip);return}
   const w=ev.target.closest('[data-tw]'); if(w){tsDraft.text=$('tp-place').value;tsDraft.when=w.dataset.tw;renderTripSheet();return}
+  const m=ev.target.closest('[data-tm]'); if(m){tsDraft.text=$('tp-place').value;tsDraft.mode=m.dataset.tm;if(tsDraft.mode==='else'){tsDraft.lat=tsDraft.lng=null;tsDraft.text='';renderTripSheet();tripSay('','');$('tp-place').focus()}else{renderTripSheet();if(tsDraft.lat==null)locate()}return}
   const f=ev.target.closest('[data-tf]'); if(f){tsDraft.text=$('tp-place').value;tsDraft.far=+f.dataset.tf;renderTripSheet();return}
   if(ev.target.closest('#tp-signin')){$('tripsheet').close();openSheet();return}
   if(ev.target.closest('#tp-here')) locate();
