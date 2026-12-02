@@ -81,7 +81,7 @@ let DATA={events:[],weeks:[],curated:[],panels:[]};
 let LOAD='loading'; // 'loading' | 'down' | 'ready': see renderWait()
 let EVENTS=[], LATER=[], GAMES=[], IDS=new Set(), BYID=new Map(), CUR=new Map();
 // Plans: my hearts, the other person's hearts (by first name), and what's booked.
-// Interested = either of you hearted it. Both in = you both did (automatic). Booked = one tap, no heart needed.
+// Hearted = either of you hearted it. Both in = you both did (automatic). Booked = one tap, no heart needed.
 let mine=new Set(), others=new Map(), booked=new Set(), me='';
 const LS='la-shortlist', LSB='la-booked';
 const inPlans=id=>mine.has(id)||others.has(id)||booked.has(id);
@@ -245,23 +245,24 @@ function badges(e){
   if(justAdded(e)) all.push(['new','Just added']);
   return {html:all.map(b=>`<span class="badge ${b[0]}">${b[2]||''}${esc(b[1])}</span>`).join(''),unconfirmedText:false};
 }
-// Music taste: H = Harlan (match), E = Emily (ematch), EH! = both of you.
-// Every category uses the same H / E / EH! badges. "Favorite" is a must-know (something you named),
-// "Liked" a strong match, "Might like" a related one.
-const likeLabel=(m,e)=>e&&e.cat==='film'?(e.seen?`Seen · you gave it ${e.seen}`:m.t==='fav'?'Favorite':m.t==='liked'?'Strong match':'Might like'):m.t==='fav'?'Favorite':m.t==='liked'?'Liked':'Might like';
-// The mark says what kind of taste it matched: a note for music, a film strip for movies, a star for the rest.
-const sym=e=>e.cat==='film'?'🎬':e.cat==='music'?'♪':'★';
+// Two symbols, two meanings, never mixed (Harlan, Dec 2, 2026):
+//   ✦ = a Taste Profile match: our guess from what the person typed or uploaded. H = Harlan (match),
+//       E = Emily (ematch), EH! = both. The badge is only the sparkle and the letter.
+//   ♥ = someone tapped the heart. Your heart is the button's fill; your partner's is their initial on it.
+//       Only the milestones get a pill: ♥♥ Both in, then 🎟 Booked.
+// How strong the match is (Favorite / Strong match / Close match) is said once, in the why box.
+const SPARK='✦';
+const likeLabel=(m,e)=>e&&e.cat==='film'&&e.seen?`Seen · you gave it ${e.seen}`:m.t==='fav'?'Favorite':m.t==='liked'?'Strong match':'Close match';
 function tasteBadge(e){
-  const s=sym(e);
-  if(e.match&&e.ematch) return ['mt both',s+' EH! · Both of you'];
-  if(e.match) return ['mt'+(e.seen?' seen':''),s+' H · '+likeLabel(e.match,e)];
-  if(e.ematch) return ['mt em',s+' E · '+likeLabel(e.ematch,e)];
+  if(e.match&&e.ematch) return ['mt both',SPARK+' EH!'];
+  if(e.match) return ['mt'+(e.seen?' seen':''),SPARK+' H'+(e.seen?` · seen, ${e.seen}`:'')];
+  if(e.ematch) return ['mt em',SPARK+' E'];
   return null;
 }
 function matchBox(e){
-  const rows=[], s=sym(e);
-  if(e.match&&e.match.why) rows.push(`<span><b class="h">${s} H · Harlan · ${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
-  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${s} E · Emily · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
+  const rows=[];
+  if(e.match&&e.match.why) rows.push(`<span><b class="h">${SPARK} Harlan · ${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
+  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${SPARK} Emily · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
   const sp=spotifyLink(e);
   // A concert with no taste match still gets its song, but in a plain box: green is only for your matches.
   return rows.length||sp?`<div class="match${rows.length?'':' plain'}">${rows.join('')}${sp}</div>`:'';
@@ -310,15 +311,14 @@ function plan(id){
   return {mine:mine.has(id),others:o,any:n>0,both:n>=2,booked:booked.has(id)};
 }
 function planState(id){const p=plan(id);return p.booked?'booked':p.both?'both':p.any?'int':''}
-// The small state pill: 🎟 Booked, ✓✓ Both in, or ♥ <initial> interested.
+// The small state pill, only for the two milestones: 🎟 Booked or ♥♥ Both in.
+// A single heart gets no pill: the heart button already shows it (filled = yours, an initial = your partner's).
 // The pill is status only. Changing your plan lives on the card's time line (see whenPen).
 function planPill(id){
-  const p=plan(id), e='';
-  if(p.booked) return `<span class="pl bk">🎟 Booked${e}</span>`;
-  if(p.both) return `<span class="pl both">✓✓ Both in${e}</span>`;
-  if(!p.any) return '';
-  const who=p.mine?(me?ini(me):''):p.others.map(ini).join('');
-  return `<span class="pl int">♥ ${who?esc(who)+' ':''}interested${e}</span>`;
+  const p=plan(id);
+  if(p.booked) return `<span class="pl bk">🎟 Booked</span>`;
+  if(p.both) return `<span class="pl both">♥♥ Both in</span>`;
+  return '';
 }
 const planSlot=id=>`<span class="plan" data-plan="${esc(id)}">${planPill(id)}</span>`;
 function heartLabel(id){
@@ -535,11 +535,11 @@ let SC=new Map(), RANK=[], DISC=null;
 // ---------- What your hearts and bookings teach us ----------
 // Each heart and booking saves a snapshot (title, kind, the artist/comic/author/director, genre, day) in
 // Supabase, so it still counts after the event drops off the list. 🎟 Booked counts most, and for both of you
-// (it's a shared outing); ✓✓ Both in next; a single ♥ least. They lift OTHER cards with the same people
+// (it's a shared outing); ♥♥ Both in next; a single ♥ least. They lift OTHER cards with the same people
 // (and, for films, the same genre lately). They never lift the card itself, and something you've already
 // been to never comes back as a pick. Older saves fade: full weight for 4 months, half to a year, then gone.
 // Kept small on purpose (at most +9 per person and +12 per card) so it sharpens the picks instead of taking them over.
-const SIGLV={1:'♥ Hearted',2:'✓✓ Both in',3:'🎟 Booked'};
+const SIGLV={1:'♥ Hearted',2:'♥♥ Both in',3:'🎟 Booked'};
 const LW={name:3,nameMax:9,cardMax:12,genre:2,went:-40,fresh:120,fade:365};
 let SIG=null; // {hearts:[{id,who,mine,title,cat,names,genre,day,at}], booked:[{id,by,title,…}]} from get_signals
 const NAMECUT=/\s*(?::|\(| – | — )\s*/;
@@ -647,7 +647,7 @@ function learnedParts(e,add){
   });
 }
 // Your own hides, and your saves (hearts and bookings, past ones too), by category: a pattern nudges the
-// whole category a little. Saves count ♥ 1, ✓✓ 2, 🎟 3 points, fading with age like the names above.
+// whole category a little. Saves count ♥ 1, ♥♥ 2, 🎟 3 points, fading with age like the names above.
 function leanOf(){
   const h={},l={};
   hidden.forEach((t,id)=>{if(isPickKey(id)) return; const e=BYID.get(id); if(e&&e.cat) h[e.cat]=(h[e.cat]||0)+1});
@@ -660,7 +660,7 @@ function scoreOf(e,lean){
   const H=e.match?fitN(e.match):Math.max(0,Math.min(3,+g.h||0)), E=e.ematch?fitN(e.ematch):Math.max(0,Math.min(3,+g.e||0));
   add('Harlan fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
   add('Emily fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
-  if(H>=2&&E>=2) add('Both of you',W.both);
+  if(H>=2&&E>=2) add('Match for both',W.both);
   // Recent listening: the artist (or the favorite a related act is like) is on repeat for one of you lately.
   if((e.match&&e.match.hot)||(e.ematch&&e.ematch.hot)) add('On repeat lately',W.hot);
   if(e.oneoff) add('One-off',W.oneoff);
@@ -677,7 +677,7 @@ function scoreOf(e,lean){
   if(lean){
     const nh=lean.h[e.cat]||0, nl=Math.max(0,(lean.l[e.cat]||0)-((LEARN&&LEARN.me.own.get(e.id))||0)), lab=(CATS[e.cat]||e.cat).toLowerCase();
     if(nh>2) add(`You hid ${nh} ${lab}`,Math.max(W.catHideMax,(nh-2)*W.catHide));
-    if(nl>=0.5) addL(`Saves in ${lab}`,Math.min(W.catHeartMax,Math.round(nl*W.catHeart)),`${Math.round(nl*10)/10} pts from other cards · ♥ 1, ✓✓ 2, 🎟 3`);
+    if(nl>=0.5) addL(`Saves in ${lab}`,Math.min(W.catHeartMax,Math.round(nl*W.catHeart)),`${Math.round(nl*10)/10} pts from other cards · ♥ 1, ♥♥ 2, 🎟 3`);
     learnedParts(e,addL);
   }
   const went=lean?wentTo(e):''; if(went) add(went,LW.went,'not a pick this time');
@@ -1259,7 +1259,7 @@ function viewHead(){
   }else{
     $('vtitle').textContent='Saved';
     const it=savedItems(), c={booked:0,both:0,int:0}; it.forEach(e=>c[planState(e.id)]++);
-    $('vsub').innerHTML=it.length?[c.booked&&`🎟 ${c.booked} booked`,c.both&&`✓✓ ${c.both} both in`,c.int&&`♥ ${c.int} interested`].filter(Boolean).join(' · ')+`${session?' · shared between you two':''}`:'Your “things we want to do” list';
+    $('vsub').innerHTML=it.length?[c.booked&&`🎟 ${c.booked} booked`,c.both&&`♥♥ ${c.both} both in`,c.int&&`♥ ${c.int} hearted`].filter(Boolean).join(' · ')+`${session?' · shared between you two':''}`:'Your “things we want to do” list';
   }
 }
 function render(){
@@ -1395,7 +1395,7 @@ function renderBookNow(){
   $('booknow').hidden=!(n&&isAll());
   if(!n) return;
   const list=it?`<ol class="bnlist">${it.map(({b,e})=>{
-    const tix=b.tix||e.url, mark=e.match||e.ematch?sym(e)+' ':'';
+    const tix=b.tix||e.url, mark=e.match||e.ematch?SPARK+' ':'';
     return `<li><div class="bn-head"><b>${esc(mark+(b.title||e.title))}</b><span class="bn-when">${esc(fullWhen(e,b.when))}</span></div>
       ${b.note?`<p class="bn-note">${esc(b.note)}</p>`:''}
       <div class="bn-acts"><button type="button" class="bn-btn" data-bookjump="${esc(e.id)}">See card<span aria-hidden="true"> ↓</span></button>${tix?`<a class="bn-btn tix" href="${safeUrl(tix)}" target="_blank" rel="noopener noreferrer">${I.ticket}<span>${esc(b.tixLabel||'Tickets')}</span><span aria-hidden="true">↗</span></a>`:''}</div></li>`}).join('')}</ol>`
@@ -1440,7 +1440,7 @@ function hiddenBox(){
     <ul>${list.map(e=>{const d=dt(e.iso);return `<li><span class="hd">${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</span><span class="ht">${esc(e.title)}</span><button type="button" class="pbtn ghost sm" data-unhide="${esc(e.id)}" aria-label="Restore ${esc(e.title)}">Restore</button></li>`}).join('')}</ul></details>`;
 }
 // Category chips inside Saved. They only appear once saved things span 2 or more categories, list only
-// the categories that are there, and narrow the Booked / Both in / Interested groups instead of replacing them.
+// the categories that are there, and narrow the Booked / Both in / Hearted groups instead of replacing them.
 let savedCats=new Set();
 const svCat=e=>CATS[e.cat]?e.cat:'stage';
 function savedChips(items){
@@ -1457,11 +1457,11 @@ function renderSaved(){
   const all=savedItems(), chips=savedChips(all);
   const items=savedCats.size?all.filter(e=>savedCats.has(svCat(e))):all;
   if(!items.length){
-    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ✓✓ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
+    $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ♥♥ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
     return;
   }
   // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
-  const G=[['booked','🎟 Booked','Tickets in hand.'],['both','✓✓ Both in','You both hearted it. Next step: book it.'],['int','♥ Interested','One of you hearted it.']];
+  const G=[['booked','🎟 Booked','Tickets in hand.'],['both','♥♥ Both in','You both hearted it. Next step: book it.'],['int','♥ Hearted','One of you hearted it.']];
   $('view-saved').innerHTML=chips+G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
     return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
@@ -1474,7 +1474,7 @@ $('view-saved').addEventListener('click',ev=>{
 function renderRail(){
   const items=savedItems();
   $('rail').innerHTML=`<div class="railbox"><h2>♥ Saved <span>${items.length||''}</span></h2>
-    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(mineView(e).iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${{booked:' · 🎟',both:' · ✓✓'}[planState(e.id)]||''}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
+    ${items.length?`<ol>${items.slice(0,12).map(e=>{const d=dt(mineView(e).iso);return `<li><a href="#ev-${esc(e.id)}" data-open="${esc(e.id)}"><b>${DOW[d.getDay()].slice(0,3)} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}${{booked:' · 🎟',both:' · ♥♥'}[planState(e.id)]||''}</b><span>${esc(e.title)}</span></a>${heart(e,'r')}</li>`}).join('')}</ol>
     ${items.length>12?`<p class="muted">+ ${items.length-12} more</p>`:''}<button type="button" class="pbtn ghost wide" data-do="saved">Open Saved</button>`
     :`<p class="muted">Heart anything and it lands here, so you can plan with your picks beside the list.</p>`}</div>`;
 }
@@ -1482,7 +1482,7 @@ function renderStatic(){
   $('footer').textContent=DATA.footer||'';
   // "How this works" is fixed text, not refresh copy (Harlan, Dec 1, 2026: every label has a written rule,
   // and the intro only changes through a preview). Each line says the rule behind the label in plain words.
-  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">★ H · Favorite</span><span class="lt">someone Harlan named in his Taste Profile. Always a top pick</span></li><li><span class="badge mt">♪ H · Liked</span><span class="lt">an artist he plays, a team he follows, a director he rates highly</span></li><li><span class="badge mt">★ H · Might like</span><span class="lt">close to one of those</span></li><li><span class="badge mt em">♪ E · Liked</span><span class="lt">the same labels, for Emily</span></li><li><span class="badge mt both">♪ EH! · Both of you</span><span class="lt">fits you both. ♪ music, 🎬 film, ★ everything else</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><span class="pl int">♥ E interested</span><span class="lt">one of you hearted it</span></li><li><span class="pl both">✓✓ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
+  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -2079,11 +2079,11 @@ document.addEventListener('click',ev=>{
     saveLocal(); refreshPlans(); if(!on) dropClear(id);
     const o=[...(others.get(id)||[])];
     let nudged=false; try{nudged=!!sessionStorage.getItem('ooth-nudged')}catch(_){}
-    if(on&&o.length) toast(`✓✓ Both in! ${o.join(' and ')} hearted this too.`);
+    if(on&&o.length) toast(`♥♥ Both in! ${o.join(' and ')} hearted this too.`);
     else if(on&&enabled&&!session&&!nudged){
       try{sessionStorage.setItem('ooth-nudged','1')}catch(_){}
       toast('Saved on this device.','Share with your wife',openSheet);
-    }else if(on) toast('Saved as interested.');
+    }else if(on) toast('Hearted. It’s in Saved.');
     push('hearts',id,on); return;
   }
   const no=ev.target.closest('[data-nope]');
@@ -2219,7 +2219,7 @@ const VENUES={
   books:['Chevalier’s Books','Book Soup','Skylight Books','Vroman’s','Diesel','The Last Bookstore','Iliad Bookshop (NoHo)','Library Foundation ALOUD','Live Talks LA']
 };
 const TCOPY={
-  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concert picks get ♪ Liked or Might like badges from this list, with a line on why.'},
+  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concert picks that fit this list get a ✦ badge, with a line on why.'},
   movies:{h:'What we think you like',add:'Add a film or director',lede:'Movie picks get a 🎬 badge and a line naming a film you loved.'},
   sports:{h:'Teams you follow',lede:'Tick as many as you like. Home games show up in the feed, and the best seats get flagged.'},
   stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
@@ -2849,7 +2849,7 @@ async function addSource(raw,idx){
 }
 // ----- What your hearts and bookings taught us: a ranked list per section, under "From your data" -----
 const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],dogs:['pets']};
-const LVWORD={1:'Hearted',2:'Both in',3:'Booked'}, LVICON={1:'♥',2:'✓✓',3:'🎟'};
+const LVWORD={1:'Hearted',2:'Both in',3:'Booked'}, LVICON={1:'♥',2:'♥♥',3:'🎟'};
 let learnOpen=new Set();
 function learnedBlock(k){
   const cats=K2CAT[k]; if(!cats) return '';
@@ -2867,7 +2867,7 @@ function learnedBlock(k){
   const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',dogs:'adoption event'}[k];
   return `<section class="upcard learncard${items.length?' has':''}" aria-labelledby="lc-h-${k}">
     <div class="ts-h"><h4 id="lc-h-${k}">From what you saved and booked</h4><span class="srcpill data">${DATAICON}From your data</span></div>
-    ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ✓✓ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
+    ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ♥♥ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
     <ol class="toplist">${rows.map(row).join('')}</ol>
     ${items.length>TOPN?`<button type="button" class="linkbtn tb-more" data-learnall="${k}" aria-expanded="${open}">${open?`Show top ${TOPN} only`:`Show all ${items.length}`}</button>`:''}`
     :`<p class="muted small">Nothing yet. Heart or book a ${esc(noun)} and the ${esc(what)} show up here, so their next date ranks higher.</p>`}

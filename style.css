@@ -196,7 +196,7 @@ section.wk{margin-top:30px}
 .badge.mt{background:var(--match-bg);color:var(--match-fg)}
 .badge.mt.em{background:var(--em-bg);color:var(--em-fg)}
 .badge.mt.both{background:linear-gradient(90deg,var(--match-bg),var(--em-bg));color:var(--fg);font-weight:700}
-/* Plan state: ♥ interested, ✓✓ both in, 🎟 booked */
+/* Plan state pills, milestones only: ♥♥ both in, 🎟 booked (a single heart shows on the heart button) */
 .plan:empty{display:none}
 .plan{display:inline-flex}
 .pl{display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
