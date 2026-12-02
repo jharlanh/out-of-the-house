@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Out’n’about</title>
+<!-- A shared link to an event that's come off the list (e/<id>) lands here: open the app at that card,
+     which says it has already happened. Anything else goes to the home page. -->
+<script>
+(function(){
+  var p=location.pathname, m=/^(.*\/)e\/([^\/?#]+?)(?:\.html)?$/.exec(p);
+  var base=m?m[1]:p.replace(/[^\/]*$/,'').replace(/(\/out-of-the-house\/).*$/,'$1');
+  location.replace(m?base+'#ev-'+m[2]+(location.hash?'&'+location.hash.slice(1):''):base);
+})();
+</script>
+</head><body><p><a href="./">Out’n’about</a></p></body></html>
