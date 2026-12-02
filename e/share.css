@@ -1,0 +1,19 @@
+/* The public page behind a shared card. Same palette and type as the app, nothing else. */
+:root{--bg:#f4f8fa;--surface:#fff;--ink:#1d2328;--muted:#56626b;--accent:#FFAD46;--accent-ink:#333;--accent-text:#00708c;--accent-soft:#e3f6fd;--line:#dfe7ec;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a1f;--surface:#15252c;--ink:#eef4f6;--muted:#a7b6bd;--accent-text:#80D8F5;--accent-soft:#12343f;--line:#24404a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);min-height:100vh;display:flex;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:440px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--display);color:var(--ink);text-decoration:none;margin:4px 0 18px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.in{padding:18px 20px 20px}
+.cat{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+h1{font:800 26px/1.15 var(--display);margin:6px 0 10px}
+.when{font-weight:600}
+.where{color:var(--muted)}
+.btn{display:block;text-align:center;border-radius:14px;padding:13px;font-weight:700;text-decoration:none;margin-top:12px;min-height:44px}
+.tix{background:var(--accent);color:var(--accent-ink);margin-top:18px}
+.open{background:var(--accent-soft);color:var(--accent-text)}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:16px}
