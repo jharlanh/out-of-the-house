@@ -1695,6 +1695,7 @@ async function pullSignals(){
 async function pull(){
   if(!enabled||!session) return;
   if(await loadTrips()){applyData();if(!query.trim())rerender()}
+  else if(tripWaiting()&&tab==='now'&&!query.trim()) rerender();
   try{
     const r=await api('rpc/get_plans',{method:'POST',body:'{}'});
     if(!r) throw new Error('http-403');
@@ -3160,11 +3161,21 @@ function tripBand(){
   if(tripReady===t.id){tripReady='';ok=`<p class="fstat ok tw-ok" role="status"><span class="fi" aria-hidden="true">✓</span><span><b>Your ${esc(placeShort(t))} picks are ready.</b></span></p>`;setTimeout(()=>{const x=document.querySelector('.tw-ok');if(x){x.classList.add('fading');setTimeout(()=>x.remove(),600)}},4000)}
   return ok+`<div class="tripband">${SVG(XHAIR,18)}<span><b>Trip mode.</b> Hearts and your taste work the same. Your LA picks are one tap away.</span><button type="button" class="pbtn ghost sm" data-trip="">Back to LA</button></div>`;
 }
+// The search starts the moment the request is saved (Supabase fires the trip-search task) and takes
+// about 25 minutes. The amber box gives a clock time, then says so plainly if it runs long.
+const TRIP_MIN=25;
+function tripEta(t){
+  const asked=new Date(t.created_at||Date.now()), eta=new Date(asked.getTime()+TRIP_MIN*60000), left=Math.round((eta-Date.now())/60000);
+  const clock=eta.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  if(left>1) return `<b>Searching now, based on where you are.</b> Your picks should be ready around ${esc(clock)}, about ${left} minutes from now. Check back then: this page fills in on its own.`;
+  if(left>-20) return `<b>Almost there.</b> It’s running a few minutes past the usual ${TRIP_MIN}. Check back shortly: this page fills in on its own.`;
+  return `<b>This one is taking much longer than usual.</b> Check back in a bit, or tell Claude “check my trip” and it will look into it.`;
+}
 function renderTripWait(){
   const t=activeTrip();
   ['curated','movies','extras'].forEach(id=>$(id).innerHTML=''); $('booklink').hidden=true; $('days').innerHTML='';
   $('sections').innerHTML=`<section class="tripwait">
-    <p class="fstat err tw-box" role="status"><span class="fi" aria-hidden="true">⚠</span><span><b>Working on a new search based on where you are.</b> Check back in a few minutes. It usually takes 20 to 40, and this page fills in on its own.</span></p>
+    <p class="fstat err tw-box" role="status"><span class="fi" aria-hidden="true">⚠</span><span>${tripEta(t)}</span></p>
     <h2>What’s happening</h2>
     <p>Claude finds ${t.place==='Near you'?'the area’s':esc(placeShort(t))+'’s'} own sources, checks each pick on its official page, and ranks everything by your Taste Profile.</p>
     <ol class="tw-steps"><li>Find local calendars, venues, bookstores and clubs</li><li>Look for your teams and your artists in town</li><li>Add the classics worth it on a trip: standout food, hikes, museums</li><li>Rank by your taste, with a why line on every pick</li></ol>
@@ -3175,7 +3186,8 @@ function renderTripWait(){
 let tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:''};
 function weekendRange(){
   const d=new Date(todayISO()+'T12:00:00'), w=d.getDay();
-  const start=w===0||w>=5?todayISO():isoAdd(todayISO(),5-w), end=isoAdd(todayISO(),w===0?0:7-w);
+  // "Through Sunday": from today, since you're already there, to the coming Sunday.
+  const start=todayISO(), end=isoAdd(todayISO(),w===0?0:7-w);
   return [start,end];
 }
 function tripDates(){
