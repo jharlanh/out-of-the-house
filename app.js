@@ -1122,6 +1122,7 @@ document.addEventListener('click',ev=>{
     moviesRerender(`[data-thpick="${CSS.escape(id)}"]`);return}
   if(ev.target.closest('[data-thsave]')){
     myTh=MOV.theaters.map(t=>t.id).filter(id=>thDraft&&thDraft.has(id)); store.set(LST,JSON.stringify(myTh));
+    setProfile('movies',{theaters:myTh.map(id=>(THEATERS.get(id)||{}).name||id)});
     thEdit=false; thDraft=null; thAll=false; OPEN.add('movies'); moviesRerender();
     const h=document.querySelector('details.movies .hg'); if(h) scrollToEl(h);
     toast(`Saved. Showing your ${myTh.length} theater${myTh.length===1?'':'s'}.`); return}
@@ -2459,9 +2460,18 @@ async function loadTaste(){
     (r||[]).forEach(row=>{const cur=TASTE[row.kind];
       if(cur&&cur.dirty&&cur.updated_at>row.updated_at) return;
       TASTE[row.kind]={profile:row.profile||{},updated_at:row.updated_at}});
-    keepTaste();
+    keepTaste(); thFromAccount();
     if(Object.values(TASTE).some(t=>t&&t.dirty)) pushTaste();
   }catch(_){}
+}
+// Your theaters live on the account (movies profile, by name) as well as this device, so a pick made on
+// the laptop shows on the phone. The account wins once it has a list; an empty list there means none picked.
+function thFromAccount(){
+  const names=tprof('movies').theaters; if(!Array.isArray(names)||!MOV.theaters.length) return;
+  const want=new Set(names.map(x=>String(x).toLowerCase()));
+  const ids=MOV.theaters.filter(t=>want.has(t.name.toLowerCase())||want.has(t.id)).map(t=>t.id).slice(0,MAXTH);
+  if(ids.join()===myTh.join()) return;
+  myTh=ids; store.set(LST,JSON.stringify(myTh)); if(ids.length) thSkip=false;
 }
 function parseCSV(text){
   const rows=[]; let row=[], f='', q=false;
@@ -2689,9 +2699,12 @@ function venueBlock(k){
   if(k==='movies'){
     const ths=(MOV.theaters||[]);
     if(!ths.length) return '';
-    return `<div class="ts-blk"><div class="ts-h"><h3>Your theaters</h3><span class="muted small">Up to ${MAXTH}</span></div>
-      <p class="muted small">The one place venues act as a filter: showtimes focus on these.</p>
-      <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
+    // The count says how many are picked, so nine choices under "up to 3" never reads as nine saved.
+    // At the cap, the rest dim (still tappable: a tap says to unpick one first).
+    const n=myTh.length, full=n>=MAXTH;
+    return `<div class="ts-blk"><div class="ts-h"><h3>Your theaters</h3><span class="thcount${n?' on':''}">${n} of ${MAXTH} picked</span></div>
+      <p class="muted small">${n?(full?'That’s your 3. Tap one to swap it out.':`Pick up to ${MAXTH} you’d actually go to.`):`Pick up to ${MAXTH} you’d actually go to. Until you do, showtimes cover all ${ths.length}.`} The one place venues act as a filter: showtimes focus on these.</p>
+      <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':full?' capped':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
   }
   const list=VENUES[k]; if(!list) return '';
   const v=venuesOf(k);
@@ -2779,20 +2792,28 @@ function sportsBlock(){
     <p class="muted small">Club seats and premium experiences get flagged first, whatever the team.</p></div>`;
 }
 // ----- Sources: what the refresh reads, plus any site you add -----
-// Keep BUILTIN in step with la-weekends/whats-on-instructions.md ("Sources to check").
+// The rule (Harlan, Dec 3, 2026): "What we already read" lists every site and venue a refresh reads,
+// grouped like la-weekends/whats-on-instructions.md ("Sources to check", plus Movies and Sports).
+// Add a source there, add it here in the same change. Movie theaters come straight from
+// events.json (movies.theaters), so the list always matches "Your theaters" without a second copy.
 // A browser can't open other websites for us (they block it), so adding a source asks a small
 // Supabase function, check-source, to open it the way the refresh will and say plainly whether
 // it worked. The next Monday or Thursday refresh then reads it for real and records what it found.
 const BUILTIN=[
-  ['Roundups',[['We Like LA','welikela.com'],['Secret Los Angeles','secretlosangeles.com'],['TimeOut LA','timeout.com'],['LAMag','lamag.com'],['Do LA','dolosangeles.com'],['Discover LA','discoverlosangeles.com'],['TTDILA','ttdila.com']]],
+  ['Roundups',[['We Like LA','welikela.com'],['Secret Los Angeles','secretlosangeles.com'],['TimeOut LA','timeout.com'],['LAMag','lamag.com'],['Do LA','dolosangeles.com'],['Discover LA','discoverlosangeles.com'],['TTDILA','ttdila.com'],['OnesToWatch','onestowatch.com'],['Resident Advisor','ra.co']]],
   ['The Valley',[['SFV Local','sfvlocal.com'],['My Valley Pass','myvalleypass.com']]],
-  ['Books & talks',[['LA Literature','losangelesliterature.com'],['Book Club Chat','bookclubchat.com'],['Vroman’s','vromansbookstore.com'],['Book Soup','booksoup.com'],['Skylight Books','skylightbooks.com'],['Chevalier’s','chevaliersbooks.com'],['Village Well','villagewell.com'],['Library Foundation ALOUD','lfla.org'],['Live Talks LA','livetalksla.org'],['The Last Bookstore','lastbookstorela.com']]],
-  ['Music venues',[['Troubadour','troubadour.com'],['The Wiltern','wiltern.com'],['Hollywood Palladium','hollywoodpalladium.com'],['The Bellwether','thebellwetherla.com'],['The Roxy','theroxy.com'],['Hollywood Bowl','hollywoodbowl.com'],['Greek Theatre','lagreektheatre.com'],['Hollywood Forever','hollywoodforever.com'],['Lodge Room, Fonda, Echo and more','']]],
+  ['Books & talks',[['LA Literature','losangelesliterature.com'],['Book Club Chat','bookclubchat.com'],['Vroman’s','vromansbookstore.com'],['Book Soup','booksoup.com'],['Skylight Books','skylightbooks.com'],['Chevalier’s','chevaliersbooks.com'],['Village Well','villagewell.com'],['Zibby’s Bookshop','zibbysbookshop.com'],['Now Serving','nowservingla.com'],['Beyond Baroque','beyondbaroque.org'],['Library Foundation ALOUD','lfla.org'],['Live Talks LA','livetalksla.org'],['The Last Bookstore','lastbookstorela.com']]],
+  ['Music venues',[['Troubadour','troubadour.com'],['The Wiltern','wiltern.com'],['Hollywood Palladium','hollywoodpalladium.com'],['The Bellwether','thebellwetherla.com'],['The Roxy','theroxy.com'],['Hollywood Bowl (May–Oct)','hollywoodbowl.com'],['Greek Theatre (Apr–Oct)','lagreektheatre.com'],['Hollywood Forever','hollywoodforever.com'],['Cinespia (May–Oct)','cinespia.org'],['The Regent','theregentdtla.com'],['The Echo and Echoplex','theecho.com'],['The Fonda','fondatheatre.com'],['Teragram Ballroom','teragramballroom.com'],['Lodge Room','lodgeroomhlp.com'],['Moroccan Lounge','themoroccan.com'],['Kulak’s Woodshed','kulakswoodshed.com'],['The Soraya','thesoraya.org'],['Songkick LA','songkick.com']]],
   ['Comedy',[['The Comedy Store','thecomedystore.com'],['Laugh Factory','laughfactory.com'],['Hollywood Improv','improv.com'],['UCB','ucbcomedy.com'],['Flappers','flapperscomedy.com'],['The Starlight',''],['Largo','largo-la.com'],['Dynasty Typewriter','dynastytypewriter.com']]],
   ['Museums',[['LACMA','lacma.org'],['The Broad','thebroad.org'],['MOCA','moca.org'],['Hammer','hammer.ucla.edu'],['Getty','getty.edu'],['Academy Museum','academymuseum.org']]],
-  ['Movies',[['New Beverly','thenewbev.com'],['Vista','vistatheaterhollywood.com'],['American Cinematheque','americancinematheque.com'],['Laemmle','laemmle.com']]],
+  ['Movies',[]], // filled from events.json: every theater in "Your theaters", plus the sites below
+  ['Sports',[['Kings','nhl.com'],['Ducks','nhl.com'],['Lakers','nba.com'],['LAFC','lafc.com'],['Galaxy','lagalaxy.com'],['Dodgers','mlb.com'],['Any other team you tick','']]],
+  ['Dogs & adoption',[['LA Animal Services','laanimalservices.com'],['LA County Animal Care','animalcare.lacounty.gov'],['Best Friends LA','bestfriends.org'],['Wags & Walks','wagsandwalks.org'],['Pasadena Humane','pasadenahumane.org'],['Burbank Animal Shelter','burbankca.gov'],['Volunteers of the Burbank Animal Shelter','thevbas.org'],['Amazing Dogs Rescue','amazingdogsrescue.org']]],
   ['Beach, bike & food',[['CicLAvia','ciclavia.org'],['South Bay and Santa Monica calendars',''],['Partiful LA food','partiful.com']]]
 ];
+const MOVIESITES=[['American Cinematheque','americancinematheque.com'],['Laemmle','laemmle.com'],['Box Office Mojo (what opens wide)','boxofficemojo.com']];
+// The groups as shown: Movies lists each theater by name (from the data), then the sites its times come from.
+const builtinGroups=()=>BUILTIN.map(([g,l])=>g!=='Movies'?[g,l]:[g,[...(MOV.theaters||[]).map(t=>[t.name,hostOf(t.url)]),...MOVIESITES]]);
 // Read another way, or not at all, and why. Shown so it's clear nothing is quietly skipped.
 const OTHERWAY=[
   ['Reddit','reddit.com','From your screenshots: Reddit blocks automated readers, so drop screenshots of the weekly threads in the project chat.'],
@@ -2847,8 +2868,9 @@ function sourcesBlock(){
   const all=srcList(), m=srcMsg, multi=srcPlaces().length>0;
   const here=multi?srcPlace:'la', mine=all.map((x,i)=>[x,i]).filter(([x])=>!multi||srcPlaceOf(x)===here);
   const pl=here==='la'?'LA':here==='all'?'every trip':((srcPlaces().find(p=>p.key===here)||{}).label||'this place');
-  const builtin=BUILTIN.map(([g,l])=>`<li><b>${esc(g)}</b><span>${l.map(x=>esc(x[0])).join(', ')}</span></li>`).join('');
-  const n=BUILTIN.reduce((a,[,l])=>a+l.length,0);
+  const groups=builtinGroups();
+  const builtin=groups.map(([g,l])=>`<li><b>${esc(g)}</b><span>${l.map(x=>esc(x[0])).join(', ')}</span></li>`).join('');
+  const n=groups.reduce((a,[,l])=>a+l.filter(x=>x[1]).length,0);
   return `${multi?placeChipsSrc():''}<div class="ts-blk">
     <div class="ts-h"><h3>Add a source${multi?` for ${esc(pl)}`:''}</h3></div>
     <form class="tadd" data-srcadd><label class="vh" for="src-add">A publication or site’s link</label><input id="src-add" class="ts-in" type="text" inputmode="url" maxlength="300" placeholder="${here==='la'||!multi?'Paste a link, like independent.co.uk':here==='all'?'A national site, like nytimes.com':`A local site for ${esc(pl)}`}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="pbtn ghost"${m&&m.kind==='busy'?' disabled':''}>Add</button></form>
@@ -2882,7 +2904,7 @@ async function addSource(raw,idx){
     if(!/\./.test(v)||/\s/.test(v)||!host){
       sayAdd('err',`<b>We need the site’s link to read it.</b> “${esc(v.slice(0,60))}” could be a few different sites. <br><b>Try:</b> open it in your browser and paste the address, like independent.co.uk.`); tsRerender('#src-add'); return}
     const place=srcPlaces().length?srcPlace:'la';
-    if(place==='la'||place==='all') for(const [,l] of BUILTIN) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
+    if(place==='la'||place==='all') for(const [,l] of builtinGroups()) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
     for(const [nm,d,w] of OTHERWAY) if(sameSite(host,d)){sayAdd('err',`<b>${esc(nm)} can’t be read automatically.</b> ${esc(w)}`); tsRerender('#src-add'); return}
     if(list.some(x=>srcPlaceOf(x)===place&&sameSite(x.host,host)&&x.url.replace(/\/$/,'')===(/^https?:/i.test(v)?v:'https://'+v).replace(/\/$/,''))){sayAdd('ok',`<b>Already on your list.</b>`); tsRerender('#src-add'); return}
     if(list.length>=40){sayAdd('err','<b>That’s 40 sources, the most we keep.</b> <br><b>Try:</b> remove one you don’t use first.'); tsRerender('#src-add'); return}
@@ -3093,7 +3115,7 @@ function ingest(data){
   });
   // Movies: one entry per film, with its showings across theaters. A heart on a film is saved like any event.
   MOV=Object.assign({theaters:[],films:[],shows:[]},DATA.movies||{});
-  MOV.theaters=(MOV.theaters||[]).filter(t=>t&&t.id&&t.name); MOV.theaters.forEach(t=>THEATERS.set(t.id,t));
+  MOV.theaters=(MOV.theaters||[]).filter(t=>t&&t.id&&t.name); MOV.theaters.forEach(t=>THEATERS.set(t.id,t)); thFromAccount();
   MOV.shows=(MOV.shows||[]).filter(x=>x&&x.film&&THEATERS.has(x.th)&&(!x.date||/^\d{4}-\d{2}-\d{2}$/.test(x.date)));
   {const today=todayISO();
   FILMS=(MOV.films||[]).filter(f=>f&&f.id&&f.title).map(f=>{
