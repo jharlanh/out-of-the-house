@@ -3199,14 +3199,23 @@ function tripSrcLine(t){
   const k=placeKey(t), found=Array.isArray(d.sources)?d.sources.length:0, mine=srcList().filter(x=>srcPlaceOf(x)===k).length, n=found+mine;
   return ` <button type="button" class="linkbtn tb-src" data-tripsrc="${esc(k)}">${n?`${n} source${n===1?'':'s'} · See or add`:'Add a local source'}</button>`;
 }
-// The search starts the moment the request is saved (Supabase fires the trip-search task) and takes
-// about 25 minutes. The amber box gives a clock time, then says so plainly if it runs long.
-const TRIP_MIN=25;
+// Searches run at the hourly trip check: 17 minutes past each hour, 7:17 AM to 10:17 PM Pacific.
+// A check skips trips saved in the last 45 minutes (left over from the instant start, which Anthropic
+// still refuses with "project is paused" as of Dec 2, 2026), and a run takes about 25 minutes.
+// The amber box names the clock time the picks should land.
+const TRIP_SKIP=45, TRIP_RUN=25;
+function tripCheckAt(asked){
+  const earliest=asked.getTime()+TRIP_SKIP*60000, h0=Math.floor(earliest/3600000)*3600000;
+  const ptHour=d=>+new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',hourCycle:'h23'}).format(d);
+  for(let k=0;k<48;k++){const c=new Date(h0+k*3600000+17*60000); if(c.getTime()<earliest) continue; const h=ptHour(c); if(h>=7&&h<=22) return c}
+  return new Date(earliest);
+}
 function tripEta(t){
-  const asked=new Date(t.created_at||Date.now()), eta=new Date(asked.getTime()+TRIP_MIN*60000), left=Math.round((eta-Date.now())/60000);
-  const clock=eta.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-  if(left>1) return `<b>Searching now, based on where you are.</b> Your picks should be ready around ${esc(clock)}, about ${left} minutes from now. Check back then: this page fills in on its own.`;
-  if(left>-20) return `<b>Almost there.</b> It’s running a few minutes past the usual ${TRIP_MIN}. Check back shortly: this page fills in on its own.`;
+  const asked=new Date(t.created_at||Date.now()), eta=new Date(tripCheckAt(asked).getTime()+TRIP_RUN*60000), left=Math.round((eta-Date.now())/60000);
+  const sameDay=new Date().toDateString()===eta.toDateString();
+  const clock=eta.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(sameDay?'':' tomorrow');
+  if(left>1) return `<b>Your search is queued.</b> Picks should be ready around ${esc(clock)}${left<60?`, about ${left} minutes from now`:left<300?`, in about ${Math.round(left/60)} hour${Math.round(left/60)===1?'':'s'}`:''}. Searches run once an hour, 7 AM to 10 PM. Check back then: this page fills in on its own.`;
+  if(left>-20) return `<b>Almost there.</b> The search is running a few minutes past the usual time. Check back shortly: this page fills in on its own.`;
   return `<b>This one is taking much longer than usual.</b> Check back in a bit, or tell Claude “check my trip” and it will look into it.`;
 }
 function renderTripWait(){
