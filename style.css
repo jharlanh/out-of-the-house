@@ -1420,3 +1420,12 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
    looks up where you are now (Dec 3, 2026). */
 .tp-new{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:10px 14px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--fg);font:600 15px var(--body);cursor:pointer;text-align:left}
 .tp-new small{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
+
+/* Taste Profile > Activities (Dec 3, 2026): two short lists, Love doing and Want to try, plus tap-to-add ideas. */
+.actblk .act-h2{margin-top:14px}
+.tlike .act-mv{font-size:14px;color:var(--muted)}
+.act-ideas{display:grid;gap:6px;margin-top:12px}
+.act-ideas p{margin:0}
+.act-sug{display:flex;flex-wrap:wrap;gap:6px}
+.act-s{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--soft);font:500 13.5px var(--body);cursor:pointer}
+.act-s:hover{background:var(--accent-soft);color:var(--accent-text)}

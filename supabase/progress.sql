@@ -2,7 +2,7 @@
 -- Run once in Supabase > SQL Editor, after taste.sql. Safe to run more than once. It adds one read-only
 -- function and changes no table or policy.
 --
--- The Taste Profile meter shows "Emily 3 of 14" with a nudge to text her. Each of you can still only read
+-- The Taste Profile meter shows "Emily 3 of 15" with a nudge to text her. Each of you can still only read
 -- your own taste rows: this function hands back the section names that are filled in, never the names,
 -- lists or files inside them.
 
@@ -26,6 +26,9 @@ returns json language sql stable security definer set search_path = '' as $$
                else exists (select 1 from jsonb_array_elements_text(
                         case when jsonb_typeof(t.profile -> 'likes') = 'array' then t.profile -> 'likes' else '[]'::jsonb end) e
                       where coalesce(t.profile -> 'from' ->> lower(e), '') <> 'guess')
+                    or (t.kind = 'activities' and exists (select 1 from jsonb_array_elements_text(
+                        case when jsonb_typeof(t.profile -> 'tries') = 'array' then t.profile -> 'tries' else '[]'::jsonb end) e
+                      where coalesce(t.profile -> 'from' ->> lower(e), '') <> 'guess'))
                     or (t.kind = 'movies' and coalesce(btrim(t.profile -> 'typed' ->> 'favorites'), '') <> '')
           end), '[]'::json) as typed,
         coalesce(json_agg(t.kind) filter (where
@@ -34,6 +37,7 @@ returns json language sql stable security definer set search_path = '' as $$
                             or public.jlen(t.profile -> 'spotify' -> 'liked') > 0
                             or jsonb_typeof(t.profile -> 'spotify' -> 'live') = 'object'
             when 'movies' then public.jlen(t.profile -> 'directors') > 0
+            when 'activities' then false
             else public.jlen(t.profile -> 'top' -> 'items') > 0
           end), '[]'::json) as data
       from public.taste t
