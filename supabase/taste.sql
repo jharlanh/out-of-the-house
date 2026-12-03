@@ -8,14 +8,14 @@
 -- compact summary is saved. Each of you can only see and change your own.
 create table if not exists public.taste (
   email      text not null default lower(coalesce(auth.jwt() ->> 'email', '')),
-  kind       text not null default 'movies' check (kind in ('music','movies','sports','stage','comedy','books','dogs','sources')),
+  kind       text not null default 'movies' check (kind in ('music','movies','sports','stage','comedy','books','activities','dogs','sources')),
   profile    jsonb not null default '{}'::jsonb check (pg_column_size(profile) < 300000),
   updated_at timestamptz not null default now(),
   primary key (email, kind)
 );
 -- If an older version of this table exists, widen it to every section.
 alter table public.taste drop constraint if exists taste_kind_check;
-alter table public.taste add constraint taste_kind_check check (kind in ('music','movies','sports','stage','comedy','books','dogs','sources'));
+alter table public.taste add constraint taste_kind_check check (kind in ('music','movies','sports','stage','comedy','books','activities','dogs','sources'));
 alter table public.taste enable row level security;
 revoke all on public.taste from anon;
 grant select, insert, update, delete on public.taste to authenticated;

@@ -37,7 +37,7 @@ const POSTER={
   sports:'linear-gradient(135deg,#0b2a5b 0%,#2f6fd6 100%)',
   film:'linear-gradient(135deg,#2a0b10 0%,#b8323c 100%)'
 };
-const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors',food:'Food',holiday:'Holiday',stage:'Stage',film:'Movies',market:'Markets & art',pets:'Dogs & adoption'};
+const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors & active',food:'Food',holiday:'Holiday',stage:'Stage',film:'Movies',market:'Markets & art',pets:'Dogs & adoption'};
 const TEAMS={
   kings:{name:'LA Kings',short:'Kings',ab:'LAK',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
   ducks:{name:'Anaheim Ducks',short:'Ducks',ab:'ANA',bg:'linear-gradient(135deg,#111 0%,#f47a38 100%)'},
@@ -1509,7 +1509,7 @@ function renderStatic(){
   $('footer').textContent=DATA.footer||'';
   // "How this works" is fixed text, not refresh copy (Harlan, Dec 1, 2026: every label has a written rule,
   // and the intro only changes through a preview). Each line says the rule behind the label in plain words.
-  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
+  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly, an activity he loves or wants to try) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -2225,7 +2225,7 @@ function openCard(id){
 // when signed in. The Monday and Thursday refresh reads it. Raw exports never leave the device.
 const TKINDS=[
   ['music','Music','music'],['movies','Movies','film'],['sports','Sports','sports'],
-  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['dogs','Dogs','pets'],['sources','Sources','news']
+  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['activities','Activities','outdoors'],['dogs','Dogs','pets'],['sources','Sources','news']
 ];
 // What we already know, from the taste files and Harlan's answers. Emily's is a sketch until she adds hers.
 const SEED={
@@ -2234,11 +2234,13 @@ const SEED={
     movies:['35mm and repertory screenings','Tech and design documentaries','Music films','Smart dark comedies'],
     stage:['One-night-only shows','Live podcasts and storytelling'],
     comedy:['Bill Burr'],
-    books:['Comedians with new books','Tech and design talks','Novelists on tour']
+    books:['Comedians with new books','Tech and design talks','Novelists on tour'],
+    activities:['Hiking','Ice skating'], activitiesTry:['Archery']
   },
   emily:{
     music:['La Oreja de Van Gogh','Depeche Mode','Bomba Estéreo','K-Earth 101 oldies','Latin pop-rock (not reggaeton)'],
-    movies:[], stage:[], comedy:[], books:[], dogs:[]
+    movies:[], stage:[], comedy:[], books:[], dogs:[],
+    activities:['Beach days','Bike rides'], activitiesTry:[]
   }
 };
 const SPORTS=[['dodgers','Dodgers'],['kings','Kings'],['ducks','Ducks'],['lakers','Lakers'],['lafc','LAFC'],['galaxy','Galaxy'],['bananas','Savannah Bananas'],
@@ -2257,6 +2259,7 @@ const TCOPY={
   stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
   comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
   books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
+  activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try. We look for dated versions: a seasonal rink, a guided hike, an intro class you can book. Never just “go for a hike”.'},
   dogs:{h:'Dogs you’d love to meet',add:'Add a breed or kind of dog',lede:'Adoption events with these breeds (or sizes, or ages) score higher in your picks, like any other favorite.'},
   sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
 };
@@ -2328,36 +2331,39 @@ function topOf(k){
   t.skipped=t.items.filter(x=>skip.has(x.n.toLowerCase())); t.items=t.items.filter(x=>!skip.has(x.n.toLowerCase()));
   return t;
 }
-const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams));
+const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams))&&!(k==='activities'&&Array.isArray(tprof(k).tries));
 const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
 
 // ----- How filled in your profile is: two slots per section, typed and your data -----
 // Typed: names you chose yourself (our kept guesses don't count), or teams you ticked.
 // Your data: anything uploaded that we rank from (Spotify, IMDb or Letterboxd, Goodreads, Netflix, or any list).
 // Sources is a different kind of section, so it isn't counted. 7 sections x 2 = 14 slots.
-const PKINDS=['music','movies','sports','stage','comedy','books','dogs'];
+// Activities (Dec 3, 2026) is typed only: there's no export for it, so it's one slot, not two. 15 slots in all.
+const PKINDS=['music','movies','sports','stage','comedy','books','activities','dogs'], ONESLOT=new Set(['activities']);
+const slotsOf=k=>ONESLOT.has(k)?1:2;
 function hasTyped(k){
   const p=tprof(k);
   if(k==='sports') return Array.isArray(p.teams)&&p.teams.length>0;
-  if(Array.isArray(p.likes)){const fr=p.from||{}; if(p.likes.some(n=>fr[String(n).toLowerCase()]!=='guess')) return true}
+  const fr=p.from||{}, mine=l=>Array.isArray(l)&&l.some(n=>fr[String(n).toLowerCase()]!=='guess');
+  if(mine(p.likes)||(k==='activities'&&mine(p.tries))) return true;
   return k==='movies'&&!!String((p.typed||{}).favorites||'').trim();
 }
-const hasData=k=>!!topOf(k);
+const hasData=k=>!ONESLOT.has(k)&&!!topOf(k);
 // The order we suggest filling the gaps in: the slots that sharpen picks most come first.
 const NEXTS=[['music','d','Upload your Spotify history so concert picks know what you play'],['books','d','Add Goodreads so we catch author talks'],
   ['comedy','t','Name the comics you love so we catch their LA dates'],['music','t','Type a few artists you love: they count most'],
   ['movies','d','Upload your IMDb or Letterboxd ratings'],['sports','t','Tick the teams you follow'],['books','t','Name authors you love so we catch their talks'],
   ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films or directors you love'],
-  ['stage','t','Name a few shows or kinds of show you love'],['dogs','t','Name breeds you’d love to meet'],['stage','d','Add a list of shows you’ve seen'],
+  ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Name breeds you’d love to meet'],['stage','d','Add a list of shows you’ve seen'],
   ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
 function progressOf(){
   const S={}; PKINDS.forEach(k=>{S[k]={t:hasTyped(k),d:hasData(k)}});
   const n=PKINDS.reduce((a,k)=>a+(S[k].t?1:0)+(S[k].d?1:0),0), miss=x=>!S[x[0]][x[1]];
   // One nudge at a time, in the meter: an empty section first, then the rest.
   const next=NEXTS.find(x=>miss(x)&&!S[x[0]].t&&!S[x[0]].d)||NEXTS.find(miss)||null;
-  return {S,n,of:PKINDS.length*2,next};
+  return {S,n,of:PKINDS.reduce((a,k)=>a+slotsOf(k),0),next};
 }
-const strengthName=n=>n>=14?'Complete':n>=12?'Almost there':n>=8?'Strong':n>=4?'Getting there':'Just started';
+const strengthName=(n,of=15)=>n>=of?'Complete':n>=of-2?'Almost there':n>=Math.round(of*.55)?'Strong':n>=Math.round(of*.28)?'Getting there':'Just started';
 // A ring per section: empty, half (one of two) or full with a check. One symbol, one meaning: the suggested
 // next step lives only in the meter (Harlan found a + in the nav confusing next to empty rings).
 function ringSVG(v){
@@ -2366,7 +2372,7 @@ function ringSVG(v){
 }
 function ringFor(k,P){
   if(!P.S[k]) return '';
-  const v=(P.S[k].t?1:0)+(P.S[k].d?1:0);
+  const v=ONESLOT.has(k)?(P.S[k].t?2:0):(P.S[k].t?1:0)+(P.S[k].d?1:0);
   return `<span class="pwrap" aria-label="(${v===2?'complete':v===1?'half done':'empty'})">${ringSVG(v)}</span>`;
 }
 // The partner's progress comes from rpc/taste_progress: counts only, never their names or lists.
@@ -2384,7 +2390,7 @@ function meterBlock(){
   if(done) return `<section class="pmeter done" aria-label="Profile strength"><p class="pm-h"><span>${ringSVG(2)} Your profile is complete</span><small>${P.n} of ${P.of}</small></p>${em}</section>`;
   const nx=P.next;
   return `<section class="pmeter" aria-label="Profile strength">
-    <p class="pm-h"><span>Your profile: ${strengthName(P.n)}</span><small>${P.n} of ${P.of}</small></p>
+    <p class="pm-h"><span>Your profile: ${strengthName(P.n,P.of)}</span><small>${P.n} of ${P.of}</small></p>
     <div class="pm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${P.of}" aria-valuenow="${P.n}" aria-label="${P.n} of ${P.of} filled in"><i style="width:${Math.max(4,Math.round(P.n/P.of*100))}%"></i></div>
     ${nx?`<div class="pm-next"><span class="pplus" aria-hidden="true">+</span><span>Next: ${esc(nx[2])}</span><button type="button" class="pm-go" data-pnext="${nx[0]}:${nx[1]}">Add</button></div>`:''}
     ${em}
@@ -2695,6 +2701,46 @@ function chipList(k){
     <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
   </div>`;
 }
+// ----- Activities (Dec 3, 2026): things you love doing, and things you want to try -----
+// Two short lists in one row (kind 'activities'): profile.likes = "Love doing", profile.tries = "Want to try".
+// Typed only (no upload). An activity makes a card only when something dated is happening (a seasonal
+// rink, a guided hike, an intro class you book): the written rule is in whats-on-instructions.md, "Activities".
+const ACT_IDEAS=['Hiking','Beach days','Bike rides','Ice skating','Archery','Kayaking','Climbing','Pottery','Cooking class','Stargazing'];
+function triesOf(){
+  const p=tprof('activities');
+  if(Array.isArray(p.tries)) return p.tries;
+  if(Array.isArray(p.likes)) return [];
+  return (SEED[who()]||SEED.harlan).activitiesTry||[];
+}
+function saveActs(love,tries,mine=[]){
+  const from=fromOf('activities');
+  if(isGuess('activities')) [...likesOf('activities'),...triesOf()].forEach(n=>{from[n.toLowerCase()]='guess'});
+  mine.forEach(n=>{delete from[String(n).toLowerCase()]});
+  const keep=new Set([...love,...tries].map(n=>n.toLowerCase())); Object.keys(from).forEach(x=>{if(!keep.has(x)) delete from[x]});
+  setProfile('activities',{likes:love.slice(-40),tries:tries.slice(-40),from});
+}
+function activitiesBlock(){
+  const guess=isGuess('activities'), from=fromOf('activities'), love=likesOf('activities'), tries=triesOf();
+  const g=n=>guess||from[n.toLowerCase()]==='guess';
+  const have=new Set([...love,...tries].map(nkey));
+  const list=(which,l,label)=>l.length?`<ul class="tlikes" aria-label="${esc(label)}">${l.map((x,i)=>`<li class="tlike${!guess&&g(x)?' kept':''}">${!guess&&g(x)?`<button type="button" class="tl-n" data-actmine="${which}:${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-actmove="${which}:${i}" class="act-mv" aria-label="${which==='love'?`Move ${esc(x)} to Want to try`:`Move ${esc(x)} to Love doing`}" title="${which==='love'?'Move to Want to try':'Move to Love doing'}">${which==='love'?'↓':'↑'}</button><button type="button" data-actdel="${which}:${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
+    :`<p class="muted small ts-empty">${which==='love'?'Nothing yet. What do you two do on a good day off?':'Nothing yet. What have you always meant to try?'}</p>`;
+  const form=(which,ph)=>`<form class="tadd" data-actadd="${which}"><label class="vh" for="act-${which}">${esc(ph)}</label><input id="act-${which}" class="ts-in" type="text" maxlength="400" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>`;
+  const ideas=ACT_IDEAS.filter(n=>!have.has(nkey(n)));
+  const kept=!guess&&[...love,...tries].some(n=>from[n.toLowerCase()]==='guess');
+  return `<div class="ts-blk mineblk actblk">
+    <div class="ts-h"><h3>Love doing</h3>${guess?'<span class="guess">Our guess</span>':'<span class="srcpill you">From you</span>'}</div>
+    <p class="muted small mine-sub">${guess?'Our starting guess. Remove what’s off, or add your own.':'Dated versions of these get a ✦ and a why line: a guided hike, a seasonal rink, a race or ride.'}</p>
+    ${list('love',love,'Love doing')}
+    ${form('love','Add something you love doing')}
+    <div class="ts-h act-h2"><h3>Want to try</h3></div>
+    <p class="muted small mine-sub">We look for dated intro classes you can book, with gear included where possible.</p>
+    ${list('try',tries,'Want to try')}
+    ${form('try','Add something you want to try')}
+    ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept. Tap one to make it yours.</p>':''}
+    ${ideas.length?`<div class="act-ideas"><p class="muted small">Ideas. Tap to add to Love doing, or use ↓ to move one to Want to try:</p><div class="act-sug">${ideas.map(n=>`<button type="button" class="act-s" data-actsug="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div></div>`:''}
+  </div>`;
+}
 function venueBlock(k){
   if(k==='movies'){
     const ths=(MOV.theaters||[]);
@@ -2931,7 +2977,7 @@ async function addSource(raw,idx){
   if($('tastesheet').open&&tsKind==='sources') tsRerender();
 }
 // ----- What your hearts and bookings taught us: a ranked list per section, under "From your data" -----
-const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],dogs:['pets']};
+const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],activities:['outdoors','beach'],dogs:['pets']};
 const LVWORD={1:'Hearted',2:'Both in',3:'Booked'}, LVICON={1:'♥',2:'♥♥',3:'🎟'};
 let learnOpen=new Set();
 function learnedBlock(k){
@@ -2940,14 +2986,14 @@ function learnedBlock(k){
   const mine=new Set(likesOf(k).map(nkey));
   const all=[...L.names.values()].filter(o=>cats.includes(o.cat)).sort((a,b)=>b.w-a.w||b.lvl-a.lvl||a.n.localeCompare(b.n));
   const items=all.filter(o=>!skip.has(o.n.toLowerCase())), skipped=all.filter(o=>skip.has(o.n.toLowerCase()));
-  const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',dogs:'dogs'}[k];
+  const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',activities:'places and outings',dogs:'dogs'}[k];
   const open=learnOpen.has(k), rows=open?items:items.slice(0,TOPN);
   const row=(o,i)=>{const f=o.from.slice().sort((a,b)=>b.lvl-a.lvl||String(b.day).localeCompare(String(a.day))), top=f[0], more=f.length-1;
     const note=`${LVICON[top.lvl]} ${LVWORD[top.lvl]}${top.title.toLowerCase()!==o.n.toLowerCase()?`: ${top.title}`:''}${isoOK(top.day)?` · ${upDate(top.day)}`:''}${more?` · +${more} more`:''}`;
     const have=mine.has(o.n.toLowerCase());
     return `<li class="lv${top.lvl}"><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(o.n)}</b><small>${esc(note)}</small></span>
       <span class="tr-act">${have?'<span class="tr-in" title="In your list">✓ Yours</span>':`<button type="button" class="tr-add" data-topadd="${esc(o.n)}" aria-label="Add ${esc(o.n)} to your list">+</button>`}<button type="button" class="tr-x" data-topskip="${esc(o.n)}" aria-label="Don’t use ${esc(o.n)}">✕</button></span></li>`};
-  const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',dogs:'adoption event'}[k];
+  const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',activities:'hike, ride or class',dogs:'adoption event'}[k];
   return `<section class="upcard learncard${items.length?' has':''}" aria-labelledby="lc-h-${k}">
     <div class="ts-h"><h4 id="lc-h-${k}">From what you saved and booked</h4><span class="srcpill data">${DATAICON}From your data</span></div>
     ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ♥♥ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
@@ -2960,7 +3006,7 @@ function learnedBlock(k){
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -2974,9 +3020,9 @@ function goSlot(k,slot){
   if(!TCOPY[k]) return;
   tsKind=k; renderTaste();
   const tab=$('ts-nav').querySelector(`[data-tskind="${k}"]`); if(tab) tab.scrollIntoView({block:'nearest',inline:'center'});
-  const sh=$('tastesheet'), el=slot==='d'?sh.querySelector(`[data-tsdrop="${k}"]`):k==='sports'?sh.querySelector('.tteams'):sh.querySelector('#ts-add');
+  const sh=$('tastesheet'), el=slot==='d'?sh.querySelector(`[data-tsdrop="${k}"]`):k==='sports'?sh.querySelector('.tteams'):sh.querySelector(k==='activities'?'#act-love':'#ts-add');
   if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    if(el.id==='ts-add') el.focus({preventScroll:true}); else{el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600)}}
+    if(el.tagName==='INPUT') el.focus({preventScroll:true}); else{el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600)}}
 }
 function tsRerender(focusSel){
   const b=$('ts-body'), y=b.closest('dialog').scrollTop; renderTaste(); b.closest('dialog').scrollTop=y;
@@ -2992,6 +3038,13 @@ $('tastesheet').addEventListener('click',ev=>{
   const sp=t.closest('[data-srcpl]'); if(sp){srcPlace=sp.dataset.srcpl; sayAdd('',''); tsRerender(); return}
   const sd=t.closest('[data-srcdel]'); if(sd){const l=[...srcList()]; const [gone]=l.splice(+sd.dataset.srcdel,1); setProfile('sources',{added:l}); sayAdd('',''); tsRerender('#src-add'); if(gone) toast(`Removed ${gone.name||gone.host}`); return}
   const sr=t.closest('[data-srcre]'); if(sr){addSource('',+sr.dataset.srcre); return}
+  const ad=t.closest('[data-actdel],[data-actmove],[data-actmine]'); if(ad){
+    const [w,i]=(ad.dataset.actdel||ad.dataset.actmove||ad.dataset.actmine).split(':'), love=[...likesOf('activities')], tries=[...triesOf()], l=w==='love'?love:tries, n=l[+i];
+    if(ad.dataset.actdel!=null){l.splice(+i,1); saveActs(love,tries)}
+    else if(ad.dataset.actmove!=null){l.splice(+i,1); (w==='love'?tries:love).push(n); saveActs(love,tries); toast(w==='love'?`${n} moved to Want to try`:`${n} moved to Love doing`)}
+    else {saveActs(love,tries,[n]); toast(`${n} is yours now`)}
+    tsRerender(); return}
+  const as=t.closest('[data-actsug]'); if(as){const n=as.dataset.actsug; saveActs([...likesOf('activities'),n].filter((x,i,a)=>a.findIndex(y=>nkey(y)===nkey(x))===i),[...triesOf()],[n]); tsRerender('#act-love'); toast(`Added ${n}`); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
   const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
   const ta=t.closest('[data-topadd]'); if(ta){const n=ta.dataset.topadd;
@@ -3020,6 +3073,10 @@ $('tastesheet').addEventListener('click',ev=>{
 });
 $('tastesheet').addEventListener('submit',ev=>{
   const sf=ev.target.closest('[data-srcadd]'); if(sf){ev.preventDefault(); const i=sf.querySelector('input'); const v=i.value; i.value=''; addSource(v); return}
+  const af=ev.target.closest('[data-actadd]'); if(af){ev.preventDefault(); const inp=af.querySelector('input');
+    const vs=[...new Set(inp.value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))]; if(!vs.length) return;
+    const low=new Set(vs.map(nkey)), love=likesOf('activities').filter(x=>!low.has(nkey(x))), tries=triesOf().filter(x=>!low.has(nkey(x)));
+    (af.dataset.actadd==='love'?love:tries).push(...vs); saveActs(love,tries,vs); tsRerender('#act-'+af.dataset.actadd); return}
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   // Paste a whole list at once: commas, semicolons or new lines split it into names.
   const vs=[...new Set(f.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,80)).filter(Boolean))]; if(!vs.length) return;
