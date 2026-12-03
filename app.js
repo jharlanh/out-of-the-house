@@ -493,6 +493,9 @@ function actions(e,hero){
 }
 
 // ---------- Curated: #1 hero plus four tiles ----------
+// Rule (Harlan, Dec 3, 2026): the pick tiles, and only they, get the blue top edge and a rank circle. That means the
+// ranked picks #2-7 (filled circle) and the Something new card (outlined circle) in this section. The #1 keeps its
+// hero look. A pick repeated in the day feed keeps its "★ Top pick #N" eyebrow and gets no edge.
 // The refresh writes up to 7 picks plus a few ranked spares ("spare": true) that clear the same bar.
 // A spare only shows when a pick is cleared, hidden or over, and the list never pads past what qualifies.
 const PICKS_MAX=7;
@@ -757,7 +760,7 @@ function bigDate(e,mw){
 function renderCurated(){
   const list=curatedList();
   if(!isAll()){$('curated').hidden=true;return}
-  if(!list.length){const cu=discCard()+caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
+  if(!list.length){const cu=discCard(1)+caughtUp(0)+rankingBox();$('curated').hidden=!cu;$('curated').innerHTML=cu;return}
   $('curated').hidden=false;
   const [first,...rest]=list, t=first.e, m=cardModel(t,first.c.why);
   $('curated').innerHTML=`
@@ -783,7 +786,7 @@ function renderCurated(){
     ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>(m=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
-        <div class="rank">#${i+2} · ${esc(relTag(x.c.tag,x.e))}${pickTags(x.e)}${tileScore(x.e)}</div>
+        <div class="rank"><span class="rn" aria-label="Pick ${i+2}">${i+2}</span><span>${esc(relTag(x.c.tag,x.e))}${pickTags(x.e)}${tileScore(x.e)}</span></div>
         <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
         <div class="badges pbadges">${m.badges}</div>
         <h3>${esc(x.e.title)}</h3>
@@ -794,16 +797,17 @@ function renderCurated(){
         ${evLinks(x.e,'sm tl')}
         ${rowActs(m.e)}
         ${nope(x.e,1)}${heart(x.e,'t')}
-      </article>`)(cardModel(x.e,x.c.why))).join('')}</div>`:''}${discCard()}${caughtUp(list.length)}${rankingBox()}`;
+      </article>`)(cardModel(x.e,x.c.why))).join('')}</div>`:''}${discCard(list.length+1)}${caughtUp(list.length)}${rankingBox()}`;
 }
-// The 8th card: one thing from outside your usual, full width and narrower than a pick, with no rank number.
-function discCard(){
+// The 8th card: one thing from outside your usual, full width and narrower than a pick. It takes the next number
+// in an outlined circle (the ranked picks have filled ones), since it is a pick but not a ranked one.
+function discCard(n){
   if(!DISC||!scored()) return '';
   const e=DISC.e, m=cardModel(e,pickText(DISC).why);
   return `<article class="tile wide" data-ev="${esc(e.id)}">
       <a class="tilelink" href="#ev-${esc(e.id)}-c" data-jump="${esc(e.id)}"><span class="vh">Open ${esc(e.title)}</span></a>
       <div class="wl">
-        <div class="rank">Outside your usual · ${esc(CATS[e.cat]||'Pick')}${pickTags(e)}${tileScore(e)}</div>
+        <div class="rank"><span class="rn o" aria-label="Pick ${n||8}">${n||8}</span><span>Outside your usual · ${esc(CATS[e.cat]||'Pick')}${pickTags(e)}${tileScore(e)}</span></div>
         <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
         <div class="badges pbadges">${m.badges}</div>
         <h3>${esc(e.title)}</h3>
