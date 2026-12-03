@@ -1180,10 +1180,13 @@ function topMovies(keys){
   const today=todayISO(), inFeed=x=>{const k=(x.short||x.title).toLowerCase();return EVENTS.some(e=>upcoming(e,today)&&!gone(e)&&(e.title||'').toLowerCase().includes(k))};
   const picks=live.filter(x=>x.pick&&!inFeed(x)&&!wentTo(x)).sort((a,b)=>a.pick-b.pick);
   if(!picks.length||!keys.length) return {dated:null,anytime:[]};
-  const built=picks.map(f=>topMovie(keys,f,live.length));
+  const built=picks.map((f,i)=>topMovie(keys,f,live.length,i===0));
   return {dated:built.find(m=>m.day)||null,anytime:built.filter(m=>!m.day).slice(0,2)};
 }
-function topMovie(keys,f,n){
+// Label rule (Harlan, Dec 3, 2026): "pick" means the top 8 only. The best-ranked film shown in the feed is
+// "Movie of the week"; any other film row there reads "Also worth seeing". The best-ranked one always shows
+// (dated, or first in "Anytime this week").
+function topMovie(keys,f,n,lead){
   const ks=new Set(keys), ok=[];
   showsOf(f).forEach(x=>{if(!x.date||!ks.has(x.date)) return; const t=THEATERS.get(x.th); if(!t) return;
     const open=(x.times&&x.times.length?x.times:['']).filter(tm=>!(x.sold||[]).includes(tm)); if(open.length) ok.push({x,t,tm:open[0]})});
@@ -1196,7 +1199,7 @@ function topMovie(keys,f,n){
   return {day,html:`<details class="movies mtop" data-key="${esc(key)}"${OPEN.has(key)?' open':''}>
     <summary>
       <span class="mlogo" aria-hidden="true">${SVG(ICONS.film,24)}</span>
-      <span class="tn"><span class="mey">🎬 Top movie pick${tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''}</span><b>${esc(f.title)}</b>
+      <span class="tn"><span class="mey">🎬 ${lead?'Movie of the week':'Also worth seeing'}${tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''}</span><b>${esc(f.title)}</b>
         <span class="tsub">${esc(when)}</span>
         ${f.why?`<span class="mwhy">${esc(f.why)}</span>`:''}
       </span>
