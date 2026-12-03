@@ -3127,6 +3127,8 @@ const activeTrip=()=>trip&&(session||DEMO)?tripRow(trip)||null:null;
 const tripWaiting=()=>{const t=activeTrip();return !!t&&!TRIPDATA.has(t.id)};
 const placeName=t=>t?((TRIPDATA.get(t.id)||{}).place||t.place||'Trip'):'LA';
 const placeShort=t=>t?(String(placeName(t)).split(',')[0].trim()||'Trip'):'LA';
+// The list name: the city once the search has run; while it runs, what you typed, or “Near you”.
+const tripName=t=>TRIPDATA.has(t.id)?placeShort(t):(t.place||'Near you');
 function tripRange(t){
   const a=dt(t.start_day), b=dt(t.end_day), m=d=>MONTHS[d.getMonth()].slice(0,3);
   return t.start_day===t.end_day?`${m(a)} ${a.getDate()}`:a.getMonth()===b.getMonth()?`${m(a)} ${a.getDate()} to ${b.getDate()}`:`${m(a)} ${a.getDate()} to ${m(b)} ${b.getDate()}`;
@@ -3235,12 +3237,16 @@ function renderTripSheet(){
   const at=activeTrip(), today=todayISO();
   const signed=!!(session||DEMO);
   const row=(id,icon,name,sub,on)=>`<li><button type="button" class="tp-row${on?' on':''}" data-trip="${esc(id)}"><span class="tp-i" aria-hidden="true">${icon}</span><span class="tp-n">${esc(name)}</span><small>${esc(sub)}</small>${on?'<span class="tp-ck" aria-hidden="true">✓</span>':''}</button></li>`;
-  const trips=TRIPS.filter(t=>t.end_day>=isoAdd(today,-7)).slice(0,5);
+  // A saved trip is named by its city (from the finished search) and keeps the spot it was first
+  // searched from: picking it never looks up where you are now. Same city + same dates shows once.
+  const seen=new Set(), trips=TRIPS.filter(t=>t.end_day>=isoAdd(today,-7)).filter(t=>{const k=tripName(t).toLowerCase()+'|'+t.start_day+'|'+t.end_day; if(seen.has(k)&&!(at&&at.id===t.id)) return false; seen.add(k); return true}).slice(0,5);
+  const showForm=!trips.length||tsDraft.open;
   const [a,b]=tripDates();
   const seg=(k,v,label)=>`<button type="button" class="tp-seg" data-${k}="${v}" aria-pressed="${String(tsDraft[k==='tw'?'when':'far'])===String(v)}">${label}</button>`;
   $('tp-body').innerHTML=`
-    <ul class="tp-list" aria-label="Your places">${row('','🏠','LA','Home · your weekly picks',!at)}${trips.map(t=>row(t.id,'📍',t.place,`${tripRange(t)} · ${TRIPDATA.has(t.id)?'Ready':'Working on it'}`,at&&at.id===t.id)).join('')}</ul>
-    ${signed?`<form id="tp-form" novalidate>
+    <ul class="tp-list" aria-label="Your places">${row('','🏠','LA','Home · your weekly picks',!at)}${trips.map(t=>row(t.id,'📍',tripName(t),`${tripRange(t)} · ${TRIPDATA.has(t.id)?'Ready':'Working on it'}`,at&&at.id===t.id)).join('')}</ul>
+    ${signed&&!showForm?`<button type="button" class="tp-new" data-tnew>${SVG(XHAIR,18)}<span>New search</span><small>Somewhere new, or new dates</small></button>`:''}
+    ${signed&&showForm?`<form id="tp-form" novalidate>
       <h3>New search</h3>
       <div class="tp-segs tp-where" role="group" aria-label="Where">${`<button type="button" class="tp-seg" data-tm="here" aria-pressed="${tsDraft.mode!=='else'}">${SVG(XHAIR,14)} Where I am</button><button type="button" class="tp-seg" data-tm="else" aria-pressed="${tsDraft.mode==='else'}">Somewhere else</button>`}</div>
       ${tsDraft.mode==='else'?'':`<button type="button" class="tp-here" id="tp-here">${SVG(XHAIR,18)}<span>${tsDraft.lat!=null?'Using where you are now ✓':'Use where I am now'}</span>${tsDraft.lat!=null?`<small>${tsDraft.lat.toFixed(2)}, ${tsDraft.lng.toFixed(2)}</small>`:''}</button>`}
@@ -3255,12 +3261,12 @@ function renderTripSheet(){
       <div class="tp-segs">${seg('tf',15,'Walk · 15 min')}${seg('tf',30,'30 min drive')}${seg('tf',60,'1 hr drive')}</div>
       <p class="tp-help">From where you’re staying. Something you’d truly love can come from up to an hour away, marked “Worth the drive”.</p>
       <button type="submit" class="primary" id="tp-go">Find things to do</button>
-    </form>`:`<p class="muted">Sign in first: trips stay private to the two of you.</p><button type="button" class="primary wide" id="tp-signin">Sign in</button>`}`;
+    </form>`:''}${signed?'':`<p class="muted">Sign in first: trips stay private to the two of you.</p><button type="button" class="primary wide" id="tp-signin">Sign in</button>`}`;
   const p=$('tp-place'); if(p&&tsDraft.text) p.value=tsDraft.text;
 }
 function openTripSheet(){
   renderTripSheet(); $('tripsheet').showModal();
-  if((session||DEMO)&&tsDraft.lat==null&&tsDraft.mode!=='else'&&!activeTrip()) locate();
+  if((session||DEMO)&&tsDraft.lat==null&&tsDraft.mode!=='else'&&!activeTrip()&&!TRIPS.length) locate();
 }
 function locate(){
   if(!navigator.geolocation){tripSay('err','⚠ This browser can’t share your location. Type the place instead.');return}
@@ -3280,6 +3286,9 @@ async function submitTrip(ev){
   if(!a||!b||b<a){tripSay('err','The end date needs to be on or after the start date.');return}
   if(daysBetween(b,a)>14){tripSay('err','Keep it to two weeks or less.');return}
   const far=tsDraft.mode==='else';
+  // Same place and same dates as a search you already have: open that one instead of searching again.
+  const dup=TRIPS.find(t=>t.start_day===a&&t.end_day===b&&(far||text?(t.place||'').trim().toLowerCase()===text.toLowerCase()&&t.lat==null:t.lat!=null&&Math.abs(t.lat-tsDraft.lat)<=0.05&&Math.abs(t.lng-tsDraft.lng)<=0.05));
+  if(dup){tsDraft={when:'weekend',far:30,lat:null,lng:null,from:'',to:'',mode:'here'};$('tripsheet').close();setTrip(dup.id);toast(`You already have ${tripName(dup)} for those dates`);return}
   const row={place:text||'Near you',lat:far?null:tsDraft.lat,lng:far?null:tsDraft.lng,start_day:a,end_day:b,radius_min:tsDraft.far===15?15:tsDraft.far,walk:tsDraft.far===15};
   $('tp-go').disabled=true; tripSay('busy','Saving your search…');
   try{
@@ -3297,6 +3306,7 @@ async function submitTrip(ev){
 $('placebtn').addEventListener('click',openTripSheet);
 $('tripsheet').addEventListener('click',ev=>{
   const r=ev.target.closest('[data-trip]'); if(r){$('tripsheet').close();setTrip(r.dataset.trip);return}
+  if(ev.target.closest('[data-tnew]')){tsDraft.open=true;renderTripSheet();return}
   const w=ev.target.closest('[data-tw]'); if(w){tsDraft.text=$('tp-place').value;tsDraft.when=w.dataset.tw;renderTripSheet();return}
   const m=ev.target.closest('[data-tm]'); if(m){tsDraft.text=$('tp-place').value;tsDraft.mode=m.dataset.tm;if(tsDraft.mode==='else'){tsDraft.lat=tsDraft.lng=null;tsDraft.text='';renderTripSheet();tripSay('','');$('tp-place').focus()}else{renderTripSheet();if(tsDraft.lat==null)locate()}return}
   const f=ev.target.closest('[data-tf]'); if(f){tsDraft.text=$('tp-place').value;tsDraft.far=+f.dataset.tf;renderTripSheet();return}
