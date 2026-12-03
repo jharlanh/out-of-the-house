@@ -1397,3 +1397,8 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .sf-n small{color:var(--muted);font-size:12.5px}
 .sf-st{flex:none;font:700 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
 .sf-st.ok{background:var(--ok-bg);color:var(--ok-fg)} .sf-st.no{background:var(--warn-bg);color:var(--warn-fg)}
+
+/* Trip sheet: "New search" stays folded once you have a trip, so picking a saved place never
+   looks up where you are now (Dec 3, 2026). */
+.tp-new{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:14px;padding:10px 14px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--fg);font:600 15px var(--body);cursor:pointer;text-align:left}
+.tp-new small{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
