@@ -960,6 +960,15 @@ html.splashed .tabbar,html.splashed .bar,html.splashed main{visibility:hidden}
 .src .fstat{font-size:13.5px;padding:9px 12px}
 .src-all summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
 .src-all h4{margin:14px 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.srcrun{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.srcrun details>summary{cursor:pointer;font-size:14px;line-height:1.45;list-style:none;display:flex;gap:6px;align-items:baseline}
+.srcrun details>summary::-webkit-details-marker{display:none}
+.srcrun details>summary::after{content:'›';color:var(--muted);margin-left:auto;transition:transform .15s}
+.srcrun details[open]>summary::after{transform:rotate(90deg)}
+.srcrun .src-ok{color:var(--ok-fg)}
+.srcrun .src-bad>summary{color:var(--warn-fg);font-weight:600}
+.srcrun details>p,.srcrun details>ul{margin:6px 0 4px}
+.srckind{font-style:normal;font-weight:600;color:var(--fg)}
 .srcgroups{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .srcgroups li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.45}
 .srcgroups li span{color:var(--muted)}

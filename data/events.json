@@ -5267,5 +5267,112 @@
    "note": "He rarely tours; one Greek night.",
    "tix": "https://www.lagreektheatre.com/event/damien-rice/217/"
   }
- ]
+ ],
+ "sourceRun": {
+  "at": "2026-11-30",
+  "ok": [
+   "We Like LA",
+   "Secret LA",
+   "TimeOut LA",
+   "LAMag",
+   "Do LA",
+   "Discover LA",
+   "SFV Local",
+   "My Valley Pass",
+   "Book Club Chat",
+   "LA Literature",
+   "Live Talks LA",
+   "Troubadour",
+   "The Wiltern",
+   "Hollywood Palladium",
+   "The Bellwether",
+   "Hollywood Bowl",
+   "Greek Theatre",
+   "The Comedy Store",
+   "Laugh Factory",
+   "Hollywood Improv",
+   "Largo",
+   "Dynasty Typewriter",
+   "LACMA",
+   "The Broad",
+   "MOCA",
+   "Hammer",
+   "Getty",
+   "Academy Museum",
+   "New Beverly",
+   "American Cinematheque",
+   "Laemmle",
+   "Amazing Dogs Rescue",
+   "VBAS",
+   "LA Animal Services",
+   "Best Friends LA",
+   "Wags & Walks",
+   "Pasadena Humane",
+   "Manhattan Beach calendar"
+  ],
+  "partly": [
+   {
+    "name": "The Roxy",
+    "why": "Its calendar loads by script and showed nothing."
+   },
+   {
+    "name": "Hollywood Forever",
+    "why": "Its calendar loads by script, so only part of it read."
+   },
+   {
+    "name": "Vista",
+    "why": "Its session list showed only October dates."
+   },
+   {
+    "name": "Library Foundation ALOUD",
+    "why": "The upcoming list didn’t load."
+   },
+   {
+    "name": "UCB",
+    "why": "No dated shows on the page."
+   },
+   {
+    "name": "Flappers",
+    "why": "Showed only October."
+   },
+   {
+    "name": "CicLAvia",
+    "why": "No dated events listed."
+   }
+  ],
+  "failed": [
+   {
+    "name": "Reddit",
+    "why": "No screenshots this week (Reddit blocks automated readers)."
+   },
+   {
+    "name": "Thrillist",
+    "why": "Blocks automated readers."
+   },
+   {
+    "name": "Meetup",
+    "why": "Blocks automated readers."
+   },
+   {
+    "name": "BucketListers",
+    "why": "Its LA page errors."
+   },
+   {
+    "name": "Ticketmaster",
+    "why": "Event pages fail; dates come from the venue instead, with price TBC."
+   },
+   {
+    "name": "DICE",
+    "why": "Its pages error."
+   },
+   {
+    "name": "Barnes & Noble events",
+    "why": "Event pages wouldn’t load."
+   },
+   {
+    "name": "The Starlight",
+    "why": "No calendar we could find."
+   }
+  ]
+ }
 }
