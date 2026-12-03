@@ -26,6 +26,10 @@ Pick score: with `"scoring": 1` at the top level, the site scores every event (t
 Anyone can view the events. Only accounts created in Supabase whose email is in `allowed_users` can read or change hearts.
 New sign-ups are turned off in Supabase, and the sign-in request never creates accounts.
 
+## Source status
+
+`sourceRun` in `data/events.json` (`at`, `ok` names, `partly`/`failed` as `{name, why}`) feeds the "Last refresh" line in Taste Profile → Sources: a ✓ count of what read fine, and the ones that didn't fully work in an expandable. Without it, the site falls back to the "Sources" panel.
+
 ## Further out tab
 
 `later` in `data/events.json` feeds the "Further out" tab, grouped by month. Each entry: `cat`, `title`, `date` (YYYY-MM-DD, first date),

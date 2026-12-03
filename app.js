@@ -2813,6 +2813,31 @@ const OTHERWAY=[
   ['Thrillist','thrillist.com','Blocks automated readers.'],['Meetup','meetup.com','Blocks automated readers.'],
   ['BucketListers','bucketlisters.com','Its LA page errors.'],['MomsLA','momsla.com','Mostly kid-focused, so it’s skipped.']
 ];
+// What the last refresh managed to read (Harlan, Dec 3, 2026): a ✓ line with how many read fine, and the
+// ones that didn't fully work tucked in an expandable with the reason for each. Each refresh writes
+// `sourceRun` {at, ok:[names], partly:[{name,why}], failed:[{name,why}]} in events.json. Older data
+// without it falls back to the "Sources" panel the refresh writes (its Reached / Partly / Not reached lines).
+function lastRun(){
+  const r=DATA.sourceRun;
+  if(r&&Array.isArray(r.ok)){
+    const bad=[...(r.partly||[]).map(x=>[x,'Partly read']),...(r.failed||[]).map(x=>[x,'Not reached'])];
+    return {at:r.at, okN:r.ok.length, okList:r.ok.map(esc).join(', '), badN:bad.length,
+      badHtml:`<ul class="srcgroups">${bad.map(([x,k])=>`<li><b>${esc(x.name)}</b><span><em class="srckind">${k}.</em> ${esc(x.why||'')}</span></li>`).join('')}</ul>`};
+  }
+  const pnl=(DATA.panels||[]).find(p=>/source/i.test(p.title)); if(!pnl) return null;
+  const tpl=document.createElement('template'); tpl.innerHTML=sanitize(pnl.html);
+  const ps=[...tpl.content.querySelectorAll('p')], okP=ps.find(x=>/^\s*reached/i.test(x.textContent));
+  const rest=ps.filter(x=>x!==okP); if(!okP&&!rest.length) return null;
+  return {at:DATA.updated, okN:0, okList:okP?esc(okP.textContent.replace(/^\s*reached:?\s*/i,'')):'', badN:rest.length?-1:0, badHtml:rest.map(x=>x.outerHTML).join('')};
+}
+function runBlock(){
+  const r=lastRun(); if(!r) return '';
+  const when=r.at?`Last refresh, ${esc(dayLabel(dt(r.at)))}`:'Last refresh';
+  return `<div class="srcrun">
+    <details class="src-okd"><summary><span class="src-ok"><span aria-hidden="true">✓</span> <b>${when}:</b> ${r.okN?`${r.okN} read fine`:'what read fine'}</span></summary><p class="small muted">${r.okList}</p></details>
+    ${r.badN?`<details class="src-bad"><summary><span aria-hidden="true">⚠</span> ${r.badN>0?`${r.badN} didn’t fully work`:'Some didn’t fully work'}</summary>${r.badHtml}</details>`:''}
+  </div>`;
+}
 const srcList=()=>Array.isArray(tprof('sources').added)?tprof('sources').added:[];
 // ----- Sources by place (Dec 2, 2026; Harlan chose option 1) -----
 // Taste belongs to you and goes everywhere; sources belong to a place. Each source you add carries
@@ -2878,6 +2903,7 @@ function sourcesBlock(){
       :'<p class="muted small ts-empty">None yet. A favorite magazine, newsletter, venue or neighborhood blog all work.</p>'}
   </div>
   ${foundBlock()}${here!=='la'?'':`<div class="ts-blk"><div class="ts-h"><h3>What we already read</h3><span class="muted small">${n}+ sources</span></div>
+    ${runBlock()}
     <details class="src-all"><summary>See the list</summary><ul class="srcgroups">${builtin}</ul>
       <h4>Read another way, or skipped</h4><ul class="srcgroups">${OTHERWAY.map(([nm,,w])=>`<li><b>${esc(nm)}</b><span>${esc(w)}</span></li>`).join('')}</ul></details>
   </div>`}`;
