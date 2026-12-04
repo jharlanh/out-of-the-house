@@ -198,11 +198,10 @@ function updatedLine(){
   // Say how fresh it is in days, so nobody has to do the math. The exact date stays in the tooltip.
   const days=Math.round((dt(todayISO())-dt(u.slice(0,10)))/864e5);
   const ago=days<=0?'today':days===1?'yesterday':`${days} days ago`;
-  // Full refreshes run Monday and Thursday at about 6 AM, plus a quick check of the weekend picks Friday at about 6 AM.
-  const n=new Date(); n.setHours(6,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
-  while(![1,4,5].includes(n.getDay())) n.setDate(n.getDate()+1);
-  const stale=days>5;
-  return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${DOWL[n.getDay()].slice(0,3)} 6 AM${stale?' · <b class="stale">may be out of date</b>':''}`;
+  // A full refresh runs every morning (Harlan, Dec 3, 2026): about 6 AM for LA, about 5 AM for pilot households.
+  const hr=GUEST()?5:6, n=new Date(); n.setHours(hr,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
+  const stale=days>2, tmr=n.getDate()!==new Date().getDate();
+  return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${tmr?'tomorrow':'today'} ${hr} AM${stale?' · <b class="stale">may be out of date</b>':''}`;
 }
 // Has an event already finished today? Uses "until 9 PM" or a range's end when given, else the last time
 // mentioned + 3 hours (so "4 PM, 21+ party 10 PM" runs late). No time, multi-day, or another day: never "over".
@@ -688,8 +687,12 @@ function leanOf(){
 function scoreOf(e,lean){
   const parts=[], add=(k,v,note)=>parts.push([k,v,note||'']);
   const g=e.guess||{}, nm=x=>x?LVLNAME[x.t]||'match':'';
-  const H=e.match?fitN(e.match):Math.max(0,Math.min(3,+g.h||0)), E=e.ematch?fitN(e.ematch):Math.max(0,Math.min(3,+g.e||0));
-  add(NM.h+' fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
+  let H=e.match?fitN(e.match):Math.max(0,Math.min(3,+g.h||0)); const E=e.ematch?fitN(e.ematch):Math.max(0,Math.min(3,+g.e||0));
+  // A new household's walkthrough answers count at once (Harlan, Dec 3, 2026: personal from the first screen):
+  // a category they said they're into is read as a guess of 2 until the next run brings real matches.
+  const said=!e.match&&H<2&&saidInto(e.cat);
+  if(said) H=2;
+  add(NM.h+' fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:said?`2/3 · you picked ${(CATS[e.cat]||e.cat).toLowerCase()}`:H?`${H}/3 · guess`:'no match');
   add((NM.e||'Partner')+' fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
   if(H>=2&&E>=2) add('Match for both',W.both);
   // Recent listening: the artist (or the favorite a related act is like) is on repeat for one of you lately.
@@ -715,6 +718,24 @@ function scoreOf(e,lean){
   return {total:parts.reduce((a,p)=>a+p[1],0),parts,must:isMust(e)&&!went,went,H,E,learned};
 }
 const S=e=>SC.get(e.id)||scoreOf(e,null);
+// Walkthrough buckets (WZ_BUCKETS) to the feed's categories.
+const BUCKET_CATS={music:['music'],movies:['film'],sports:['sports'],stage:['stage'],comedy:['comedy'],books:['books'],activities:['outdoors','beach','market'],dogs:['pets']};
+function saidInto(cat){
+  if(!GUEST()) return false;
+  const picked=tprof('activities').interests;
+  return Array.isArray(picked)&&picked.some(b=>(BUCKET_CATS[b]||[]).includes(cat));
+}
+// After the walkthrough, until a run has used the answers: say the personal picks are on the way.
+// The pilot's hourly check (7 AM to 11 PM Pacific) rebuilds a feed once its Taste Profile changes.
+function buildingBand(){
+  if(!GUEST()||tab!=='now') return '';
+  const done=tprof('activities').onboarded; if(!done) return '';
+  const ts=(DATA.sourceRun||{}).ts; // a feed without ts predates this rule, so it hasn't used the answers
+  if(ts&&new Date(ts)>=new Date(done)) return '';
+  const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'}).format(new Date());
+  const when=h>=7&&h<22?'within about an hour':'by morning';
+  return `<div class="tripband">${SPARK||''}<span><b>Your personal picks arrive ${when}.</b> We’re matching ${esc(cityName())} to what you told us. For now, the kinds of things you picked are at the top.</span></div>`;
+}
 // Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
 // category losing 6 so one kind of outing can't take all 7. Only cards at 20+ that fit one of you can be a
 // top pick: on a thin week the list gets shorter instead of padded.
@@ -1279,7 +1300,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-trailer]
 function viewHead(){
   const upd=updatedLine();
   if(query.trim()){ $('tripband').innerHTML=''; $('vtitle').textContent='Search'; $('vsub').innerHTML=upd; return }
-  $('tripband').innerHTML=tripBand();
+  $('tripband').innerHTML=tripBand()||buildingBand();
   const at=activeTrip();
   if(tab==='now'&&at){
     $('vtitle').textContent=`${placeShort(at)} · ${tripRange(at)}`;
@@ -3532,7 +3553,8 @@ function wzGo(i){
     const done=i>=WZ.steps.length; WZ=null;
     setProfile('activities',{onboarded:new Date().toISOString()});
     $('tastesheet').close(); store.set('oo-wz-later','1');
-    if(done) toast(`You’re set. Your first ${cityName()} picks arrive by tomorrow morning.`);
+    render(); // the re-sort: the kinds of things they picked move up right away
+    if(done) toast(`You’re set. The kinds of things you picked are at the top, and your personal picks are being built.`);
     return;
   }
   // How far they got, for the pilot dashboard's "walkthrough" line (a number, nothing they typed).

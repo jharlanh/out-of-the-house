@@ -58,6 +58,12 @@ await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.screenshot({path:`${OUT}/guest-phone-step-sources.png`});
+// Finish: the picked kinds move up at once, and a band says the personal picks are on the way.
+await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(600);
+await pg.evaluate(()=>window.scrollTo(0,0)); await pg.waitForTimeout(200);
+await pg.screenshot({path:`${OUT}/guest-phone-after-walkthrough.png`});
+const band=await pg.evaluate(()=>document.getElementById('tripband').innerText);
+if(!/personal picks arrive/.test(band)) fails.push('no "personal picks arrive" band after the walkthrough');
 await pg.context().close();
 // 2. Guest household, laptop feed.
 pg=await open({}); await pg.screenshot({path:`${OUT}/guest-laptop-feed.png`}); await pg.context().close();
