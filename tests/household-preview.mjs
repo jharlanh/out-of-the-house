@@ -16,7 +16,7 @@ const wk=(o,d,h,b,x)=>({week:WKS[wi++],days_opened:o,hearts:h,booked:b,hides:x})
 const pilot=[{id:'home',household:'Home',city:'la',people:2,weeks:[],taste_sections:4,hearts_by_source:{}},
   {id:'sb',household:'Sample household',city:'sb',people:1,taste_sections:6,
    weeks:[wk(5,0,9,1,4),wk(3,0,4,0,2),wk(2,0,2,0,1),wk(0,0,0,0,0)],
-   onboard:{done:false,step:4,steps:6},first_visit:'2026-11-09',first_heart:'2026-11-10',hearts_2w:13,hearts_top_2w:6,
+   onboard:{done:false,step:4,steps:6,dayoff:true},first_visit:'2026-11-09',first_heart:'2026-11-10',hearts_2w:13,hearts_top_2w:6,
    hearts_by_source:{'SB Independent':6,"Chaucer's Books":3,'SOhO Music Club':2,'UCSB Arts & Lectures':1,unknown:1}}];
 const pilotStats={sb:{at:'2026-12-04',sources:[{name:'SB Independent',picks:18,status:'ok'},{name:"Chaucer's Books",picks:5,status:'ok'},{name:'SOhO Music Club',picks:7,status:'ok'},
   {name:'UCSB Arts & Lectures',picks:6,status:'ok'},{name:'Edhat',picks:9,status:'repeats',note:'mostly repeats'},{name:'Visit Santa Barbara',picks:0,status:'failed',note:'couldn’t read'}],
@@ -46,7 +46,7 @@ await pg.screenshot({path:`${OUT}/guest-phone-feed.png`});
 const txt=await pg.evaluate(()=>document.body.innerText);
 for(const bad of ['Harlan','Emily','Bill Burr','Sherman Oaks','EH!']) if(txt.includes(bad)) fails.push(`guest feed shows "${bad}"`);
 await pg.evaluate(()=>window.OOTH_TEST.showWelcome()); await pg.waitForTimeout(300);
-await pg.evaluate(()=>{document.querySelectorAll('[data-wlk="music"],[data-wlk="books"],[data-wlk="activities"],[data-wlk="holidays"],[data-wlk="dogs"]').forEach(b=>b.click());document.getElementById('wl-day').value='A farmers market, then a hike with a view, then live music somewhere small'});
+await pg.evaluate(()=>{document.querySelectorAll('[data-wlk="music"],[data-wlk="books"],[data-wlk="activities"],[data-wlk="comedy"],[data-wlk="dogs"]').forEach(b=>b.click());document.getElementById('wl-day').value='A farmers market, then a hike with a view, then live music somewhere small'});
 await pg.screenshot({path:`${OUT}/guest-phone-welcome.png`});
 await pg.evaluate(()=>document.querySelector('[data-wlgo]').click()); await pg.waitForTimeout(500);
 const tsTxt=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
@@ -55,19 +55,25 @@ await pg.screenshot({path:`${OUT}/guest-phone-step-music.png`});
 await pg.evaluate(()=>{const d=document.getElementById('tastesheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-music-bottom.png`});
 // Walk to the Books step (steps follow the popular order, so Activities may come first).
-for(let i=0;i<4&&!(await pg.evaluate(()=>/Books/.test((document.querySelector('.wzname')||{}).textContent||'')));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
+for(let i=0;i<4&&!(await pg.evaluate(()=>/Books/.test((document.getElementById('wz-t')||{}).textContent||'')));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
 // Books: add a venue of your own (Harlan's dry run, Dec 3).
 await pg.evaluate(()=>{const i=document.getElementById('ts-venadd');i.value='Granada Theatre';i.form.requestSubmit()}); await pg.waitForTimeout(300);
 await pg.evaluate(()=>{const f=document.querySelector('[data-tsvenadd]');f.scrollIntoView({block:'center'})}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-books-venues.png`});
-if(!(await pg.evaluate(()=>!!document.querySelector('[data-tsven="Granada Theatre"]')))) fails.push('added venue not shown');
-// At most 5 steps, no Sources step (Harlan, Dec 4, 2026). 5 buckets tapped: Books & talks is step 3 of 5.
-const stepTxt=await pg.evaluate(()=>document.querySelector('.wzstep').textContent);
-if(!/3 of 5$/.test(stepTxt)) fails.push(`walkthrough should be 5 steps, shows "${stepTxt}"`);
+if(!(await pg.evaluate(()=>!!document.querySelector('[data-wzven="Granada Theatre"][aria-pressed="true"]')))) fails.push('added venue not shown');
+// At most 5 steps, no Sources step (Harlan, Dec 4, 2026). 5 buckets tapped: Books & talks is step 4 of 5 (tile order).
+const stepTxt=await pg.evaluate(()=>document.querySelector('.wz-step').textContent);
+if(!/4 of 5$/.test(stepTxt)) fails.push(`walkthrough should be 5 steps, shows "${stepTxt}"`);
 for(let i=0;i<3&&!(await pg.evaluate(()=>/Finish/.test(document.querySelector('[data-wznext]').textContent)));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
-if(!(await pg.evaluate(()=>/5 of 5$/.test(document.querySelector('.wzstep').textContent)))) fails.push('last step should be 5 of 5');
-// Finish: the picked kinds move up at once, and a band says the personal picks are on the way.
+if(!(await pg.evaluate(()=>/5 of 5$/.test(document.querySelector('.wz-step').textContent)))) fails.push('last step should be 5 of 5');
+// Finish: a "You're set" screen plays back what they added (Harlan, Dec 4, 2026), then the feed.
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(600);
+await pg.screenshot({path:`${OUT}/guest-phone-finish.png`});
+const fin=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
+if(!/You’re set/.test(fin)) fails.push('no "You’re set" screen after the last step');
+if(!/Granada Theatre/.test(fin)) fails.push('"You’re set" recap misses the venue added in Books');
+if(!/personal picks arrive/.test(fin)) fails.push('"You’re set" screen doesn’t say when picks arrive');
+await pg.evaluate(()=>document.querySelector('[data-wzdone]').click()); await pg.waitForTimeout(600);
 await pg.evaluate(()=>window.scrollTo(0,0)); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-after-walkthrough.png`});
 const band=await pg.evaluate(()=>document.getElementById('tripband').innerText);

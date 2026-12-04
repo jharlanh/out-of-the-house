@@ -266,7 +266,9 @@ returns json language sql stable security definer set search_path = '' as $$
       -- Walkthrough: finished, or how far they got (step numbers only, never what they typed).
       'onboard', (select json_build_object('done', coalesce(bool_or(t.profile ? 'onboarded'), false),
                          'step',  max(case when t.profile ->> 'wz_step'  ~ '^[0-9]{1,2}$' then (t.profile ->> 'wz_step')::int end),
-                         'steps', max(case when t.profile ->> 'wz_steps' ~ '^[0-9]{1,2}$' then (t.profile ->> 'wz_steps')::int end))
+                         'steps', max(case when t.profile ->> 'wz_steps' ~ '^[0-9]{1,2}$' then (t.profile ->> 'wz_steps')::int end),
+                         -- Whether the ideal-day-off box was filled in: yes or no, never the text (Dec 4, 2026).
+                         'dayoff', coalesce(bool_or(char_length(btrim(coalesce(t.profile ->> 'dayoff', ''))) > 0), false))
                   from public.taste t join public.allowed_users a on a.email = t.email
                   where a.household_id = hh.id and t.kind = 'activities'),
       -- Time to first heart: their first day on the site, and the day of their first heart.
