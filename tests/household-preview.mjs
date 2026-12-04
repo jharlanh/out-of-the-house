@@ -54,14 +54,14 @@ for(const bad of ['Pinback','Radiohead','Bill Burr','Troubadour','Hiking']) if(t
 await pg.screenshot({path:`${OUT}/guest-phone-step-music.png`});
 await pg.evaluate(()=>{const d=document.getElementById('tastesheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-music-bottom.png`});
-await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+// Walk to the Books step (steps follow the popular order, so Activities may come first).
+for(let i=0;i<4&&!(await pg.evaluate(()=>/Books/.test((document.querySelector('.wzname')||{}).textContent||'')));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
 // Books: add a venue of your own (Harlan's dry run, Dec 3).
 await pg.evaluate(()=>{const i=document.getElementById('ts-venadd');i.value='Granada Theatre';i.form.requestSubmit()}); await pg.waitForTimeout(300);
 await pg.evaluate(()=>{const f=document.querySelector('[data-tsvenadd]');f.scrollIntoView({block:'center'})}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-books-venues.png`});
 if(!(await pg.evaluate(()=>!!document.querySelector('[data-tsven="Granada Theatre"]')))) fails.push('added venue not shown');
-await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
-await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+for(let i=0;i<4&&!(await pg.evaluate(()=>/source/i.test((document.querySelector('.wzname')||{}).textContent||'')));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
 await pg.screenshot({path:`${OUT}/guest-phone-step-sources.png`});
 // Finish: the picked kinds move up at once, and a band says the personal picks are on the way.
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(600);
@@ -69,6 +69,23 @@ await pg.evaluate(()=>window.scrollTo(0,0)); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-after-walkthrough.png`});
 const band=await pg.evaluate(()=>document.getElementById('tripband').innerText);
 if(!/personal picks arrive/.test(band)) fails.push('no "personal picks arrive" band after the walkthrough');
+// New sections (Dec 4, 2026): Day trips (range + Santa Barbara ideas), Animals, Food & drink, Health & fitness, Holidays, Beaches.
+await pg.evaluate(()=>window.OOTH_TEST.openTaste('daytrips')); await pg.waitForTimeout(400);
+await pg.evaluate(()=>{document.querySelector('[data-tsrange="60"]').click()}); await pg.waitForTimeout(200);
+await pg.evaluate(()=>{document.querySelector('[data-tsidea="Ojai"]').click()}); await pg.waitForTimeout(200);
+await pg.screenshot({path:`${OUT}/guest-phone-daytrips.png`});
+const dtx=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
+if(!/Solvang/.test(dtx)) fails.push('no Santa Barbara day trip ideas');
+if(/Palm Springs/.test(dtx)) fails.push('guest sees LA day trip ideas');
+if(!(await pg.evaluate(()=>document.querySelector('[data-tsrange="60"]').getAttribute('aria-pressed')==='true'))) fails.push('range not saved');
+for(const k of ['dogs','food','fitness','holidays','beaches']){
+  await pg.evaluate(k=>{document.querySelector(`[data-tskind="${k}"]`).click()},k); await pg.waitForTimeout(250);
+  const first=await pg.evaluate(()=>{const b=document.querySelector('[data-tsidea]'); if(!b) return ''; const n=b.dataset.tsidea; b.click(); return n}); await pg.waitForTimeout(200);
+  if(!first) fails.push(`no ideas in ${k}`);
+  else if(!(await pg.evaluate(n=>[...document.querySelectorAll('.tlikes li')].some(li=>li.textContent.includes(n)),first))) fails.push(`idea not added in ${k}`);
+  await pg.screenshot({path:`${OUT}/guest-phone-${k}.png`});
+}
+await pg.evaluate(()=>document.getElementById('tastesheet').close());
 await pg.context().close();
 // 2. Guest household, laptop feed.
 pg=await open({}); await pg.screenshot({path:`${OUT}/guest-laptop-feed.png`}); await pg.context().close();

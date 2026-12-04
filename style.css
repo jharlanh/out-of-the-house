@@ -1483,3 +1483,5 @@ dialog.pilotsheet{max-width:980px;width:calc(100% - 32px)}
 @media (max-width:700px){.pl-hl li{grid-template-columns:1fr}.pl-hl .pl-q{grid-row:auto}.pl-hl .small{grid-column:1}.pl-kpis{grid-template-columns:repeat(2,1fr)}.pl-two{grid-template-columns:1fr}.pl-t{font-size:12px}}
 .wzlater{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-size:13.5px;line-height:1.45}
 .wzlater b{color:var(--title)}
+/* Day trips: how far, one way (Dec 4, 2026) */
+.ts-blk .trange{display:inline-flex;margin-top:6px}
