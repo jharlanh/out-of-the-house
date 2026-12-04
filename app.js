@@ -3613,7 +3613,6 @@ function pilotBlock(h,st){
 const PL_CALL=[
   ['Did you go?','Which picks did you actually go to, even ones you never hearted or booked here?'],
   ['Discovery','Of what you hearted, what hadn’t you heard of before?'],
-  ['Fit','If you couldn’t use this anymore, would you be very disappointed, somewhat disappointed, or not disappointed?'],
   ['Feels like you?','Did the picks feel like you, or like a generic list of what’s on in town?'],
   ['Fresh?','Where do you usually hear about things? Did anything here beat that?'],
   ['Missing','What did you wish was on there that wasn’t?']];
