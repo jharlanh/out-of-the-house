@@ -3520,7 +3520,9 @@ function wzBar(){
 function wzFoot(){
   if(!WZ) return '';
   const last=WZ.i>=WZ.steps.length-1;
-  return `<div class="wzfoot"><button type="button" class="linkbtn" data-wzback>${WZ.i?'← Back':'Skip all'}</button><button type="button" class="pbtn wznext" data-wznext>${last?'Finish':'Next: '+esc(wzLabel(WZ.steps[WZ.i+1]))}</button></div>`;
+  // Music step: Spotify's file takes days to arrive, so say plainly it can wait (Harlan, Dec 3, 2026).
+  const sp=WZ.steps[WZ.i]==='music'?`<div class="wzlater"><b>Spotify history: upload now or later.</b> <span>Spotify emails the file, which can take a few days. Upload it whenever it arrives: Taste Profile, then Music, then “How to get the file” has the steps.</span> <button type="button" class="linkbtn" data-wzspot>Upload it now</button></div>`:'';
+  return `${sp}<div class="wzfoot"><button type="button" class="linkbtn" data-wzback>${WZ.i?'← Back':'Skip all'}</button><button type="button" class="pbtn wznext" data-wznext>${last?'Finish':'Next: '+esc(wzLabel(WZ.steps[WZ.i+1]))}</button></div>`;
 }
 function wzGo(i){
   if(!WZ) return;
@@ -3536,6 +3538,7 @@ function wzGo(i){
 $('tastesheet').addEventListener('click',ev=>{
   if(ev.target.closest('[data-wznext]')) wzGo(WZ.i+1);
   else if(ev.target.closest('[data-wzback]')) wzGo(WZ.i?WZ.i-1:-1);
+  else if(ev.target.closest('[data-wzspot]')){const c=$('tastesheet').querySelector('[data-tsdrop="music"]');if(c)c.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})}
 });
 function maybeWelcome(){
   if(!GUEST()||(!session&&!DEMO)||WZ||store.get('oo-wz-later')==='1'||tprof('activities').onboarded) return;

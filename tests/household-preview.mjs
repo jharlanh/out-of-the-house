@@ -49,6 +49,8 @@ await pg.evaluate(()=>document.querySelector('[data-wlgo]').click()); await pg.w
 const tsTxt=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
 for(const bad of ['Pinback','Radiohead','Bill Burr','Troubadour','Hiking']) if(tsTxt.includes(bad)) fails.push(`guest Taste Profile shows "${bad}"`);
 await pg.screenshot({path:`${OUT}/guest-phone-step-music.png`});
+await pg.evaluate(()=>{const d=document.getElementById('tastesheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200);
+await pg.screenshot({path:`${OUT}/guest-phone-step-music-bottom.png`});
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
