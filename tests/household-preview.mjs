@@ -61,10 +61,11 @@ await pg.evaluate(()=>{const i=document.getElementById('ts-venadd');i.value='Gra
 await pg.evaluate(()=>{const f=document.querySelector('[data-tsvenadd]');f.scrollIntoView({block:'center'})}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-books-venues.png`});
 if(!(await pg.evaluate(()=>!!document.querySelector('[data-tsven="Granada Theatre"]')))) fails.push('added venue not shown');
-// At most 3 steps, no Sources step (Harlan, Dec 4, 2026).
+// At most 5 steps, no Sources step (Harlan, Dec 4, 2026). 5 buckets tapped: Books & talks is step 3 of 5.
 const stepTxt=await pg.evaluate(()=>document.querySelector('.wzstep').textContent);
-if(!/of 3$/.test(stepTxt)) fails.push(`walkthrough should be 3 steps, shows "${stepTxt}"`);
-if(!(await pg.evaluate(()=>/Finish/.test(document.querySelector('[data-wznext]').textContent)))) fails.push('books should be the last step');
+if(!/3 of 5$/.test(stepTxt)) fails.push(`walkthrough should be 5 steps, shows "${stepTxt}"`);
+for(let i=0;i<3&&!(await pg.evaluate(()=>/Finish/.test(document.querySelector('[data-wznext]').textContent)));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
+if(!(await pg.evaluate(()=>/5 of 5$/.test(document.querySelector('.wzstep').textContent)))) fails.push('last step should be 5 of 5');
 // Finish: the picked kinds move up at once, and a band says the personal picks are on the way.
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(600);
 await pg.evaluate(()=>window.scrollTo(0,0)); await pg.waitForTimeout(200);

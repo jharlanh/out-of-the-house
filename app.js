@@ -3607,7 +3607,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]
 // closing it early only stops it coming back on this device.
 const WZ_BUCKETS=[['music','Live music'],['food','Food & drink'],['comedy','Comedy'],['activities','Outdoors & activities'],['beaches','Beaches'],['movies','Movies'],['fitness','Health & fitness'],['sports','Sports'],['stage','Theater & stage'],['books','Books & talks'],['daytrips','Day trips'],['dogs','Animals'],['holidays','Holidays']];
 let WZ=null; // {steps:[kind…], rest, i}
-const WZ_MAX=3;
+const WZ_MAX=5;
 const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
 function wzBar(){
   if(!WZ) return '';
@@ -3656,7 +3656,7 @@ if($('welcome')){
       const day=$('wl-day').value.trim().slice(0,600);
       setProfile('activities',{dayoff:day,interests:picked});
       $('welcome').close();
-      // At most 3 steps (Harlan, Dec 4, 2026): the first 3 they tapped, in the filter order. Every bucket they
+      // At most 5 steps (Harlan, Dec 4, 2026): the first 5 they tapped, in the filter order. Every bucket they
       // tapped still re-sorts the feed at once; the rest, and Sources, wait in the Taste Profile.
       WZ={steps:(picked.length?picked:['music','food','activities']).slice(0,WZ_MAX),rest:Math.max(0,picked.length-WZ_MAX),i:0};
       setProfile('activities',{wz_step:1,wz_steps:WZ.steps.length});
