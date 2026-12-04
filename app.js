@@ -2348,6 +2348,11 @@ const SPORTS=[['dodgers','Dodgers'],['kings','Kings'],['ducks','Ducks'],['lakers
   ['angels','Angels'],['clippers','Clippers'],['rams','Rams'],['chargers','Chargers'],['sparks','Sparks'],['angelcity','Angel City FC'],['ucla','UCLA'],['usc','USC']];
 const SPORTS_SEED_LA=['dodgers','kings','ducks','lakers','lafc','galaxy','bananas'];
 const sportsSeed=()=>GUEST()?[]:SPORTS_SEED_LA;
+// Teams to tick, per city (Harlan, Dec 4, 2026: a Santa Barbara household was shown LA teams as "our guess").
+// Santa Barbara: local teams first, then the LA pro teams people there still follow. Guests start with no guess.
+const SPORTS_SB=[['sbsky','Santa Barbara Sky FC'],['gauchos','UCSB Gauchos'],['foresters','Santa Barbara Foresters'],['westmont','Westmont Warriors'],
+  ['dodgers','Dodgers'],['lakers','Lakers'],['rams','Rams'],['chargers','Chargers'],['kings','Kings'],['lafc','LAFC'],['galaxy','Galaxy'],['clippers','Clippers'],['angels','Angels'],['ducks','Ducks'],['angelcity','Angel City FC']];
+const sportsList=()=>GUEST()&&HH.city==='sb'?SPORTS_SB:SPORTS;
 // Venues to tick, per city. A city without a list just doesn't show the venue row.
 const VENUES_SB={
   music:['Santa Barbara Bowl','Arlington Theatre','Lobero Theatre','Granada Theatre','SOhO Music Club','Velvet Jones','Campbell Hall (UCSB)'],
@@ -2790,7 +2795,7 @@ function buildList(sources,k){
   }
   let items=[...C.values()];
   if(k==='sports'){ // Only names that match a team we know, so a tick can follow.
-    items=items.map(x=>{const t=SPORTS.find(([id,l])=>x.n.toLowerCase().includes(l.toLowerCase())||l.toLowerCase().includes(x.n.toLowerCase()));return t?{n:t[1],c:x.c}:null}).filter(Boolean);
+    items=items.map(x=>{const t=sportsList().find(([id,l])=>x.n.toLowerCase().includes(l.toLowerCase())||l.toLowerCase().includes(x.n.toLowerCase()));return t?{n:t[1],c:x.c}:null}).filter(Boolean);
     const m=new Map(); items.forEach(x=>m.set(x.n,(m.get(x.n)||0)+x.c)); items=[...m].map(([nm,c])=>({n:nm,c}));
   }
   return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs'}[k]||'names',
@@ -2940,7 +2945,7 @@ const DATAICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stro
 let topOpen=new Set(); // sections where "Show all" is open
 // The ranked list from your upload: what the picks lean on, kept apart from what you typed.
 function topList(k,t){
-  const fr=fromOf(k), mine=new Set(likesOf(k).filter(x=>fr[x.toLowerCase()]!=='guess').map(nkey)), on=k==='sports'?new Set(teamsOf().map(id=>(SPORTS.find(s=>s[0]===id)||[])[1])):null;
+  const fr=fromOf(k), mine=new Set(likesOf(k).filter(x=>fr[x.toLowerCase()]!=='guess').map(nkey)), on=k==='sports'?new Set(teamsOf().map(id=>(sportsList().find(s=>s[0]===id)||[])[1])):null;
   const open=topOpen.has(k), rows=open?t.items:t.items.slice(0,TOPN);
   const row=(x,i)=>{const have=on?on.has(x.n):mine.has(nkey(x.n));
     return `<li><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(x.n)}${x.hot?' <i class="tr-hot">On repeat</i>':''}</b>${x.note?`<small>${esc(x.note)}</small>`:''}</span>
@@ -2978,8 +2983,8 @@ function uploadCard(k){
 }
 function sportsBlock(){
   const on=new Set(teamsOf());
-  return `<div class="ts-blk"><div class="ts-h"><h3>${esc(TCOPY.sports.h)}</h3>${isGuess('sports')?'<span class="guess">Our guess</span>':''}</div>
-    <div class="tteams">${SPORTS.map(([id,l])=>`<button type="button" class="tteam" data-tsteam="${id}" aria-pressed="${on.has(id)}"><i class="ck" aria-hidden="true">✓</i>${esc(l)}</button>`).join('')}</div>
+  return `<div class="ts-blk"><div class="ts-h"><h3>${esc(TCOPY.sports.h)}</h3>${isGuess('sports')&&sportsSeed().length?'<span class="guess">Our guess</span>':''}</div>
+    <div class="tteams">${sportsList().map(([id,l])=>`<button type="button" class="tteam" data-tsteam="${id}" aria-pressed="${on.has(id)}"><i class="ck" aria-hidden="true">✓</i>${esc(l)}</button>`).join('')}</div>
     <p class="muted small">Club seats and premium experiences get flagged first, whatever the team.</p></div>`;
 }
 // ----- Sources: what the refresh reads, plus any site you add -----
@@ -3226,7 +3231,7 @@ $('tastesheet').addEventListener('click',ev=>{
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
   const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
   const ta=t.closest('[data-topadd]'); if(ta){const n=ta.dataset.topadd;
-    if(tsKind==='sports'){const id=(SPORTS.find(x=>x[1]===n)||[])[0]; if(id){const s=new Set(teamsOf()); s.add(id); setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))})}}
+    if(tsKind==='sports'){const id=(sportsList().find(x=>x[1]===n)||[])[0]; if(id){const s=new Set(teamsOf()); s.add(id); setProfile('sports',{teams:sportsList().map(x=>x[0]).filter(x=>s.has(x))})}}
     else saveLikes(tsKind,[...likesOf(tsKind).filter(x=>nkey(x)!==nkey(n)),n].slice(-60),[n]);
     tsRerender(); toast(`Added ${n} to your list`); return}
   const tk=t.closest('[data-topskip]'); if(tk){const n=tk.dataset.topskip, sk=tprof(tsKind).topSkip||[];
@@ -3237,7 +3242,7 @@ $('tastesheet').addEventListener('click',ev=>{
   if(t.closest('[data-spconnect]')){spConnect(); return}
   const tl=t.closest('[data-topall]'); if(tl){const k=tl.dataset.topall; topOpen.has(k)?topOpen.delete(k):topOpen.add(k); tsRerender(`[data-topall="${k}"]`); return}
   const tm=t.closest('[data-tsteam]'); if(tm){const s=new Set(teamsOf()), id=tm.dataset.tsteam; s.has(id)?s.delete(id):s.add(id);
-    setProfile('sports',{teams:SPORTS.map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
+    setProfile('sports',{teams:sportsList().map(x=>x[0]).filter(x=>s.has(x))}); tsRerender(`[data-tsteam="${id}"]`); return}
   const vn=t.closest('[data-tsven]'); if(vn){const n=vn.dataset.tsven, v=venuesOf(tsKind);
     const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';
     v.fav=v.fav.filter(x=>x!==n); v.avoid=v.avoid.filter(x=>x!==n);
