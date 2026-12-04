@@ -5516,7 +5516,6 @@
   "at": "2026-12-04",
   "ok": [
    "We Like LA",
-   "Secret LA",
    "Discover LA",
    "Do LA",
    "The Comedy Store",
@@ -5528,7 +5527,15 @@
    "Getty",
    "Academy Museum",
    "Newsletters (email)",
-   "Meetup"
+   "Meetup",
+   "Troubadour",
+   "The Bellwether",
+   "Lodge Room",
+   "The Wiltern",
+   "Vroman’s",
+   "Skylight Books",
+   "SFV Local",
+   "Secret Los Angeles"
   ],
   "partly": [
    {
@@ -5542,6 +5549,14 @@
    {
     "name": "Hammer Museum",
     "why": "Only the first page of the calendar loaded."
+   },
+   {
+    "name": "The Roxy",
+    "why": "The homepage shows no listings, only the Jingle Bell banner (8 nights from Dec 9)."
+   },
+   {
+    "name": "Flappers",
+    "why": "The calendar page only showed old dates, nothing for the next 2 weeks."
    }
   ],
   "failed": [
@@ -5560,6 +5575,10 @@
    {
     "name": "Ticketmaster",
     "why": "Event pages fail; dates come from the venue instead."
+   },
+   {
+    "name": "Chevalier’s",
+    "why": "The events page returned an error this morning."
    }
   ]
  }
