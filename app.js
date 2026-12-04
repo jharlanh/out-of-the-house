@@ -2067,10 +2067,12 @@ async function sendLink(email){
   stat('signin-stat','busy','Sending your sign-in link…');
   const redirect=location.origin+location.pathname;
   try{
-    // create_user:false means the link only goes to accounts that already exist.
-    const r=await fetch(`${SB}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:false})});
+    // The link also creates the account the first time (households pilot, Dec 3, 2026: a new person like
+    // Harlan's sister signs in this way). Creating an account opens nothing: only emails on the approved
+    // list (allowed_users) see a feed, hearts or a Taste Profile.
+    const r=await fetch(`${SB}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:true})});
     if(r.ok){store.set('ooth-sent-'+email,String(Date.now()));stat('signin-stat','ok',`✓ Sent to ${email}. Open the link on this device (check spam too).`);return}
-    stat('signin-stat','err',r.status===429?'A link was sent recently, so check your inbox and spam first. The free email service only sends a few an hour; if nothing arrived, try again in about an hour.':'That email can’t sign in here.');
+    stat('signin-stat','err',r.status===429?'A link was sent recently, so check your inbox and spam first. The free email service only sends a few an hour; if nothing arrived, try again in about an hour.':'Couldn’t send a link to that email. Check it for typos and try again.');
   }catch(_){stat('signin-stat','err','Couldn’t send the link. Check your connection.')}
 }
 const emailVal=()=>$('email').value.trim().toLowerCase();
@@ -2181,7 +2183,7 @@ document.addEventListener('click',ev=>{
     if(on&&o.length) toast(`♥♥ Both in! ${o.join(' and ')} hearted this too.`);
     else if(on&&enabled&&!session&&!nudged){
       try{sessionStorage.setItem('ooth-nudged','1')}catch(_){}
-      toast('Saved on this device.','Share with your wife',openSheet);
+      toast('Saved on this device.','Sign in to share it',openSheet);
     }else if(on) toast('Hearted. It’s in Saved.');
     push('hearts',id,on); return;
   }
