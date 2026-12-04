@@ -734,7 +734,7 @@ function buildingBand(){
   if(ts&&new Date(ts)>=new Date(done)) return '';
   const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'}).format(new Date());
   const when=h>=7&&h<22?'within about an hour':'by morning';
-  return `<div class="tripband">${SPARK||''}<span><b>Your personal picks arrive ${when}.</b> We’re matching ${esc(cityName())} to what you told us. For now, the kinds of things you picked are at the top.</span></div>`;
+  return `<div class="tripband pendband"><span class="pb-i" aria-hidden="true">${SPARK}</span><span><b>Your personal picks arrive ${when}.</b> We’re matching ${esc(cityName())} to what you told us. For now, the kinds of things you picked are at the top.</span></div>`;
 }
 // Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
 // category losing 6 so one kind of outing can't take all 7. Only cards at 20+ that fit one of you can be a
@@ -913,7 +913,7 @@ function renderChips(){
   const mo=catKeys().filter(k=>!ROW.includes(k));
   const moreBtn=`<button type="button" class="chip morebtn" id="morebtn" aria-haspopup="dialog" aria-pressed="${mo.length>0}">${mo.length?SVG(chipIcon(mo[0]),16)+`<span>${esc(chipName(mo[0]))}${mo.length>1?` +${mo.length-1}`:''}</span>`:'<span>More</span>'} ▾</button>`;
   $('chips').innerHTML=inRow.map(show).join('')+moreBtn+`<span class="sep" aria-hidden="true"></span>`+
-    tog('valley','Valley')+(sel.has('midweek')?tog('midweek','Midweek'):'');
+    (GUEST()?'':tog('valley','Valley'))+(sel.has('midweek')?tog('midweek','Midweek'):''); // Valley is an LA idea
   $('mfgrid').innerHTML=`<h3 class="mfh">Show</h3><div class="mfrow">${more.map(show).join('')}</div><h3 class="mfh">Narrow</h3><div class="mfrow">${tog('midweek','Midweek')}</div><p class="muted small mfn">Midweek keeps Monday to Thursday, on top of whatever you’re showing.</p>`;
   renderTray();
 }
@@ -1312,7 +1312,7 @@ function viewHead(){
     const today=todayISO(), end=windowEnd();
     const n=EVENTS.filter(e=>!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     const fm=FILMS.filter(f=>!gone(f)&&showsOf(f).length).length;
-    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
+    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}${upd?`<span class="dot u">·</span><span class="upd">${upd}</span>`:''}`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
@@ -2781,7 +2781,7 @@ function chipList(k){
       :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it: we learn from what you heart and book (below).'}</p>`}
     ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept: they count as a like, not a must-know. Tap one to make it yours.</p>':''}
     ${nearMisses(k).map(([a,b])=>`<p class="fstat dym"><span>Did you mean <b>${esc(b)}</b>? That’s how your ${esc(t.src)} spells it.</span><button type="button" class="linkbtn" data-dym="${esc(a)}" data-dymto="${esc(b)}">Use ${esc(b)}</button></p>`).join('')}
-    <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
+    <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p>
   </div>`;
 }
 // ----- Activities (Dec 3, 2026): things you love doing, and things you want to try -----
@@ -2807,8 +2807,8 @@ function activitiesBlock(){
   const g=n=>guess||from[n.toLowerCase()]==='guess';
   const have=new Set([...love,...tries].map(nkey));
   const list=(which,l,label)=>l.length?`<ul class="tlikes" aria-label="${esc(label)}">${l.map((x,i)=>`<li class="tlike${!guess&&g(x)?' kept':''}">${!guess&&g(x)?`<button type="button" class="tl-n" data-actmine="${which}:${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-actmove="${which}:${i}" class="act-mv" aria-label="${which==='love'?`Move ${esc(x)} to Want to try`:`Move ${esc(x)} to Love doing`}" title="${which==='love'?'Move to Want to try':'Move to Love doing'}">${which==='love'?'↓':'↑'}</button><button type="button" data-actdel="${which}:${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-    :`<p class="muted small ts-empty">${which==='love'?'Nothing yet. What do you two do on a good day off?':'Nothing yet. What have you always meant to try?'}</p>`;
-  const form=(which,ph)=>`<form class="tadd" data-actadd="${which}"><label class="vh" for="act-${which}">${esc(ph)}</label><input id="act-${which}" class="ts-in" type="text" maxlength="400" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>`;
+    :`<p class="muted small ts-empty">${which==='love'?`Nothing yet. What do ${solo()?'you':'you two'} do on a good day off?`:'Nothing yet. What have you always meant to try?'}</p>`;
+  const form=(which,ph)=>`<form class="tadd" data-actadd="${which}"><label class="vh" for="act-${which}">${esc(ph)}</label><input id="act-${which}" class="ts-in" type="text" maxlength="400" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p>`;
   const ideas=ACT_IDEAS.filter(n=>!have.has(nkey(n)));
   const kept=!guess&&[...love,...tries].some(n=>from[n.toLowerCase()]==='guess');
   return `<div class="ts-blk mineblk actblk">
@@ -2835,11 +2835,12 @@ function venueBlock(k){
       <p class="muted small">${n?(full?'That’s your 3. Tap one to swap it out.':`Pick up to ${MAXTH} you’d actually go to.`):`Pick up to ${MAXTH} you’d actually go to. Until you do, showtimes cover all ${ths.length}.`} The one place venues act as a filter: showtimes focus on these.</p>
       <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':full?' capped':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
   }
-  const list=venuesFor(k); if(!list) return '';
-  const v=venuesOf(k);
+  const base=venuesFor(k); if(!base) return '';
+  const v=venuesOf(k), list=[...base,...v.fav.filter(n=>!base.includes(n)),...v.avoid.filter(n=>!base.includes(n))];
   return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
     <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
-    <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div></div>`;
+    <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div>
+    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add a venue</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add a venue you love" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
 }
 // Uploads: a visible card at the top of Music and Movies, so it's clear you can add a file.
 // It shows what you've uploaded before (the upload log) and its own status: busy, ✓ done, or a problem,
@@ -3191,6 +3192,12 @@ $('tastesheet').addEventListener('submit',ev=>{
     const vs=[...new Set(inp.value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))]; if(!vs.length) return;
     const low=new Set(vs.map(nkey)), love=likesOf('activities').filter(x=>!low.has(nkey(x))), tries=triesOf().filter(x=>!low.has(nkey(x)));
     (af.dataset.actadd==='love'?love:tries).push(...vs); saveActs(love,tries,vs); tsRerender('#act-'+af.dataset.actadd); return}
+  // Venues they add themselves count as favorites, the same as tapping one of ours.
+  const vf=ev.target.closest('[data-tsvenadd]'); if(vf){ev.preventDefault();
+    const vs=[...new Set(vf.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))]; if(!vs.length) return;
+    const v=venuesOf(tsKind), low=new Set(vs.map(nkey));
+    v.avoid=v.avoid.filter(x=>!low.has(nkey(x))); v.fav=[...v.fav.filter(x=>!low.has(nkey(x))),...vs].slice(-30);
+    setProfile(tsKind,{venues:v}); tsRerender('#ts-venadd'); toast(vs.length>1?`Added ${vs.length} venues`:`Added ${vs[0]}`); return}
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   // Paste a whole list at once: commas, semicolons or new lines split it into names.
   const vs=[...new Set(f.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,80)).filter(Boolean))]; if(!vs.length) return;
@@ -3540,7 +3547,7 @@ let WZ=null; // {steps:[kind…], i}
 const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
 function wzBar(){
   if(!WZ) return '';
-  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length} · <b>${esc(wzLabel(WZ.steps[WZ.i]))}</b></p></div>`;
+  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length}</p><h3 class="wzname">${esc(wzLabel(WZ.steps[WZ.i]))}</h3></div>`;
 }
 function wzFoot(){
   if(!WZ) return '';
@@ -3696,7 +3703,12 @@ async function loadFeed(){
   if(!session) {const d=await fetchEvents(); d._la=true; return d} // signed out: the splash covers the page
   if(!HH.key) throw new Error('no-key');
   const r=await fetch(`data/h/${encodeURIComponent(HH.id)}.json?r=${Date.now()}`,{cache:'no-store'});
-  if(r.status===404) return firstFeed();
+  // No feed of their own yet: the city's starter feed (generic local picks and the sources we read, nothing
+  // personal, so it's public), then the "on the way" screen. Harlan, Dec 3: a new household starts there.
+  if(r.status===404){
+    try{const c=await fetch(`data/c/${encodeURIComponent(HH.city||'')}.json?r=${Date.now()}`,{cache:'no-store'}); if(c.ok){const d=await c.json(); if(d&&Array.isArray(d.events)) return d}}catch(_){}
+    return firstFeed();
+  }
   if(!r.ok) throw new Error('http-'+r.status);
   const d=await decryptTrip(await r.json(),HH.key);
   if(!d||!Array.isArray(d.events)) throw new Error('bad-data');

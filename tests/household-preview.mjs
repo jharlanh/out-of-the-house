@@ -35,13 +35,13 @@ const port=server.address().port, base=`http://localhost:${port}/index.html`;
 const browser=await chromium.launch();
 const errors=[], fails=[];
 async function open(vp){
-  const ctx=await browser.newContext(vp.isMobile?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1280,height:860},deviceScaleFactor:2});
+  const ctx=await browser.newContext(Object.assign(vp.isMobile?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1280,height:860},deviceScaleFactor:2},vp.dark?{colorScheme:'dark'}:{}));
   const page=await ctx.newPage(); page.on('pageerror',e=>errors.push(e.stack||e.message));
   await page.goto(base); await page.waitForTimeout(1200); return page;
 }
 // 1. Guest household, phone: the feed, the welcome screen, a walkthrough step.
 mode='guest';
-let pg=await open({isMobile:true});
+let pg=await open({isMobile:true,dark:true});
 await pg.screenshot({path:`${OUT}/guest-phone-feed.png`});
 const txt=await pg.evaluate(()=>document.body.innerText);
 for(const bad of ['Harlan','Emily','Bill Burr','Sherman Oaks','EH!']) if(txt.includes(bad)) fails.push(`guest feed shows "${bad}"`);
@@ -55,6 +55,11 @@ await pg.screenshot({path:`${OUT}/guest-phone-step-music.png`});
 await pg.evaluate(()=>{const d=document.getElementById('tastesheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-music-bottom.png`});
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+// Books: add a venue of your own (Harlan's dry run, Dec 3).
+await pg.evaluate(()=>{const i=document.getElementById('ts-venadd');i.value='Granada Theatre';i.form.requestSubmit()}); await pg.waitForTimeout(300);
+await pg.evaluate(()=>{const f=document.querySelector('[data-tsvenadd]');f.scrollIntoView({block:'center'})}); await pg.waitForTimeout(200);
+await pg.screenshot({path:`${OUT}/guest-phone-step-books-venues.png`});
+if(!(await pg.evaluate(()=>!!document.querySelector('[data-tsven="Granada Theatre"]')))) fails.push('added venue not shown');
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
 await pg.screenshot({path:`${OUT}/guest-phone-step-sources.png`});
