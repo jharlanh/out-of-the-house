@@ -1429,3 +1429,41 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .act-sug{display:flex;flex-wrap:wrap;gap:6px}
 .act-s{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--soft);font:500 13.5px var(--body);cursor:pointer}
 .act-s:hover{background:var(--accent-soft);color:var(--accent-text)}
+
+/* ---------- Households pilot (Dec 3, 2026): first sign-in walkthrough + pilot dashboard ---------- */
+.tastesheet.wz .ts-nav,.tastesheet.wz .ts-meter{display:none}
+.tastesheet.wz .ts-grid{grid-template-columns:1fr}
+.wzbar{margin:0 0 12px}
+.wzdots{display:flex;gap:5px}
+.wzdots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.wzdots i.on{background:var(--accent-2)}
+.wzdots i.done{background:color-mix(in srgb,var(--accent-2) 50%,var(--line))}
+.wzstep{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.wzstep b{color:var(--title)}
+.wzfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.pbtn.wznext{background:var(--accent);color:var(--accent-ink);font-weight:700}
+dialog.welcome{max-width:520px}
+.welcome h2{font:700 24px/1.2 var(--display);color:var(--title);margin:4px 36px 8px 0}
+.wl-l{display:block;font:700 16px var(--display);color:var(--title);margin:16px 0 8px}
+.welcome textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:15px var(--body);background:var(--surface);color:var(--fg);resize:vertical}
+.welcome .vchips{display:flex;flex-wrap:wrap;gap:8px}
+dialog.pilotsheet{max-width:980px;width:calc(100% - 32px)}
+.pl-hh h3{font:700 18px var(--display);color:var(--title);margin:14px 0 10px}
+.pl-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pl-kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.pl-kpi b{font:700 26px var(--display);color:var(--title)}
+.pl-kpi span{font-size:12.5px;color:var(--muted)}
+.pl-kpi .pl-up{color:var(--match-fg);font-weight:600}.pl-kpi .pl-dn{color:var(--warn-fg);font-weight:600}
+.pl-two{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:10px}
+.pl-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.pl-panel h4{font:700 15px var(--display);color:var(--title);margin:0 0 2px}
+.pl-t{width:100%;border-collapse:collapse;font-size:13px}
+.pl-t th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.pl-t td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.pl-bar{display:inline-block;height:7px;border-radius:4px;background:var(--accent-2);vertical-align:middle;max-width:110px}
+.pl-pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pl-pill.ok{background:var(--ok-bg);color:var(--ok-fg)}.pl-pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.pl-rh{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:6px;font-size:12.5px;color:var(--muted)}
+.pl-rh li{display:grid;grid-template-columns:90px 1fr 34px;align-items:center;gap:8px}
+.pl-days{display:flex;gap:3px}.pl-days i{width:16px;height:16px;border-radius:4px;background:var(--chip)}.pl-days i.on{background:var(--accent-2)}
+@media (max-width:700px){.pl-kpis{grid-template-columns:repeat(2,1fr)}.pl-two{grid-template-columns:1fr}.pl-t{font-size:12px}}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=85">
+<link rel="stylesheet" href="style.css?v=86">
 </head>
 <body>
 <section class="splash" id="splash" aria-labelledby="sp-h" hidden>
@@ -113,6 +113,7 @@
     <p class="muted small">No password yet? <button type="button" class="linkbtn" id="sendlink">Email me a sign-in link</button> instead. Once you’re in, tap the person icon to set a password for the home-screen app.</p>
   </form>
   <button type="button" class="tasterow acct-taste" data-taste-open><span class="tr-i" aria-hidden="true">✨</span><span class="tr-t"><b>Taste Profile</b><small>Tell us what you like, so your picks get even more curated.</small><small class="tr-k">Music · movies · sports · stage · comedy · books · dogs · sources</small></span><span aria-hidden="true">→</span></button>
+  <button type="button" class="tasterow" id="pl-open" hidden><span class="tr-i" aria-hidden="true">📊</span><span class="tr-t"><b>Pilot dashboard</b><small>How the pilot households use the site, in counts.</small></span><span aria-hidden="true">→</span></button>
   <label class="sctog" id="sc-tog" hidden><input type="checkbox" id="sc-on"><span><b>Show pick scores</b><small>Testing, only on your account. Every card shows its score, and a Ranking list under the top picks shows what just missed.</small></span></label>
   <p class="msg" id="syncnote" role="status"></p>
   <details class="more-info"><summary>How this works</summary><div id="howto"></div></details>
@@ -160,6 +161,26 @@
   <p class="fstat ts-msg" id="ts-msg" role="status" aria-live="polite" hidden></p>
 </dialog>
 
+<dialog class="sheet welcome" id="welcome" aria-labelledby="wl-h">
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <h2 id="wl-h">Welcome! Let’s find you things worth leaving the house for.</h2>
+  <p class="muted">A few quick steps, about 3 minutes. Everything is optional, and you can change it any time in your Taste Profile. The more you tell us, the better your picks will be.</p>
+  <label class="wl-l" for="wl-day">What do you love doing on a day off?</label>
+  <textarea id="wl-day" rows="3" maxlength="600" placeholder="For example: a farmers market, then a hike with a view, then live music somewhere small"></textarea>
+  <p class="wl-l">Pick what you’re into</p>
+  <div class="vchips" id="wl-chips"></div>
+  <p class="muted small">We’ll walk you through each one you pick, then your local sources.</p>
+  <div class="wzfoot"><button type="button" class="linkbtn" data-wlskip>Skip for now</button><button type="button" class="pbtn wznext" data-wlgo>Start →</button></div>
+</dialog>
+
+<dialog class="sheet pilotsheet" id="pilotsheet" aria-labelledby="pl-h">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <h2 id="pl-h">Pilot dashboard</h2>
+  <p class="muted small">Only you see this. Counts only: never what anyone hearted, hid or typed.</p>
+  <div id="pl-body"></div>
+</dialog>
+
 <dialog class="sheet editsheet" id="editsheet" aria-labelledby="ed-h">
   <div class="grab" aria-hidden="true"></div>
   <button type="button" class="close" data-close aria-label="Close">✕</button>
@@ -182,6 +203,6 @@
 
 <script src="config.js?v=78"></script>
 <script src="celebrate.js?v=78"></script>
-<script src="app.js?v=88"></script>
+<script src="app.js?v=89"></script>
 </body>
 </html>

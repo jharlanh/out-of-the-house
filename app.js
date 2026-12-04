@@ -119,6 +119,23 @@ const LSS='la-booked-seen';
 let seen=new Set(); try{seen=new Set(JSON.parse(store.get(LSS)||'[]'))}catch(_){}
 const saveSeen=()=>store.set(LSS,JSON.stringify([...seen].slice(-200)));
 const partnerName=()=>people.find(n=>n&&n!==me)||[...new Set([...others.values()].flatMap(x=>[...x]))].find(n=>n&&n!==me)||(DEMO&&DEMO.partner)||'';
+// ---------- Households (Dec 3, 2026) ----------
+// A household is the group that shares hearts, bookings and a feed. Harlan and Emily are household
+// 'home' (LA, the public events.json). Any other household (the Santa Barbara pilot first) gets its own
+// private feed, data/h/<id>.json, encrypted with that household's key, and starts with a blank Taste
+// Profile: none of Harlan's guesses, rules or must-knows. The two taste "slots" on a card stay `match`
+// (h: the first person) and `ematch` (e: their partner, if any); only the names and initials change.
+const LHH='oo-household';
+let HH={id:'home',name:'Home',city:'la',key:'',admin:false};
+try{const c=JSON.parse(store.get(LHH)||'null');if(c&&typeof c.id==='string')HH=Object.assign(HH,{id:c.id,name:c.name||'',city:c.city||'la'})}catch(_){}
+const GUEST=()=>HH.id!=='home';
+const CITY={la:{name:'LA',full:'Los Angeles'},sb:{name:'Santa Barbara',full:'Santa Barbara'}};
+const cityName=()=>(CITY[HH.city]||{name:HH.city}).name;
+// Names for the two taste slots. Home: Harlan (H) and Emily (E). Elsewhere: you, then your partner.
+const NM={get h(){return GUEST()?(me||'You'):'Harlan'},get e(){return GUEST()?partnerName():'Emily'}};
+const IN={get h(){return GUEST()?ini(NM.h):'H'},get e(){return GUEST()?ini(NM.e):'E'}};
+const solo=()=>GUEST()&&!NM.e;
+const bothTag=()=>GUEST()?IN.e+IN.h+'!':'EH!';
 const hm12=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return '';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}${m[2]!=='00'?':'+m[2]:''} ${ap}`};
 // The event as you two will actually do it: your date and time win over the listing's.
 function mineView(e){
@@ -254,15 +271,17 @@ function badges(e){
 const SPARK='✦';
 const likeLabel=(m,e)=>e&&e.cat==='film'&&e.seen?`Seen · you gave it ${e.seen}`:m.t==='fav'?'Favorite':m.t==='liked'?'Strong match':'Close match';
 function tasteBadge(e){
-  if(e.match&&e.ematch) return ['mt both',SPARK+' EH!'];
-  if(e.match) return ['mt'+(e.seen?' seen':''),SPARK+' H'+(e.seen?` · seen, ${e.seen}`:'')];
-  if(e.ematch) return ['mt em',SPARK+' E'];
+  if(e.match&&e.ematch) return ['mt both',SPARK+' '+bothTag()];
+  // A household of one: the match is simply "for you", no initial needed.
+  if(e.match&&solo()) return ['mt',SPARK+' For you'];
+  if(e.match) return ['mt'+(e.seen?' seen':''),SPARK+' '+IN.h+(e.seen?` · seen, ${e.seen}`:'')];
+  if(e.ematch) return ['mt em',SPARK+' '+IN.e];
   return null;
 }
 function matchBox(e){
   const rows=[];
-  if(e.match&&e.match.why) rows.push(`<span><b class="h">${SPARK} Harlan · ${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
-  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${SPARK} Emily · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
+  if(e.match&&e.match.why) rows.push(`<span><b class="h">${SPARK} ${solo()?'':esc(NM.h)+' · '}${likeLabel(e.match,e)}</b> ${esc(e.match.why)}</span>${because(e.match)}`);
+  if(e.ematch&&e.ematch.why) rows.push(`<span><b class="e">${SPARK} ${esc(NM.e)} · ${likeLabel(e.ematch,e)}</b> ${esc(e.ematch.why)}</span>${because(e.ematch)}`);
   const sp=spotifyLink(e);
   // A concert with no taste match still gets its song, but in a plain box: green is only for your matches.
   return rows.length||sp?`<div class="match${rows.length?'':' plain'}">${rows.join('')}${sp}</div>`:'';
@@ -554,6 +573,13 @@ function namesOf(e){
   if(['music','comedy','books'].includes(e.cat)){const n=String(e.title||'').split(NAMECUT)[0].trim(); return n?[n]:[]}
   return [];
 }
+// Pilot (households.sql): which source the pick came from, so the pilot dashboard can count hearts per
+// source. Sent separately so a database without the column still saves the heart itself.
+function tagSource(table,id){
+  const e=BYID.get(id), src=e&&String(e.src||'').slice(0,60);
+  if(!src||!GUEST()) return;
+  api(`${table}?event_id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({src})}).catch(()=>{});
+}
 function snapOf(e){
   if(!e) return {};
   const d=e.iso||(e.kind==='film'?'':evISO(e));
@@ -639,7 +665,7 @@ function wentTo(e){
 function learnedParts(e,add){
   if(!LEARN||wentTo(e)) return;
   let room=LW.cardMax;
-  [['h','Harlan'],['e','Emily']].forEach(([k,label])=>{
+  [['h',NM.h],['e',NM.e]].forEach(([k,label])=>{
     if(room<=0) return;
     const L=LEARN[k]; if(!L) return;
     let best=null; namesOf(e).forEach(n=>{const o=L.names.get(n.toLowerCase()); if(o&&!o.ids.has(e.id)&&(!best||o.w>best.w)) best=o});
@@ -661,8 +687,8 @@ function scoreOf(e,lean){
   const parts=[], add=(k,v,note)=>parts.push([k,v,note||'']);
   const g=e.guess||{}, nm=x=>x?LVLNAME[x.t]||'match':'';
   const H=e.match?fitN(e.match):Math.max(0,Math.min(3,+g.h||0)), E=e.ematch?fitN(e.ematch):Math.max(0,Math.min(3,+g.e||0));
-  add('Harlan fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
-  add('Emily fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
+  add(NM.h+' fit',H*(e.match?W.fit:W.guess),e.match?`${H}/3 · ${nm(e.match)}`:H?`${H}/3 · guess`:'no match');
+  add((NM.e||'Partner')+' fit',E*(e.ematch?W.fit:W.guess),e.ematch?`${E}/3 · ${nm(e.ematch)}`:E?`${E}/3 · guess`:'no match');
   if(H>=2&&E>=2) add('Match for both',W.both);
   // Recent listening: the artist (or the favorite a related act is like) is on repeat for one of you lately.
   if((e.match&&e.match.hot)||(e.ematch&&e.ematch.hot)) add('On repeat lately',W.hot);
@@ -731,7 +757,7 @@ function curatedList(){
 function refreshPicks(){computeRank(); CUR.clear(); curatedList().forEach((x,i)=>CUR.set(x.e.id,{rank:i+1,tag:x.c.tag}))}
 // Score view, for testing: only Harlan's account (and the preview build), and only when switched on.
 const LSC='la-scores';
-const canScore=()=>scored()&&(/^harlan/i.test(me||'')||!!DEMO);
+const canScore=()=>scored()&&!GUEST()&&(/^harlan/i.test(me||'')||!!DEMO);
 const scoresOn=()=>canScore()&&store.get(LSC)==='1';
 const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 function scoreParts(e){
@@ -846,7 +872,7 @@ function filters(){
 }
 function filterLabel(){
   const bits=[], cats=catKeys();
-  if(sel.has('taste')) bits.push('For you'+(tasteF?' · '+({both:'Both of you',h:'Harlan',e:'Emily'})[tasteF]:''));
+  if(sel.has('taste')) bits.push('For you'+(tasteF?' · '+({both:'Both of you',h:NM.h,e:NM.e})[tasteF]:''));
   if(cats.length) bits.push(cats.map(k=>chipName(k)+(k==='sports'&&teamF?' · '+TEAMS[teamF].short:'')).join(' + '));
   MODS.forEach(m=>{if(sel.has(m))bits.push(m==='valley'?'Valley':'Midweek')});
   return bits.length?bits.join(' · '):'All';
@@ -871,12 +897,12 @@ function renderChips(){
 // Trays hang under the row, each with a pointer to its chip: whose taste for For you, which team for Sports.
 function renderTray(){
   const box=$('tray'), parts=[];
-  if(sel.has('taste')){
+  if(sel.has('taste')&&!solo()){
     const today=todayISO(), pool=(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today):EVENTS.filter(e=>upcoming(e,today))).filter(e=>!gone(e)&&modsOK(e));
     const n=k=>pool.filter(e=>tasteFor(e,k)).length;
-        const seg=[['','Either of you',''],['both','EH!','eh'],['h','H','h'],['e','E','e']];
+        const seg=solo()?[]:[['','Either of you',''],['both',bothTag(),'eh'],['h',IN.h,'h'],['e',IN.e,'e']];
     parts.push(['taste',`<span class="trl">Matches for</span><div class="seg" role="group" aria-label="Whose taste">${seg.map(([k,l,c])=>{const c0=n(k);
-      const lab=c?`<span class="pb ${c}">${l}</span><span class="full">${({both:'Both',h:'Harlan',e:'Emily'})[k]}</span>`:esc(l);
+      const lab=c?`<span class="pb ${c}">${l}</span><span class="full">${esc(({both:'Both',h:NM.h,e:NM.e})[k])}</span>`:esc(l);
       return `<button type="button" data-taste="${k}" aria-pressed="${tasteF===k}"${c0||tasteF===k||!k?'':' disabled'}>${lab}<span class="n">${c0}</span></button>`}).join('')}</div>`]);
   }
   if(sel.has('sports')){
@@ -1059,8 +1085,8 @@ function filmWhen(f){
 function filmPick(f,i){
   const tb=tasteBadge(f), ths=groupByTheater(showsOf(f)).sort((a,b)=>(myTh.includes(b[0].id)?1:0)-(myTh.includes(a[0].id)?1:0));
   const rows=[];
-  if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 H · Harlan · ${likeLabel(f.match,f)}</b>${f.why?'':' '+esc(f.match.why)}</span>${because(f.match)}`);
-  if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 E · Emily · ${likeLabel(f.ematch,f)}</b>${f.why?'':' '+esc(f.ematch.why)}</span>${because(f.ematch)}`);
+  if(f.match&&f.match.why) rows.push(`<span><b class="h">🎬 ${solo()?'':IN.h+' · '+esc(NM.h)+' · '}${likeLabel(f.match,f)}</b>${f.why?'':' '+esc(f.match.why)}</span>${because(f.match)}`);
+  if(f.ematch&&f.ematch.why) rows.push(`<span><b class="e">🎬 ${IN.e} · ${esc(NM.e)} · ${likeLabel(f.ematch,f)}</b>${f.why?'':' '+esc(f.ematch.why)}</span>${because(f.ematch)}`);
   return `<article class="fpick" data-ev="${esc(f.id)}" id="ev-${esc(f.id)}-m">
     ${filmPoster(f,'fpost')}
     <div class="fpb">
@@ -1505,11 +1531,19 @@ function renderRail(){
     ${items.length>12?`<p class="muted">+ ${items.length-12} more</p>`:''}<button type="button" class="pbtn ghost wide" data-do="saved">Open Saved</button>`
     :`<p class="muted">Heart anything and it lands here, so you can plan with your picks beside the list.</p>`}</div>`;
 }
+// The legend for any household other than Harlan and Emily's: same rules, no LA specifics, their own initials.
+function howtoGuest(){
+  const two=!solo();
+  return `<p>Picks for ${two?'the two of you':'you'} in ${esc(cityName())}, from the sources we read every morning and your Taste Profile. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit ${two?'you two':'you'} best this week, by score</span></li>`+
+    (two?`<li><span class="badge mt">✦ ${esc(IN.h)}</span><span class="lt">✦ always means a Taste Profile match: fits ${esc(NM.h)}’s taste. The why box says how strong</span></li><li><span class="badge mt em">✦ ${esc(IN.e)}</span><span class="lt">the same, for ${esc(NM.e)}’s taste</span></li><li><span class="badge mt both">✦ ${esc(bothTag())}</span><span class="lt">fits you both</span></li>`
+        :`<li><span class="badge mt">✦ For you</span><span class="lt">✦ always means a Taste Profile match: something you named, or close to it. Never a tap. The why box says how strong: Favorite, Strong match or Close match</span></li>`)+
+    `<li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside your Taste Profile on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it${two?'. A small initial on the heart = your partner did':''}</span></li>${two?'<li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li>':''}<li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li></ol>`;
+}
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
   // "How this works" is fixed text, not refresh copy (Harlan, Dec 1, 2026: every label has a written rule,
   // and the intro only changes through a preview). Each line says the rule behind the label in plain words.
-  $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly, an activity he loves or wants to try) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
+  if(GUEST()){$('howto').innerHTML=howtoGuest()} else $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly, an activity he loves or wants to try) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
@@ -1702,6 +1736,10 @@ async function pullSignals(){
 }
 async function pull(){
   if(!enabled||!session) return;
+  // Just signed in, or the household changed: load the right feed before anything else.
+  if(!hhChecked){const was=HH.id; await loadHousehold();
+    if(HH.id!==was||(GUEST()&&LADATA&&LADATA._la)){try{LADATA=await loadFeed();applyData();renderStatic();renderPlaceBtn();rerender()}catch(_){}}}
+  logVisit();
   if(await loadTrips()){applyData();if(!query.trim())rerender()}
   else if(tripWaiting()&&tab==='now'&&!query.trim()) rerender();
   try{
@@ -1743,6 +1781,11 @@ async function pull(){
     if(e.message==='http-401'||e.message==='http-403') note('This email isn’t on the shortlist’s allowlist, so hearts stay in this browser.');
     else if(e.message!=='signed-out'){note('Couldn’t reach the shared shortlist. Hearts are saved in this browser for now.');toast('Hearts are napping. Yours are saved on this device and sync when they wake up.','Try again',pull)}
   }
+}
+// Pilot: one row per person per day they open the site, nothing else (households.sql, visits).
+function logVisit(){
+  const d=todayISO(); if(store.get('oo-visit')===d) return;
+  api('visits',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:'{}'}).then(()=>store.set('oo-visit',d)).catch(()=>{});
 }
 async function pushHidden(id,title,on){
   if(!enabled||!session) return;
@@ -1884,8 +1927,9 @@ async function push(table,id,on){
       // With a snapshot (title, kind, names, genre, day) so it keeps teaching your taste after the event is over.
       // Until the snapshot columns exist (learn.sql), the plain row still saves.
       const h={Prefer:'resolution=ignore-duplicates,return=minimal'}, sn=snapOf(BYID.get(id));
-      if(snapCols!==false&&sn.title){try{await api(table,{method:'POST',headers:h,body:JSON.stringify(Object.assign({event_id:id},sn))}); snapCols=true; return}catch(e){if(e.message!=='http-400') throw e; snapCols=false}}
+      if(snapCols!==false&&sn.title){try{await api(table,{method:'POST',headers:h,body:JSON.stringify(Object.assign({event_id:id},sn))}); snapCols=true; tagSource(table,id); return}catch(e){if(e.message!=='http-400') throw e; snapCols=false}}
       await api(table,{method:'POST',headers:h,body:JSON.stringify({event_id:id})});
+      tagSource(table,id);
     }
     else await api(table+'?event_id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
   }catch(e){note('That change is saved in this browser only. The shared list couldn’t be updated.')}
@@ -2241,11 +2285,24 @@ const SEED={
     music:['La Oreja de Van Gogh','Depeche Mode','Bomba Estéreo','K-Earth 101 oldies','Latin pop-rock (not reggaeton)'],
     movies:[], stage:[], comedy:[], books:[], dogs:[],
     activities:['Beach days','Bike rides'], activitiesTry:[]
-  }
+  },
+  // Any other household starts blank: no guesses, nothing of Harlan's (his call, Dec 3, 2026).
+  guest:{music:[],movies:[],stage:[],comedy:[],books:[],dogs:[],activities:[],activitiesTry:[]}
 };
 const SPORTS=[['dodgers','Dodgers'],['kings','Kings'],['ducks','Ducks'],['lakers','Lakers'],['lafc','LAFC'],['galaxy','Galaxy'],['bananas','Savannah Bananas'],
   ['angels','Angels'],['clippers','Clippers'],['rams','Rams'],['chargers','Chargers'],['sparks','Sparks'],['angelcity','Angel City FC'],['ucla','UCLA'],['usc','USC']];
-const SPORTS_SEED=['dodgers','kings','ducks','lakers','lafc','galaxy','bananas'];
+const SPORTS_SEED_LA=['dodgers','kings','ducks','lakers','lafc','galaxy','bananas'];
+const sportsSeed=()=>GUEST()?[]:SPORTS_SEED_LA;
+// Venues to tick, per city. A city without a list just doesn't show the venue row.
+const VENUES_SB={
+  music:['Santa Barbara Bowl','Arlington Theatre','Lobero Theatre','Granada Theatre','SOhO Music Club','Velvet Jones','Campbell Hall (UCSB)'],
+  stage:['Granada Theatre','Lobero Theatre','Ensemble Theatre Company','Center Stage Theater','PCPA (Solvang)'],
+  books:['Chaucer’s Books','Tecolote Book Shop','Godmother’s (Summerland)','UCSB Arts & Lectures','SB Public Library']
+};
+// Copy written for LA reads right in any city: "LA dates" becomes "Santa Barbara dates", and the
+// refresh is every morning (Harlan's runs went daily Dec 3, 2026 too).
+const cityText=t=>String(t||'').replace(/(each|every) Monday and Thursday/g,'every morning').replace(/\bLA\b/g,()=>cityName());
+const venuesFor=k=>GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k];
 const VENUES={
   music:['Troubadour','The Wiltern','Hollywood Palladium','The Bellwether','The Roxy','Hollywood Bowl','Greek Theatre','Hollywood Forever','Lodge Room','The Fonda','El Rey','Teragram Ballroom'],
   stage:['Hollywood Pantages','Ahmanson','Mark Taper Forum','Geffen Playhouse','Pasadena Playhouse','The Wallis','El Portal (NoHo)','Kirk Douglas Theatre'],
@@ -2267,7 +2324,7 @@ const LTS='la-taste', LMT='la-movie-taste';
 let TASTE={}, tsKind='music', tsParsed=null, tsTimer=null, tsBusy=false;
 try{TASTE=JSON.parse(store.get(LTS)||'{}')||{}}catch(_){TASTE={}}
 try{if(!TASTE.movies){const m=JSON.parse(store.get(LMT)||'null');if(m&&m.profile)TASTE.movies=m}}catch(_){}
-const who=()=>/^emily/i.test(me||'')?'emily':'harlan';
+const who=()=>GUEST()?'guest':/^emily/i.test(me||'')?'emily':'harlan';
 const tprof=k=>(TASTE[k]&&TASTE[k].profile)||{};
 const keepTaste=()=>store.set(LTS,JSON.stringify(TASTE));
 // "Your list" is only what you chose. What we learn from an upload lives apart, in topOf(k),
@@ -2332,7 +2389,7 @@ function topOf(k){
   return t;
 }
 const isGuess=k=>k==='sources'?!srcList().length:!Array.isArray(tprof(k).likes)&&!(k==='sports'&&Array.isArray(tprof(k).teams))&&!(k==='activities'&&Array.isArray(tprof(k).tries));
-const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:SPORTS_SEED;
+const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:sportsSeed();
 
 // ----- How filled in your profile is: two slots per section, typed and your data -----
 // Typed: names you chose yourself (our kept guesses don't count), or teams you ticked.
@@ -2392,7 +2449,7 @@ function meterBlock(){
   return `<section class="pmeter" aria-label="Profile strength">
     <p class="pm-h"><span>Your profile: ${strengthName(P.n,P.of)}</span><small>${P.n} of ${P.of}</small></p>
     <div class="pm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${P.of}" aria-valuenow="${P.n}" aria-label="${P.n} of ${P.of} filled in"><i style="width:${Math.max(4,Math.round(P.n/P.of*100))}%"></i></div>
-    ${nx?`<div class="pm-next"><span class="pplus" aria-hidden="true">+</span><span>Next: ${esc(nx[2])}</span><button type="button" class="pm-go" data-pnext="${nx[0]}:${nx[1]}">Add</button></div>`:''}
+    ${nx?`<div class="pm-next"><span class="pplus" aria-hidden="true">+</span><span>Next: ${esc(cityText(nx[2]))}</span><button type="button" class="pm-go" data-pnext="${nx[0]}:${nx[1]}">Add</button></div>`:''}
     ${em}
   </section>`;
 }
@@ -2463,6 +2520,7 @@ async function loadTaste(){
   if(!enabled||!session) return;
   try{
     const r=await api('taste?select=kind,profile,updated_at');
+    if(GUEST()&&hhChecked&&!(r||[]).length) setTimeout(maybeWelcome,400);
     (r||[]).forEach(row=>{const cur=TASTE[row.kind];
       if(cur&&cur.dirty&&cur.updated_at>row.updated_at) return;
       TASTE[row.kind]={profile:row.profile||{},updated_at:row.updated_at}});
@@ -2752,7 +2810,7 @@ function venueBlock(k){
       <p class="muted small">${n?(full?'That’s your 3. Tap one to swap it out.':`Pick up to ${MAXTH} you’d actually go to.`):`Pick up to ${MAXTH} you’d actually go to. Until you do, showtimes cover all ${ths.length}.`} The one place venues act as a filter: showtimes focus on these.</p>
       <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':full?' capped':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
   }
-  const list=VENUES[k]; if(!list) return '';
+  const list=venuesFor(k); if(!list) return '';
   const v=venuesOf(k);
   return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
     <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
@@ -2810,7 +2868,7 @@ function topList(k,t){
   </div>`;
 }
 function uploadCard(k){
-  const c=UPCOPY[k]; if(!c) return '';
+  const c0=UPCOPY[k]; if(!c0) return ''; const c=Object.assign({},c0,{t:cityText(c0.t),s:cityText(c0.s)});
   const log=uploadLog(k), st=tsUp&&tsUp.k===k&&!(tsUp.kind==='ok'&&Date.now()-tsUp.at>OK_MS)?tsUp:null, t=topOf(k);
   const p=tprof(k), has=!!(log.length||t);
   const sum=k==='music'&&p.spotify&&(p.spotify.plays||p.spotify.likedSongs)?[p.spotify.plays?`${p.spotify.plays.toLocaleString()} plays`:'',p.spotify.likedSongs?`${p.spotify.likedSongs.toLocaleString()} liked songs`:''].filter(Boolean).join(' and '):k==='movies'&&p.rated?`${p.rated} rated films`:k==='music'&&p.spotify&&p.spotify.live?'Connected':p.top&&p.top.count?`${p.top.count.toLocaleString()} ${k==='books'?'books':p.top.src==='Netflix'?'titles watched':'lines'}`:'';
@@ -2859,8 +2917,11 @@ const BUILTIN=[
 ];
 const MOVIESITES=[['American Cinematheque','americancinematheque.com'],['Laemmle','laemmle.com'],['Box Office Mojo (what opens wide)','boxofficemojo.com']];
 // The groups as shown: Movies lists each theater by name (from the data), then the sites its times come from.
-const builtinGroups=()=>BUILTIN.map(([g,l])=>g!=='Movies'?[g,l]:[g,[...(MOV.theaters||[]).map(t=>[t.name,hostOf(t.url)]),...MOVIESITES]]);
+// Another household's sources come from its own feed: the city scout writes `sources` (same shape as
+// BUILTIN) and `sourcesOther` (same shape as OTHERWAY), so each city's list lives with its data.
+const builtinGroups=()=>GUEST()?(Array.isArray(DATA.sources)?DATA.sources:[]):BUILTIN.map(([g,l])=>g!=='Movies'?[g,l]:[g,[...(MOV.theaters||[]).map(t=>[t.name,hostOf(t.url)]),...MOVIESITES]]);
 // Read another way, or not at all, and why. Shown so it's clear nothing is quietly skipped.
+const otherWay=()=>GUEST()?(Array.isArray(DATA.sourcesOther)?DATA.sourcesOther:[]):OTHERWAY;
 const OTHERWAY=[
   ['Reddit','reddit.com','From your screenshots: Reddit blocks automated readers, so drop screenshots of the weekly threads in the project chat.'],
   ['Thrillist','thrillist.com','Blocks automated readers.'],['Meetup','meetup.com','Blocks automated readers.'],
@@ -2938,7 +2999,7 @@ function foundBlock(){
 function sourcesBlock(){
   const all=srcList(), m=srcMsg, multi=srcPlaces().length>0;
   const here=multi?srcPlace:'la', mine=all.map((x,i)=>[x,i]).filter(([x])=>!multi||srcPlaceOf(x)===here);
-  const pl=here==='la'?'LA':here==='all'?'every trip':((srcPlaces().find(p=>p.key===here)||{}).label||'this place');
+  const pl=here==='la'?cityName():here==='all'?'every trip':((srcPlaces().find(p=>p.key===here)||{}).label||'this place');
   const groups=builtinGroups();
   const builtin=groups.map(([g,l])=>`<li><b>${esc(g)}</b><span>${l.map(x=>esc(x[0])).join(', ')}</span></li>`).join('');
   const n=groups.reduce((a,[,l])=>a+l.filter(x=>x[1]).length,0);
@@ -2958,7 +3019,7 @@ function sourcesBlock(){
   ${foundBlock()}${here!=='la'?'':`<div class="ts-blk"><div class="ts-h"><h3>What we already read</h3><span class="muted small">${n}+ sources</span></div>
     ${runBlock()}
     <details class="src-all"><summary>See the list</summary><ul class="srcgroups">${builtin}</ul>
-      <h4>Read another way, or skipped</h4><ul class="srcgroups">${OTHERWAY.map(([nm,,w])=>`<li><b>${esc(nm)}</b><span>${esc(w)}</span></li>`).join('')}</ul></details>
+      <h4>Read another way, or skipped</h4><ul class="srcgroups">${otherWay().map(([nm,,w])=>`<li><b>${esc(nm)}</b><span>${esc(w)}</span></li>`).join('')}</ul></details>
   </div>`}`;
 }
 async function checkSource(url){
@@ -2977,7 +3038,7 @@ async function addSource(raw,idx){
       sayAdd('err',`<b>We need the site’s link to read it.</b> “${esc(v.slice(0,60))}” could be a few different sites. <br><b>Try:</b> open it in your browser and paste the address, like independent.co.uk.`); tsRerender('#src-add'); return}
     const place=srcPlaces().length?srcPlace:'la';
     if(place==='la'||place==='all') for(const [,l] of builtinGroups()) for(const [nm,d] of l) if(sameSite(host,d)){sayAdd('ok',`<b>Already covered.</b> We read ${esc(nm)} every run.`); tsRerender('#src-add'); return}
-    for(const [nm,d,w] of OTHERWAY) if(sameSite(host,d)){sayAdd('err',`<b>${esc(nm)} can’t be read automatically.</b> ${esc(w)}`); tsRerender('#src-add'); return}
+    for(const [nm,d,w] of otherWay()) if(sameSite(host,d)){sayAdd('err',`<b>${esc(nm)} can’t be read automatically.</b> ${esc(w)}`); tsRerender('#src-add'); return}
     if(list.some(x=>srcPlaceOf(x)===place&&sameSite(x.host,host)&&x.url.replace(/\/$/,'')===(/^https?:/i.test(v)?v:'https://'+v).replace(/\/$/,''))){sayAdd('ok',`<b>Already on your list.</b>`); tsRerender('#src-add'); return}
     if(list.length>=40){sayAdd('err','<b>That’s 40 sources, the most we keep.</b> <br><b>Try:</b> remove one you don’t use first.'); tsRerender('#src-add'); return}
     list.push(Object.assign({url:/^https?:\/\//i.test(v)?v:'https://'+v,host,name:host,at:new Date().toISOString(),status:'pending'},place==='la'?{}:{place,placeLabel:place==='all'?'Everywhere':((srcPlaces().find(p=>p.key===place)||{}).label||'')}));
@@ -3032,7 +3093,9 @@ function learnedBlock(k){
 function renderTaste(){
   tsNav();
   const k=tsKind, c=TCOPY[k];
-  $('ts-body').innerHTML=`<p class="ts-sl">${esc(c.lede)}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
+  $('tastesheet').classList.toggle('wz',!!WZ);
+  $('ts-lede').textContent=WZ?'Everything is optional. Skip anything, and change it any time in your Taste Profile.':GUEST()?'What you like, in your words. Everything is optional, and the more you add, the better your picks get.':'Here’s what we think you like. Fix anything that’s off. Everything is optional: picks work fine if you never touch this.';
+  $('ts-body').innerHTML=wzBar()+`<p class="ts-sl">${esc(cityText(c.lede))}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}${wzFoot()}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -3169,7 +3232,7 @@ async function handleUpload(kind,files){
 $('tastesheet').addEventListener('dragover',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(!z) return; ev.preventDefault(); z.classList.add('over')});
 $('tastesheet').addEventListener('dragleave',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(z&&!z.contains(ev.relatedTarget)) z.classList.remove('over')});
 $('tastesheet').addEventListener('drop',ev=>{const z=ev.target.closest('[data-tsdrop]'); if(!z) return; ev.preventDefault(); z.classList.remove('over'); handleUpload(z.dataset.tsdrop,[...ev.dataTransfer.files])});
-$('tastesheet').addEventListener('close',()=>{if(tsTimer){clearTimeout(tsTimer);pushTaste()} renderMovies()});
+$('tastesheet').addEventListener('close',()=>{if(tsTimer){clearTimeout(tsTimer);pushTaste()} if(WZ){WZ=null;store.set('oo-wz-later','1')} renderMovies()});
 document.addEventListener('click',ev=>{
   const o=ev.target.closest('[data-taste-open]');
   if(o){if($('sheet').open)$('sheet').close();openTaste(o.dataset.tasteOpen);return}
@@ -3296,6 +3359,8 @@ function setTrip(id){
 }
 function renderPlaceBtn(){
   const t=activeTrip(), b=$('placebtn'); if(!b) return;
+  // Trip mode stays with Harlan and Emily for the pilot: every search starts a run on Harlan's plan.
+  b.hidden=GUEST(); if(GUEST()){$('place-l').textContent=cityName();document.body.classList.remove('trip');return}
   b.classList.toggle('on',!!t); $('place-l').textContent=placeShort(t);
   b.setAttribute('aria-label',t?`Trip mode: ${placeShort(t)}. Change place`:'Location: LA. Plan a trip');
   document.body.classList.toggle('trip',!!t);
@@ -3438,11 +3503,137 @@ $('tripsheet').addEventListener('submit',ev=>{if(ev.target.id==='tp-form')submit
 document.addEventListener('click',ev=>{const b=ev.target.closest('.tripband [data-trip]');if(b)setTrip('')});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]');if(b){srcPlace=b.dataset.tripsrc;Promise.resolve(openTaste('sources')).then(()=>setTimeout(()=>{const d=$('tastesheet'),c=d.querySelector('.srcplaces'),tabs=d.querySelector('[data-tskind]');if(c){const bar=tabs?tabs.parentElement.getBoundingClientRect().height:0;d.scrollTop+=c.getBoundingClientRect().top-d.getBoundingClientRect().top-bar-16}},60))}});
 
+
+// ---------- First sign-in walkthrough (households other than home; Harlan's ask, Dec 3, 2026) ----------
+// A new household starts with a blank Taste Profile, so the first sign-in walks them through it: one
+// welcome screen (ideal day off + what they're into), then one Taste Profile section per bucket they
+// picked, then Sources. It reuses the Taste Profile itself, so every answer lands where they'll edit it
+// later. Everything is skippable. It shows once: finishing saves activities.onboarded on the account;
+// closing it early only stops it coming back on this device.
+const WZ_BUCKETS=[['music','Live music'],['movies','Movies'],['sports','Sports'],['stage','Theater & stage'],['comedy','Comedy'],['books','Books & talks'],['activities','Outdoors & activities'],['dogs','Dogs & adoption']];
+let WZ=null; // {steps:[kind…], i}
+const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
+function wzBar(){
+  if(!WZ) return '';
+  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length} · <b>${esc(wzLabel(WZ.steps[WZ.i]))}</b></p></div>`;
+}
+function wzFoot(){
+  if(!WZ) return '';
+  const last=WZ.i>=WZ.steps.length-1;
+  return `<div class="wzfoot"><button type="button" class="linkbtn" data-wzback>${WZ.i?'← Back':'Skip all'}</button><button type="button" class="pbtn wznext" data-wznext>${last?'Finish':'Next: '+esc(wzLabel(WZ.steps[WZ.i+1]))}</button></div>`;
+}
+function wzGo(i){
+  if(!WZ) return;
+  if(i<0||i>=WZ.steps.length){
+    const done=i>=WZ.steps.length; WZ=null;
+    setProfile('activities',{onboarded:new Date().toISOString()});
+    $('tastesheet').close(); store.set('oo-wz-later','1');
+    if(done) toast(`You’re set. Your first ${cityName()} picks arrive by tomorrow morning.`);
+    return;
+  }
+  WZ.i=i; tsKind=WZ.steps[i]; tsParsed=null; tsUp=null; srcMsg=null; renderTaste(); $('tastesheet').scrollTop=0;
+}
+$('tastesheet').addEventListener('click',ev=>{
+  if(ev.target.closest('[data-wznext]')) wzGo(WZ.i+1);
+  else if(ev.target.closest('[data-wzback]')) wzGo(WZ.i?WZ.i-1:-1);
+});
+function maybeWelcome(){
+  if(!GUEST()||(!session&&!DEMO)||WZ||store.get('oo-wz-later')==='1'||tprof('activities').onboarded) return;
+  if(document.querySelector('dialog[open]')) return;
+  const d=$('welcome'); if(!d) return;
+  $('wl-h').textContent=`Welcome${me&&me!=='You'?', '+me:''}! Let’s find you things worth leaving the house for.`;
+  $('wl-chips').innerHTML=WZ_BUCKETS.map(([k,l])=>`<button type="button" class="vchip" data-wlk="${k}" aria-pressed="false">${esc(l)}</button>`).join('');
+  d.showModal();
+}
+if($('welcome')){
+  $('welcome').addEventListener('click',ev=>{
+    const c=ev.target.closest('[data-wlk]'); if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.classList.toggle('fav',on);c.textContent=(on?'✓ ':'')+wzLabel(c.dataset.wlk);return}
+    if(ev.target.closest('[data-wlskip]')){$('welcome').close();store.set('oo-wz-later','1');return}
+    if(ev.target.closest('[data-wlgo]')){
+      const picked=[...$('wl-chips').querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.wlk);
+      const day=$('wl-day').value.trim().slice(0,600);
+      setProfile('activities',{dayoff:day,interests:picked});
+      $('welcome').close();
+      WZ={steps:[...(picked.length?picked:['music','books','activities']),'sources'],i:0};
+      tsKind=WZ.steps[0]; openTaste(WZ.steps[0]);
+    }
+  });
+}
+
+// ---------- Pilot dashboard (admins only; counts, never what anyone hearted) ----------
+// pilot_usage() (households.sql) returns, per household and week: days opened, hearts, bookings, hides,
+// Taste Profile sections and hearts per source. The run for each pilot household also writes
+// data/pilot/<id>.json, encrypted with the admin's household key: how many picks each source supplied
+// and whether it could be read. Together they answer "are the sources fresh and relevant?".
+async function openPilot(){
+  const d=$('pilotsheet'); if(!d) return;
+  $('pl-body').innerHTML='<p class="muted">Loading…</p>'; d.showModal();
+  let u=null; try{u=DEMO?DEMO.pilot:await api('rpc/pilot_usage',{method:'POST',body:'{}'})}catch(_){}
+  if(!Array.isArray(u)){$('pl-body').innerHTML='<p class="fstat warn">'+WARN+'<span>The pilot numbers aren’t available. Run supabase/households.sql first, and sign in as the admin.</span></p>';return}
+  const pilots=u.filter(h=>h.id!=='home');
+  if(!pilots.length){$('pl-body').innerHTML='<p class="muted">No pilot households yet. Once your sister’s account is set up, her numbers show here.</p>';return}
+  const out=[];
+  for(const h of pilots){
+    let st=null; const id=h.id||'';
+    if(DEMO&&DEMO.pilotStats) st=DEMO.pilotStats[id]||null;
+    try{if(!DEMO&&id&&HH.key){const r=await fetch(`data/pilot/${encodeURIComponent(id)}.json?r=${Date.now()}`,{cache:'no-store'});if(r.ok)st=await decryptTrip(await r.json(),HH.key)}}catch(_){}
+    out.push(pilotBlock(h,st));
+  }
+  $('pl-body').innerHTML=out.join('');
+}
+function pilotBlock(h,st){
+  const w=h.weeks||[], cur=w[0]||{}, prev=w[1]||{};
+  const delta=(a,b)=>a>b?`<span class="pl-up">▲ from ${b}</span>`:a<b?`<span class="pl-dn">▼ from ${b}</span>`:`<span class="pl-eq">same as last week</span>`;
+  const kpi=(n,l,d)=>`<div class="pl-kpi"><b>${n}</b><span>${l}</span>${d||''}</div>`;
+  const hb=h.hearts_by_source||{}, srcs=(st&&Array.isArray(st.sources))?st.sources:[];
+  const names=[...new Set([...srcs.map(x=>x.name),...Object.keys(hb).filter(k=>k!=='unknown')])];
+  const rows=names.map(n=>{const x=srcs.find(s=>s.name===n)||{}, p=+x.picks||0, hh=+hb[n]||0, rate=p?Math.round(hh/p*100):null;
+    const ok=x.status==='ok'||(!x.status&&p), lab=x.status==='ok'?'✓ read fine':x.status?'⚠ '+(x.note||x.status):'–';
+    return `<tr><td>${x.added?'<i>Added by them:</i> ':''}${esc(n)}</td><td>${p}</td><td>${hh}</td><td>${rate==null?'–':`<span class="pl-bar" style="width:${Math.max(2,rate*1.2)}px"></span> ${rate}%`}</td><td><span class="pl-pill ${ok?'ok':'warn'}">${esc(lab)}</span></td></tr>`}).join('');
+  const rhythm=w.slice(0,4).map((x,i)=>`<li><span>${i?`${i} week${i>1?'s':''} ago`:'This week'}</span><span class="pl-days">${[...Array(7)].map((_,j)=>`<i class="${j<(+x.days_opened||0)?'on':''}"></i>`).join('')}</span><b>${+x.days_opened||0}/7</b></li>`).join('');
+  return `<section class="pl-hh"><h3>${esc(h.household)} · ${esc((CITY[h.city]||{name:h.city}).name)}</h3>
+    <div class="pl-kpis">${kpi(`${+cur.days_opened||0} / 7`,'days opened this week',delta(+cur.days_opened||0,+prev.days_opened||0))}${kpi(+cur.hearts||0,'hearts this week',delta(+cur.hearts||0,+prev.hearts||0))}${kpi(+cur.booked||0,'booked this week',delta(+cur.booked||0,+prev.booked||0))}${kpi(`${+h.taste_sections||0} / 8`,'Taste Profile sections started','')}</div>
+    <div class="pl-two"><div class="pl-panel"><h4>Are the sources fresh and relevant?</h4><p class="muted small">Per source: picks it supplied in the last 2 weeks, and how many of those were hearted. Counts only.</p>
+      ${rows?`<table class="pl-t"><thead><tr><th>Source</th><th>Picks</th><th>Hearted</th><th>Hit rate</th><th>Health</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="muted small">Fills in after the first daily run.</p>'}
+      ${hb.unknown?`<p class="muted small">${hb.unknown} heart${hb.unknown>1?'s':''} on picks with no source recorded.</p>`:''}</div>
+    <div class="pl-panel"><h4>Weekly rhythm</h4><p class="muted small">Days the site was opened, by week.</p><ul class="pl-rh">${rhythm}</ul>
+      <h4>Hides</h4><p class="muted small">${+cur.hides||0} “not for me” this week (${+prev.hides||0} last week).</p></div></div></section>`;
+}
+if($('pl-open')) $('pl-open').addEventListener('click',()=>{$('sheet').close();openPilot()});
+
 // ---------- Loading, and the "pin went for a walk" screen ----------
 // Until events.json is in, the tabs show a loading state, never empty states: an empty list
 // would say "nothing's on" when really the data just hasn't arrived (Nov 28: a slow load
 // during a deploy made every tab look empty). A load that hangs gives up after 9 seconds,
 // tries once more, then shows the maintenance screen with Try again.
+// Which household is signed in (households.sql). Until it's run, or when signed out, everyone is 'home'.
+let hhChecked=false;
+async function loadHousehold(){
+  if(DEMO){if(DEMO.household)HH=Object.assign({},HH,DEMO.household);hhChecked=true;return}
+  if(!enabled||!session) return;
+  try{
+    const r=await api('rpc/my_household_info',{method:'POST',body:'{}'}); hhChecked=true;
+    if(r&&r.id){HH={id:r.id,name:r.name||'',city:r.city||'la',key:r.key||'',admin:!!r.admin};store.set(LHH,JSON.stringify({id:HH.id,name:HH.name,city:HH.city}))}
+    if($('pl-open')) $('pl-open').hidden=!HH.admin;
+  }catch(_){/* households.sql not run yet, or offline: keep the household we had */}
+}
+// The feed for this household: LA's public events.json for 'home', else that household's private,
+// encrypted file. Before a household's first run there's no file yet: an empty feed that says so.
+const firstFeed=()=>({events:[],weeks:[],curated:[],panels:[],later:[],games:[],
+  headline:'Your first picks are on the way',intro:`We’re finding the best sources for ${cityName()} and matching them to your Taste Profile. Your first picks arrive by tomorrow morning. The more you add to your Taste Profile, the better they get.`});
+async function loadFeed(){
+  await loadHousehold();
+  if(!GUEST()){const d=await fetchEvents(); d._la=true; return d}
+  if(DEMO) return DEMO.feed||firstFeed();
+  if(!session) {const d=await fetchEvents(); d._la=true; return d} // signed out: the splash covers the page
+  if(!HH.key) throw new Error('no-key');
+  const r=await fetch(`data/h/${encodeURIComponent(HH.id)}.json?r=${Date.now()}`,{cache:'no-store'});
+  if(r.status===404) return firstFeed();
+  if(!r.ok) throw new Error('http-'+r.status);
+  const d=await decryptTrip(await r.json(),HH.key);
+  if(!d||!Array.isArray(d.events)) throw new Error('bad-data');
+  return d;
+}
 async function fetchEvents(tries=2){
   for(let i=0;i<tries;i++){
     const ac=new AbortController(), t=setTimeout(()=>ac.abort(),9000);
@@ -3506,7 +3697,7 @@ function renderWait(){
 }
 async function boot(again){
   if(again){LOAD='loading';const b=$('retry');if(b){b.disabled=true;b.textContent='Trying…'}}
-  try{ LADATA=await fetchEvents(); await loadTrips(true); applyData() }
+  try{ LADATA=await loadFeed(); await loadTrips(true); applyData() }
   catch(_){ LOAD='down'; downLine=(downLine+(again?1:0))%DOWN_LINES.length; renderWait(); if(again)$('retry')?.focus(); return false }
   LOAD='ready'; $('view-wait').hidden=true; $('view-wait').innerHTML='';
   return true;
@@ -3542,7 +3733,7 @@ function start(){
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
   showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
   showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,
-  openTaste:k=>openTaste(k),setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
+  openTaste:k=>openTaste(k),showWelcome(){store.del('oo-wz-later');maybeWelcome()},wizard(steps,i){WZ={steps,i:0};openTaste(steps[0]).then(()=>wzGo(i||0))},openPilot,setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
 (async()=>{
   renderWait(); showSplash();
   if(await boot()) start();

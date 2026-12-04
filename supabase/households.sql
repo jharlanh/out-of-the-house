@@ -246,7 +246,7 @@ returns json language sql stable security definer set search_path = '' as $$
   select case when coalesce((select is_admin from public.allowed_users
                              where email = lower(coalesce(auth.jwt() ->> 'email', ''))), false)
   then coalesce((select json_agg(json_build_object(
-      'household', hh.name, 'city', hh.city,
+      'id', hh.id, 'household', hh.name, 'city', hh.city,
       'people', (select count(*) from public.allowed_users a where a.household_id = hh.id),
       'weeks', (select coalesce(json_agg(w order by w->>'week' desc), '[]'::json) from (
           select json_build_object(

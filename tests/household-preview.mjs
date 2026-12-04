@@ -1,0 +1,72 @@
+// Household preview: draws the site as a pilot household (Santa Barbara, one person) from SAMPLE data,
+// plus Harlan's pilot dashboard, and saves screenshots. Run from the repo root:
+//   node tests/household-preview.mjs [outDir]
+// Fails if the page throws, or if anything of Harlan and Emily's shows up in the guest view.
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');
+import {createServer} from 'node:http';
+import {readFile, mkdir} from 'node:fs/promises';
+import {extname, join, normalize} from 'node:path';
+
+const ROOT=process.cwd(), OUT=process.argv[2]||'preview-shots';
+await mkdir(OUT,{recursive:true});
+const feed=JSON.parse(await readFile(join(ROOT,'tests/fixtures/sb-demo.json'),'utf8'));
+const wk=(o,d,h,b,x)=>({week:'2026-11-30',days_opened:o,hearts:h,booked:b,hides:x});
+const pilot=[{id:'home',household:'Home',city:'la',people:2,weeks:[],taste_sections:4,hearts_by_source:{}},
+  {id:'sb',household:'Sample household',city:'sb',people:1,taste_sections:6,
+   weeks:[wk(5,0,9,1,4),wk(3,0,4,0,2),wk(2,0,2,0,1),wk(0,0,0,0,0)],
+   hearts_by_source:{'SB Independent':6,"Chaucer's Books":3,'SOhO Music Club':2,'UCSB Arts & Lectures':1,unknown:1}}];
+const pilotStats={sb:{at:'2026-12-04',sources:[{name:'SB Independent',picks:18,status:'ok'},{name:"Chaucer's Books",picks:5,status:'ok'},{name:'SOhO Music Club',picks:7,status:'ok'},
+  {name:'UCSB Arts & Lectures',picks:6,status:'ok'},{name:'Edhat',picks:9,status:'repeats',note:'mostly repeats'},{name:'Visit Santa Barbara',picks:0,status:'failed',note:'couldn’t read'}]}};
+const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/json'};
+let mode='guest';
+const server=createServer(async(req,res)=>{
+  const url=new URL(req.url,'http://x'); let p=normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/,'')||'index.html';
+  if(p==='config.js'){
+    const demo=mode==='guest'?{me:'You',household:{id:'sb',name:'Sample household',city:'sb'},feed}:{me:'Harlan',partner:'Emily',household:{id:'home',admin:true},pilot,pilotStats};
+    res.writeHead(200,{'content-type':'text/javascript'});res.end('window.OOTH_CONFIG='+JSON.stringify({SUPABASE_URL:'',SUPABASE_ANON_KEY:'',DEMO:demo})+';');return}
+  try{const b=await readFile(join(ROOT,p));res.writeHead(200,{'content-type':TYPES[extname(p)]||'application/octet-stream'});res.end(b)}
+  catch{res.writeHead(404);res.end()}
+}).listen(0);
+const port=server.address().port, base=`http://localhost:${port}/index.html`;
+const browser=await chromium.launch();
+const errors=[], fails=[];
+async function open(vp){
+  const ctx=await browser.newContext(vp.isMobile?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1280,height:860},deviceScaleFactor:2});
+  const page=await ctx.newPage(); page.on('pageerror',e=>errors.push(e.stack||e.message));
+  await page.goto(base); await page.waitForTimeout(1200); return page;
+}
+// 1. Guest household, phone: the feed, the welcome screen, a walkthrough step.
+mode='guest';
+let pg=await open({isMobile:true});
+await pg.screenshot({path:`${OUT}/guest-phone-feed.png`});
+const txt=await pg.evaluate(()=>document.body.innerText);
+for(const bad of ['Harlan','Emily','Bill Burr','Sherman Oaks','EH!']) if(txt.includes(bad)) fails.push(`guest feed shows "${bad}"`);
+await pg.evaluate(()=>window.OOTH_TEST.showWelcome()); await pg.waitForTimeout(300);
+await pg.evaluate(()=>{document.querySelectorAll('[data-wlk="music"],[data-wlk="books"],[data-wlk="activities"]').forEach(b=>b.click());document.getElementById('wl-day').value='A farmers market, then a hike with a view, then live music somewhere small'});
+await pg.screenshot({path:`${OUT}/guest-phone-welcome.png`});
+await pg.evaluate(()=>document.querySelector('[data-wlgo]').click()); await pg.waitForTimeout(500);
+const tsTxt=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
+for(const bad of ['Pinback','Radiohead','Bill Burr','Troubadour','Hiking']) if(tsTxt.includes(bad)) fails.push(`guest Taste Profile shows "${bad}"`);
+await pg.screenshot({path:`${OUT}/guest-phone-step-music.png`});
+await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300);
+await pg.screenshot({path:`${OUT}/guest-phone-step-sources.png`});
+await pg.context().close();
+// 2. Guest household, laptop feed.
+pg=await open({}); await pg.screenshot({path:`${OUT}/guest-laptop-feed.png`}); await pg.context().close();
+// 3. Harlan (admin): LA feed unchanged, and the pilot dashboard.
+mode='home';
+pg=await open({}); await pg.screenshot({path:`${OUT}/home-laptop-feed.png`});
+const hTxt=await pg.evaluate(()=>document.body.innerText);
+if(!/H\b|EH!/.test(hTxt)) fails.push('home feed lost its H/E badges');
+await pg.evaluate(()=>window.OOTH_TEST.openPilot()); await pg.waitForTimeout(500);
+await pg.screenshot({path:`${OUT}/home-laptop-pilot.png`});
+await pg.context().close();
+pg=await open({isMobile:true}); await pg.evaluate(()=>window.OOTH_TEST.openPilot()); await pg.waitForTimeout(500);
+await pg.screenshot({path:`${OUT}/home-phone-pilot.png`}); await pg.context().close();
+await browser.close(); server.close();
+if(errors.length) fails.push(...errors.map(e=>'page error: '+e));
+if(fails.length){console.log(fails.join('\n'));process.exit(1)}
+console.log('Household preview passes. Screenshots in '+OUT);
