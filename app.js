@@ -235,8 +235,10 @@ function relTag(tag,e){
 function midweek(e){
   // A film plays across many days, so it is never "Midweek" (Harlan, Nov 29, 2026).
   if(!e||e.kind==='film') return false;
-  if(e.midweek===true||e.wk==='w0') return true;
-  const iso=evISO(e); if(!iso) return false; const d=dt(iso).getDay(); return d>=1&&d<=4;
+  // The date decides when there is one: Monday to Thursday, nothing else. A feed's week id or flag
+  // only counts for a card with no readable date (a Friday parade filed under "w0" showed Midweek, Dec 4, 2026).
+  const iso=evISO(e); if(iso){const d=dt(iso).getDay(); return d>=1&&d<=4}
+  return e.midweek===true||e.wk==='w0';
 }
 // Midweek is a fact about the date, so it sits on the date line of every card instead of competing
 // for one of the two badge slots, where it used to get cut (Harlan, Nov 29, 2026).
