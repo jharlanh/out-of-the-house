@@ -1,6 +1,6 @@
 -- Out'n'about: households (Dec 3, 2026). Checked against the live rules Dec 3 (they match the repo).
--- Paste in Supabase > SQL Editor as a new query,
--- BEFORE the households PR merges. Safe to run more than once.
+-- Paste in Supabase > SQL Editor as a new query. Safe to run before the site changes:
+-- the current site keeps working exactly as today. Safe to run more than once.
 --
 -- Why: until now everyone on the guest list (allowed_users) was treated as one couple. A household
 -- is the group that sees each other's hearts, bookings, plan notes and trips. Harlan and Emily become
