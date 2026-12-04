@@ -236,7 +236,9 @@ create policy "log own visit" on public.visits for insert to authenticated
 -- Which source a hearted or booked pick came from, so the pilot panel can count hearts per source.
 alter table public.hearts add column if not exists src text check (src is null or char_length(src) <= 60);
 alter table public.booked add column if not exists src text check (src is null or char_length(src) <= 60);
-grant update (src) on public.hearts to authenticated;
+-- And whether a hearted pick was one of the top picks at the time (do the top picks really win?).
+alter table public.hearts add column if not exists top boolean;
+grant update (src, top) on public.hearts to authenticated;
 grant update (src) on public.booked to authenticated;
 
 -- 12. The pilot panel, for admins only: per household and per week, COUNTS only. Never titles,
@@ -261,6 +263,21 @@ returns json language sql stable security definer set search_path = '' as $$
           from generate_series(date_trunc('week', now()) - interval '5 weeks', date_trunc('week', now()), interval '1 week') wk) s),
       'taste_sections', (select count(*) from public.taste t join public.allowed_users a on a.email = t.email
                          where a.household_id = hh.id and t.kind <> 'sources'),
+      -- Walkthrough: finished, or how far they got (step numbers only, never what they typed).
+      'onboard', (select json_build_object('done', coalesce(bool_or(t.profile ? 'onboarded'), false),
+                         'step',  max(case when t.profile ->> 'wz_step'  ~ '^[0-9]{1,2}$' then (t.profile ->> 'wz_step')::int end),
+                         'steps', max(case when t.profile ->> 'wz_steps' ~ '^[0-9]{1,2}$' then (t.profile ->> 'wz_steps')::int end))
+                  from public.taste t join public.allowed_users a on a.email = t.email
+                  where a.household_id = hh.id and t.kind = 'activities'),
+      -- Time to first heart: their first day on the site, and the day of their first heart.
+      'first_visit', (select min(v.day) from public.visits v join public.allowed_users a on a.email = v.email where a.household_id = hh.id),
+      'first_heart', (select min((h.created_at at time zone 'America/Los_Angeles')::date) from public.hearts h
+                      join public.allowed_users a on a.email = h.email where a.household_id = hh.id),
+      -- Do the top picks win? Hearts in the last 2 weeks, and how many of those were top picks.
+      'hearts_2w', (select count(*) from public.hearts h join public.allowed_users a on a.email = h.email
+                    where a.household_id = hh.id and h.created_at > now() - interval '14 days'),
+      'hearts_top_2w', (select count(*) from public.hearts h join public.allowed_users a on a.email = h.email
+                        where a.household_id = hh.id and h.created_at > now() - interval '14 days' and h.top),
       'hearts_by_source', (select coalesce(json_object_agg(src, n), '{}'::json) from (
           select coalesce(h.src, 'unknown') as src, count(*) as n
           from public.hearts h join public.allowed_users a on a.email = h.email

@@ -11,13 +11,16 @@ import {extname, join, normalize} from 'node:path';
 const ROOT=process.cwd(), OUT=process.argv[2]||'preview-shots';
 await mkdir(OUT,{recursive:true});
 const feed=JSON.parse(await readFile(join(ROOT,'tests/fixtures/sb-demo.json'),'utf8'));
-const wk=(o,d,h,b,x)=>({week:'2026-11-30',days_opened:o,hearts:h,booked:b,hides:x});
+const WKS=['2026-11-30','2026-11-23','2026-11-16','2026-11-09']; let wi=0;
+const wk=(o,d,h,b,x)=>({week:WKS[wi++],days_opened:o,hearts:h,booked:b,hides:x});
 const pilot=[{id:'home',household:'Home',city:'la',people:2,weeks:[],taste_sections:4,hearts_by_source:{}},
   {id:'sb',household:'Sample household',city:'sb',people:1,taste_sections:6,
    weeks:[wk(5,0,9,1,4),wk(3,0,4,0,2),wk(2,0,2,0,1),wk(0,0,0,0,0)],
+   onboard:{done:false,step:4,steps:6},first_visit:'2026-11-09',first_heart:'2026-11-10',hearts_2w:13,hearts_top_2w:6,
    hearts_by_source:{'SB Independent':6,"Chaucer's Books":3,'SOhO Music Club':2,'UCSB Arts & Lectures':1,unknown:1}}];
 const pilotStats={sb:{at:'2026-12-04',sources:[{name:'SB Independent',picks:18,status:'ok'},{name:"Chaucer's Books",picks:5,status:'ok'},{name:'SOhO Music Club',picks:7,status:'ok'},
-  {name:'UCSB Arts & Lectures',picks:6,status:'ok'},{name:'Edhat',picks:9,status:'repeats',note:'mostly repeats'},{name:'Visit Santa Barbara',picks:0,status:'failed',note:'couldn’t read'}]}};
+  {name:'UCSB Arts & Lectures',picks:6,status:'ok'},{name:'Edhat',picks:9,status:'repeats',note:'mostly repeats'},{name:'Visit Santa Barbara',picks:0,status:'failed',note:'couldn’t read'}],
+  weeks:[{week:'2026-11-30',picks:38,top:14,fresh:31,sections:6},{week:'2026-11-23',picks:35,top:14,fresh:27,sections:5},{week:'2026-11-16',picks:30,top:14,fresh:30,sections:3},{week:'2026-11-09',picks:22,top:14,fresh:22,sections:1}]}};
 const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/json'};
 let mode='guest';
 const server=createServer(async(req,res)=>{
@@ -64,10 +67,10 @@ pg=await open({}); await pg.screenshot({path:`${OUT}/home-laptop-feed.png`});
 const hTxt=await pg.evaluate(()=>document.body.innerText);
 if(!/H\b|EH!/.test(hTxt)) fails.push('home feed lost its H/E badges');
 await pg.evaluate(()=>window.OOTH_TEST.openPilot()); await pg.waitForTimeout(500);
-await pg.screenshot({path:`${OUT}/home-laptop-pilot.png`});
+await pg.screenshot({path:`${OUT}/home-laptop-pilot.png`}); await pg.evaluate(()=>{const d=document.getElementById('pilotsheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200); await pg.screenshot({path:`${OUT}/home-laptop-pilot-health.png`});
 await pg.context().close();
 pg=await open({isMobile:true}); await pg.evaluate(()=>window.OOTH_TEST.openPilot()); await pg.waitForTimeout(500);
-await pg.screenshot({path:`${OUT}/home-phone-pilot.png`}); await pg.context().close();
+await pg.screenshot({path:`${OUT}/home-phone-pilot.png`}); await pg.evaluate(()=>{const d=document.getElementById('pilotsheet');d.scrollTop=d.scrollHeight}); await pg.waitForTimeout(200); await pg.screenshot({path:`${OUT}/home-phone-pilot-health.png`}); await pg.context().close();
 await browser.close(); server.close();
 if(errors.length) fails.push(...errors.map(e=>'page error: '+e));
 if(fails.length){console.log(fails.join('\n'));process.exit(1)}

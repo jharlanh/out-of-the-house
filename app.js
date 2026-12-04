@@ -578,7 +578,9 @@ function namesOf(e){
 function tagSource(table,id){
   const e=BYID.get(id), src=e&&String(e.src||'').slice(0,60);
   if(!src||!GUEST()) return;
-  api(`${table}?event_id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({src})}).catch(()=>{});
+  // Hearts also say whether it was one of the top picks at the time, so the dashboard can check the ranking.
+  const body=table==='hearts'?{src,top:CUR.has(id)}:{src};
+  api(`${table}?event_id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(()=>{});
 }
 function snapOf(e){
   if(!e) return {};
@@ -3533,6 +3535,8 @@ function wzGo(i){
     if(done) toast(`You’re set. Your first ${cityName()} picks arrive by tomorrow morning.`);
     return;
   }
+  // How far they got, for the pilot dashboard's "walkthrough" line (a number, nothing they typed).
+  if(i+1>(+tprof('activities').wz_step||0)) setProfile('activities',{wz_step:i+1,wz_steps:WZ.steps.length});
   WZ.i=i; tsKind=WZ.steps[i]; tsParsed=null; tsUp=null; srcMsg=null; renderTaste(); $('tastesheet').scrollTop=0;
 }
 $('tastesheet').addEventListener('click',ev=>{
@@ -3558,6 +3562,7 @@ if($('welcome')){
       setProfile('activities',{dayoff:day,interests:picked});
       $('welcome').close();
       WZ={steps:[...(picked.length?picked:['music','books','activities']),'sources'],i:0};
+      setProfile('activities',{wz_step:1,wz_steps:WZ.steps.length});
       tsKind=WZ.steps[0]; openTaste(WZ.steps[0]);
     }
   });
@@ -3600,7 +3605,44 @@ function pilotBlock(h,st){
       ${rows?`<table class="pl-t"><thead><tr><th>Source</th><th>Picks</th><th>Hearted</th><th>Hit rate</th><th>Health</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="muted small">Fills in after the first daily run.</p>'}
       ${hb.unknown?`<p class="muted small">${hb.unknown} heart${hb.unknown>1?'s':''} on picks with no source recorded.</p>`:''}</div>
     <div class="pl-panel"><h4>Weekly rhythm</h4><p class="muted small">Days the site was opened, by week.</p><ul class="pl-rh">${rhythm}</ul>
-      <h4>Hides</h4><p class="muted small">${+cur.hides||0} “not for me” this week (${+prev.hides||0} last week).</p></div></div></section>`;
+      <h4>Hides</h4><p class="muted small">${+cur.hides||0} “not for me” this week (${+prev.hides||0} last week).</p></div></div>
+    ${pilotHealth(h,st)}</section>`;
+}
+// "Is it working?": five checks product teams use on a new app (Harlan asked for benchmarks, Dec 3, 2026),
+// each one plain counts, plus the questions for his phone call, which cover what the data can't see.
+const PL_CALL=[
+  ['Did you go?','Which picks did you actually go to, even ones you never hearted or booked here?'],
+  ['Discovery','Of what you hearted, what hadn’t you heard of before?'],
+  ['Fit','If you couldn’t use this anymore, would you be very disappointed, somewhat disappointed, or not disappointed?'],
+  ['Feels like you?','Did the picks feel like you, or like a generic list of what’s on in town?'],
+  ['Fresh?','Where do you usually hear about things? Did anything here beat that?'],
+  ['Missing','What did you wish was on there that wasn’t?']];
+function pilotHealth(h,st){
+  const sw=(st&&Array.isArray(st.weeks))?st.weeks:[], ws=h.weeks||[], pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const dd=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+  const row=(t,v,n)=>`<li><span class="pl-q">${t}</span><b>${v}</b>${n?`<span class="muted small">${n}</span>`:''}</li>`;
+  const ob=h.onboard||{}, out=[];
+  // 1. Walkthrough
+  out.push(row('Walkthrough',ob.done?'Finished':ob.step?`Stopped at step ${ob.step} of ${ob.steps||'?'}`:'Not started',ob.done?'':'Where people stop shows which section felt like too much.'));
+  // 2. Time to first heart
+  const fv=h.first_visit, fh=h.first_heart;
+  out.push(row('Time to first heart',fh&&fv?(dd(fv,fh)<=0?'Same day':`${dd(fv,fh)} day${dd(fv,fh)>1?'s':''}`):fv?'No heart yet':'Not opened yet','How long until something felt worth saving.'));
+  // 3. Do the top picks win? Picks shown in the last 2 weeks come from the run's stats.
+  const two=sw.slice(0,2), tp=two.reduce((a,x)=>a+(+x.top||0),0), ap=two.reduce((a,x)=>a+(+x.picks||0),0);
+  const ht=+h.hearts_top_2w||0, ha=+h.hearts_2w||0, rt=tp?ht/tp:null, rr=ap>tp?(ha-ht)/(ap-tp):null;
+  out.push(row('Top picks vs the rest',rt==null||rr==null?'Fills in after the first week':`${pct(ht,tp)} vs ${pct(ha-ht,ap-tp)}`,
+    rt==null||rr==null?'Share of each that got hearted, last 2 weeks.':rt>=rr?'Top picks win: the ranking is working.':'The rest wins: the ranking needs a look.'));
+  // 4. Fresh: picks this week she hadn't been shown before.
+  const c=sw[0]||{};
+  out.push(row('Fresh this week',c.picks?`${+c.fresh||0} of ${c.picks} new (${pct(+c.fresh||0,+c.picks)})`:'Fills in after the first run','Picks not shown in an earlier week.'));
+  // 5. Does it learn? Hit rate by week next to how much of the Taste Profile was filled.
+  const lr=sw.slice(0,4).map(x=>{const u=ws.find(w=>String(w.week).slice(0,10)===String(x.week).slice(0,10))||{};
+    return `<span>${esc(dayLabel(new Date(String(x.week).slice(0,10)+'T12:00')))}: <b>${pct(+u.hearts||0,+x.picks)}</b> hit rate, ${+x.sections||0}/8 sections</span>`}).reverse().join('');
+  out.push(row('Does it learn?',lr?'':'Fills in after the first week',lr?`<span class="pl-learn">${lr}</span>`:'Hit rate should rise as the Taste Profile fills.'));
+  const call=fv?(()=>{const d=new Date(fv+'T12:00');d.setDate(d.getDate()+14);return d.toISOString().slice(0,10)})():'';
+  return `<div class="pl-two"><div class="pl-panel"><h4>Is it working?</h4><p class="muted small">Five standard checks for a new app. Compare her with herself week to week, since one household has no benchmark.</p><ul class="pl-hl">${out.join('')}</ul></div>
+    <div class="pl-panel"><h4>Phone check-in</h4><p class="muted small">${call?`Your call with her: about ${esc(dayLabel(new Date(call+'T12:00')))}.`:'About two weeks after her first visit.'} These cover what the data can’t see.</p>
+      <ol class="pl-call">${PL_CALL.map(([t,q])=>`<li><b>${t}${/[?]$/.test(t)?'':'.'}</b> ${q}</li>`).join('')}</ol></div></div>`;
 }
 if($('pl-open')) $('pl-open').addEventListener('click',()=>{$('sheet').close();openPilot()});
 
