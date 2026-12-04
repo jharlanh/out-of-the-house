@@ -43,7 +43,7 @@ const POSTER={
 // The feed's categories, in Harlan's order (Dec 4, 2026; Beaches placed after Outdoors & active). This is the starting order;
 // each person's own picks move to the front (catOrder). Markets & art merged into Art & museums: an older
 // card filed as 'market' is read as 'museum' (normCat). Day trips is a tag on the card, not a category.
-const CATS={music:'Live music',food:'Food & drink',comedy:'Comedy',outdoors:'Outdoors & active',beach:'Beaches',film:'Movies',fitness:'Health & fitness',sports:'Sports',museum:'Art & museums',stage:'Stage',books:'Books & talks',pets:'Animals',holiday:'Holidays'};
+const CATS={music:'Live music',food:'Food & drink',comedy:'Comedy',outdoors:'Outdoors & active',/* Beaches folds into Outdoors & active in the filters */beach:'Beaches',film:'Movies',fitness:'Health & fitness',sports:'Sports',museum:'Art & museums',stage:'Stage',books:'Books & talks',pets:'Animals',holiday:'Holidays'};
 const normCat=e=>{if(e&&e.cat==='market'){e.cat0='market';e.cat='museum'} return e};
 const TEAMS={
   kings:{name:'LA Kings',short:'Kings',ab:'LAK',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
@@ -899,22 +899,28 @@ const catKeys=()=>[...sel].filter(k=>!MODS.includes(k)&&k!=='taste');
 const chipName=k=>CHIPNAME[k]||CATS[k];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports'); if(FILMS.length) used.add('film');
-  const cats=catOrder().filter(k=>used.has(k));
+  if(used.has('beach')) used.add('outdoors'); // Beaches sit under Outdoors & active in the filters (Harlan, Dec 4)
+  const cats=catOrder().filter(k=>used.has(k)&&!FOLD[k]);
   // The row shows All, For you and the first five; the rest sit under More.
   ROW=['all','taste',...cats.slice(0,5)];
   return [['all','All'],['taste','For you'],...cats.map(k=>[k,chipName(k)])];
 }
-// Your categories first (the walkthrough buckets you picked, or Taste Profile sections you've typed in),
-// most-saved first; then the rest in the starting order. Holidays only shows when something is on.
+// A category that folds into another filter: its cards show under that filter but keep their own label.
+const FOLD={beach:'outdoors'};
+// Your categories first, ranked by how much you've filled in (names typed in that Taste Profile section,
+// sports teams ticked), then by what you've saved; a walkthrough bucket you picked counts as 1.
+// Everything you haven't touched follows in Harlan's order (Dec 4, 2026). Holidays only shows when something is on.
 function catOrder(){
-  const all=Object.keys(CATS), mine=new Set();
+  const all=Object.keys(CATS), score={};
+  const bump=(k,n)=>(BUCKET_CATS[k]||[]).forEach(c=>{c=FOLD[c]||c; score[c]=(score[c]||0)+n});
   const picked=tprof('activities').interests;
-  if(Array.isArray(picked)) picked.forEach(b=>(BUCKET_CATS[b]||[]).forEach(c=>mine.add(c)));
-  PKINDS.forEach(k=>{if(hasTyped(k)) (BUCKET_CATS[k]||[]).forEach(c=>mine.add(c))});
-  if(!mine.size) return all;
-  const saves={}; try{signalList().forEach(x=>{const c=x.cat==='market'?'museum':x.cat; if(c&&x.hearts.has(me)) saves[c]=(saves[c]||0)+(x.booked?3:1)})}catch(_){}
-  const first=all.filter(k=>mine.has(k)).sort((a,b)=>(saves[b]||0)-(saves[a]||0)||all.indexOf(a)-all.indexOf(b));
-  return [...first,...all.filter(k=>!mine.has(k))];
+  if(Array.isArray(picked)) picked.forEach(b=>bump(b,1));
+  PKINDS.forEach(k=>{if(!hasTyped(k)) return; const p=tprof(k), fr=p.from||{};
+    const n=k==='sports'?(p.teams||[]).length:[...(p.likes||[]),...(k==='activities'?(p.tries||[]):[])].filter(x=>fr[String(x).toLowerCase()]!=='guess').length;
+    bump(k,10*n)});
+  try{signalList().forEach(x=>{let c=x.cat==='market'?'museum':x.cat; c=FOLD[c]||c; if(c&&x.hearts.has(me)) score[c]=(score[c]||0)+(x.booked?3:1)})}catch(_){}
+  const mine=all.filter(k=>score[k]>0).sort((a,b)=>score[b]-score[a]||all.indexOf(a)-all.indexOf(b));
+  return [...mine,...all.filter(k=>!(score[k]>0))];
 }
 function filterLabel(){
   const bits=[], cats=catKeys();
@@ -975,7 +981,7 @@ function matches(e){
   if(!modsOK(e)) return false;
   const cats=catKeys();
   if(!cats.length) return true;
-  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k);
+  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k||FOLD[e.cat]===k);
 }
 function gameMatches(g){
   if(gone(g)) return false;
