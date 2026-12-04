@@ -3183,11 +3183,13 @@ function learnedBlock(k){
   </section>`;
 }
 function renderTaste(){
+  if(WZ){renderWz(); return}
+  $('tastesheet').classList.remove('wz');
   tsNav();
   const k=tsKind, c=TCOPY[k];
   $('tastesheet').classList.toggle('wz',!!WZ);
   $('ts-lede').textContent=WZ?'Everything is optional. Skip anything, and change it any time in your Taste Profile.':GUEST()?'What you like, in your words. Everything is optional, and the more you add, the better your picks get.':'Here’s what we think you like. Fix anything that’s off. Everything is optional: picks work fine if you never touch this.';
-  $('ts-body').innerHTML=wzBar()+`<p class="ts-sl">${esc(cityText(c.lede))}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():rangeBlock(k)+chipList(k)+ideasBlock(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}${wzFoot()}`;
+  $('ts-body').innerHTML=`<p class="ts-sl">${esc(cityText(c.lede))}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():rangeBlock(k)+chipList(k)+ideasBlock(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -3206,7 +3208,8 @@ function goSlot(k,slot){
     if(el.tagName==='INPUT') el.focus({preventScroll:true}); else{el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600)}}
 }
 function tsRerender(focusSel){
-  const b=$('ts-body'), y=b.closest('dialog').scrollTop; renderTaste(); b.closest('dialog').scrollTop=y;
+  // In the walkthrough the sheet doesn't scroll, its middle does (.wz-scroll): keep that place instead.
+  const sc=()=>WZ?$('tastesheet').querySelector('.wz-scroll'):$('tastesheet'), el0=sc(), y=el0?el0.scrollTop:0; renderTaste(); const el1=sc(); if(el1) el1.scrollTop=y;
   if(focusSel){const el=$('tastesheet').querySelector(focusSel); if(el) el.focus({preventScroll:true})}
 }
 $('tastesheet').addEventListener('click',ev=>{
@@ -3605,69 +3608,196 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]
 
 
 // ---------- First sign-in walkthrough (households other than home; Harlan's ask, Dec 3, 2026) ----------
-// A new household starts with a blank Taste Profile, so the first sign-in walks them through it: one
-// welcome screen (ideal day off + what they're into), then one Taste Profile section per bucket they
-// picked, then Sources. It reuses the Taste Profile itself, so every answer lands where they'll edit it
-// later. Everything is skippable. It shows once: finishing saves activities.onboarded on the account;
-// closing it early only stops it coming back on this device.
+// A new household starts with a blank Taste Profile, so the first sign-in walks them through it: a welcome
+// screen (ideal day off, then what they're into), one short step per interest they picked (at most 5), and a
+// "You're set" screen that plays back what we heard. Answers save into the Taste Profile as they go, so
+// everything lands where they'll edit it later. Everything is skippable.
+// Design and written rules (Harlan approved Dec 4, 2026; la-weekends/onboarding-redesign/): one header
+// ("Step N of M", ✕, progress), one title with the category icon, a one-line description, at most three
+// sections that lead with the richest answer, one chip style, one orange button in a footer that never
+// scrolls away, and on laptop a step list on the left. It shows once: reaching "You're set" saves
+// activities.onboarded on the account; closing it early only stops it coming back on this device.
 const WZ_BUCKETS=[['music','Live music'],['food','Food & drink'],['comedy','Comedy'],['activities','Outdoors & activities'],['beaches','Beaches'],['movies','Movies'],['fitness','Health & fitness'],['sports','Sports'],['stage','Theater & stage'],['books','Books & talks'],['daytrips','Day trips'],['dogs','Animals'],['holidays','Holidays']];
-let WZ=null; // {steps:[kind…], rest, i}
+const WZ_ICON={music:'music',food:'food',comedy:'comedy',activities:'outdoors',beaches:'beach',movies:'film',fitness:'fitness',sports:'sports',stage:'stage',books:'books',daytrips:'trip',dogs:'pets',holidays:'holiday'};
+const WZ_TILE={activities:'Outdoors',stage:'Theater'}; // shorter names on the welcome tiles
+// Per step: a description of 60 characters or fewer, then the main question (label, hint of 50 or fewer, placeholder).
+const WZC={
+  music:{d:'Who you’d go see. We flag their shows.',l:'Artists you love',h:'Separate several with commas.',p:'Add artists'},
+  food:{d:'Dinners, pop-ups and tastings that happen once.',l:'What you’d go out for',h:'Type your own, or tap an idea below.',p:'Add a cuisine or kind of event'},
+  comedy:{d:'Comics you’d drop everything to see.',l:'Comics you love',h:'We check each one for local dates.',p:'Add comics'},
+  activities:{d:'Things you love doing, or want to try.',l:'Love doing',h:'Type your own, or tap an idea below.',p:'Add something you love doing'},
+  beaches:{d:'Beach days with something happening.',l:'Beaches you love',h:'Type your own, or tap one below.',p:'Add a beach'},
+  movies:{d:'Films you love. We name them in your picks.',l:'Films and directors',h:'Separate several with commas.',p:'Add films or directors'},
+  fitness:{d:'Classes, runs and races you’d sign up for.',l:'What keeps you moving',h:'Type your own, or tap an idea below.',p:'Add a class or sport'},
+  sports:{d:'Teams you follow. Home games show up in your feed.'},
+  stage:{d:'Shows, companies and kinds of theater.',l:'What you’d go see',h:'Separate several with commas.',p:'Add shows or kinds of show'},
+  books:{d:'Authors and topics. We find their talks.',l:'Authors and topics',h:'We check each one for talks nearby.',p:'Add authors or topics'},
+  daytrips:{d:'Places worth the drive, when something’s on.',l:'Places you love',h:'Type your own, or tap one below.',p:'Add a place'},
+  dogs:{d:'Adoption days, petting zoos and zoo events.',l:'Animals you’d love to meet',h:'Type your own, or tap one below.',p:'Add an animal or breed'},
+  holidays:{d:'Holidays you celebrate get a lift.',l:'Your holidays',h:'Type your own, or tap one below.',p:'Add a holiday'}
+};
+let WZ=null; // {phase:'welcome'|'step'|'finish', steps:[kind…], picked:[kind…], day, rest, i}
 const WZ_MAX=5;
 const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
-function wzBar(){
-  if(!WZ) return '';
-  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length}</p><h3 class="wzname">${esc(wzLabel(WZ.steps[WZ.i]))}</h3></div>`;
+const wzIcon=(k,w=22)=>SVG(ICONS[WZ_ICON[k]]||ICONS.spark,w);
+// Holidays is a seasonal bucket: one wide tile, shown only October to December or when a holiday event is coming up.
+const holidaySeason=()=>{const m=new Date().getMonth(); return m>=9||[...EVENTS,...LATER].some(e=>e&&e.cat==='holiday')};
+const wzPlan=picked=>(picked.length?picked:['music','food','activities']).slice(0,WZ_MAX);
+// What they added in a step, as names (for the rail count and the "You're set" recap).
+function wzAdded(k){
+  if(k==='sports'){const l=sportsList(); return teamsOf().map(id=>(l.find(x=>x[0]===id)||[])[1]).filter(Boolean)}
+  if(k==='activities') return [...likesOf('activities'),...triesOf()];
+  const v=venuesFor(k)?venuesOf(k).fav:[];
+  return [...likesOf(k),...v];
 }
-function wzFoot(){
-  if(!WZ) return '';
-  const last=WZ.i>=WZ.steps.length-1;
-  // Music step: Spotify's file takes days to arrive, so say plainly it can wait (Harlan, Dec 3, 2026).
-  const sp=WZ.steps[WZ.i]==='music'?`<div class="wzlater"><b>Spotify history: upload now or later.</b> <span>Spotify emails the file, which can take a few days. Upload it whenever it arrives: Taste Profile, then Music, then “How to get the file” has the steps.</span> <button type="button" class="linkbtn" data-wzspot>Upload it now</button></div>`:'';
-  return `${sp}<div class="wzfoot"><button type="button" class="linkbtn" data-wzback>${WZ.i?'← Back':'Skip all'}</button><button type="button" class="pbtn wznext" data-wznext>${last?'Finish':'Next: '+esc(wzLabel(WZ.steps[WZ.i+1]))}</button></div>`;
+// "Already matching you": one real upcoming event from their own feed in this step's category. None, no card.
+function wzPeek(k){
+  const cats=BUCKET_CATS[k]||[]; if(!cats.length) return '';
+  const today=todayISO();
+  const l=EVENTS.filter(e=>cats.includes(e.cat)&&upcoming(e,today)&&!gone(e));
+  if(!l.length) return '';
+  const e=l.slice().sort((a,b)=>(!!b.match-!!a.match)||(S(b).total-S(a).total))[0];
+  const d=dt(e.iso||evISO(e));
+  return `<div class="wz-peek"><span class="wz-dt" aria-hidden="true">${DOW[d.getDay()]}<b>${d.getDate()}</b></span><div><small>${e.match?'Already matching you':'Coming up near you'}</small><span class="wz-pt">${esc(e.title)}</span><small>${esc(withMonth(e.when,d))}${e.drive?' · '+esc(String(e.drive).replace(/\s*drive$/,'')):''}</small></div></div>`;
+}
+const wzSec=(label,hint,body,opt)=>`<section class="wz-sec"><h3 class="wz-l">${esc(label)}${opt?' <span class="wz-opt">Optional</span>':''}</h3>${hint?`<p class="wz-h">${esc(hint)}</p>`:''}${body}</section>`;
+const wzTags=(l,attr)=>l.length?`<ul class="wz-tags">${l.map((x,i)=>`<li><span>${esc(x)}</span><button type="button" ${attr}="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`:'';
+const wzField=(attrs,id,ph,max)=>`<form class="wz-field" ${attrs}><label class="vh" for="${id}">${esc(ph)}</label><input id="${id}" type="text" maxlength="${max||1200}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>`;
+const wzChip=(attr,val,label,on)=>`<button type="button" class="wz-chip" ${attr}="${esc(val)}" aria-pressed="${!!on}">${on?'✓ ':''}${esc(label)}</button>`;
+function wzIdeas(k){
+  const f=IDEAS[k]; if(!f) return '';
+  const have=new Set(likesOf(k).map(nkey)), l=f().filter(n=>!have.has(nkey(n)));
+  return l.length?`<p class="wz-h wz-ih">Ideas</p><div class="wz-chips">${l.map(n=>`<button type="button" class="wz-chip" data-tsidea="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:'';
+}
+function wzVenues(k,label){
+  const base=venuesFor(k); if(!base) return '';
+  const fav=venuesOf(k).fav, list=[...base,...fav.filter(n=>!base.includes(n))];
+  return wzSec(label||'Venues you like','Tap your favorites.',`<div class="wz-chips">${list.map(n=>wzChip('data-wzven',n,n,fav.includes(n))).join('')}</div>${wzField('data-tsvenadd','ts-venadd','Add a venue',400)}`);
+}
+// One step: lead with the richest answer (Harlan, Dec 4, 2026). Where typing and tapping feed the same list,
+// they're one control: the text box on top, idea chips right under it.
+function wzStep(k){
+  const c=WZC[k]||{};
+  if(k==='sports'){
+    const on=new Set(teamsOf()), l=sportsList(), chips=g=>`<div class="wz-chips">${g.map(([id,n])=>wzChip('data-tsteam',id,n,on.has(id))).join('')}</div>`;
+    if(GUEST()&&HH.city==='sb') return wzSec('Santa Barbara','Local teams.',chips(l.slice(0,4)))+wzSec('Los Angeles','Worth the drive for a big game.',chips(l.slice(4)));
+    return wzSec('Your teams','Tap any you follow.',chips(l));
+  }
+  if(k==='activities'){
+    const have=new Set([...likesOf('activities'),...triesOf()].map(nkey)), ideas=ACT_IDEAS.filter(n=>!have.has(nkey(n)));
+    const tags=(w,l)=>l.length?`<ul class="wz-tags">${l.map((x,i)=>`<li><span>${esc(x)}</span><button type="button" data-actdel="${w}:${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`:'';
+    return wzSec(c.l,c.h,wzField('data-actadd="love"','act-love',c.p,400)+tags('love',likesOf('activities'))+(ideas.length?`<p class="wz-h wz-ih">Ideas</p><div class="wz-chips">${ideas.map(n=>`<button type="button" class="wz-chip" data-actsug="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''))
+      +wzSec('Want to try','We look for intro classes you can book.',wzField('data-actadd="try"','act-try','Add something you want to try',400)+tags('try',triesOf()));
+  }
+  let out=wzSec(c.l,c.h,wzField('data-tsadd','ts-add',c.p)+wzTags(likesOf(k),'data-tsdel')+wzIdeas(k));
+  if(k==='daytrips'){const r=+tprof('daytrips').range||120; out+=wzSec('How far?','Each way.',`<div class="wz-chips">${RANGES.map(([m,l])=>`<button type="button" class="wz-chip" data-tsrange="${m}" aria-pressed="${r===m}">${r===m?'✓ ':''}${l}</button>`).join('')}</div>`)}
+  if(k==='movies'&&(MOV.theaters||[]).length) out+=wzSec('Theaters you’d go to',`Pick up to ${MAXTH}.`,`<div class="wz-chips">${MOV.theaters.map(t=>wzChip('data-tsth',t.id,t.short||t.name,myTh.includes(t.id))).join('')}</div>`);
+  if(k==='books') out+=wzVenues(k,'Bookstores and venues');
+  else if(k!=='music') out+=wzVenues(k);
+  if(k==='music'){
+    out+=wzVenues(k);
+    const p=tprof('music'), plays=p.spotify&&p.spotify.plays, st=tsUp&&tsUp.k==='music'?tsUp:null;
+    out+=wzSec('Spotify history','Sharpens your picks. The file takes days; add it later.',
+      (plays?`<p class="wz-done">✓ Uploaded: ${plays.toLocaleString()} plays</p>`:`<label class="wz-up"><input type="file" data-tsfile="music" accept="${UPCOPY.music.accept}" multiple>${UPICON}<span>Upload file</span></label>`)
+      +(st&&st.kind!=='ok'?`<p class="fstat ${st.kind}" role="status">${st.kind==='err'?WARN:''}<span>${st.text}</span></p>`:''),true);
+  }
+  return out;
+}
+function wzRail(){
+  const steps=WZ.phase==='welcome'?wzPlan(WZ.picked):WZ.steps, idx=WZ.phase==='welcome'?-1:WZ.phase==='finish'?steps.length:WZ.i;
+  const li=(cls,n,label,sub)=>`<li class="${cls}"><span class="wz-n">${n}</span><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span></li>`;
+  const peek=WZ.phase==='step'?wzPeek(steps[idx]):WZ.phase==='finish'?wzPeek(steps[0]):'';
+  return `<aside class="wz-rail" aria-label="Your setup"><p class="wz-k">SET UP YOUR PICKS</p><p class="wz-rt">About 2 minutes</p><ol>
+    ${li(idx<0?'on':'done',idx<0?'•':'✓','Welcome')}
+    ${steps.map((k,j)=>{const n=j<idx?wzAdded(k).length:0;return li(j<idx?'done':j===idx?'on':'',j<idx?'✓':j+1,wzLabel(k),n?`${n} added`:'')}).join('')}
+    ${li(idx>=steps.length?'on':'',SPARK,'Your picks')}</ol>
+    ${peek||'<p class="wz-note">Everything is optional. Change it any time in your Taste Profile.</p>'}</aside>`;
+}
+function wzHead(label,n,of){
+  return `<header class="wz-head"><div class="wz-hrow"><p class="wz-step">${label}</p><button type="button" class="wz-x" data-wzclose aria-label="Close">✕</button></div>${of?`<div class="wz-prog" aria-hidden="true">${[...Array(of)].map((_,j)=>`<i class="${j<=n?'on':''}"></i>`).join('')}</div>`:''}</header>`;
+}
+function wzTitle(k,t,d){return `<div class="wz-ttl">${k?`<span class="wz-ic">${wzIcon(k)}</span>`:''}<h2 id="wz-t">${esc(t)}</h2></div><p class="wz-d">${esc(d)}</p>`}
+function wzCount(){const n=WZ.picked.length; return n?`${n} picked · ${Math.min(n,WZ_MAX)} short step${Math.min(n,WZ_MAX)>1?'s':''}`:'Tap any you like'}
+// The same wording as the feed's band (buildingBand), so the promise matches what they see next.
+const picksWhen=()=>{const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'}).format(new Date()); return h>=7&&h<22?'within about an hour':'by morning'};
+function renderWz(){
+  const sh=$('tastesheet'); sh.classList.add('wz');
+  const old=sh.querySelector('#wl-day'), had=old&&document.activeElement===old, caret=had?old.selectionStart:0;
+  let head='',body='',foot='';
+  if(WZ.phase==='welcome'){
+    const tiles=WZ_BUCKETS.filter(([k])=>k!=='holidays').map(([k,l])=>{const on=WZ.picked.includes(k);return `<button type="button" class="wz-tile" data-wlk="${k}" aria-pressed="${on}">${wzIcon(k)}<span>${esc(WZ_TILE[k]||l)}</span></button>`}).join('')
+      +(holidaySeason()?`<button type="button" class="wz-tile wide" data-wlk="holidays" aria-pressed="${WZ.picked.includes('holidays')}">${wzIcon('holidays')}<span>Holidays</span><em>In season now</em></button>`:'');
+    head=wzHead('Welcome · about 2 minutes');
+    body=wzTitle('',`Welcome${me&&me!=='You'?', '+me:''}`,'Two quick questions, then a few short steps.')
+      +`<section class="wz-sec"><h3 class="wz-l"><label for="wl-day">Your ideal day off</label></h3><p class="wz-h">The most useful thing you can tell us.</p><textarea id="wl-day" rows="3" maxlength="600" placeholder="A farmers market, a hike with a view, live music somewhere small">${esc(WZ.day||'')}</textarea></section>`
+      +wzSec('What are you into?','Tap any. We’ll set up the first 5 together.',`<div class="wz-tiles" id="wl-chips">${tiles}</div>`);
+    foot=`<p class="wz-count" aria-live="polite">${wzCount()}</p><button type="button" class="wz-next" data-wlgo>Start</button>`;
+  }else if(WZ.phase==='finish'){
+    const rows=WZ.steps.map((k,j)=>{const a=wzAdded(k);return `<li><span class="wz-ic sm">${wzIcon(k,18)}</span><div><b>${esc(wzLabel(k))}</b><span>${a.length?esc(a.slice(0,4).join(', ')+(a.length>4?` +${a.length-4}`:'')):'Nothing yet'}</span></div><button type="button" class="wz-link" data-wzgo="${j}">${a.length?'Edit':'Add'}</button></li>`}).join('');
+    const rest=WZ.picked.slice(WZ_MAX).map(wzLabel);
+    head=wzHead('All set',WZ.steps.length,WZ.steps.length);
+    body=`<span class="wz-hero" aria-hidden="true">${SVG(ICONS.spark,34)}</span>`+wzTitle('',`You’re set${me&&me!=='You'?', '+me:''}`,'Here’s what we heard. Your feed already leans this way.')
+      +`<ul class="wz-recap">${rows}</ul><p class="wz-wait">Your personal picks arrive ${picksWhen()}.${rest.length?` ${esc(rest.join(' and ').replace(/ and (?=.* and )/g,', '))} ${rest.length>1?'are':'is'} waiting in your <button type="button" class="wz-link" data-wzprofile="${esc(WZ.picked[WZ_MAX])}">Taste Profile</button> whenever you like.`:''}</p>`;
+    foot=`<button type="button" class="wz-back" data-wzback>Back</button><button type="button" class="wz-next" data-wzdone>See my picks</button>`;
+  }else{
+    const k=WZ.steps[WZ.i], last=WZ.i>=WZ.steps.length-1, peek=wzPeek(k);
+    head=wzHead(`Step ${WZ.i+1} of ${WZ.steps.length}`,WZ.i,WZ.steps.length);
+    body=wzTitle(k,wzLabel(k),(WZC[k]||{}).d||'')+(peek?`<div class="wz-peek-p">${peek}</div>`:'')+wzStep(k);
+    foot=`<button type="button" class="wz-back" data-wzback>Back</button><button type="button" class="wz-next" data-wznext>${last?'Finish':'Next: '+esc(wzLabel(WZ.steps[WZ.i+1]))}</button>`;
+  }
+  $('ts-body').innerHTML=`<div class="wzx">${wzRail()}<div class="wz-main">${head}<div class="wz-scroll">${body}</div><footer class="wz-foot">${foot}</footer></div></div>`;
+  const ta=sh.querySelector('#wl-day'); if(ta&&had){ta.focus({preventScroll:true}); try{ta.setSelectionRange(caret,caret)}catch(_){}}
 }
 function wzGo(i){
   if(!WZ) return;
-  if(i<0||i>=WZ.steps.length){
-    const done=i>=WZ.steps.length, rest=WZ.rest||0; WZ=null;
-    setProfile('activities',{onboarded:new Date().toISOString()});
-    $('tastesheet').close(); store.set('oo-wz-later','1');
-    render(); // the re-sort: the kinds of things they picked move up right away
-    if(done) toast(`You’re set. The kinds of things you picked are at the top, and your personal picks are being built.${rest?` Your other ${rest} ${rest===1?'pick waits':'picks wait'} in your Taste Profile whenever you like.`:''}`);
-    return;
+  if(i<0){WZ.phase='welcome'; renderTaste(); return}
+  if(i>=WZ.steps.length){
+    // Reaching "You're set" counts as finished: the feed re-sorts underneath, and it won't show again.
+    WZ.phase='finish'; WZ.i=WZ.steps.length;
+    setProfile('activities',{onboarded:new Date().toISOString()}); store.set('oo-wz-later','1'); render();
+    renderTaste(); const s=$('tastesheet').querySelector('.wz-scroll'); if(s) s.scrollTop=0; return;
   }
   // How far they got, for the pilot dashboard's "walkthrough" line (a number, nothing they typed).
   if(i+1>(+tprof('activities').wz_step||0)) setProfile('activities',{wz_step:i+1,wz_steps:WZ.steps.length});
-  WZ.i=i; tsKind=WZ.steps[i]; tsParsed=null; tsUp=null; srcMsg=null; renderTaste(); $('tastesheet').scrollTop=0;
+  WZ.phase='step'; WZ.i=i; tsKind=WZ.steps[i]; tsParsed=null; tsUp=null; srcMsg=null; renderTaste();
+  const s=$('tastesheet').querySelector('.wz-scroll'); if(s) s.scrollTop=0;
 }
+function wzStart(){
+  const ta=$('tastesheet').querySelector('#wl-day'); if(ta) WZ.day=ta.value;
+  const picked=WZ.picked.slice(), day=String(WZ.day||'').trim().slice(0,600);
+  setProfile('activities',{dayoff:day,interests:picked});
+  // At most 5 steps (Harlan, Dec 4, 2026): the first 5 tapped, in the tile order. Every bucket tapped still
+  // re-sorts the feed at once; the rest wait in the Taste Profile.
+  WZ.steps=wzPlan(picked); WZ.rest=Math.max(0,picked.length-WZ_MAX);
+  setProfile('activities',{wz_step:1,wz_steps:WZ.steps.length});
+  wzGo(0);
+}
+$('tastesheet').addEventListener('input',ev=>{if(WZ&&ev.target.id==='wl-day') WZ.day=ev.target.value});
 $('tastesheet').addEventListener('click',ev=>{
-  if(ev.target.closest('[data-wznext]')) wzGo(WZ.i+1);
-  else if(ev.target.closest('[data-wzback]')) wzGo(WZ.i?WZ.i-1:-1);
-  else if(ev.target.closest('[data-wzspot]')){const c=$('tastesheet').querySelector('[data-tsdrop="music"]');if(c)c.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'})}
+  if(!WZ) return;
+  const t=ev.target;
+  const tile=t.closest('[data-wlk]'); if(tile){const k=tile.dataset.wlk, on=tile.getAttribute('aria-pressed')!=='true';
+    WZ.picked=on?[...WZ.picked,k]:WZ.picked.filter(x=>x!==k);
+    WZ.picked=WZ_BUCKETS.map(b=>b[0]).filter(x=>WZ.picked.includes(x)); // tile order
+    tile.setAttribute('aria-pressed',on); const c=$('tastesheet').querySelector('.wz-count'); if(c) c.textContent=wzCount();
+    const r=$('tastesheet').querySelector('.wz-rail'); if(r) r.outerHTML=wzRail(); return}
+  if(t.closest('[data-wlgo]')){wzStart(); return}
+  if(t.closest('[data-wznext]')){wzGo(WZ.i+1); return}
+  if(t.closest('[data-wzback]')){wzGo(WZ.phase==='finish'?WZ.steps.length-1:WZ.i-1); return}
+  const g=t.closest('[data-wzgo]'); if(g){wzGo(+g.dataset.wzgo); return}
+  if(t.closest('[data-wzdone]')||t.closest('[data-wzclose]')){$('tastesheet').close(); return}
+  const pf=t.closest('[data-wzprofile]'); if(pf){const k=pf.dataset.wzprofile; $('tastesheet').close(); setTimeout(()=>openTaste(k),50); return}
+  // Venues in the walkthrough: a tap makes it a favorite, a second tap undoes it (no "skip" state here).
+  const vn=t.closest('[data-wzven]'); if(vn){const n=vn.dataset.wzven, v=venuesOf(tsKind);
+    v.avoid=v.avoid.filter(x=>x!==n); v.fav=v.fav.includes(n)?v.fav.filter(x=>x!==n):[...v.fav,n];
+    setProfile(tsKind,{venues:v}); tsRerender(`[data-wzven="${CSS.escape(n)}"]`); return}
 });
 function maybeWelcome(){
   if(!GUEST()||(!session&&!DEMO)||WZ||store.get('oo-wz-later')==='1'||tprof('activities').onboarded) return;
   if(document.querySelector('dialog[open]')) return;
-  const d=$('welcome'); if(!d) return;
-  $('wl-h').textContent=`Welcome${me&&me!=='You'?', '+me:''}! Let’s find you things worth leaving the house for.`;
-  $('wl-chips').innerHTML=WZ_BUCKETS.map(([k,l])=>`<button type="button" class="vchip" data-wlk="${k}" aria-pressed="false">${esc(l)}</button>`).join('');
-  d.showModal();
-}
-if($('welcome')){
-  $('welcome').addEventListener('click',ev=>{
-    const c=ev.target.closest('[data-wlk]'); if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.classList.toggle('fav',on);c.textContent=(on?'✓ ':'')+wzLabel(c.dataset.wlk);return}
-    if(ev.target.closest('[data-wlskip]')){$('welcome').close();store.set('oo-wz-later','1');return}
-    if(ev.target.closest('[data-wlgo]')){
-      const picked=[...$('wl-chips').querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.wlk);
-      const day=$('wl-day').value.trim().slice(0,600);
-      setProfile('activities',{dayoff:day,interests:picked});
-      $('welcome').close();
-      // At most 5 steps (Harlan, Dec 4, 2026): the first 5 they tapped, in the filter order. Every bucket they
-      // tapped still re-sorts the feed at once; the rest, and Sources, wait in the Taste Profile.
-      WZ={steps:(picked.length?picked:['music','food','activities']).slice(0,WZ_MAX),rest:Math.max(0,picked.length-WZ_MAX),i:0};
-      setProfile('activities',{wz_step:1,wz_steps:WZ.steps.length});
-      tsKind=WZ.steps[0]; openTaste(WZ.steps[0]);
-    }
-  });
+  const a=tprof('activities');
+  WZ={phase:'welcome',steps:[],picked:Array.isArray(a.interests)?a.interests.filter(k=>WZ_BUCKETS.some(b=>b[0]===k)):[],day:a.dayoff||'',rest:0,i:-1};
+  openTaste();
 }
 
 // ---------- Pilot dashboard (admins only; counts, never what anyone hearted) ----------
@@ -3725,6 +3855,8 @@ function pilotHealth(h,st){
   const ob=h.onboard||{}, out=[];
   // 1. Walkthrough
   out.push(row('Walkthrough',ob.done?'Finished':ob.step?`Stopped at step ${ob.step} of ${ob.steps||'?'}`:'Not started',ob.done?'':'Where people stop shows which section felt like too much.'));
+  // Did they write the ideal-day-off sentence? (Harlan, Dec 4, 2026: it leads the welcome screen; this shows whether that works.)
+  if(ob.step||ob.done) out.push(row('Ideal day off',ob.dayoff?'Written':ob.dayoff===false?'Skipped':'Not counted yet',ob.dayoff===undefined?'Run supabase/onboarding.sql to count it.':ob.dayoff?'':'Leading with it didn’t land this time.'));
   // 2. Time to first heart
   const fv=h.first_visit, fh=h.first_heart;
   out.push(row('Time to first heart',fh&&fv?(dd(fv,fh)<=0?'Same day':`${dd(fv,fh)} day${dd(fv,fh)>1?'s':''}`):fv?'No heart yet':'Not opened yet','How long until something felt worth saving.'));
@@ -3884,7 +4016,7 @@ function start(){
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
   showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
   showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,openTaste,
-  openTaste:k=>openTaste(k),showWelcome(){store.del('oo-wz-later');maybeWelcome()},wizard(steps,i){WZ={steps,i:0};openTaste(steps[0]).then(()=>wzGo(i||0))},openPilot,setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
+  openTaste:k=>openTaste(k),showWelcome(){store.del('oo-wz-later');maybeWelcome()},wizard(steps,i){WZ={phase:'step',steps,picked:steps.slice(),day:'',rest:0,i:0};openTaste(steps[0]).then(()=>wzGo(i||0))},openPilot,setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
 (async()=>{
   renderWait(); showSplash();
   if(await boot()) start();
