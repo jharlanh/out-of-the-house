@@ -3606,7 +3606,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]
 // later. Everything is skippable. It shows once: finishing saves activities.onboarded on the account;
 // closing it early only stops it coming back on this device.
 const WZ_BUCKETS=[['music','Live music'],['food','Food & drink'],['comedy','Comedy'],['activities','Outdoors & activities'],['beaches','Beaches'],['movies','Movies'],['fitness','Health & fitness'],['sports','Sports'],['stage','Theater & stage'],['books','Books & talks'],['daytrips','Day trips'],['dogs','Animals'],['holidays','Holidays']];
-let WZ=null; // {steps:[kind…], i}
+let WZ=null; // {steps:[kind…], rest, i}
+const WZ_MAX=3;
 const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
 function wzBar(){
   if(!WZ) return '';
@@ -3622,11 +3623,11 @@ function wzFoot(){
 function wzGo(i){
   if(!WZ) return;
   if(i<0||i>=WZ.steps.length){
-    const done=i>=WZ.steps.length; WZ=null;
+    const done=i>=WZ.steps.length, rest=WZ.rest||0; WZ=null;
     setProfile('activities',{onboarded:new Date().toISOString()});
     $('tastesheet').close(); store.set('oo-wz-later','1');
     render(); // the re-sort: the kinds of things they picked move up right away
-    if(done) toast(`You’re set. The kinds of things you picked are at the top, and your personal picks are being built.`);
+    if(done) toast(`You’re set. The kinds of things you picked are at the top, and your personal picks are being built.${rest?` Your other ${rest} ${rest===1?'pick waits':'picks wait'} in your Taste Profile whenever you like.`:''}`);
     return;
   }
   // How far they got, for the pilot dashboard's "walkthrough" line (a number, nothing they typed).
@@ -3655,7 +3656,9 @@ if($('welcome')){
       const day=$('wl-day').value.trim().slice(0,600);
       setProfile('activities',{dayoff:day,interests:picked});
       $('welcome').close();
-      WZ={steps:[...(picked.length?picked:['music','books','activities']),'sources'],i:0};
+      // At most 3 steps (Harlan, Dec 4, 2026): the first 3 they tapped, in the filter order. Every bucket they
+      // tapped still re-sorts the feed at once; the rest, and Sources, wait in the Taste Profile.
+      WZ={steps:(picked.length?picked:['music','food','activities']).slice(0,WZ_MAX),rest:Math.max(0,picked.length-WZ_MAX),i:0};
       setProfile('activities',{wz_step:1,wz_steps:WZ.steps.length});
       tsKind=WZ.steps[0]; openTaste(WZ.steps[0]);
     }
@@ -3694,7 +3697,7 @@ function pilotBlock(h,st){
     return `<tr><td>${x.added?'<i>Added by them:</i> ':''}${esc(n)}</td><td>${p}</td><td>${hh}</td><td>${rate==null?'–':`<span class="pl-bar" style="width:${Math.max(2,rate*1.2)}px"></span> ${rate}%`}</td><td><span class="pl-pill ${ok?'ok':'warn'}">${esc(lab)}</span></td></tr>`}).join('');
   const rhythm=w.slice(0,4).map((x,i)=>`<li><span>${i?`${i} week${i>1?'s':''} ago`:'This week'}</span><span class="pl-days">${[...Array(7)].map((_,j)=>`<i class="${j<(+x.days_opened||0)?'on':''}"></i>`).join('')}</span><b>${+x.days_opened||0}/7</b></li>`).join('');
   return `<section class="pl-hh"><h3>${esc(h.household)} · ${esc((CITY[h.city]||{name:h.city}).name)}</h3>
-    <div class="pl-kpis">${kpi(`${+cur.days_opened||0} / 7`,'days opened this week',delta(+cur.days_opened||0,+prev.days_opened||0))}${kpi(+cur.hearts||0,'hearts this week',delta(+cur.hearts||0,+prev.hearts||0))}${kpi(+cur.booked||0,'booked this week',delta(+cur.booked||0,+prev.booked||0))}${kpi(`${+h.taste_sections||0} / 8`,'Taste Profile sections started','')}</div>
+    <div class="pl-kpis">${kpi(`${+cur.days_opened||0} / 7`,'days opened this week',delta(+cur.days_opened||0,+prev.days_opened||0))}${kpi(+cur.hearts||0,'hearts this week',delta(+cur.hearts||0,+prev.hearts||0))}${kpi(+cur.booked||0,'booked this week',delta(+cur.booked||0,+prev.booked||0))}${kpi(`${+h.taste_sections||0} / ${PKINDS.length}`,'Taste Profile sections started','')}</div>
     <div class="pl-two"><div class="pl-panel"><h4>Are the sources fresh and relevant?</h4><p class="muted small">Per source: picks it supplied in the last 2 weeks, and how many of those were hearted. Counts only.</p>
       ${rows?`<table class="pl-t"><thead><tr><th>Source</th><th>Picks</th><th>Hearted</th><th>Hit rate</th><th>Health</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="muted small">Fills in after the first daily run.</p>'}
       ${hb.unknown?`<p class="muted small">${hb.unknown} heart${hb.unknown>1?'s':''} on picks with no source recorded.</p>`:''}</div>
@@ -3730,7 +3733,7 @@ function pilotHealth(h,st){
   out.push(row('Fresh this week',c.picks?`${+c.fresh||0} of ${c.picks} new (${pct(+c.fresh||0,+c.picks)})`:'Fills in after the first run','Picks not shown in an earlier week.'));
   // 5. Does it learn? Hit rate by week next to how much of the Taste Profile was filled.
   const lr=sw.slice(0,4).map(x=>{const u=ws.find(w=>String(w.week).slice(0,10)===String(x.week).slice(0,10))||{};
-    return `<span>${esc(dayLabel(new Date(String(x.week).slice(0,10)+'T12:00')))}: <b>${pct(+u.hearts||0,+x.picks)}</b> hit rate, ${+x.sections||0}/8 sections</span>`}).reverse().join('');
+    return `<span>${esc(dayLabel(new Date(String(x.week).slice(0,10)+'T12:00')))}: <b>${pct(+u.hearts||0,+x.picks)}</b> hit rate, ${+x.sections||0}/${PKINDS.length} sections</span>`}).reverse().join('');
   out.push(row('Does it learn?',lr?'':'Fills in after the first week',lr?`<span class="pl-learn">${lr}</span>`:'Hit rate should rise as the Taste Profile fills.'));
   const call=fv?(()=>{const d=new Date(fv+'T12:00');d.setDate(d.getDate()+14);return d.toISOString().slice(0,10)})():'';
   return `<div class="pl-two"><div class="pl-panel"><h4>Is it working?</h4><p class="muted small">Five standard checks for a new app. Compare her with herself week to week, since one household has no benchmark.</p><ul class="pl-hl">${out.join('')}</ul></div>
