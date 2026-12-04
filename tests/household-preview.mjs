@@ -46,7 +46,7 @@ await pg.screenshot({path:`${OUT}/guest-phone-feed.png`});
 const txt=await pg.evaluate(()=>document.body.innerText);
 for(const bad of ['Harlan','Emily','Bill Burr','Sherman Oaks','EH!']) if(txt.includes(bad)) fails.push(`guest feed shows "${bad}"`);
 await pg.evaluate(()=>window.OOTH_TEST.showWelcome()); await pg.waitForTimeout(300);
-await pg.evaluate(()=>{document.querySelectorAll('[data-wlk="music"],[data-wlk="books"],[data-wlk="activities"]').forEach(b=>b.click());document.getElementById('wl-day').value='A farmers market, then a hike with a view, then live music somewhere small'});
+await pg.evaluate(()=>{document.querySelectorAll('[data-wlk="music"],[data-wlk="books"],[data-wlk="activities"],[data-wlk="holidays"],[data-wlk="dogs"]').forEach(b=>b.click());document.getElementById('wl-day').value='A farmers market, then a hike with a view, then live music somewhere small'});
 await pg.screenshot({path:`${OUT}/guest-phone-welcome.png`});
 await pg.evaluate(()=>document.querySelector('[data-wlgo]').click()); await pg.waitForTimeout(500);
 const tsTxt=await pg.evaluate(()=>document.getElementById('tastesheet').innerText);
@@ -61,8 +61,11 @@ await pg.evaluate(()=>{const i=document.getElementById('ts-venadd');i.value='Gra
 await pg.evaluate(()=>{const f=document.querySelector('[data-tsvenadd]');f.scrollIntoView({block:'center'})}); await pg.waitForTimeout(200);
 await pg.screenshot({path:`${OUT}/guest-phone-step-books-venues.png`});
 if(!(await pg.evaluate(()=>!!document.querySelector('[data-tsven="Granada Theatre"]')))) fails.push('added venue not shown');
-for(let i=0;i<4&&!(await pg.evaluate(()=>/source/i.test((document.querySelector('.wzname')||{}).textContent||'')));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
-await pg.screenshot({path:`${OUT}/guest-phone-step-sources.png`});
+// At most 5 steps, no Sources step (Harlan, Dec 4, 2026). 5 buckets tapped: Books & talks is step 3 of 5.
+const stepTxt=await pg.evaluate(()=>document.querySelector('.wzstep').textContent);
+if(!/3 of 5$/.test(stepTxt)) fails.push(`walkthrough should be 5 steps, shows "${stepTxt}"`);
+for(let i=0;i<3&&!(await pg.evaluate(()=>/Finish/.test(document.querySelector('[data-wznext]').textContent)));i++){await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(300)}
+if(!(await pg.evaluate(()=>/5 of 5$/.test(document.querySelector('.wzstep').textContent)))) fails.push('last step should be 5 of 5');
 // Finish: the picked kinds move up at once, and a band says the personal picks are on the way.
 await pg.evaluate(()=>document.querySelector('[data-wznext]').click()); await pg.waitForTimeout(600);
 await pg.evaluate(()=>window.scrollTo(0,0)); await pg.waitForTimeout(200);
