@@ -270,3 +270,7 @@ returns json language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.pilot_usage() from public, anon;
 grant execute on function public.pilot_usage() to authenticated;
+
+-- 13. Make Harlan the pilot admin (the only one who can open the pilot dashboard). Matched by first name,
+--     so no email has to be typed here.
+update public.allowed_users set is_admin = true where name = 'Harlan';
