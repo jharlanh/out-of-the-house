@@ -1,5 +1,5 @@
--- Out'n'about: households (DRAFT, Dec 3, 2026). Do not run yet: it gets finalized after the
--- read-only check of the live database, then pasted in Supabase > SQL Editor as a new query,
+-- Out'n'about: households (Dec 3, 2026). Checked against the live rules Dec 3 (they match the repo).
+-- Paste in Supabase > SQL Editor as a new query,
 -- BEFORE the households PR merges. Safe to run more than once.
 --
 -- Why: until now everyone on the guest list (allowed_users) was treated as one couple. A household
@@ -129,6 +129,18 @@ create policy "household reads trips" on public.trips for select to authenticate
 -- 8. The old single trip key: only household 'home' can read it now (its feeds use the same key).
 drop policy if exists "read trip key" on public.trip_key;
 create policy "read trip key" on public.trip_key for select to authenticated
+  using (public.is_allowed() and public.my_household() = 'home');
+
+-- 8b. The old shared `shortlist` table (from before per-person hearts) can still be read by anyone on
+--     the list, and it copies into hearts. Only household 'home' may use it now.
+drop policy if exists "allowlist reads"   on public.shortlist;
+drop policy if exists "allowlist adds"    on public.shortlist;
+drop policy if exists "allowlist removes" on public.shortlist;
+create policy "allowlist reads"   on public.shortlist for select to authenticated
+  using (public.is_allowed() and public.my_household() = 'home');
+create policy "allowlist adds"    on public.shortlist for insert to authenticated
+  with check (public.is_allowed() and public.my_household() = 'home');
+create policy "allowlist removes" on public.shortlist for delete to authenticated
   using (public.is_allowed() and public.my_household() = 'home');
 
 -- 9. The page's one-call summary, now limited to my household (first names only, never emails).
