@@ -7,7 +7,7 @@
      Orange fills buttons and badges (with ink text), ocean marks what is selected,
      sky tints soft backgrounds. --accent-text is a deeper ocean so links stay readable on white. */
   --bg:#f5f8fa; --surface:#ffffff; --fg:#333333; --title:#1b1c1e; --soft:#4a545c; --muted:#5b6670; --line:#dde6eb;
-  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#00708c; --accent-soft:#e3f6fd; --accent-2:#00ACD0;
+  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#00708c; --accent-soft:#e3f6fd; --accent-2:#00ACD0; --pend-fg:#333333; --pend-bg:#FFAD46; --pend-pad:1px 6px;
   --chip:#e8eff3; --chip-on:#333333; --chip-on-fg:#ffffff;
   --warn-bg:#fff1d6; --warn-fg:#7a4a00; --ok-bg:#dff5e8; --ok-fg:#0f5a32;
   --match-bg:#e9f8ee; --match-fg:#11703a; --em-bg:#f0eaff; --em-fg:#6a3fd0; --mid:#FDE742; --mid-fg:#333333;
@@ -19,14 +19,14 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1b1c1e; --surface:#27282b; --fg:#f3f4f5; --title:#ffffff; --soft:#c4cad0; --muted:#a9b0b6; --line:#3a3c40;
-  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#80D8F5; --accent-soft:#12343f; --accent-2:#80D8F5;
+  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#80D8F5; --accent-soft:#12343f; --accent-2:#80D8F5; --pend-fg:#FFAD46; --pend-bg:transparent; --pend-pad:0;
   --chip:#333538; --chip-on:#f3f4f5; --chip-on-fg:#333333;
   --warn-bg:#3a2c10; --warn-fg:#ffd27a; --ok-bg:#12321f; --ok-fg:#8fe0b0;
   --match-bg:#13301f; --match-fg:#4fd07f; --em-bg:#2a2045; --em-fg:#b79cff;
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.45); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#1b1c1e; --surface:#27282b; --fg:#f3f4f5; --title:#ffffff; --soft:#c4cad0; --muted:#a9b0b6; --line:#3a3c40;
-  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#80D8F5; --accent-soft:#12343f; --accent-2:#80D8F5;
+  --accent:#FFAD46; --accent-ink:#333333; --accent-text:#80D8F5; --accent-soft:#12343f; --accent-2:#80D8F5; --pend-fg:#FFAD46; --pend-bg:transparent; --pend-pad:0;
   --chip:#333538; --chip-on:#f3f4f5; --chip-on-fg:#333333;
   --warn-bg:#3a2c10; --warn-fg:#ffd27a; --ok-bg:#12321f; --ok-fg:#8fe0b0;
   --match-bg:#13301f; --match-fg:#4fd07f; --em-bg:#2a2045; --em-fg:#b79cff;
@@ -801,7 +801,7 @@ button.ps.n{background:var(--warn-bg);color:var(--warn-fg);cursor:pointer}
 .upcard.over{border-style:solid;border-color:var(--accent-2);background:color-mix(in srgb,var(--accent-soft) 70%,var(--accent-2) 30%)}
 .upcard.has{border-style:solid;border-color:var(--line);background:var(--surface)}
 .up-top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.up-i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink)}
+.up-i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--accent-2) 16%,transparent);color:var(--accent-text)}
 .upcard.has .up-i{background:var(--ok-bg);color:var(--ok-fg);font-size:18px}
 .up-t h3{font-size:16px;font-weight:800;line-height:1.3}
 .up-t p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
@@ -1407,6 +1407,9 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .srcplaces .chip{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--fg);font:600 14px var(--body);cursor:pointer}
 .srcplaces .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
 .tripband .tb-src{display:inline-block;padding:6px 0}
+/* New household: "Your personal picks arrive…" stands out in the logo yellow (Harlan, Dec 3, 2026) */
+.pendband b{color:var(--pend-fg);background:var(--pend-bg);padding:var(--pend-pad);border-radius:6px;font-weight:800;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pendband>svg,.pendband>.pb-i{flex:none;color:var(--accent);font-size:18px}
 .srcfound{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .srcfound li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
 .srcfound li:first-child{border-top:0}
@@ -1438,8 +1441,10 @@ dialog.trailersheet{max-width:880px;padding-top:14px}
 .wzdots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
 .wzdots i.on{background:var(--accent-2)}
 .wzdots i.done{background:color-mix(in srgb,var(--accent-2) 50%,var(--line))}
-.wzstep{margin:8px 0 0;font-size:13px;color:var(--muted)}
-.wzstep b{color:var(--title)}
+.wzstep{margin:10px 0 0;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.wzname{margin:2px 0 0;font:800 28px/1.15 var(--display);color:var(--title)}
+.tadd-hint{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.venadd{margin-top:10px}
 .wzfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .pbtn.wznext{background:var(--accent);color:var(--accent-ink);font-weight:700}
 dialog.welcome{max-width:520px}
@@ -1478,3 +1483,5 @@ dialog.pilotsheet{max-width:980px;width:calc(100% - 32px)}
 @media (max-width:700px){.pl-hl li{grid-template-columns:1fr}.pl-hl .pl-q{grid-row:auto}.pl-hl .small{grid-column:1}.pl-kpis{grid-template-columns:repeat(2,1fr)}.pl-two{grid-template-columns:1fr}.pl-t{font-size:12px}}
 .wzlater{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-size:13.5px;line-height:1.45}
 .wzlater b{color:var(--title)}
+/* Day trips: how far, one way (Dec 4, 2026) */
+.ts-blk .trange{display:inline-flex;margin-top:6px}

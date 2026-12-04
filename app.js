@@ -19,6 +19,8 @@ const ICONS={
   museum:'<path d="M3 21h18"/><path d="M4 10h16"/><path d="m12 3 9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
   sports:'<circle cx="12" cy="12" r="9"/><path d="M7 5c2 2.5 2 11.5 0 14M17 5c-2 2.5-2 11.5 0 14"/>',
   news:'<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>',
+  fitness:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+  trip:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   film:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="m3 8 2.5-5h4L7 8M10.5 3h4L12 8M15.5 3h4L17 8"/>'
 };
@@ -35,9 +37,14 @@ const POSTER={
   comedy:'linear-gradient(135deg,#3b0a0a 0%,#e0453a 100%)',
   beach:'linear-gradient(135deg,#0a4a6b 0%,#3fc1c9 100%)',
   sports:'linear-gradient(135deg,#0b2a5b 0%,#2f6fd6 100%)',
-  film:'linear-gradient(135deg,#2a0b10 0%,#b8323c 100%)'
+  film:'linear-gradient(135deg,#2a0b10 0%,#b8323c 100%)',
+  fitness:'linear-gradient(135deg,#0d3b2e 0%,#3fbf7f 100%)'
 };
-const CATS={music:'Live music',comedy:'Comedy',beach:'Beach & bike',sports:'Sports',museum:'Museums',books:'Books & talks',outdoors:'Outdoors & active',food:'Food',holiday:'Holiday',stage:'Stage',film:'Movies',market:'Markets & art',pets:'Dogs & adoption'};
+// The feed's categories, in Harlan's order (Dec 4, 2026; Beaches placed after Outdoors & active). This is the starting order;
+// each person's own picks move to the front (catOrder). Markets & art merged into Art & museums: an older
+// card filed as 'market' is read as 'museum' (normCat). Day trips is a tag on the card, not a category.
+const CATS={music:'Live music',food:'Food & drink',comedy:'Comedy',outdoors:'Outdoors & active',/* Beaches folds into Outdoors & active in the filters */beach:'Beaches',film:'Movies',fitness:'Health & fitness',sports:'Sports',museum:'Art & museums',stage:'Stage',books:'Books & talks',pets:'Animals',holiday:'Holidays'};
+const normCat=e=>{if(e&&e.cat==='market'){e.cat0='market';e.cat='museum'} return e};
 const TEAMS={
   kings:{name:'LA Kings',short:'Kings',ab:'LAK',bg:'linear-gradient(135deg,#111 0%,#7d8590 100%)'},
   ducks:{name:'Anaheim Ducks',short:'Ducks',ab:'ANA',bg:'linear-gradient(135deg,#111 0%,#f47a38 100%)'},
@@ -235,8 +242,10 @@ function relTag(tag,e){
 function midweek(e){
   // A film plays across many days, so it is never "Midweek" (Harlan, Nov 29, 2026).
   if(!e||e.kind==='film') return false;
-  if(e.midweek===true||e.wk==='w0') return true;
-  const iso=evISO(e); if(!iso) return false; const d=dt(iso).getDay(); return d>=1&&d<=4;
+  // The date decides when there is one: Monday to Thursday, nothing else. A feed's week id or flag
+  // only counts for a card with no readable date (a Friday parade filed under "w0" showed Midweek, Dec 4, 2026).
+  const iso=evISO(e); if(iso){const d=dt(iso).getDay(); return d>=1&&d<=4}
+  return e.midweek===true||e.wk==='w0';
 }
 // Midweek is a fact about the date, so it sits on the date line of every card instead of competing
 // for one of the two badge slots, where it used to get cut (Harlan, Nov 29, 2026).
@@ -415,7 +424,7 @@ function catIcon(cat){
 function pickTags(e){
   return [e.find?'Hidden find':'',e.reddit?`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`:''].filter(Boolean).map(x=>' · '+x).join('');
 }
-const placeLine=(e,sep=', ')=>[esc(e.venue)+(e.hood?sep+esc(e.hood):''),e.drive?esc(e.drive)+' drive':'',e.valley?'<span class="vl">Valley</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
+const placeLine=(e,sep=', ')=>[esc(e.venue)+(e.hood?sep+esc(e.hood):''),e.drive?esc(e.drive)+' drive':'',e.valley?'<span class="vl">Valley</span>':'',e.daytrip?'<span class="vl dtrip">Day trip</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
 function eyebrow(e){
   const bits=[];
   const c=CUR.get(e.id); if(c) bits.push(`<span class="tp">★ Top pick #${c.rank}</span>`);
@@ -645,13 +654,13 @@ function learnAll(){
 // the same set. year: festivals, markets and holiday events are the same thing again until next year.
 // always: games, adoption days, beach and bike days repeat freely.
 const REPEAT={film:['never'],museum:['never'],stage:['never'],music:['cool',42],comedy:['cool',42],books:['cool',180],
-  holiday:['year',300],market:['year',300],food:['year',300],outdoors:['year',300],sports:['always'],pets:['always'],beach:['always']};
+  holiday:['year',300],market:['year',300],food:['year',300],outdoors:['year',300],sports:['always'],pets:['always'],beach:['always'],fitness:['always']};
 const daysBetween=(a,b)=>Math.round((dt(a)-dt(b))/864e5);
 const wkAgo=d=>{const w=Math.max(1,Math.round(d/7)); return d<10?`${d} day${d===1?'':'s'}`:`${w} week${w===1?'':'s'}`};
 // Returns why this card is held back from the picks, or ''. It stays in the feed and in Saved either way.
 function wentTo(e){
   if(!e||!LEARN||e.kind==='game') return '';
-  const [rule,days]=REPEAT[e.cat]||['year',300]; if(rule==='always') return '';
+  const [rule,days]=REPEAT[e.cat0||e.cat]||['year',300]; if(rule==='always') return '';
   const L=LEARN.me, when=e.iso||evISO(e)||todayISO(), t=tnorm(e.title), ks=[t,tnorm(e.short)].filter(k=>k.length>3);
   const same=L.seen.filter(x=>x.id===e.id||x.keys.includes(t)||(e.cat==='film'&&x.cat==='film'&&x.keys.some(k=>ks.some(y=>y.includes(k)||k.includes(y)))))
     .sort((a,b)=>b.day.localeCompare(a.day))[0];
@@ -719,7 +728,7 @@ function scoreOf(e,lean){
 }
 const S=e=>SC.get(e.id)||scoreOf(e,null);
 // Walkthrough buckets (WZ_BUCKETS) to the feed's categories.
-const BUCKET_CATS={music:['music'],movies:['film'],sports:['sports'],stage:['stage'],comedy:['comedy'],books:['books'],activities:['outdoors','beach','market'],dogs:['pets']};
+const BUCKET_CATS={music:['music'],food:['food'],comedy:['comedy'],movies:['film'],sports:['sports'],activities:['outdoors','beach'],stage:['stage'],beaches:['beach'],fitness:['fitness'],books:['books'],daytrips:[],dogs:['pets'],holidays:['holiday']};
 function saidInto(cat){
   if(!GUEST()) return false;
   const picked=tprof('activities').interests;
@@ -734,7 +743,7 @@ function buildingBand(){
   if(ts&&new Date(ts)>=new Date(done)) return '';
   const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'}).format(new Date());
   const when=h>=7&&h<22?'within about an hour':'by morning';
-  return `<div class="tripband">${SPARK||''}<span><b>Your personal picks arrive ${when}.</b> We’re matching ${esc(cityName())} to what you told us. For now, the kinds of things you picked are at the top.</span></div>`;
+  return `<div class="tripband pendband"><span class="pb-i" aria-hidden="true">${SPARK}</span><span><b>Your personal picks arrive ${when}.</b> We’re matching ${esc(cityName())} to what you told us. For now, the kinds of things you picked are at the top.</span></div>`;
 }
 // Ranks every card: must-knows first (by score), then the highest scores, each pick after the first in a
 // category losing 6 so one kind of outing can't take all 7. Only cards at 20+ that fit one of you can be a
@@ -881,17 +890,37 @@ const tileScore=e=>scoresOn()&&SC.has(e.id)?` <span class="tscore">${S(e).must?'
 //    For you narrows whatever is shown to your taste matches. Solid fill when on.
 // 2. Narrow: Valley (and Midweek, in More) stack on top. Checkbox look.
 // 3. Refine: For you and Sports open a tray under the row (whose taste / which team).
-const ROW=['all','taste','music','comedy','film','sports','beach'];
+let ROW=['all','taste','music','comedy','film','sports','beach'];
 const MODS=['valley','midweek'];
-const CHIPNAME={music:'Music',film:'Movies',pets:'Dogs',taste:'For you'};
+const CHIPNAME={music:'Music',film:'Movies',taste:'For you'};
 // The For you sparkle uses the logo pin's own yellow gradient (#FDE742 to #FFAD46).
 const chipIcon=k=>k==='taste'?'<defs><linearGradient id="spark-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE742"/><stop offset="1" stop-color="#FFAD46"/></linearGradient></defs>'+ICONS.spark:ICONS[k];
 const catKeys=()=>[...sel].filter(k=>!MODS.includes(k)&&k!=='taste');
 const chipName=k=>CHIPNAME[k]||CATS[k];
 function filters(){
   const used=new Set([...EVENTS,...LATER].map(e=>e.cat)); if(GAMES.length) used.add('sports'); if(FILMS.length) used.add('film');
-  const cats=Object.keys(CATS).filter(k=>used.has(k));
+  if(used.has('beach')) used.add('outdoors'); // Beaches sit under Outdoors & active in the filters (Harlan, Dec 4)
+  const cats=catOrder().filter(k=>used.has(k)&&!FOLD[k]);
+  // The row shows All, For you and the first five; the rest sit under More.
+  ROW=['all','taste',...cats.slice(0,5)];
   return [['all','All'],['taste','For you'],...cats.map(k=>[k,chipName(k)])];
+}
+// A category that folds into another filter: its cards show under that filter but keep their own label.
+const FOLD={beach:'outdoors'};
+// Your categories first, ranked by how much you've filled in (names typed in that Taste Profile section,
+// sports teams ticked), then by what you've saved; a walkthrough bucket you picked counts as 1.
+// Everything you haven't touched follows in Harlan's order (Dec 4, 2026). Holidays only shows when something is on.
+function catOrder(){
+  const all=Object.keys(CATS), score={};
+  const bump=(k,n)=>(BUCKET_CATS[k]||[]).forEach(c=>{c=FOLD[c]||c; score[c]=(score[c]||0)+n});
+  const picked=tprof('activities').interests;
+  if(Array.isArray(picked)) picked.forEach(b=>bump(b,1));
+  PKINDS.forEach(k=>{if(!hasTyped(k)) return; const p=tprof(k), fr=p.from||{};
+    const n=k==='sports'?(p.teams||[]).length:[...(p.likes||[]),...(k==='activities'?(p.tries||[]):[])].filter(x=>fr[String(x).toLowerCase()]!=='guess').length;
+    bump(k,10*n)});
+  try{signalList().forEach(x=>{let c=x.cat==='market'?'museum':x.cat; c=FOLD[c]||c; if(c&&x.hearts.has(me)) score[c]=(score[c]||0)+(x.booked?3:1)})}catch(_){}
+  const mine=all.filter(k=>score[k]>0).sort((a,b)=>score[b]-score[a]||all.indexOf(a)-all.indexOf(b));
+  return [...mine,...all.filter(k=>!(score[k]>0))];
 }
 function filterLabel(){
   const bits=[], cats=catKeys();
@@ -913,7 +942,7 @@ function renderChips(){
   const mo=catKeys().filter(k=>!ROW.includes(k));
   const moreBtn=`<button type="button" class="chip morebtn" id="morebtn" aria-haspopup="dialog" aria-pressed="${mo.length>0}">${mo.length?SVG(chipIcon(mo[0]),16)+`<span>${esc(chipName(mo[0]))}${mo.length>1?` +${mo.length-1}`:''}</span>`:'<span>More</span>'} ▾</button>`;
   $('chips').innerHTML=inRow.map(show).join('')+moreBtn+`<span class="sep" aria-hidden="true"></span>`+
-    tog('valley','Valley')+(sel.has('midweek')?tog('midweek','Midweek'):'');
+    (GUEST()?'':tog('valley','Valley'))+(sel.has('midweek')?tog('midweek','Midweek'):''); // Valley is an LA idea
   $('mfgrid').innerHTML=`<h3 class="mfh">Show</h3><div class="mfrow">${more.map(show).join('')}</div><h3 class="mfh">Narrow</h3><div class="mfrow">${tog('midweek','Midweek')}</div><p class="muted small mfn">Midweek keeps Monday to Thursday, on top of whatever you’re showing.</p>`;
   renderTray();
 }
@@ -952,7 +981,7 @@ function matches(e){
   if(!modsOK(e)) return false;
   const cats=catKeys();
   if(!cats.length) return true;
-  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k);
+  return cats.some(k=>k==='sports'&&teamF?e.cat==='sports'&&new RegExp('\\b'+TEAMS[teamF].short+'\\b','i').test(e.title):e.cat===k||FOLD[e.cat]===k);
 }
 function gameMatches(g){
   if(gone(g)) return false;
@@ -1312,7 +1341,7 @@ function viewHead(){
     const today=todayISO(), end=windowEnd();
     const n=EVENTS.filter(e=>!gone(e)&&upcoming(e,today)).length, g=GAMES.filter(g=>g.date>=today&&g.date<=end).length;
     const fm=FILMS.filter(f=>!gone(f)&&showsOf(f).length).length;
-    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}<span class="dot u">·</span><span class="upd">${upd}</span>`;
+    $('vsub').innerHTML=`${n} picks${g?` · ${g} home games`:''}${fm?` · ${fm} films`:''}${upd?`<span class="dot u">·</span><span class="upd">${upd}</span>`:''}`;
   }else if(tab==='later'){
     $('vtitle').textContent='Further out';
     const today=todayISO(), end=windowEnd();
@@ -1514,7 +1543,7 @@ function savedChips(items){
   if(n.size<2){savedCats.clear();return ''}
   // Same order as the main chips: Comedy, Live music, Movies first, then the rest.
   const order=[...new Set(['comedy','music','film',...Object.keys(CATS)])].filter(k=>n.has(k));
-  const label=k=>({film:'Movies',pets:'Dogs'})[k]||CATS[k];
+  const label=k=>({film:'Movies'})[k]||CATS[k];
   const chip=(k,txt,count,icon='')=>`<button type="button" class="chip" data-svc="${k}" aria-pressed="${k?savedCats.has(k):!savedCats.size}">${icon}${esc(txt)}<span class="n">${count}</span></button>`;
   return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('','All',items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
 }
@@ -2294,7 +2323,8 @@ function openCard(id){
 // when signed in. The Monday and Thursday refresh reads it. Raw exports never leave the device.
 const TKINDS=[
   ['music','Music','music'],['movies','Movies','film'],['sports','Sports','sports'],
-  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['activities','Activities','outdoors'],['dogs','Dogs','pets'],['sources','Sources','news']
+  ['stage','Stage','stage'],['comedy','Comedy','comedy'],['books','Books & talks','books'],['food','Food & drink','food'],['activities','Activities','outdoors'],
+  ['fitness','Health & fitness','fitness'],['beaches','Beaches','beach'],['daytrips','Day trips','trip'],['dogs','Animals','pets'],['holidays','Holidays','holiday'],['sources','Sources','news']
 ];
 // What we already know, from the taste files and Harlan's answers. Emily's is a sketch until she adds hers.
 const SEED={
@@ -2342,7 +2372,12 @@ const TCOPY={
   comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
   books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
   activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try. We look for dated versions: a seasonal rink, a guided hike, an intro class you can book. Never just “go for a hike”.'},
-  dogs:{h:'Dogs you’d love to meet',add:'Add a breed or kind of dog',lede:'Adoption events with these breeds (or sizes, or ages) score higher in your picks, like any other favorite.'},
+  dogs:{h:'Animals you’d love to meet',add:'Add an animal or breed',lede:'Adoption days (dogs, cats and more), petting zoos and events at the zoo or aquarium. The animals and breeds here score higher in your picks.',mine:'Typed by you. Adoption days and animal events with these move up.'},
+  food:{h:'Food and drink you love',add:'Add a cuisine or kind of food event',lede:'Dinners, pop-ups and tastings that only happen once: a chef or winemaker dinner, a supper club, a food truck night, a festival. A new opening shows once, in its first 6 weeks. Never a standing restaurant listing.',mine:'Typed by you. Dated food events that fit these get a ✦ and a why line.'},
+  fitness:{h:'What keeps you moving',add:'Add a class or sport',lede:'Free community classes, outdoor yoga, run clubs, races and workshops, when something dated is happening. Never just a gym listing.',mine:'Typed by you. Dated classes, runs and races that fit these get a ✦ and a why line.'},
+  beaches:{h:'Beaches you love',add:'Add a beach',lede:'Beach days with something happening: a cleanup, a bonfire, a festival, a full-moon swim, a guided tide-pool walk.',mine:'Typed by you. Something happening at one of these gets a ✦ and a why line.'},
+  daytrips:{h:'Places worth the drive',add:'Add a place',lede:'We flag festivals, harvests and one-off events in these places. A card only appears when something dated is happening there, and says how long the drive is.',mine:'Typed by you. A one-off event in one of these places, within your range, gets a ✦.'},
+  holidays:{h:'Holidays you celebrate',add:'Add a holiday',lede:'The holidays you pick get a lift in the weeks before: parades, markets, light shows, dinners. The Holidays filter only appears when something is in season.',mine:'Typed by you. Events for these holidays move up in the weeks before.'},
   sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
 };
 const LTS='la-taste', LMT='la-movie-taste';
@@ -2421,7 +2456,8 @@ const teamsOf=()=>Array.isArray(tprof('sports').teams)?tprof('sports').teams:spo
 // Your data: anything uploaded that we rank from (Spotify, IMDb or Letterboxd, Goodreads, Netflix, or any list).
 // Sources is a different kind of section, so it isn't counted. 7 sections x 2 = 14 slots.
 // Activities (Dec 3, 2026) is typed only: there's no export for it, so it's one slot, not two. 15 slots in all.
-const PKINDS=['music','movies','sports','stage','comedy','books','activities','dogs'], ONESLOT=new Set(['activities']);
+// New sections (Dec 4, 2026): Food & drink, Health & fitness, Beaches, Day trips, Holidays. Typed only, one slot each.
+const PKINDS=['music','movies','sports','stage','comedy','books','food','activities','fitness','beaches','daytrips','dogs','holidays'], ONESLOT=new Set(['activities','food','fitness','beaches','daytrips','holidays']);
 const slotsOf=k=>ONESLOT.has(k)?1:2;
 function hasTyped(k){
   const p=tprof(k);
@@ -2436,7 +2472,7 @@ const NEXTS=[['music','d','Upload your Spotify history so concert picks know wha
   ['comedy','t','Name the comics you love so we catch their LA dates'],['music','t','Type a few artists you love: they count most'],
   ['movies','d','Upload your IMDb or Letterboxd ratings'],['sports','t','Tick the teams you follow'],['books','t','Name authors you love so we catch their talks'],
   ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films or directors you love'],
-  ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Name breeds you’d love to meet'],['stage','d','Add a list of shows you’ve seen'],
+  ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Pick animals you’d love to meet'],['food','t','Pick the food and drink you love'],['fitness','t','Pick the classes and sports you do'],['beaches','t','Pick your beaches'],['daytrips','t','Pick places worth the drive'],['holidays','t','Pick the holidays you celebrate'],['stage','d','Add a list of shows you’ve seen'],
   ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
 function progressOf(){
   const S={}; PKINDS.forEach(k=>{S[k]={t:hasTyped(k),d:hasData(k)}});
@@ -2768,7 +2804,7 @@ function tsNav(){
   $('ts-nav').innerHTML=TKINDS.map(([k,l,ic])=>`<button type="button" class="ts-tab" data-tskind="${k}" aria-current="${k===tsKind}"><span class="ti" aria-hidden="true">${SVG(ICONS[ic],18)}</span><span>${esc(l)}</span>${ringFor(k,P)}</button>`).join('');
   $('ts-meter').innerHTML=meterBlock();
 }
-const MINE={music:'Your artists',movies:'Your films and directors',stage:'Your shows',comedy:'Your comics',books:'Your authors and topics',dogs:'Your dogs'};
+const MINE={music:'Your artists',movies:'Your films and directors',stage:'Your shows',comedy:'Your comics',books:'Your authors and topics',dogs:'Your animals',food:'Your food and drink',fitness:'Your classes and sports',beaches:'Your beaches',daytrips:'Your places',holidays:'Your holidays'};
 function chipList(k){
   const c=TCOPY[k], likes=likesOf(k), guess=isGuess(k), from=fromOf(k), t=topOf(k);
   const bell=c.track?'<span class="bell" aria-hidden="true">🔔</span>':'';
@@ -2776,12 +2812,12 @@ function chipList(k){
   const kept=!guess&&likes.some(n=>from[n.toLowerCase()]==='guess');
   return `<div class="ts-blk mineblk">
     <div class="ts-h"><h3>${guess&&likes.length?esc(c.h):esc(MINE[k]||c.h)}</h3>${guess&&likes.length?'<span class="guess">Our guess</span>':'<span class="srcpill you">From you</span>'}</div>
-    <p class="muted small mine-sub">${guess&&likes.length?'Our starting guess. Remove what’s off, or add your own: names you add count most.':`Typed by you. These count most${c.track?': we check every name for LA dates each Monday and Thursday':': a show by anyone here makes your top picks'}.`}</p>
+    <p class="muted small mine-sub">${guess&&likes.length?'Our starting guess. Remove what’s off, or add your own: names you add count most.':c.mine?c.mine:`Typed by you. These count most${c.track?': we check every name for LA dates each Monday and Thursday':': a show by anyone here makes your top picks'}.`}</p>
     ${likes.length?`<ul class="tlikes" aria-label="${esc(MINE[k]||c.h)}">${likes.map((x,i)=>`<li class="tlike${c.track?' trk':''}${!guess&&g(x)?' kept':''}">${bell}${!guess&&g(x)?`<button type="button" class="tl-n" data-tsmine="${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-tsdel="${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-      :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'No breeds yet. Add a few and adoption events with them move up.':'Nothing yet. Add a few, or leave it: we learn from what you heart and book (below).'}</p>`}
+      :`<p class="muted small ts-empty">${t?`Nothing yet. Tap <b>+</b> on any of the ${esc(t.what)} below to make it a must-know, or type one.`:k==='comedy'?'Nobody yet. Who would you drop everything to see?':k==='books'?'Nobody yet. Whose talk would you hate to miss?':k==='dogs'?'Nothing yet. Tap a few animals below, or add a breed.':IDEAS[k]?'Nothing yet. Tap a few ideas below, or add your own.':'Nothing yet. Add a few, or leave it: we learn from what you heart and book (below).'}</p>`}
     ${kept?'<p class="muted small kept-key">Dashed ones are our guesses you kept: they count as a like, not a must-know. Tap one to make it yours.</p>':''}
     ${nearMisses(k).map(([a,b])=>`<p class="fstat dym"><span>Did you mean <b>${esc(b)}</b>? That’s how your ${esc(t.src)} spells it.</span><button type="button" class="linkbtn" data-dym="${esc(a)}" data-dymto="${esc(b)}">Use ${esc(b)}</button></p>`).join('')}
-    <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>
+    <form class="tadd" data-tsadd><label class="vh" for="ts-add">${esc(c.add)}</label><input id="ts-add" class="ts-in" type="text" maxlength="1200" placeholder="${esc(c.add)}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p>
   </div>`;
 }
 // ----- Activities (Dec 3, 2026): things you love doing, and things you want to try -----
@@ -2807,8 +2843,8 @@ function activitiesBlock(){
   const g=n=>guess||from[n.toLowerCase()]==='guess';
   const have=new Set([...love,...tries].map(nkey));
   const list=(which,l,label)=>l.length?`<ul class="tlikes" aria-label="${esc(label)}">${l.map((x,i)=>`<li class="tlike${!guess&&g(x)?' kept':''}">${!guess&&g(x)?`<button type="button" class="tl-n" data-actmine="${which}:${i}" title="Our guess: tap to make it yours">${esc(x)}</button>`:`<span>${esc(x)}</span>`}<button type="button" data-actmove="${which}:${i}" class="act-mv" aria-label="${which==='love'?`Move ${esc(x)} to Want to try`:`Move ${esc(x)} to Love doing`}" title="${which==='love'?'Move to Want to try':'Move to Love doing'}">${which==='love'?'↓':'↑'}</button><button type="button" data-actdel="${which}:${i}" aria-label="Remove ${esc(x)}">✕</button></li>`).join('')}</ul>`
-    :`<p class="muted small ts-empty">${which==='love'?'Nothing yet. What do you two do on a good day off?':'Nothing yet. What have you always meant to try?'}</p>`;
-  const form=(which,ph)=>`<form class="tadd" data-actadd="${which}"><label class="vh" for="act-${which}">${esc(ph)}</label><input id="act-${which}" class="ts-in" type="text" maxlength="400" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form>`;
+    :`<p class="muted small ts-empty">${which==='love'?`Nothing yet. What do ${solo()?'you':'you two'} do on a good day off?`:'Nothing yet. What have you always meant to try?'}</p>`;
+  const form=(which,ph)=>`<form class="tadd" data-actadd="${which}"><label class="vh" for="act-${which}">${esc(ph)}</label><input id="act-${which}" class="ts-in" type="text" maxlength="400" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p>`;
   const ideas=ACT_IDEAS.filter(n=>!have.has(nkey(n)));
   const kept=!guess&&[...love,...tries].some(n=>from[n.toLowerCase()]==='guess');
   return `<div class="ts-blk mineblk actblk">
@@ -2824,6 +2860,31 @@ function activitiesBlock(){
     ${ideas.length?`<div class="act-ideas"><p class="muted small">Ideas. Tap to add to Love doing, or use ↓ to move one to Want to try:</p><div class="act-sug">${ideas.map(n=>`<button type="button" class="act-s" data-actsug="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div></div>`:''}
   </div>`;
 }
+// ----- Ideas to tap (Dec 4, 2026): per section, and per city for beaches and day trips -----
+const IDEAS={
+  food:()=>['Tasting menus','Chef and winemaker dinners','Pop-ups and supper clubs','Food trucks','Food festivals','Farmers markets','Wine','Cocktails','Craft beer','Coffee','Mexican','Japanese','Italian','Vegetarian'],
+  fitness:()=>['Yoga','Pilates','Running and run clubs','Calisthenics','HIIT','Barre','Spin','Boxing','Climbing','Dance','Swimming','Meditation and sound baths'],
+  beaches:()=>GUEST()?(HH.city==='sb'?['East Beach','Butterfly Beach','Leadbetter Beach','Arroyo Burro (Hendry’s)','Carpinteria State Beach','Goleta Beach','El Capitán']:[])
+    :['Santa Monica','Zuma','El Matador','Manhattan Beach','Hermosa Beach','Venice','Will Rogers','Leo Carrillo'],
+  daytrips:()=>GUEST()?(HH.city==='sb'?['Ojai','Solvang','Los Olivos','Santa Ynez','Ventura','San Luis Obispo','Pismo Beach','Cambria']:[])
+    :['Ojai','Santa Barbara','Palm Springs','Big Bear','Catalina','Temecula','Joshua Tree','Laguna Beach'],
+  dogs:()=>['Dogs','Cats','Horses','Farm animals and petting zoos','Zoo events','Aquarium','Birds','Rabbits','Reptiles'],
+  holidays:()=>['Halloween','Día de los Muertos','Thanksgiving','Christmas','Hanukkah','New Year’s Eve','Lunar New Year','Valentine’s Day','St. Patrick’s Day','Earth Day','Cinco de Mayo','Pride','Fourth of July','Diwali']
+};
+function ideasBlock(k){
+  const f=IDEAS[k]; if(!f) return '';
+  const have=new Set(likesOf(k).map(nkey)), l=f().filter(n=>!have.has(nkey(n)));
+  if(!l.length) return '';
+  const near=(k==='beaches'||k==='daytrips')?` near ${cityName()}`:'';
+  return `<div class="ts-blk act-ideas"><p class="muted small">Ideas${esc(near)}. Tap to add:</p><div class="act-sug">${l.map(n=>`<button type="button" class="act-s" data-tsidea="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div></div>`;
+}
+// Day trips: how far is too far, one way. Saved as profile.range in minutes; 2 hours until you pick.
+const RANGES=[[60,'Up to 1 hr'],[120,'Up to 2 hrs'],[180,'Up to 3 hrs']];
+function rangeBlock(k){
+  if(k!=='daytrips') return '';
+  const r=+tprof('daytrips').range||120;
+  return `<div class="ts-blk"><div class="ts-h"><h3>How far?</h3><span class="muted small">Each way</span></div><div class="seg trange" role="group" aria-label="How far for a day trip">${RANGES.map(([m,l])=>`<button type="button" data-tsrange="${m}" aria-pressed="${r===m}">${l}</button>`).join('')}</div></div>`;
+}
 function venueBlock(k){
   if(k==='movies'){
     const ths=(MOV.theaters||[]);
@@ -2835,11 +2896,12 @@ function venueBlock(k){
       <p class="muted small">${n?(full?'That’s your 3. Tap one to swap it out.':`Pick up to ${MAXTH} you’d actually go to.`):`Pick up to ${MAXTH} you’d actually go to. Until you do, showtimes cover all ${ths.length}.`} The one place venues act as a filter: showtimes focus on these.</p>
       <div class="vchips">${ths.map(t=>{const on=myTh.includes(t.id);return `<button type="button" class="vchip${on?' fav':full?' capped':''}" data-tsth="${esc(t.id)}" aria-pressed="${on}">${on?'✓ ':''}${esc(t.short||t.name)}${t.valley?' <small>Valley</small>':''}</button>`}).join('')}</div></div>`;
   }
-  const list=venuesFor(k); if(!list) return '';
-  const v=venuesOf(k);
+  const base=venuesFor(k); if(!base) return '';
+  const v=venuesOf(k), list=[...base,...v.fav.filter(n=>!base.includes(n)),...v.avoid.filter(n=>!base.includes(n))];
   return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
     <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
-    <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div></div>`;
+    <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div>
+    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add a venue</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add a venue you love" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
 }
 // Uploads: a visible card at the top of Music and Movies, so it's clear you can add a file.
 // It shows what you've uploaded before (the upload log) and its own status: busy, ✓ done, or a problem,
@@ -3089,7 +3151,7 @@ async function addSource(raw,idx){
   if($('tastesheet').open&&tsKind==='sources') tsRerender();
 }
 // ----- What your hearts and bookings taught us: a ranked list per section, under "From your data" -----
-const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],activities:['outdoors','beach'],dogs:['pets']};
+const K2CAT={music:['music'],movies:['film'],stage:['stage'],comedy:['comedy'],books:['books'],activities:['outdoors'],dogs:['pets'],food:['food'],fitness:['fitness'],beaches:['beach'],holidays:['holiday']};
 const LVWORD={1:'Hearted',2:'Both in',3:'Booked'}, LVICON={1:'♥',2:'♥♥',3:'🎟'};
 let learnOpen=new Set();
 function learnedBlock(k){
@@ -3098,17 +3160,17 @@ function learnedBlock(k){
   const mine=new Set(likesOf(k).map(nkey));
   const all=[...L.names.values()].filter(o=>cats.includes(o.cat)).sort((a,b)=>b.w-a.w||b.lvl-a.lvl||a.n.localeCompare(b.n));
   const items=all.filter(o=>!skip.has(o.n.toLowerCase())), skipped=all.filter(o=>skip.has(o.n.toLowerCase()));
-  const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',activities:'places and outings',dogs:'dogs'}[k];
+  const what={music:'artists',movies:'directors and actors',stage:'shows',comedy:'comics',books:'authors',activities:'places and outings',dogs:'animals',food:'places and food events',fitness:'classes and races',beaches:'beaches',holidays:'holiday events'}[k];
   const open=learnOpen.has(k), rows=open?items:items.slice(0,TOPN);
   const row=(o,i)=>{const f=o.from.slice().sort((a,b)=>b.lvl-a.lvl||String(b.day).localeCompare(String(a.day))), top=f[0], more=f.length-1;
     const note=`${LVICON[top.lvl]} ${LVWORD[top.lvl]}${top.title.toLowerCase()!==o.n.toLowerCase()?`: ${top.title}`:''}${isoOK(top.day)?` · ${upDate(top.day)}`:''}${more?` · +${more} more`:''}`;
     const have=mine.has(o.n.toLowerCase());
     return `<li class="lv${top.lvl}"><span class="tr-n" aria-hidden="true">${i+1}</span><span class="tr-b"><b>${esc(o.n)}</b><small>${esc(note)}</small></span>
       <span class="tr-act">${have?'<span class="tr-in" title="In your list">✓ Yours</span>':`<button type="button" class="tr-add" data-topadd="${esc(o.n)}" aria-label="Add ${esc(o.n)} to your list">+</button>`}<button type="button" class="tr-x" data-topskip="${esc(o.n)}" aria-label="Don’t use ${esc(o.n)}">✕</button></span></li>`};
-  const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',activities:'hike, ride or class',dogs:'adoption event'}[k];
+  const noun={music:'show',movies:'film',stage:'show',comedy:'comedy show',books:'author talk',activities:'hike, ride or class',dogs:'adoption day or zoo event',food:'dinner or food event',fitness:'class or race',beaches:'beach day',holidays:'holiday event'}[k];
   return `<section class="upcard learncard${items.length?' has':''}" aria-labelledby="lc-h-${k}">
     <div class="ts-h"><h4 id="lc-h-${k}">From what you saved and booked</h4><span class="srcpill data">${DATAICON}From your data</span></div>
-    ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ♥♥ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
+    ${items.length?`<p class="muted small tb-how">🎟 Booked counts most, then ♥♥ Both in, then ♥. ${k==='movies'||k==='stage'?`It lifts other work by these ${esc(what)}; something you’ve already seen never comes back as a pick.`:k==='dogs'?'It lifts adoption days and animal events like these.':`Seeing them lifts their next date. Only a date a few weeks later (likely the same set) is held back.`} Older saves fade after 4 months.</p>
     <ol class="toplist">${rows.map(row).join('')}</ol>
     ${items.length>TOPN?`<button type="button" class="linkbtn tb-more" data-learnall="${k}" aria-expanded="${open}">${open?`Show top ${TOPN} only`:`Show all ${items.length}`}</button>`:''}`
     :`<p class="muted small">Nothing yet. Heart or book a ${esc(noun)} and the ${esc(what)} show up here, so their next date ranks higher.</p>`}
@@ -3120,7 +3182,7 @@ function renderTaste(){
   const k=tsKind, c=TCOPY[k];
   $('tastesheet').classList.toggle('wz',!!WZ);
   $('ts-lede').textContent=WZ?'Everything is optional. Skip anything, and change it any time in your Taste Profile.':GUEST()?'What you like, in your words. Everything is optional, and the more you add, the better your picks get.':'Here’s what we think you like. Fix anything that’s off. Everything is optional: picks work fine if you never touch this.';
-  $('ts-body').innerHTML=wzBar()+`<p class="ts-sl">${esc(cityText(c.lede))}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():chipList(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}${wzFoot()}`;
+  $('ts-body').innerHTML=wzBar()+`<p class="ts-sl">${esc(cityText(c.lede))}</p>${slotStrip(k)}${k==='sources'?sourcesBlock():(k==='sports'?sportsBlock():k==='activities'?activitiesBlock():rangeBlock(k)+chipList(k)+ideasBlock(k))+uploadCard(k)+learnedBlock(k)+venueBlock(k)}${wzFoot()}`;
 }
 async function openTaste(kind){
   if(kind&&TCOPY[kind]) tsKind=kind;
@@ -3159,6 +3221,8 @@ $('tastesheet').addEventListener('click',ev=>{
     else {saveActs(love,tries,[n]); toast(`${n} is yours now`)}
     tsRerender(); return}
   const as=t.closest('[data-actsug]'); if(as){const n=as.dataset.actsug; saveActs([...likesOf('activities'),n].filter((x,i,a)=>a.findIndex(y=>nkey(y)===nkey(x))===i),[...triesOf()],[n]); tsRerender('#act-love'); toast(`Added ${n}`); return}
+  const ti=t.closest('[data-tsidea]'); if(ti){const n=ti.dataset.tsidea; saveLikes(tsKind,[...(isGuess(tsKind)?[]:likesOf(tsKind)).filter(x=>nkey(x)!==nkey(n)),n].slice(-60),[n]); tsRerender(); toast(`Added ${n}`); return}
+  const tr=t.closest('[data-tsrange]'); if(tr){setProfile('daytrips',{range:+tr.dataset.tsrange}); tsRerender(`[data-tsrange="${tr.dataset.tsrange}"]`); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
   const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
   const ta=t.closest('[data-topadd]'); if(ta){const n=ta.dataset.topadd;
@@ -3191,6 +3255,12 @@ $('tastesheet').addEventListener('submit',ev=>{
     const vs=[...new Set(inp.value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))]; if(!vs.length) return;
     const low=new Set(vs.map(nkey)), love=likesOf('activities').filter(x=>!low.has(nkey(x))), tries=triesOf().filter(x=>!low.has(nkey(x)));
     (af.dataset.actadd==='love'?love:tries).push(...vs); saveActs(love,tries,vs); tsRerender('#act-'+af.dataset.actadd); return}
+  // Venues they add themselves count as favorites, the same as tapping one of ours.
+  const vf=ev.target.closest('[data-tsvenadd]'); if(vf){ev.preventDefault();
+    const vs=[...new Set(vf.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))]; if(!vs.length) return;
+    const v=venuesOf(tsKind), low=new Set(vs.map(nkey));
+    v.avoid=v.avoid.filter(x=>!low.has(nkey(x))); v.fav=[...v.fav.filter(x=>!low.has(nkey(x))),...vs].slice(-30);
+    setProfile(tsKind,{venues:v}); tsRerender('#ts-venadd'); toast(vs.length>1?`Added ${vs.length} venues`:`Added ${vs[0]}`); return}
   const f=ev.target.closest('[data-tsadd]'); if(!f) return; ev.preventDefault();
   // Paste a whole list at once: commas, semicolons or new lines split it into names.
   const vs=[...new Set(f.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,80)).filter(Boolean))]; if(!vs.length) return;
@@ -3276,8 +3346,8 @@ function ingest(data){
   DATA=data; BYID=new Map(); CUR=new Map(); THEATERS.clear();
   const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
   EVENTS=DATA.events||[]; LATER=(DATA.later||[]).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||''));
-  EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title);e.iso=evISO(e);e.kind='now'});
-  LATER.forEach(e=>{if(!e.id)e.id=slug('later-'+e.date+'-'+e.title);e.iso=e.date;e.kind='later'});
+  EVENTS.forEach(e=>{if(!e.id)e.id=slug(e.wk+'-'+e.title);e.iso=evISO(e);e.kind='now';normCat(e)});
+  LATER.forEach(e=>{if(!e.id)e.id=slug('later-'+e.date+'-'+e.title);e.iso=e.date;e.kind='later';normCat(e)});
   GAMES=(DATA.games||[]).filter(g=>/^\d{4}-\d{2}-\d{2}$/.test(g.date||'')&&g.team&&g.opp);
   GAMES.forEach(g=>{
     if(!g.id)g.id=slug('g-'+g.team+'-'+g.date);
@@ -3535,12 +3605,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]
 // picked, then Sources. It reuses the Taste Profile itself, so every answer lands where they'll edit it
 // later. Everything is skippable. It shows once: finishing saves activities.onboarded on the account;
 // closing it early only stops it coming back on this device.
-const WZ_BUCKETS=[['music','Live music'],['movies','Movies'],['sports','Sports'],['stage','Theater & stage'],['comedy','Comedy'],['books','Books & talks'],['activities','Outdoors & activities'],['dogs','Dogs & adoption']];
+const WZ_BUCKETS=[['music','Live music'],['food','Food & drink'],['comedy','Comedy'],['activities','Outdoors & activities'],['beaches','Beaches'],['movies','Movies'],['fitness','Health & fitness'],['sports','Sports'],['stage','Theater & stage'],['books','Books & talks'],['daytrips','Day trips'],['dogs','Animals'],['holidays','Holidays']];
 let WZ=null; // {steps:[kind…], i}
 const wzLabel=k=>(WZ_BUCKETS.find(b=>b[0]===k)||[k,k==='sources'?'Local sources':k])[1];
 function wzBar(){
   if(!WZ) return '';
-  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length} · <b>${esc(wzLabel(WZ.steps[WZ.i]))}</b></p></div>`;
+  return `<div class="wzbar"><div class="wzdots" aria-hidden="true">${WZ.steps.map((_,j)=>`<i class="${j<WZ.i?'done':j===WZ.i?'on':''}"></i>`).join('')}</div><p class="wzstep">Step ${WZ.i+1} of ${WZ.steps.length}</p><h3 class="wzname">${esc(wzLabel(WZ.steps[WZ.i]))}</h3></div>`;
 }
 function wzFoot(){
   if(!WZ) return '';
@@ -3696,7 +3766,12 @@ async function loadFeed(){
   if(!session) {const d=await fetchEvents(); d._la=true; return d} // signed out: the splash covers the page
   if(!HH.key) throw new Error('no-key');
   const r=await fetch(`data/h/${encodeURIComponent(HH.id)}.json?r=${Date.now()}`,{cache:'no-store'});
-  if(r.status===404) return firstFeed();
+  // No feed of their own yet: the city's starter feed (generic local picks and the sources we read, nothing
+  // personal, so it's public), then the "on the way" screen. Harlan, Dec 3: a new household starts there.
+  if(r.status===404){
+    try{const c=await fetch(`data/c/${encodeURIComponent(HH.city||'')}.json?r=${Date.now()}`,{cache:'no-store'}); if(c.ok){const d=await c.json(); if(d&&Array.isArray(d.events)) return d}}catch(_){}
+    return firstFeed();
+  }
   if(!r.ok) throw new Error('http-'+r.status);
   const d=await decryptTrip(await r.json(),HH.key);
   if(!d||!Array.isArray(d.events)) throw new Error('bad-data');
@@ -3800,7 +3875,7 @@ function start(){
 // Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
   showMovies(){OPEN.add('movies');sel.add('film');render()},furtherOut(){sel.clear();go('later')},
-  showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,
+  showTripReady(id){tripReady=id;setTrip(id)},setTrip,openTripSheet,openTaste,
   openTaste:k=>openTaste(k),showWelcome(){store.del('oo-wz-later');maybeWelcome()},wizard(steps,i){WZ={steps,i:0};openTaste(steps[0]).then(()=>wzGo(i||0))},openPilot,setPartnerProgress(x){PARTNER_P=x;renderTaste()},progress:()=>progressOf(),likes:k=>likesOf(k),nearMisses:k=>nearMisses(k)};
 (async()=>{
   renderWait(); showSplash();
