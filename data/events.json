@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "scoring": 1,
  "headline": "Today through Dec 13",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Fri Dec 4, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Dec 5, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w2",
-   "name": "Dec 4–6",
-   "range": "Fri Dec 4 – Sun Dec 6",
-   "note": "Christmas-heavy and close to home: the Galleria tree lighting tonight, a docent night hike at Malibu Creek, a design breakfast in Burbank, and Swiss Winter Village on the pier."
+   "name": "Dec 5–6",
+   "range": "Sat Dec 5 – Sun Dec 6",
+   "note": "A full Saturday: Thundercat at the Palladium, a docent bird walk in Calabasas, and Sunday’s Pitchfork-founder book launch with Fred Armisen."
   },
   {
    "id": "w3",
@@ -21,7 +21,7 @@
    "id": "w4",
    "name": "Dec 11–13",
    "range": "Fri Dec 11 – Sun Dec 13",
-   "note": "Your best weekend: Zoo Lights, the Manhattan Beach fireworks, a kitten fair in Burbank, and the Geminids peaking Sunday night."
+   "note": "Your best weekend: Ali Wong in the Improv’s small room, the Milk Carton Kids at Largo, salsa Christmas at the Soraya, the Manhattan Beach fireworks and the Geminids."
   }
  ],
  "curated": [
@@ -108,91 +108,35 @@
    "tag": "Cats",
    "why": "You just added cats. Kittens, fifteen minutes away, Saturday morning.",
    "spare": true
+  },
+  {
+   "title": "Ali Wong: Work In Progress",
+   "tag": "Comedy",
+   "spare": true,
+   "why": "One of the biggest names in stand-up, testing new jokes in a room of about 100. These Lab nights rarely last."
+  },
+  {
+   "title": "Ryan Schreiber’s “Weird Era” launch, with Fred Armisen",
+   "tag": "Author talk",
+   "spare": true,
+   "why": "Pitchfork’s founder on indie music’s strangest years, with Fred Armisen. A book talk about your music, with a comedian."
+  },
+  {
+   "title": "Spanish Harlem Orchestra: Salsa Navidad, with Arturo Sandoval",
+   "tag": "Christmas in the Valley",
+   "spare": true,
+   "why": "Salsa Christmas for Emily, 20 minutes away at the Soraya, with Arturo Sandoval on trumpet."
   }
  ],
  "events": [
   {
    "wk": "w2",
-   "cat": "holiday",
-   "title": "Sherman Oaks Galleria tree lighting",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · 6–8:30 PM",
-   "venue": "Sherman Oaks Galleria",
-   "hood": "Sherman Oaks",
-   "drive": "~5 min",
-   "price": "Free",
-   "sub": "register",
-   "ok": true,
-   "why": "Low effort, home turf, with an artisan market.",
-   "url": "https://shermanoaksgalleria.com/events",
-   "valley": true,
-   "id": "w2-sherman-oaks-galleria-tree-lighting",
-   "guess": {
-    "e": 1
-   },
-   "names": [],
-   "match": {
-    "t": "liked",
-    "why": "Christmas is one of your holidays.",
-    "src": "Taste Profile · Holidays: Christmas"
-   }
-  },
-  {
-   "wk": "w2",
-   "cat": "museum",
-   "title": "Animators’ holiday gift market + Toluca Lake open house",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · 5–9 PM",
-   "venue": "Animation Guild & Riverside Dr",
-   "hood": "Burbank / Toluca Lake",
-   "drive": "~15 min",
-   "price": "Free",
-   "ok": false,
-   "why": "Handmade gifts from working animators, then a lit-up street stroll. Listed on SFV Local only so far.",
-   "url": "https://sfvlocal.com/events/e/annual-tag-holiday-gift-market-5ba5a6",
-   "valley": true,
-   "id": "w2-animators-holiday-gift-market-toluca-lake-open-house",
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "music",
-   "title": "Ripe",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · doors 7, show 8 PM",
-   "venue": "The Regent",
-   "hood": "DTLA",
-   "drive": "~30 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Big, fun indie-funk-rock live band.",
-   "url": "https://regentdtla.com/tm-event/ripe/",
-   "valley": false,
-   "id": "w2-ripe",
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "names": []
-  },
-  {
-   "wk": "w2",
    "cat": "museum",
    "title": "Small Wonders art show & sale",
-   "day": "FRI",
-   "d": "4",
+   "day": "SAT",
+   "d": "5",
    "mon": "DEC",
-   "when": "Fri Dec 4 · 12–5 PM (also Sat–Sun)",
+   "when": "Sat Dec 5 · 12–5 PM (also Sun)",
    "venue": "Mag Park Studio",
    "hood": "Burbank",
    "drive": "~15 min",
@@ -242,7 +186,7 @@
    "day": "SAT",
    "d": "5",
    "mon": "DEC",
-   "when": "Fri 8 PM · Sat 4 & 8 PM · Sun 4 PM",
+   "when": "Sat Dec 5 · 4 & 8 PM · Sun 4 PM (also Dec 11–13)",
    "venue": "Colony Theatre",
    "hood": "Burbank",
    "drive": "~15 min",
@@ -265,17 +209,17 @@
    "wk": "w2",
    "cat": "music",
    "title": "Angine de Poitrine",
-   "day": "FRI",
-   "d": "4",
+   "day": "SAT",
+   "d": "5",
    "mon": "DEC",
-   "when": "Fri Dec 4 or Sat Dec 5 · time TBC",
+   "when": "Sat Dec 5 · 7 PM (second night)",
    "venue": "The Wiltern",
    "hood": "Koreatown",
    "drive": "~30 min",
    "price": "TBC",
-   "ok": true,
-   "why": "Masked Québécois math-rock duo that went viral for its strange live shows. Two nights.",
-   "url": "https://www.ticketmaster.com/angine-de-poitrine-los-angeles-california-12-04-2026/event/090064A7ABE2D617",
+   "ok": false,
+   "why": "Masked Québécois math-rock duo that went viral for its strange live shows. Tonight is the second of two Wiltern nights; the time is from listings, so check the venue.",
+   "url": "https://www.wiltern.com/shows/calendar/2026-12",
    "valley": false,
    "find": true,
    "match": {
@@ -294,45 +238,6 @@
     "e": 0
    },
    "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "music",
-   "title": "Ronboy’s Rockin’ Disco (benefit)",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · time TBC",
-   "venue": "Pacific Electric",
-   "hood": "Chinatown / Mission Junction",
-   "drive": "~30 min",
-   "price": "TBC",
-   "sub": "benefit for Alexandria House",
-   "ok": true,
-   "why": "A one-night benefit with Adam Granduciel of The War on Drugs, Jenny O and Uwade, plus comedy from Joel Kim Booster.",
-   "url": "https://givebutter.com/c/ronboys-rockin-disco-for-alexandria-house-2026",
-   "valley": false,
-   "find": true,
-   "match": {
-    "t": "liked",
-    "why": "Adam Granduciel is The War on Drugs, whose “Up All Night” and “Red Eyes” you’ve played over a dozen times each, and Jenny O’s “Lazy Jane” is in your history too."
-   },
-   "id": "w2-ronboy-s-rockin-disco-benefit",
-   "spotify": {
-    "song": "Up All Night",
-    "artist": "The War on Drugs",
-    "url": "https://open.spotify.com/track/3U9HrZM2sAZhqdSvZMj2oq",
-    "src": "played",
-    "plays": 17
-   },
-   "guess": {
-    "e": 0
-   },
-   "oneoff": true,
-   "names": [
-    "Adam Granduciel",
-    "Jenny O."
-   ]
   },
   {
    "wk": "w2",
@@ -441,34 +346,6 @@
    },
    "oneoff": true,
    "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "comedy",
-   "title": "Tonight at the Improv: Iliza Shlesinger & friends",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · 7:30 PM",
-   "venue": "Hollywood Improv",
-   "hood": "Melrose",
-   "drive": "~25 min",
-   "price": "From $37.58",
-   "ok": true,
-   "why": "Ray Romano is no longer named on this show (the Improv page now lists Iliza Shlesinger, Adam Ray, Melissa Villaseñor, Ron Funches and \"very special guests\"). Still a stacked Friday lineup in the main room. Ray Romano is back at the Improv Tue Dec 15 with Nikki Glaser and Jay Leno (see Further out).",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+iliza+shlesinger%2c+adam+ray%2c+melissa+villasenor%2c+ron+funches%2c+brian+monarch%2c+leah+knauer+and+very+special+guests/15054713/",
-   "valley": false,
-   "id": "w2-tonight-at-the-improv-ray-romano-friends",
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "names": [
-    "Iliza Shlesinger",
-    "Adam Ray",
-    "Melissa Villaseñor",
-    "Ron Funches"
-   ]
   },
   {
    "wk": "w2",
@@ -1333,34 +1210,6 @@
   },
   {
    "wk": "w2",
-   "cat": "stage",
-   "title": "A John Waters Christmas",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · 8 PM",
-   "venue": "El Portal Theatre, MainStage",
-   "hood": "North Hollywood",
-   "drive": "~15 min",
-   "price": "$91–$225",
-   "ok": true,
-   "why": "The Pope of Trash doing his filthy, very funny holiday monologue fifteen minutes from home. Stand-up in all but name.",
-   "url": "https://elportaltheatre.com/johnwaterschristmas.html",
-   "valley": true,
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "names": [
-    "John Waters"
-   ],
-   "discover": true,
-   "discoverWhy": "Nothing in your profile points to John Waters, but his live Christmas show is a cult LA ritual, and it’s in NoHo.",
-   "new": "2026-12-03",
-   "id": "w2-a-john-waters-christmas"
-  },
-  {
-   "wk": "w2",
    "cat": "film",
    "title": "Ida, with Paweł Pawlikowski in person",
    "day": "SAT",
@@ -1649,35 +1498,6 @@
    ],
    "new": "2026-12-03",
    "id": "w4-jack-whitehall"
-  },
-  {
-   "wk": "w2",
-   "cat": "outdoors",
-   "title": "Night hike at Malibu Creek with a park docent",
-   "day": "FRI",
-   "d": "4",
-   "mon": "DEC",
-   "when": "Fri Dec 4 · 7 PM",
-   "venue": "Malibu Creek State Park",
-   "hood": "Calabasas",
-   "drive": "~20 min",
-   "price": "Free (park parking fee)",
-   "ok": true,
-   "why": "A ranger-docent leads a night hike through the canyon, posted by A Guided Walk in the Woods, the Encino group you joined. Short notice, close to home, and a hike with something happening.",
-   "url": "https://www.meetup.com/a-guided-walk-in-the-woods/events/316861880/",
-   "valley": false,
-   "names": [],
-   "new": "2026-12-04",
-   "match": {
-    "t": "liked",
-    "why": "Hiking is on your Love doing list, and this is a guided night version.",
-    "src": "Activities: Hiking"
-   },
-   "guess": {
-    "e": 1
-   },
-   "find": true,
-   "id": "w2-night-hike-at-malibu-creek-with-a-park-docent"
   },
   {
    "wk": "w2",
@@ -1992,16 +1812,285 @@
     "e": 1
    },
    "id": "w4-geminid-meteor-shower-peak"
+  },
+  {
+   "wk": "w2",
+   "cat": "outdoors",
+   "title": "Bird Watching Walk at King Gillette Ranch",
+   "day": "SAT",
+   "d": "5",
+   "mon": "DEC",
+   "when": "Sat Dec 5 · 8:30–10:30 AM",
+   "venue": "King Gillette Ranch Visitor Center (meet at the flagpole)",
+   "hood": "Calabasas",
+   "drive": "~20 min",
+   "price": "Free",
+   "ok": true,
+   "why": "A docent-led bird walk in the Santa Monica Mountains, 20 minutes from home. An easy, guided way to get outside this morning.",
+   "url": "https://www.meetup.com/a-guided-walk-in-the-woods/events/317621431/",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Kerry Perkins"
+   ],
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "A guided nature walk, close to hiking on your Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "guess": {
+    "e": 1
+   },
+   "new": "2026-12-05",
+   "id": "w2-bird-watching-walk-at-king-gillette-ranch"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "Book of Love",
+   "day": "SAT",
+   "d": "5",
+   "mon": "DEC",
+   "when": "Sat Dec 5 · doors 8 PM",
+   "venue": "Teragram Ballroom",
+   "hood": "Westlake",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "The '80s synth-pop band behind “Boy” and “Pretty Boys and Pretty Girls”. Only listing sites show the date so far, so check before you go.",
+   "url": "https://www.songkick.com/concerts/43173327-book-of-love-at-teragram-ballroom",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Book of Love"
+   ],
+   "ematch": {
+    "t": "like",
+    "n": 3,
+    "why": "They opened for Depeche Mode on the 1986 Black Celebration tour: same dark, danceable synth-pop.",
+    "src": "Your answers: Depeche Mode"
+   },
+   "match": {
+    "t": "like",
+    "n": 1,
+    "why": "You’ve played their “Boy” 3 times.",
+    "src": "Spotify: 3 plays"
+   },
+   "spotify": {
+    "song": "Boy",
+    "artist": "Book of Love",
+    "url": "https://open.spotify.com/track/4FQhTIpf3bnxGsCr0dHhtr",
+    "src": "played",
+    "plays": 3
+   },
+   "new": "2026-12-05",
+   "id": "w2-book-of-love"
+  },
+  {
+   "wk": "w2",
+   "cat": "books",
+   "title": "Ryan Schreiber’s “Weird Era” launch, with Fred Armisen",
+   "day": "SUN",
+   "d": "6",
+   "mon": "DEC",
+   "when": "Sun Dec 6 · 3 PM (doors 2 PM)",
+   "venue": "Dynasty Typewriter",
+   "hood": "Westlake",
+   "drive": "~25 min",
+   "price": "$23–50",
+   "ok": true,
+   "why": "The founder of Pitchfork launches his book about indie music’s weird era, in conversation with Fred Armisen. An author talk built on the music you love, with a comedian on stage.",
+   "url": "https://calendar.dynastytypewriter.com/shows/ryan-schreiber-s-weird-era-l-a-launch-event-ft-fred-armisen-06-dec",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Ryan Schreiber",
+    "Fred Armisen"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "new": "2026-12-05",
+   "id": "w2-ryan-schreiber-s-weird-era-launch-with-fred-armisen"
+  },
+  {
+   "wk": "w3",
+   "cat": "books",
+   "title": "Rose Smith with Kevin Kwan: “The Shared Life of Egan and Lucian”",
+   "day": "TUE",
+   "d": "8",
+   "mon": "DEC",
+   "when": "Tue Dec 8 · 7–8:30 PM",
+   "venue": "Chevalier’s Books",
+   "hood": "Larchmont",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "midweek": true,
+   "why": "A debut-novel launch with Kevin Kwan (Crazy Rich Asians) in conversation and Wendie Malick reading, at LA’s oldest indie bookstore.",
+   "url": "https://www.chevaliersbooks.com/events",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Rose Smith",
+    "Kevin Kwan",
+    "Wendie Malick"
+   ],
+   "guess": {
+    "h": 2,
+    "e": 2
+   },
+   "new": "2026-12-05",
+   "id": "w3-rose-smith-with-kevin-kwan-the-shared-life-of-egan-and-lucian"
+  },
+  {
+   "wk": "w3",
+   "cat": "museum",
+   "title": "Mavis Pusey Listening Party with Miguel Atwood-Ferguson",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 6 PM",
+   "venue": "Hammer Museum",
+   "hood": "Westwood",
+   "drive": "~20 min",
+   "price": "Free",
+   "ok": true,
+   "midweek": true,
+   "why": "An after-hours gallery walk with a live mixtape: Miguel Atwood-Ferguson, the LA composer behind the J Dilla tribute “Suite for Ma Dukes”, plays records inspired by Mavis Pusey’s paintings.",
+   "url": "https://hammer.ucla.edu/programs-events/2026/after-hours-tour-mavis-pusey-listening-party-miguel-atwood-ferguson",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Miguel Atwood-Ferguson"
+   ],
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "discover": true,
+   "discoverWhy": "Nothing in your profile points to abstract painting, but a free after-hours tour scored by an LA string wizard is an easy, unusual weeknight.",
+   "new": "2026-12-05",
+   "id": "w3-mavis-pusey-listening-party-with-miguel-atwood-ferguson"
+  },
+  {
+   "wk": "w4",
+   "cat": "comedy",
+   "title": "Ali Wong: Work In Progress",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 7:30 PM",
+   "venue": "Hollywood Improv, The Lab",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "From $85.99",
+   "ok": true,
+   "why": "Ali Wong trying new material in the Improv’s small Lab room, a fraction of the size of her theater shows. ID must match the ticket name.",
+   "url": "https://improv.com/hollywood/event/ali+wong%3a+work+in+progress/15089633/",
+   "valley": false,
+   "find": true,
+   "names": [
+    "Ali Wong"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 2
+   },
+   "new": "2026-12-05",
+   "id": "w4-ali-wong-work-in-progress"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "The Milk Carton Kids: holiday tour",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 8 PM (doors 7)",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40",
+   "sub": "+ fees",
+   "ok": true,
+   "why": "Two voices and two acoustic guitars in Largo’s hushed room, their holiday show.",
+   "url": "https://wl.eventim.us/event/the-milk-carton-kids/711448?afflky=LargoAtTheCoronet",
+   "valley": false,
+   "find": true,
+   "names": [
+    "The Milk Carton Kids"
+   ],
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "Same hushed, close-harmony acoustic folk as José González and Valley Maker.",
+    "src": "Largo: indie folk duo"
+   },
+   "guess": {
+    "e": 1
+   },
+   "spotify": {
+    "song": "Michigan",
+    "artist": "The Milk Carton Kids",
+    "url": "https://open.spotify.com/track/6RGGOBfNQLOvQhyl1oG2oD",
+    "src": "top"
+   },
+   "new": "2026-12-05",
+   "id": "w4-the-milk-carton-kids-holiday-tour"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Spanish Harlem Orchestra: Salsa Navidad, with Arturo Sandoval",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 8 PM",
+   "venue": "The Soraya",
+   "hood": "Northridge",
+   "drive": "~20 min",
+   "price": "$43–95",
+   "ok": true,
+   "valley": true,
+   "why": "Grammy-winning New York salsa playing Puerto Rican holiday music, with trumpet legend Arturo Sandoval. A Christmas night out in the Valley.",
+   "url": "https://thesoraya.org/whats-on/en/spanish-harlem-orchestra-salsa-navidad",
+   "find": true,
+   "names": [
+    "Spanish Harlem Orchestra",
+    "Arturo Sandoval"
+   ],
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "Latin music that isn’t reggaeton, like the Bomba Estéreo side of your taste.",
+    "src": "Your answers: Latin music"
+   },
+   "match": {
+    "t": "liked",
+    "why": "Christmas is on your Holidays list.",
+    "src": "Taste Profile · Holidays: Christmas"
+   },
+   "spotify": {
+    "song": "Sacala Bailar",
+    "artist": "Spanish Harlem Orchestra",
+    "url": "https://open.spotify.com/track/4OM0001LalyCobWT3XDEmc",
+    "src": "top"
+   },
+   "new": "2026-12-05",
+   "id": "w4-spanish-harlem-orchestra-salsa-navidad-with-arturo-sandoval"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Tracked comics:</b> no LA dates for Bill Burr, Shane Gillis, Jeff Arcuri or Geoffrey Asmus beyond Bill Burr and Friends tonight at Dynasty Typewriter, which is sold out.</li>\n<li><b>Best Friends LA is waiving adoption fees through Dec 31</b>, if a dog or cat at their Mission Hills or West LA centers catches your eye.</li>\n<li><b>Changed since yesterday:</b> Anthony Jeselnik was added to Comedy Crush (Wed Dec 9). Dave Attell is sold out Tuesday, low tickets Monday. The Pershing Square rink lost its ✦ badge because ice skating is no longer on your Activities list.</li>\n<li><b>Oh, Mary!</b> closes at the Ahmanson Sun Dec 6. Rush seats ($49 or $79) release online at 9 AM with code MARYRUSH (its page blocks automated reading, so no card).</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 7 and Dec 14–16. Dec 8 is a sensory-friendly night.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Tracked comics:</b> checked Bill Burr, Shane Gillis, Jeff Arcuri and Geoffrey Asmus; no new LA dates.</li>\n<li><b>Best Friends LA is waiving adoption fees through Dec 31</b>, if a dog or cat at their Mission Hills or West LA centers catches your eye.</li>\n<li><b>Changed since yesterday:</b> Dave Attell still shows low tickets for Monday (Tuesday is sold out). Ray Lau (Thu) and Joe Dombrowski (Sat) at the Improv are waitlist only. The Jayhawks at the Bellwether Dec 12 are sold out. The olllam at Lodge Room Dec 11 is cancelled.</li>\n<li><b>Oh, Mary!</b> closes at the Ahmanson Sun Dec 6. Rush seats ($49 or $79) release online at 9 AM with code MARYRUSH (its page blocks automated reading, so no card).</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 7 and Dec 14–16. Dec 8 is a sensory-friendly night.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> We Like LA, Secret LA, TimeOut (partly), Discover LA, DoLA (first page). Venues: Comedy Store, Laugh Factory, Hollywood Improv, Largo. Museums: LACMA (first page), The Broad, MOCA, Hammer (first page), Getty, Academy Museum. Animals: LA Animal Services, Amazing Dogs Rescue, VBAS, Best Friends, Wags & Walks, Pasadena Humane. Day trips: Solvang, Ventura. Meetup groups: AI Design LA, ProductTank LA, Product Managers Association of LA, A Guided Walk in the Woods, Outdooraholics. Newsletters (email): 15 messages, mostly welcome notes and Bandsintown alerts. Also EarthSky and Griffith Observatory for stargazing, L.A. Zoo, Descanso Gardens.</p>\n<p><b>Partly read:</b> LA County Animal Care (no event list), LACMA and Hammer (first page only), TimeOut (second half summarized).</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Santa Monica's event pages (errors), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today</b> (read yesterday): music venues, bookstores, movie theaters. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> We Like LA, Secret LA, TimeOut, DoLA, SFV Local. Comedy: Comedy Store, Laugh Factory, Hollywood Improv, Largo, Dynasty Typewriter. Music: Troubadour, The Bellwether, Lodge Room. Books: Chevalier’s, Skylight, Vroman’s. Museums: The Broad, Hammer (first page), Getty, LACMA (first page). Meetup groups (5). Newsletters (email): 17 messages, 0 new picks.</p>\n<p><b>Partly read:</b> LACMA and Hammer (first page only), LA Animal Services (only old events listed).</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), The Wiltern (list didn’t load), The Last Bookstore (no listings in page), Flappers (stale calendar), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today</b> (read Dec 3–4): Discover LA, MOCA, Academy Museum, beach-city calendars, most animal rescues, movie theaters. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -4954,32 +5043,6 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-03",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "sold": [
-     "7:30 PM"
-    ],
-    "note": "Sold out online; some tickets at the door"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-04",
-    "times": [
-     "7 PM"
-    ],
-    "fmt": "35mm",
-    "sold": [
-     "7 PM"
-    ],
-    "note": "Sold out online; some tickets at the door"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-05",
     "times": [
      "7 PM"
@@ -5002,26 +5065,6 @@
      "6:30 PM"
     ],
     "note": "Sold out online; some tickets at the door"
-   },
-   {
-    "film": "eyes-wide-shut",
-    "th": "newbev",
-    "date": "2026-12-04",
-    "times": [
-     "2 PM"
-    ],
-    "tag": "Matinee",
-    "fmt": "35mm"
-   },
-   {
-    "film": "hateful-eight",
-    "th": "newbev",
-    "date": "2026-12-04",
-    "times": [
-     "11:59 PM"
-    ],
-    "tag": "Midnight",
-    "fmt": "35mm"
    },
    {
     "film": "eyes-wide-shut",
@@ -5046,30 +5089,6 @@
    {
     "film": "cliff-booth",
     "th": "vista",
-    "date": "2026-12-03",
-    "times": [
-     "11 AM",
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-04",
-    "times": [
-     "11 AM",
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
     "date": "2026-12-05",
     "times": [
      "2 PM",
@@ -5086,17 +5105,6 @@
      "2 PM",
      "6:45 PM"
     ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "grindhouse",
-    "th": "vista",
-    "date": "2026-12-04",
-    "times": [
-     "10:30 PM"
-    ],
-    "tag": "Late show",
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
@@ -5513,35 +5521,30 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-04",
+  "at": "2026-12-05",
   "ok": [
    "We Like LA",
-   "Discover LA",
+   "Secret Los Angeles",
+   "TimeOut LA",
    "Do LA",
+   "SFV Local",
    "The Comedy Store",
    "Laugh Factory",
    "Hollywood Improv",
    "Largo",
-   "The Broad",
-   "MOCA",
-   "Getty",
-   "Academy Museum",
-   "Newsletters (email)",
-   "Meetup",
+   "Dynasty Typewriter",
    "Troubadour",
    "The Bellwether",
    "Lodge Room",
-   "The Wiltern",
-   "Vroman’s",
+   "Chevalier’s",
    "Skylight Books",
-   "SFV Local",
-   "Secret Los Angeles"
+   "Vroman’s",
+   "The Broad",
+   "Getty",
+   "Meetup",
+   "Newsletters (email)"
   ],
   "partly": [
-   {
-    "name": "TimeOut LA",
-    "why": "Only the first half read word for word."
-   },
    {
     "name": "LACMA",
     "why": "Only the first page of the calendar loaded."
@@ -5551,18 +5554,26 @@
     "why": "Only the first page of the calendar loaded."
    },
    {
-    "name": "The Roxy",
-    "why": "The homepage shows no listings, only the Jingle Bell banner (8 nights from Dec 9)."
-   },
-   {
-    "name": "Flappers",
-    "why": "The calendar page only showed old dates, nothing for the next 2 weeks."
+    "name": "LA Animal Services",
+    "why": "The events page only lists old 2024 events."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
+   },
+   {
+    "name": "The Wiltern",
+    "why": "The show list loads with JavaScript and came back empty."
+   },
+   {
+    "name": "The Last Bookstore",
+    "why": "The events page came back without listings."
+   },
+   {
+    "name": "Flappers",
+    "why": "The calendar page only showed old dates, nothing for the next 2 weeks."
    },
    {
     "name": "Thrillist",
@@ -5575,10 +5586,6 @@
    {
     "name": "Ticketmaster",
     "why": "Event pages fail; dates come from the venue instead."
-   },
-   {
-    "name": "Chevalier’s",
-    "why": "The events page returned an error this morning."
    }
   ]
  }
