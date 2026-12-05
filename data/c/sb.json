@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Fri Dec 4, 2026, 4:45 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Dec 5, 2026, 4:50 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2026-12-13",
  "weeks": [
   {
    "id": "w1",
-   "name": "Dec 4–6",
-   "range": "Fri Dec 4 – Sun Dec 6",
-   "note": "The State Street holiday parade tonight, then a quieter weekend: Gauchos basketball, a roots duo at SOhO and the zoo lights."
+   "name": "Dec 5–6",
+   "range": "Sat Dec 5 – Sun Dec 6",
+   "note": "The Goleta holiday parade tonight, then a quieter weekend: Gauchos basketball, a roots duo at SOhO and the zoo lights."
   },
   {
    "id": "w2",
@@ -57,36 +57,36 @@
    "why": "A ukulele virtuoso’s holiday set at the Lobero."
   },
   {
-   "title": "68th Downtown Santa Barbara Holiday Parade",
+   "title": "Old Town Goleta Holiday Parade",
    "tag": "Tonight",
-   "why": "The State Street parade, free and tonight."
+   "why": "Goleta’s holiday parade, free and tonight."
   }
  ],
  "events": [
   {
    "wk": "w1",
    "cat": "holiday",
-   "title": "68th Downtown Santa Barbara Holiday Parade",
-   "day": "FRI",
-   "d": "4",
+   "title": "Old Town Goleta Holiday Parade",
+   "day": "SAT",
+   "d": "5",
    "mon": "DEC",
-   "when": "Fri Dec 4 · 6:30 PM",
-   "venue": "State Street, Sola to Ortega",
-   "hood": "Downtown",
-   "drive": "~5 min",
+   "when": "Sat Dec 5 · 6 PM",
+   "venue": "Hollister Avenue, Orange to Kinman",
+   "hood": "Old Town Goleta",
+   "drive": "~15 min",
    "price": "Free",
    "ok": true,
-   "why": "The holiday parade is back on State Street tonight. Chairs and blankets can go out along the route from noon.",
-   "url": "https://santabarbaraca.gov/news/68th-annual-downtown-santa-barbara-holiday-parade",
-   "src": "City of Santa Barbara",
+   "why": "The neighborhood-feel holiday parade, tonight on Hollister Avenue. Free; the street closes to traffic at 5 PM, so park early (public lot at 430 S. Fairview).",
+   "url": "https://goletaholidayparade.org/2026-information/",
+   "src": "SB Independent",
    "guess": {
     "h": 2
    },
    "names": [],
    "oneoff": true,
-   "iso": "2026-12-04",
-   "id": "w1-68th-downtown-santa-barbara-holiday-parade",
-   "new": "2026-12-04"
+   "iso": "2026-12-05",
+   "id": "w1-old-town-goleta-holiday-parade",
+   "new": "2026-12-05"
   },
   {
    "wk": "w1",
@@ -913,7 +913,7 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-04",
+  "at": "2026-12-05",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -962,6 +962,6 @@
     "why": "Blocks automated readers."
    }
   ],
-  "ts": "2026-12-04T04:38:00-08:00"
+  "ts": "2026-12-05T04:37:00-08:00"
  }
 }
