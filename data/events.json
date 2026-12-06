@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "scoring": 1,
  "headline": "Today through Dec 13",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Sat Dec 5, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sun Dec 6, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w2",
-   "name": "Dec 5–6",
-   "range": "Sat Dec 5 – Sun Dec 6",
-   "note": "A full Saturday: Thundercat at the Palladium, a docent bird walk in Calabasas, and Sunday’s Pitchfork-founder book launch with Fred Armisen."
+   "name": "Sun Dec 6",
+   "range": "Sun Dec 6",
+   "note": "A Sunday with the Weird Era launch with Fred Armisen at Dynasty and the Manhattan Beach Holiday Stroll; LACMA’s Picasso show closes today."
   },
   {
    "id": "w3",
    "name": "Weeknights (midweek)",
    "range": "Mon Dec 7 – Thu Dec 10",
-   "note": "Unusually good for weeknights: Dave Attell, Kamasi Washington, the Apatow and Armisen Largo benefit, and Descanso's light walk without the weekend crowds."
+   "note": "Unusually good for weeknights: Dave Attell Monday, Kamasi Washington Tuesday, and Wednesday’s pile-up of Dana Carvey in NoHo, Susanna Hoffs at Largo and Comedy Crush."
   },
   {
    "id": "w4",
    "name": "Dec 11–13",
    "range": "Fri Dec 11 – Sun Dec 13",
-   "note": "Your best weekend: Ali Wong in the Improv’s small room, the Milk Carton Kids at Largo, salsa Christmas at the Soraya, the Manhattan Beach fireworks and the Geminids."
+   "note": "Your best weekend: Tig Notaro and Deon Cole Friday, Ali Wong in the Improv’s small room and the Milk Carton Kids Saturday, the Manhattan Beach fireworks and the Geminids Sunday."
   }
  ],
  "curated": [
@@ -98,12 +98,6 @@
    "why": "One of LA's best Christmas light walks, twenty minutes away. Go on a weeknight and skip the crowds."
   },
   {
-   "title": "UX + AI Design: breakfast talk on AI workflows",
-   "tag": "Your field",
-   "why": "A designers-and-AI breakfast in Burbank from a group you joined. Easy Saturday morning, right in your lane.",
-   "spare": true
-  },
-  {
    "title": "Kitten Adoption Fair at the Burbank Animal Shelter",
    "tag": "Cats",
    "why": "You just added cats. Kittens, fifteen minutes away, Saturday morning.",
@@ -126,6 +120,18 @@
    "tag": "Christmas in the Valley",
    "spare": true,
    "why": "Salsa Christmas for Emily, 20 minutes away at the Soraya, with Arturo Sandoval on trumpet."
+  },
+  {
+   "title": "Tig Has Friends",
+   "tag": "Comedy",
+   "why": "Tig Notaro’s own night at Largo, with friends who drop in unannounced. Small room, no phones, $40.",
+   "spare": true
+  },
+  {
+   "title": "Dana Carvey",
+   "tag": "Comedy · Valley",
+   "why": "Dana Carvey in a tiny NoHo room 15 minutes from home. Wednesday, first come, first served.",
+   "spare": true
   }
  ],
  "events": [
@@ -133,10 +139,10 @@
    "wk": "w2",
    "cat": "museum",
    "title": "Small Wonders art show & sale",
-   "day": "SAT",
-   "d": "5",
+   "day": "SUN",
+   "d": "6",
    "mon": "DEC",
-   "when": "Sat Dec 5 · 12–5 PM (also Sun)",
+   "when": "Sun Dec 6 · 12–5 PM (last day)",
    "venue": "Mag Park Studio",
    "hood": "Burbank",
    "drive": "~15 min",
@@ -157,10 +163,10 @@
    "wk": "w2",
    "cat": "stage",
    "title": "Edward Scissorhands in Concert",
-   "day": "SAT",
-   "d": "5",
+   "day": "SUN",
+   "d": "6",
    "mon": "DEC",
-   "when": "Sat Dec 5 · 7 PM or Sun Dec 6 · 3 PM",
+   "when": "Sun Dec 6 · 3 PM",
    "venue": "The Soraya",
    "hood": "Northridge",
    "drive": "~20 min",
@@ -183,10 +189,10 @@
    "wk": "w2",
    "cat": "stage",
    "title": "Elfton (the Troubies)",
-   "day": "SAT",
-   "d": "5",
+   "day": "SUN",
+   "d": "6",
    "mon": "DEC",
-   "when": "Sat Dec 5 · 4 & 8 PM · Sun 4 PM (also Dec 11–13)",
+   "when": "Sun Dec 6 · 4 PM (also Dec 11–13)",
    "venue": "Colony Theatre",
    "hood": "Burbank",
    "drive": "~15 min",
@@ -204,123 +210,6 @@
    "names": [
     "The Troubies"
    ]
-  },
-  {
-   "wk": "w2",
-   "cat": "music",
-   "title": "Angine de Poitrine",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 7 PM (second night)",
-   "venue": "The Wiltern",
-   "hood": "Koreatown",
-   "drive": "~30 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "Masked Québécois math-rock duo that went viral for its strange live shows. Tonight is the second of two Wiltern nights; the time is from listings, so check the venue.",
-   "url": "https://www.wiltern.com/shows/calendar/2026-12",
-   "valley": false,
-   "find": true,
-   "match": {
-    "t": "like",
-    "why": "Intricate, looping guitar-and-drums interplay, in the same family as Pinback and Minus the Bear.",
-    "n": 1
-   },
-   "id": "w2-angine-de-poitrine",
-   "spotify": {
-    "song": "Fabienk",
-    "artist": "Angine de Poitrine",
-    "url": "https://open.spotify.com/track/1KVkzkmFBx4A8bCma6ruKA",
-    "src": "top"
-   },
-   "guess": {
-    "e": 0
-   },
-   "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "music",
-   "title": "Thundercat: Distracted AF Tour",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · time TBC",
-   "venue": "Hollywood Palladium",
-   "hood": "Hollywood",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "LA’s own bass virtuoso, playing a hometown show.",
-   "url": "https://www.ticketmaster.com/thundercat-distracted-af-tour-hollywood-california-12-05-2026/event/090064E88ABF42B0",
-   "valley": false,
-   "match": {
-    "t": "liked",
-    "why": "You’ve played “Heartbreaks + Setbacks” and “Them Changes”, and he’s the bassist on Mac Miller’s Swimming and Circles (you’ve played “Blue World” 18 times)."
-   },
-   "id": "w2-thundercat-distracted-af-tour",
-   "spotify": {
-    "song": "Heartbreaks + Setbacks",
-    "artist": "Thundercat",
-    "url": "https://open.spotify.com/track/59vdk9s7bqJ7LJFuDpvmG7",
-    "src": "played",
-    "plays": 6
-   },
-   "guess": {
-    "e": 0
-   },
-   "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "film",
-   "title": "A Page of Madness, with a live benshi",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 7:30 PM",
-   "venue": "Hammer Museum",
-   "hood": "Westwood",
-   "drive": "~20 min",
-   "price": "TBC",
-   "sub": "Hammer programs are usually free",
-   "ok": true,
-   "why": "Japanese silent films narrated live by benshi performer Ichiro Kataoka. Rare.",
-   "url": "https://hammer.ucla.edu/programs-events/2026/page-madness",
-   "valley": false,
-   "find": true,
-   "id": "w2-a-page-of-madness-with-a-live-benshi",
-   "guess": {
-    "h": 1,
-    "e": 0
-   },
-   "oneoff": true,
-   "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "museum",
-   "title": "Map Pointz House Party at The Broad",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 12–6 PM",
-   "venue": "The Broad",
-   "hood": "DTLA",
-   "drive": "~30 min",
-   "price": "Free",
-   "ok": true,
-   "why": "An afternoon party takeover of the museum. Reserve the free Kusama room while you’re at it.",
-   "url": "https://www.thebroad.org/events/guadalupes-map-pointz-house-party-broad",
-   "valley": false,
-   "id": "w2-map-pointz-house-party-at-the-broad",
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "oneoff": true,
-   "names": []
   },
   {
    "wk": "w2",
@@ -345,35 +234,6 @@
     "e": 1
    },
    "oneoff": true,
-   "names": []
-  },
-  {
-   "wk": "w2",
-   "cat": "beach",
-   "title": "Bike the Strand + Sand Snowman Contest",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 9 AM–noon",
-   "venue": "Hermosa Beach",
-   "hood": "South Bay",
-   "drive": "~45 min",
-   "price": "Free",
-   "sub": "bike rentals by the pier",
-   "ok": false,
-   "why": "Rent bikes, ride The Strand, and watch people build snowmen out of sand. A December beach morning, made for your wife. Seen on a local guide; check the city calendar.",
-   "url": "https://www.hermosabeach.gov/our-government/recreation-community-resources/calendar",
-   "valley": false,
-   "find": true,
-   "id": "w2-bike-the-strand-sand-snowman-contest",
-   "ematch": {
-    "t": "liked",
-    "why": "Emily’s favorite kind of day: bikes on The Strand and the beach.",
-    "src": "Your answers: beach things and bike rides"
-   },
-   "guess": {
-    "h": 1
-   },
    "names": []
   },
   {
@@ -411,10 +271,10 @@
    "wk": "w2",
    "cat": "food",
    "title": "Holiday Chili Bowl Festival",
-   "day": "SAT",
-   "d": "5",
+   "day": "SUN",
+   "d": "6",
    "mon": "DEC",
-   "when": "Sat Dec 5 · 10 AM–5 PM, Sun 10–4",
+   "when": "Sun Dec 6 · 10 AM–4 PM",
    "venue": "Tujunga",
    "hood": "Sunland-Tujunga",
    "drive": "~20 min",
@@ -465,60 +325,6 @@
   {
    "wk": "w2",
    "cat": "pets",
-   "title": "Pop-Up Dog Adoptions in Alhambra",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 11 AM–2 PM",
-   "venue": "Adopt Joy PetSmart",
-   "hood": "Alhambra",
-   "drive": "~30 min",
-   "price": "Free to visit · adoption fees vary",
-   "ok": true,
-   "why": "A low-key way to meet a few adoptable dogs from Pasadena Humane without a shelter visit.",
-   "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-adopt-joy-petsmart-alhambra/",
-   "valley": false,
-   "guess": {
-    "e": 1
-   },
-   "names": [],
-   "id": "w2-pop-up-dog-adoptions-in-alhambra",
-   "match": {
-    "t": "liked",
-    "why": "Dogs are on your Animals list.",
-    "src": "Taste Profile · Animals: Dogs"
-   }
-  },
-  {
-   "wk": "w2",
-   "cat": "pets",
-   "title": "Dog adoptions at the Montrose Holiday Parade",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 6–7 PM",
-   "venue": "Montrose Holiday Parade",
-   "hood": "Montrose",
-   "drive": "~20 min",
-   "price": "Free to visit · adoption fees vary",
-   "ok": true,
-   "why": "Montrose's old-fashioned holiday parade, about 20 minutes from you, with Pasadena Humane dogs along the route.",
-   "url": "https://pasadenahumane.org/phs-event/pop-up-dog-adoptions-at-montrose-holiday-parade/",
-   "valley": false,
-   "guess": {
-    "e": 1
-   },
-   "names": [],
-   "id": "w2-dog-adoptions-at-the-montrose-holiday-parade",
-   "match": {
-    "t": "liked",
-    "why": "Dogs are on your Animals list.",
-    "src": "Taste Profile · Animals: Dogs"
-   }
-  },
-  {
-   "wk": "w2",
-   "cat": "pets",
    "title": "Pop-Up Dog Adoptions at The Post",
    "day": "SUN",
    "d": "6",
@@ -542,88 +348,6 @@
     "why": "Dogs and climbing, both on your lists, in one stop.",
     "src": "Taste Profile · Animals: Dogs; Fitness: Climbing"
    }
-  },
-  {
-   "wk": "w2",
-   "cat": "film",
-   "title": "Cliff Booth on 35mm at the Vista",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 2 PM or 6:45 PM (daily through Thu Dec 10)",
-   "venue": "Vista Theater",
-   "hood": "Los Feliz",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. The Vista plays it every day, so it’s easier to get into than the New Bev’s one show a night.",
-   "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
-   "valley": false,
-   "match": {
-    "t": "liked",
-    "why": "Fincher directing, Tarantino writing and Brad Pitt starring is your top-rated corner of movies in one film: Fight Club (9) and Once Upon a Time in Hollywood (9) meet in a sequel to the second.",
-    "because": [
-     {
-      "who": "David Fincher",
-      "role": "Director",
-      "films": [
-       [
-        "Fight Club",
-        9
-       ],
-       [
-        "Gone Girl",
-        8
-       ],
-       [
-        "Seven",
-        8
-       ]
-      ]
-     },
-     {
-      "who": "Quentin Tarantino",
-      "role": "Writer",
-      "films": [
-       [
-        "Once Upon a Time in Hollywood",
-        9
-       ],
-       [
-        "Pulp Fiction",
-        8
-       ],
-       [
-        "Reservoir Dogs",
-        8
-       ]
-      ]
-     },
-     {
-      "who": "Brad Pitt",
-      "role": "Star",
-      "films": [
-       [
-        "Fight Club",
-        9
-       ],
-       [
-        "Once Upon a Time in Hollywood",
-        9
-       ],
-       [
-        "Seven",
-        8
-       ]
-      ]
-     }
-    ]
-   },
-   "id": "w2-cliff-booth-on-35mm-the-vista-late-show",
-   "guess": {
-    "e": 0
-   },
-   "names": []
   },
   {
    "id": "later-2026-12-09-why-at-the-masonic-lodge",
@@ -708,34 +432,6 @@
    "guess": {
     "e": 1
    },
-   "names": [],
-   "match": {
-    "t": "liked",
-    "why": "Dogs are on your Animals list.",
-    "src": "Taste Profile · Animals: Dogs"
-   }
-  },
-  {
-   "wk": "w2",
-   "cat": "pets",
-   "title": "Burbank Animal Shelter meet & greet",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 9 AM–12 PM",
-   "venue": "DeBell Golf Course",
-   "hood": "Burbank",
-   "drive": "~15 min",
-   "price": "Free",
-   "ok": true,
-   "why": "Burbank’s own shelter brings adoptable dogs up to the DeBell course: ten minutes from home, with a hilltop view, then coffee in Burbank after.",
-   "url": "https://sfvlocal.com/events/e/burbank-animal-shelter-meet-and-greet-e96ca0",
-   "valley": true,
-   "new": "2026-11-30",
-   "guess": {
-    "e": 1
-   },
-   "id": "w2-burbank-animal-shelter-meet-greet",
    "names": [],
    "match": {
     "t": "liked",
@@ -1183,61 +879,6 @@
   },
   {
    "wk": "w2",
-   "cat": "comedy",
-   "title": "Hollywood’s Hottest: Dane Cook, Alonzo Bodden & more",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 7:30 PM",
-   "venue": "Laugh Factory Hollywood",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Dane Cook headlining a 300-seat club instead of an arena, with Alonzo Bodden on the bill. A big-name Saturday at close range.",
-   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002465905428",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "names": [
-    "Dane Cook",
-    "Alonzo Bodden"
-   ],
-   "new": "2026-12-03",
-   "id": "w2-hollywood-s-hottest-dane-cook-alonzo-bodden-more"
-  },
-  {
-   "wk": "w2",
-   "cat": "film",
-   "title": "Ida, with Paweł Pawlikowski in person",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 7 PM",
-   "venue": "Los Feliz 3",
-   "hood": "Los Feliz",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "The Oscar-winning black-and-white drama, with a Q&A from its director afterward. A rare chance to hear a master talk about one film.",
-   "url": "https://www.americancinematheque.com/now-showing/ida-12-05-2026/",
-   "valley": false,
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "names": [
-    "Paweł Pawlikowski"
-   ],
-   "discover": true,
-   "discoverWhy": "Nothing in your ratings leans Polish art-house, but it’s 82 minutes, gorgeous, and the director is in the room.",
-   "new": "2026-12-03",
-   "id": "w2-ida-with-pawe-pawlikowski-in-person"
-  },
-  {
-   "wk": "w2",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
    "day": "SUN",
@@ -1501,66 +1142,12 @@
   },
   {
    "wk": "w2",
-   "cat": "books",
-   "title": "UX + AI Design: breakfast talk on AI workflows",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 9:30–11:30 AM",
-   "venue": "IKEA Restaurant",
-   "hood": "Burbank",
-   "drive": "~15 min",
-   "price": "Free, RSVP",
-   "ok": true,
-   "why": "AI Design LA, a group you joined, meets over breakfast to compare how designers actually use AI day to day. Right in your professional lane, and fifteen minutes away.",
-   "url": "https://www.meetup.com/ai-design-la/events/317582695/",
-   "valley": true,
-   "names": [],
-   "new": "2026-12-04",
-   "guess": {
-    "h": 3,
-    "e": 0
-   },
-   "find": true,
-   "id": "w2-ux-ai-design-breakfast-talk-on-ai-workflows"
-  },
-  {
-   "wk": "w2",
-   "cat": "holiday",
-   "title": "Solvang Julefest Parade",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 11 AM",
-   "venue": "Downtown Solvang",
-   "hood": "Solvang",
-   "drive": "~2 hr",
-   "price": "Free",
-   "ok": true,
-   "why": "A Danish-village Christmas parade, and the town stays lit with light-and-music shows on the hour from 5 to 9 PM. A full Christmas day trip if you want one.",
-   "url": "https://solvangusa.com/solvang-events-calendar/solvang-julefest-parade-a-village-celebration-of-danish-holiday-tradition/",
-   "valley": false,
-   "names": [],
-   "new": "2026-12-04",
-   "daytrip": true,
-   "match": {
-    "t": "liked",
-    "why": "Christmas is one of your holidays.",
-    "src": "Taste Profile · Holidays: Christmas"
-   },
-   "guess": {
-    "e": 1
-   },
-   "id": "w2-solvang-julefest-parade"
-  },
-  {
-   "wk": "w2",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "SAT",
-   "d": "5",
+   "day": "SUN",
+   "d": "6",
    "mon": "DEC",
-   "when": "Sat Dec 5 · daily to Jan 3",
+   "when": "Sun Dec 6 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -1815,80 +1402,6 @@
   },
   {
    "wk": "w2",
-   "cat": "outdoors",
-   "title": "Bird Watching Walk at King Gillette Ranch",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · 8:30–10:30 AM",
-   "venue": "King Gillette Ranch Visitor Center (meet at the flagpole)",
-   "hood": "Calabasas",
-   "drive": "~20 min",
-   "price": "Free",
-   "ok": true,
-   "why": "A docent-led bird walk in the Santa Monica Mountains, 20 minutes from home. An easy, guided way to get outside this morning.",
-   "url": "https://www.meetup.com/a-guided-walk-in-the-woods/events/317621431/",
-   "valley": false,
-   "find": true,
-   "names": [
-    "Kerry Perkins"
-   ],
-   "match": {
-    "t": "like",
-    "n": 2,
-    "why": "A guided nature walk, close to hiking on your Love doing list.",
-    "src": "Activities: Hiking"
-   },
-   "guess": {
-    "e": 1
-   },
-   "new": "2026-12-05",
-   "id": "w2-bird-watching-walk-at-king-gillette-ranch"
-  },
-  {
-   "wk": "w2",
-   "cat": "music",
-   "title": "Book of Love",
-   "day": "SAT",
-   "d": "5",
-   "mon": "DEC",
-   "when": "Sat Dec 5 · doors 8 PM",
-   "venue": "Teragram Ballroom",
-   "hood": "Westlake",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "The '80s synth-pop band behind “Boy” and “Pretty Boys and Pretty Girls”. Only listing sites show the date so far, so check before you go.",
-   "url": "https://www.songkick.com/concerts/43173327-book-of-love-at-teragram-ballroom",
-   "valley": false,
-   "find": true,
-   "names": [
-    "Book of Love"
-   ],
-   "ematch": {
-    "t": "like",
-    "n": 3,
-    "why": "They opened for Depeche Mode on the 1986 Black Celebration tour: same dark, danceable synth-pop.",
-    "src": "Your answers: Depeche Mode"
-   },
-   "match": {
-    "t": "like",
-    "n": 1,
-    "why": "You’ve played their “Boy” 3 times.",
-    "src": "Spotify: 3 plays"
-   },
-   "spotify": {
-    "song": "Boy",
-    "artist": "Book of Love",
-    "url": "https://open.spotify.com/track/4FQhTIpf3bnxGsCr0dHhtr",
-    "src": "played",
-    "plays": 3
-   },
-   "new": "2026-12-05",
-   "id": "w2-book-of-love"
-  },
-  {
-   "wk": "w2",
    "cat": "books",
    "title": "Ryan Schreiber’s “Weird Era” launch, with Fred Armisen",
    "day": "SUN",
@@ -2081,6 +1594,214 @@
    },
    "new": "2026-12-05",
    "id": "w4-spanish-harlem-orchestra-salsa-navidad-with-arturo-sandoval"
+  },
+  {
+   "wk": "w3",
+   "cat": "comedy",
+   "title": "Dana Carvey",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7 PM",
+   "venue": "The Comedy Chateau, Yorick Room",
+   "hood": "North Hollywood",
+   "drive": "~15 min",
+   "price": "TBC (2-drink minimum)",
+   "ok": true,
+   "why": "An SNL legend doing stand-up in a tiny NoHo room 15 minutes from home, with free parking next door. Tickets are first come, first served.",
+   "url": "https://www.thecomedychateau.com/shows/398767",
+   "valley": true,
+   "find": true,
+   "midweek": true,
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "names": [
+    "Dana Carvey",
+    "Jann Karam"
+   ],
+   "new": "2026-12-06",
+   "id": "w3-dana-carvey"
+  },
+  {
+   "wk": "w3",
+   "cat": "music",
+   "title": "Susanna Hoffs: Holiday Gathering with Special Guests",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 8 PM (doors 7)",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40 + fees",
+   "ok": true,
+   "why": "The Bangles’ singer hosting her holiday night in Largo’s 280-seat room, with unnamed guests (Largo’s guests tend to be good ones).",
+   "url": "https://wl.eventim.us/event/susanna-hoffs-holiday-gathering-with-special-guests/711525?afflky=LargoAtTheCoronet",
+   "valley": false,
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "You’ve played the Bangles’ “Manic Monday” a few times; this is their singer.",
+    "src": "Spotify: 4 plays of The Bangles"
+   },
+   "ematch": {
+    "t": "like",
+    "n": 1,
+    "why": "Classic ’80s pop in the K-Earth 101 lane Emily loves.",
+    "src": "Your answers: K-Earth 101 oldies"
+   },
+   "spotify": {
+    "song": "Manic Monday",
+    "artist": "The Bangles",
+    "url": "https://open.spotify.com/track/00vYs0qZA40Z8AAaN7xmMO",
+    "src": "played",
+    "plays": 4
+   },
+   "names": [
+    "Susanna Hoffs"
+   ],
+   "new": "2026-12-06",
+   "id": "w3-susanna-hoffs-holiday-gathering-with-special-guests"
+  },
+  {
+   "wk": "w4",
+   "cat": "comedy",
+   "title": "Tig Has Friends",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 8 PM (doors 7)",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40 + fees",
+   "ok": true,
+   "why": "Tig Notaro’s own Largo night, where she brings friends up unannounced. A 280-seat room, no phones.",
+   "url": "https://wl.eventim.us/event/tig-has-friends/696628?afflky=LargoAtTheCoronet",
+   "valley": false,
+   "guess": {
+    "h": 3,
+    "e": 2
+   },
+   "names": [
+    "Tig Notaro"
+   ],
+   "new": "2026-12-06",
+   "id": "w4-tig-has-friends"
+  },
+  {
+   "wk": "w4",
+   "cat": "comedy",
+   "title": "Deon Cole: Does This Work?",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 7:30 PM",
+   "venue": "Hollywood Improv, The Lab",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "From $24",
+   "ok": true,
+   "limited": true,
+   "why": "Deon Cole testing new material in the Improv’s small Lab room. The club shows fewer than 10 tickets left for Dec 11; he has more Lab dates through Dec 29 if it goes.",
+   "url": "https://improv.com/hollywood/event/deon+cole%3a+does+this+work%3f/14411204/",
+   "valley": false,
+   "find": true,
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "names": [
+    "Deon Cole"
+   ],
+   "new": "2026-12-06",
+   "id": "w4-deon-cole-does-this-work"
+  },
+  {
+   "wk": "w2",
+   "cat": "film",
+   "title": "Cliff Booth on 35mm at the Vista",
+   "day": "SUN",
+   "d": "6",
+   "mon": "DEC",
+   "when": "Sun Dec 6 · 2 PM or 6:45 PM (daily through Sun Dec 13)",
+   "venue": "Vista Theater",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "The new Tarantino-written, Fincher-directed sequel to Once Upon a Time in Hollywood, on film in Tarantino’s own 1923 theater. The Vista plays it every day, so it’s easier to get into than the New Bev’s one show a night.",
+   "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+   "valley": false,
+   "match": {
+    "t": "liked",
+    "why": "Fincher directing, Tarantino writing and Brad Pitt starring is your top-rated corner of movies in one film: Fight Club (9) and Once Upon a Time in Hollywood (9) meet in a sequel to the second.",
+    "because": [
+     {
+      "who": "David Fincher",
+      "role": "Director",
+      "films": [
+       [
+        "Fight Club",
+        9
+       ],
+       [
+        "Gone Girl",
+        8
+       ],
+       [
+        "Seven",
+        8
+       ]
+      ]
+     },
+     {
+      "who": "Quentin Tarantino",
+      "role": "Writer",
+      "films": [
+       [
+        "Once Upon a Time in Hollywood",
+        9
+       ],
+       [
+        "Pulp Fiction",
+        8
+       ],
+       [
+        "Reservoir Dogs",
+        8
+       ]
+      ]
+     },
+     {
+      "who": "Brad Pitt",
+      "role": "Star",
+      "films": [
+       [
+        "Fight Club",
+        9
+       ],
+       [
+        "Once Upon a Time in Hollywood",
+        9
+       ],
+       [
+        "Seven",
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "id": "w2-cliff-booth-on-35mm-the-vista-late-show",
+   "guess": {
+    "e": 0
+   },
+   "names": [],
+   "end": "2026-12-13"
   }
  ],
  "panels": [
@@ -4203,7 +3924,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "through": "2026-12-13",
   "theaters": [
    {
@@ -5043,19 +4764,6 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-05",
-    "times": [
-     "7 PM"
-    ],
-    "fmt": "35mm",
-    "sold": [
-     "7 PM"
-    ],
-    "note": "Sold out online; some tickets at the door"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-06",
     "times": [
      "6:30 PM"
@@ -5065,16 +4773,6 @@
      "6:30 PM"
     ],
     "note": "Sold out online; some tickets at the door"
-   },
-   {
-    "film": "eyes-wide-shut",
-    "th": "newbev",
-    "date": "2026-12-05",
-    "times": [
-     "11:59 PM"
-    ],
-    "tag": "Midnight",
-    "fmt": "35mm"
    },
    {
     "film": "gremlins",
@@ -5089,44 +4787,11 @@
    {
     "film": "cliff-booth",
     "th": "vista",
-    "date": "2026-12-05",
-    "times": [
-     "2 PM",
-     "6:45 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
     "date": "2026-12-06",
     "times": [
      "2 PM",
      "6:45 PM"
     ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "grindhouse",
-    "th": "vista",
-    "date": "2026-12-05",
-    "times": [
-     "10:30 PM"
-    ],
-    "tag": "Late show",
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "lady-on-a-train",
-    "th": "vista",
-    "date": "2026-12-05",
-    "times": [
-     "10 AM"
-    ],
-    "tag": "Matinee",
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
@@ -5168,17 +4833,6 @@
    {
     "film": "elsinore",
     "th": "laemmle-noho"
-   },
-   {
-    "film": "jane-elliott",
-    "th": "laemmle-noho",
-    "date": "2026-12-05",
-    "times": [
-     "4 PM"
-    ],
-    "tag": "Q&A",
-    "url": "https://tickets.laemmle.com/ticketing/41820/146167?fm=30763",
-    "note": "Opens Dec 4. Q&As with special guests."
    },
    {
     "film": "jane-elliott",
@@ -5437,9 +5091,42 @@
     ],
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-12-11",
+    "times": [
+     "2:30 PM",
+     "7 PM"
+    ],
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-12-12",
+    "times": [
+     "2:30 PM",
+     "7 PM"
+    ],
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "fmt": "35mm"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "vista",
+    "date": "2026-12-13",
+    "times": [
+     "2:30 PM",
+     "7 PM"
+    ],
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "fmt": "35mm"
    }
   ],
-  "note": "Times read Thu Dec 3 from the New Beverly schedule (through Dec 31), the Vista’s session list (through Dec 30) and the American Cinematheque homepage. Cliff Booth is sold out online at the New Bev through Sun Dec 6 and open from Dec 7; the Vista has three shows a day through Dec 10. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "Times read Sun Dec 6 from the New Beverly schedule and the Vista’s session list (Vista now posted through Dec 13); American Cinematheque times carried from Dec 3. Cliff Booth is sold out online at the New Bev tonight (some tickets at the door) and open from Dec 7. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -5521,12 +5208,11 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-05",
+  "at": "2026-12-06",
   "ok": [
    "We Like LA",
    "Secret Los Angeles",
-   "TimeOut LA",
-   "Do LA",
+   "Discover LA",
    "SFV Local",
    "The Comedy Store",
    "Laugh Factory",
@@ -5535,27 +5221,15 @@
    "Dynasty Typewriter",
    "Troubadour",
    "The Bellwether",
-   "Lodge Room",
-   "Chevalier’s",
-   "Skylight Books",
-   "Vroman’s",
-   "The Broad",
-   "Getty",
+   "New Beverly",
+   "Vista Theater",
    "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "LACMA",
-    "why": "Only the first page of the calendar loaded."
-   },
-   {
     "name": "Hammer Museum",
-    "why": "Only the first page of the calendar loaded."
-   },
-   {
-    "name": "LA Animal Services",
-    "why": "The events page only lists old 2024 events."
+    "why": "The calendar only showed events through Dec 9."
    }
   ],
   "failed": [
@@ -5564,24 +5238,8 @@
     "why": "No screenshots this week (Reddit blocks automated readers)."
    },
    {
-    "name": "The Wiltern",
-    "why": "The show list loads with JavaScript and came back empty."
-   },
-   {
-    "name": "The Last Bookstore",
-    "why": "The events page came back without listings."
-   },
-   {
-    "name": "Flappers",
-    "why": "The calendar page only showed old dates, nothing for the next 2 weeks."
-   },
-   {
     "name": "Thrillist",
     "why": "Blocks automated readers."
-   },
-   {
-    "name": "BucketListers",
-    "why": "Its LA page errors."
    },
    {
     "name": "Ticketmaster",
