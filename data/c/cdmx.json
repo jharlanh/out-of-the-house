@@ -1,0 +1,710 @@
+{
+ "updated": "2026-12-08",
+ "scoring": 1,
+ "headline": "This week in Mexico City",
+ "intro": "The strongest Mexico City picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
+ "footer": "Compiled Tue Dec 8, 2026. Check the event’s own page before you go, since plans change.",
+ "windowEnd": "2026-12-20",
+ "weeks": [
+  {
+   "id": "w1",
+   "name": "Weeknights (midweek)",
+   "range": "Tue Dec 8 – Thu Dec 10",
+   "note": "Aterciopelados’ 30th-anniversary show Thursday is the one."
+  },
+  {
+   "id": "w2",
+   "name": "Dec 11–13",
+   "range": "Fri Dec 11 – Sun Dec 13",
+   "note": "A huge weekend: Gorillaz, the Bellas Artes Christmas concert, Guadalupe night, and the free Zócalo festival opening Sunday."
+  },
+  {
+   "id": "w3",
+   "name": "Weeknights (midweek)",
+   "range": "Mon Dec 14 – Thu Dec 17",
+   "note": "Quieter: Clubz at the Lunario, and the folk ballet’s Christmas show at Chapultepec Castle."
+  },
+  {
+   "id": "w4",
+   "name": "Dec 18–20",
+   "range": "Fri Dec 18 – Sun Dec 20",
+   "note": "Holiday stage weekend: El Cascanueces, free shows at the Zócalo, and a candlelit-feeling cathedral concert."
+  }
+ ],
+ "curated": [
+  {
+   "title": "Lola Club y sus Nuevas Aventuras",
+   "tag": "Starter pick",
+   "why": "A one-night show at the Lunario that the big roundups missed, a 10-minute ride away."
+  },
+  {
+   "title": "El Cascanueces: 25th year at the Auditorio Nacional",
+   "tag": "Starter pick",
+   "why": "A short holiday run of the city’s big Nutcracker, 240 performers, a 10-minute ride away."
+  },
+  {
+   "title": "Fernando Delgadillo",
+   "tag": "Starter pick",
+   "why": "A one-night show at the Lunario that the big roundups missed, a 10-minute ride away, on a Friday."
+  }
+ ],
+ "events": [
+  {
+   "wk": "w1",
+   "cat": "music",
+   "title": "Lola Club y sus Nuevas Aventuras",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "iso": "2026-12-09",
+   "when": "Wed Dec 9 · 9 PM",
+   "venue": "Lunario del Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$750–MX$1,250",
+   "ok": true,
+   "why": "Starter pick: a one-night show at the Lunario that the big roundups missed, a 10-minute ride away.",
+   "url": "https://www.lunario.com.mx/cartelera/2026/diciembre/lola-club-y-sus-nuevas-aventuras.html",
+   "src": "Lunario del Auditorio Nacional",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "oneoff": true,
+   "find": true,
+   "midweek": true,
+   "id": "w1-lola-club-y-sus-nuevas-aventuras",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w1",
+   "cat": "music",
+   "title": "Aterciopelados: 30 years of La Pipa de la Paz",
+   "day": "THU",
+   "d": "10",
+   "mon": "DEC",
+   "iso": "2026-12-10",
+   "when": "Thu Dec 10 · time TBC",
+   "venue": "Teatro Metropólitan",
+   "hood": "Centro",
+   "drive": "25 min by car",
+   "price": "MX$372–MX$1,785",
+   "ok": false,
+   "why": "The Colombian rock band plays its landmark 1996 album for its 30th anniversary, in a grand old theater.",
+   "url": "https://www.indierocks.mx/agenda/precios-aterciopelados-se-presentara-en-el-teatro-metropolitan/",
+   "src": "Indie Rocks agenda",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Aterciopelados"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w1-aterciopelados-30-years-of-la-pipa-de-la-paz",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "Gorillaz",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "iso": "2026-12-11",
+   "when": "Fri Dec 11 · time TBC",
+   "venue": "Palacio de los Deportes",
+   "hood": "Iztacalco",
+   "drive": "35 min by car",
+   "price": "MX$1,215–MX$5,030",
+   "ok": false,
+   "why": "A big arena night: Damon Albarn’s cartoon band with a full live show. Metro line 9 to Ciudad Deportiva beats the traffic.",
+   "url": "https://www.indierocks.mx/agenda/precios-gorillaz-dara-un-show-en-el-palacio-de-los-deportes/",
+   "src": "Indie Rocks agenda",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Gorillaz"
+   ],
+   "oneoff": true,
+   "id": "w2-gorillaz",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "Christmas symphony concert at Bellas Artes",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "iso": "2026-12-11",
+   "when": "Fri Dec 11 · 8 PM (also Sun Dec 13 · 12:15 PM)",
+   "venue": "Palacio de Bellas Artes",
+   "hood": "Centro",
+   "drive": "25 min by car",
+   "price": "MX$165–MX$330",
+   "ok": false,
+   "why": "The National Symphony and the Madrigalistas choir under the Tiffany glass curtain: carols, the Nutcracker suite and a Guadalupe mass. Ages 8 and up.",
+   "url": "https://www.timeoutmexico.mx/ciudad-de-mexico/que-hacer/concierto-sinfonico-navidad-bellas-artes-cdmx",
+   "src": "Time Out México",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "end": "2026-12-13",
+   "id": "w2-christmas-symphony-concert-at-bellas-artes",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "holiday",
+   "title": "Día de la Virgen de Guadalupe",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "iso": "2026-12-11",
+   "when": "Fri Dec 11, late night, into Sat Dec 12",
+   "venue": "Basílica de Guadalupe",
+   "hood": "Villa de Guadalupe",
+   "drive": "35 min by car",
+   "price": "Free",
+   "ok": false,
+   "why": "Mexico’s biggest religious feast: millions of pilgrims, and Las Mañanitas sung to the Virgin at midnight. Go for the spectacle, expect huge crowds, and take the Metro.",
+   "url": "https://www.nmas.com.mx/sociedad/que-dia-se-cantan-mananitas-virgen-de-guadalupe-2026-basilica-cdmx-fecha/",
+   "src": "News (N+)",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "end": "2026-12-12",
+   "id": "w2-dia-de-la-virgen-de-guadalupe",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "GUFI",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "iso": "2026-12-12",
+   "when": "Sat Dec 12 · 8 PM (doors 7)",
+   "venue": "Foro Indie Rocks!",
+   "hood": "Roma Norte",
+   "drive": "20 min by car",
+   "price": "MX$420–MX$600",
+   "ok": true,
+   "why": "Chilean pop-punk brothers in Roma’s best small rock room. Cheap, loud and close to the stage.",
+   "url": "https://feverup.com/m/748348",
+   "src": "Fever",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "GUFI"
+   ],
+   "oneoff": true,
+   "id": "w2-gufi",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "San Venus",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "iso": "2026-12-13",
+   "when": "Sun Dec 13 · 7 PM",
+   "venue": "Lunario del Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$600",
+   "ok": true,
+   "why": "A one-night show in the Lunario’s small seated room, ten minutes from home.",
+   "url": "https://www.lunario.com.mx/cartelera/2026/diciembre/san-venus.html",
+   "src": "Lunario del Auditorio Nacional",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "San Venus"
+   ],
+   "oneoff": true,
+   "id": "w2-san-venus",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "Majo Aguilar, free at the Zócalo",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "iso": "2026-12-13",
+   "when": "Sun Dec 13 · 7:30 PM",
+   "venue": "Zócalo (Luces de Invierno)",
+   "hood": "Centro",
+   "drive": "30 min by car",
+   "price": "Free",
+   "ok": false,
+   "why": "The opening night of the city’s Christmas festival: a free concert in the main square, with a documentary on the Zócalo at 6 PM.",
+   "url": "https://www.record.com.mx/historia/majo-aguilar-dara-concierto-gratis-en-el-zocalo-cdmx-2026120501193825474",
+   "src": "News (Récord)",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Majo Aguilar"
+   ],
+   "oneoff": true,
+   "id": "w2-majo-aguilar-free-at-the-zocalo",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w3",
+   "cat": "music",
+   "title": "Clubz: Texturas live",
+   "day": "TUE",
+   "d": "15",
+   "mon": "DEC",
+   "iso": "2026-12-15",
+   "when": "Tue Dec 15 · 8:30 PM",
+   "venue": "Lunario del Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$1,000",
+   "ok": true,
+   "why": "Monterrey synth-pop duo, in a room small enough to dance in.",
+   "url": "https://www.lunario.com.mx/cartelera/2026/diciembre/clubz.html",
+   "src": "Lunario del Auditorio Nacional",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Clubz"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w3-clubz-texturas-live",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w3",
+   "cat": "stage",
+   "title": "Navidades en México at Chapultepec Castle",
+   "day": "THU",
+   "d": "17",
+   "mon": "DEC",
+   "iso": "2026-12-17",
+   "when": "Thu Dec 17 · 7 PM (more dates to Dec 30)",
+   "venue": "Museo Nacional de Historia (Castillo de Chapultepec)",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$1,180–MX$1,708",
+   "ok": false,
+   "why": "The Ballet Folklórico de México’s Christmas show inside the castle above the park: posadas, piñatas and regional dances.",
+   "url": "https://www.timeoutmexico.mx/ciudad-de-mexico/danza/navidades-mexico-ballet-folklorico-amalia-hernandez-chapultepec-cdmx",
+   "src": "Time Out México",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2026-12-30",
+   "midweek": true,
+   "id": "w3-navidades-en-mexico-at-chapultepec-castle",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "stage",
+   "title": "El Cascanueces: 25th year at the Auditorio Nacional",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "iso": "2026-12-18",
+   "when": "Fri Dec 18 · 7:30 PM (Sat 12 & 6 PM, Sun 12 & 5 PM, to Dec 23)",
+   "venue": "Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$441–MX$2,520",
+   "ok": true,
+   "why": "Starter pick: a short holiday run of the city’s big Nutcracker, 240 performers, a 10-minute ride away.",
+   "url": "https://www.auditorio.com.mx/cartelera/2026/enero/el-cascanueces.html",
+   "src": "Auditorio Nacional",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "oneoff": true,
+   "end": "2026-12-23",
+   "id": "w4-el-cascanueces-25th-year-at-the-auditorio-nacional",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Fernando Delgadillo",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "iso": "2026-12-18",
+   "when": "Fri Dec 18 · 9 PM",
+   "venue": "Lunario del Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$900–MX$1,650",
+   "ok": true,
+   "why": "Starter pick: a one-night show at the Lunario that the big roundups missed, a 10-minute ride away, on a Friday.",
+   "url": "https://www.lunario.com.mx/cartelera/2026/diciembre/fernando-delgadillo.html",
+   "src": "Lunario del Auditorio Nacional",
+   "guess": {
+    "h": 2
+   },
+   "names": [
+    "Fernando Delgadillo"
+   ],
+   "oneoff": true,
+   "find": true,
+   "id": "w4-fernando-delgadillo",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "stage",
+   "title": "Ballet Folklórico de México, free at the Zócalo",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "iso": "2026-12-18",
+   "when": "Fri Dec 18 · 8 PM",
+   "venue": "Zócalo (Luces de Invierno)",
+   "hood": "Centro",
+   "drive": "30 min by car",
+   "price": "Free",
+   "ok": false,
+   "why": "The famous folk ballet, free, on an open-air stage in the main square during the Christmas festival.",
+   "url": "https://www.cronica.com.mx/metropoli/2026/12/04/festival-luces-de-invierno-cdmx-2026-en-el-zocalo-fechas-conciertos-artistas-y-actividades-navidenas-gratuitas/",
+   "src": "News (La Crónica)",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "id": "w4-ballet-folklorico-de-mexico-free-at-the-zocalo",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Navidad Inolvidable at the Cathedral",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "iso": "2026-12-19",
+   "when": "Sat Dec 19 · 7:30 PM (doors 6:30)",
+   "venue": "Catedral Metropolitana",
+   "hood": "Centro",
+   "drive": "30 min by car",
+   "price": "MX$150",
+   "ok": false,
+   "why": "Choir and orchestra in the 16th-century cathedral on the Zócalo, about two hours. Tickets on Eventbrite.",
+   "url": "https://www.cronica.com.mx/metropoli/2026/11/12/concierto-navideno-en-la-catedral-metropolitana-de-la-cdmx-fecha-horario-y-costo-de-los-boletos/",
+   "src": "News (La Crónica)",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "id": "w4-navidad-inolvidable-at-the-cathedral",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Sonido Gallo Negro + Frente Cumbiero",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "iso": "2026-12-19",
+   "when": "Sat Dec 19 · time TBC",
+   "venue": "Auditorio BB",
+   "hood": "Mixcoac",
+   "drive": "30 min by car",
+   "price": "From MX$930",
+   "ok": false,
+   "why": "Psychedelic cumbia night: Mexico City’s Sonido Gallo Negro with Colombia’s Frente Cumbiero.",
+   "url": "https://www.indierocks.mx/agenda/conoce-los-eventos-del-14-al-20-de-diciembre/",
+   "src": "Indie Rocks agenda",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Sonido Gallo Negro",
+    "Frente Cumbiero"
+   ],
+   "oneoff": true,
+   "id": "w4-sonido-gallo-negro-frente-cumbiero",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "La Castañeda, free at the Zócalo",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "iso": "2026-12-19",
+   "when": "Sat Dec 19 · 7:25 PM",
+   "venue": "Zócalo (Luces de Invierno)",
+   "hood": "Centro",
+   "drive": "30 min by car",
+   "price": "Free",
+   "ok": false,
+   "why": "A cult Mexican rock band, free in the main square during the Christmas festival.",
+   "url": "https://www.cronica.com.mx/metropoli/2026/12/04/festival-luces-de-invierno-cdmx-2026-en-el-zocalo-fechas-conciertos-artistas-y-actividades-navidenas-gratuitas/",
+   "src": "News (La Crónica)",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "La Castañeda"
+   ],
+   "oneoff": true,
+   "id": "w4-la-castaneda-free-at-the-zocalo",
+   "new": "2026-12-08"
+  },
+  {
+   "wk": "w4",
+   "cat": "music",
+   "title": "Javiera Mena: 20 years of Esquemas Juveniles",
+   "day": "SUN",
+   "d": "20",
+   "mon": "DEC",
+   "iso": "2026-12-20",
+   "when": "Sun Dec 20 · 7 PM",
+   "venue": "Lunario del Auditorio Nacional",
+   "hood": "Bosque de Chapultepec",
+   "drive": "10 min by car",
+   "price": "MX$850",
+   "ok": true,
+   "why": "The Chilean electro-pop songwriter plays her debut album 20 years on: a one-night anniversary show.",
+   "url": "https://www.lunario.com.mx/cartelera/2026/diciembre/javiera-mena.html",
+   "src": "Lunario del Auditorio Nacional",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Javiera Mena"
+   ],
+   "oneoff": true,
+   "id": "w4-javiera-mena-20-years-of-esquemas-juveniles",
+   "new": "2026-12-08"
+  }
+ ],
+ "later": [
+  {
+   "id": "later-2026-12-21-mariachi-vargas-de-tecatitlan-free-at-the-zocalo",
+   "cat": "music",
+   "title": "Mariachi Vargas de Tecatitlán, free at the Zócalo",
+   "date": "2026-12-21",
+   "when": "Mon · 7 PM",
+   "venue": "Zócalo (Luces de Invierno)",
+   "hood": "Centro",
+   "why": "The most famous mariachi in the world, free in the main square.",
+   "url": "https://www.cronica.com.mx/metropoli/2026/12/04/festival-luces-de-invierno-cdmx-2026-en-el-zocalo-fechas-conciertos-artistas-y-actividades-navidenas-gratuitas/",
+   "src": "News (La Crónica)",
+   "ok": false,
+   "names": [
+    "Mariachi Vargas de Tecatitlán"
+   ]
+  },
+  {
+   "id": "later-2026-12-26-ely-guerra-free-at-the-zocalo",
+   "cat": "music",
+   "title": "Ely Guerra, free at the Zócalo",
+   "date": "2026-12-26",
+   "when": "Sat · 7 PM",
+   "venue": "Zócalo (Luces de Invierno)",
+   "hood": "Centro",
+   "why": "One of Mexico’s great rock voices, free during the Christmas festival.",
+   "url": "https://www.cronica.com.mx/metropoli/2026/12/04/festival-luces-de-invierno-cdmx-2026-en-el-zocalo-fechas-conciertos-artistas-y-actividades-navidenas-gratuitas/",
+   "src": "News (La Crónica)",
+   "ok": false,
+   "names": [
+    "Ely Guerra"
+   ]
+  },
+  {
+   "id": "later-2027-01-12-mannequin-pussy",
+   "cat": "music",
+   "title": "Mannequin Pussy",
+   "date": "2027-01-12",
+   "when": "Tue · time TBC",
+   "venue": "Foro Indie Rocks!",
+   "hood": "Roma Norte",
+   "why": "The Philadelphia punk band, loud and joyful, in a small room.",
+   "url": "https://songkick.com/venues/1859763-foro-indie-rocks",
+   "src": "Songkick",
+   "ok": false,
+   "names": [
+    "Mannequin Pussy"
+   ]
+  },
+  {
+   "id": "later-2027-04-29-stand-up-on-the-turibus",
+   "cat": "comedy",
+   "title": "Stand-up comedy on the Turibus",
+   "date": "2027-04-29",
+   "when": "Thu · 8 PM (monthly after)",
+   "venue": "Turibus, from Reforma 222",
+   "hood": "Juárez",
+   "why": "A comedy show on a night bus tour of the city. Spanish-language.",
+   "url": "https://www.turibus.com.mx/cdmx/experiencias/stand-up",
+   "src": "Turibus",
+   "ok": true,
+   "price": "MX$599"
+  }
+ ],
+ "games": [],
+ "laterIntro": "The longer view, grouped by month. Items marked unconfirmed come from news or listings sites, not yet the official page.",
+ "panels": [
+  {
+   "title": "Good to know",
+   "html": "<ol><li><b>Prices are in pesos</b> (MX$), as the venue lists them.</li><li><b>Travel times</b> are a typical evening ride from Polanco. For the Zócalo, the Basílica and the Palacio de los Deportes, the Metro is often faster than a car.</li><li><b>Unconfirmed</b> means the date comes from news or a listings site; the venue’s own page wasn’t readable yet.</li><li><b>Silvana Estrada</b> at the Auditorio Nacional (Dec 12–13) is sold out.</li><li><b>El Plaza Condesa</b> no longer exists; ignore resale sites that still list it.</li></ol>"
+  }
+ ],
+ "booknow": [
+  {
+   "id": "w4-el-cascanueces-25th-year-at-the-auditorio-nacional",
+   "title": "El Cascanueces",
+   "note": "The Auditorio’s Christmas run is a city tradition; good seats go first.",
+   "tix": "https://www.auditorio.com.mx/cartelera/2026/enero/el-cascanueces.html"
+  },
+  {
+   "id": "w3-navidades-en-mexico-at-chapultepec-castle",
+   "title": "Navidades en México",
+   "note": "A small audience inside the castle, few dates.",
+   "tix": "https://www.ticketmaster.com.mx/ballet-folklorico-de-mexico-de-amalia-hernandez-boletos/artist/820792"
+  }
+ ],
+ "sources": [
+  [
+   "Venues",
+   [
+    [
+     "Lunario del Auditorio Nacional",
+     "lunario.com.mx"
+    ],
+    [
+     "Auditorio Nacional",
+     "auditorio.com.mx"
+    ],
+    [
+     "Fever (Foro Indie Rocks tickets)",
+     "feverup.com"
+    ],
+    [
+     "Turibus",
+     "turibus.com.mx"
+    ]
+   ]
+  ],
+  [
+   "Calendars",
+   [
+    [
+     "Indie Rocks agenda",
+     "indierocks.mx"
+    ],
+    [
+     "Time Out México",
+     "timeoutmexico.mx"
+    ],
+    [
+     "Songkick Mexico City",
+     "songkick.com"
+    ],
+    [
+     "CDMX Secreta",
+     "cdmxsecreta.com"
+    ],
+    [
+     "CulturaUNAM",
+     "cultura.unam.mx"
+    ]
+   ]
+  ],
+  [
+   "News",
+   [
+    [
+     "La Crónica",
+     "cronica.com.mx"
+    ],
+    [
+     "Récord",
+     "record.com.mx"
+    ],
+    [
+     "N+",
+     "nmas.com.mx"
+    ]
+   ]
+  ]
+ ],
+ "sourcesOther": [
+  [
+   "Cineteca Nacional",
+   "cinetecanacional.net",
+   "Its site can’t be read by automated readers."
+  ],
+  [
+   "INBAL / Bellas Artes",
+   "inba.gob.mx",
+   "The site errors; its concerts come through Time Out and press releases."
+  ],
+  [
+   "City tourism calendar",
+   "mexicocity.cdmx.gob.mx",
+   "Events are posted only as images."
+  ],
+  [
+   "Ticketmaster México",
+   "ticketmaster.com.mx",
+   "Blocks automated readers."
+  ]
+ ],
+ "sourceRun": {
+  "at": "2026-12-08",
+  "ok": [
+   "Lunario del Auditorio Nacional",
+   "Auditorio Nacional",
+   "Fever",
+   "Indie Rocks agenda",
+   "Time Out México",
+   "Songkick Mexico City",
+   "CDMX Secreta",
+   "CulturaUNAM",
+   "Turibus"
+  ],
+  "failed": [
+   {
+    "name": "Cineteca Nacional",
+    "why": "Can’t be read by automated readers."
+   },
+   {
+    "name": "INBAL / Bellas Artes",
+    "why": "The site errors."
+   },
+   {
+    "name": "Ticketmaster México",
+    "why": "Blocks automated readers."
+   }
+  ],
+  "ts": "2026-12-07T23:00:15-08:00"
+ }
+}
