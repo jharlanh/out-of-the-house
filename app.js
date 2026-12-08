@@ -136,7 +136,13 @@ const LHH='oo-household';
 let HH={id:'home',name:'Home',city:'la',key:'',admin:false};
 try{const c=JSON.parse(store.get(LHH)||'null');if(c&&typeof c.id==='string')HH=Object.assign(HH,{id:c.id,name:c.name||'',city:c.city||'la'})}catch(_){}
 const GUEST=()=>HH.id!=='home';
-const CITY={la:{name:'LA',full:'Los Angeles'},sb:{name:'Santa Barbara',full:'Santa Barbara'}};
+// tz: the city's clock, for "Add to calendar". Mexico City has no daylight saving since 2022 (UTC-6 all year).
+const CITY={la:{name:'LA',full:'Los Angeles',tz:'America/Los_Angeles'},sb:{name:'Santa Barbara',full:'Santa Barbara',tz:'America/Los_Angeles'},
+  cdmx:{name:'Mexico City',full:'Mexico City',tz:'America/Mexico_City'}};
+const cityTz=()=>(CITY[HH.city]||{}).tz||'America/Los_Angeles';
+// How far away a card is. LA and Santa Barbara write "25 min" and the site adds "drive"; Mexico City writes
+// how you get there ("20 min by car", "15 min walk"), so a time that already says how is shown as written.
+const driveTxt=d=>{d=String(d||'');return /\b(drive|by|walk)\b/i.test(d)?d:d+' drive'};
 const cityName=()=>(CITY[HH.city]||{name:HH.city}).name;
 // Names for the two taste slots. Home: Harlan (H) and Emily (E). Elsewhere: you, then your partner.
 const NM={get h(){return GUEST()?(me||'You'):'Harlan'},get e(){return GUEST()?partnerName():'Emily'}};
@@ -206,7 +212,8 @@ function updatedLine(){
   const days=Math.round((dt(todayISO())-dt(u.slice(0,10)))/864e5);
   const ago=days<=0?'today':days===1?'yesterday':`${days} days ago`;
   // A full refresh runs every morning (Harlan, Dec 3, 2026): about 6 AM for LA, about 5 AM for pilot households.
-  const hr=GUEST()?5:6, n=new Date(); n.setHours(hr,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
+  // Mexico City's run starts about 5 AM Pacific, which is about 7 AM on a phone there.
+  const hr=HH.city==='cdmx'?7:GUEST()?5:6, n=new Date(); n.setHours(hr,0,0,0); if(n<=new Date()) n.setDate(n.getDate()+1);
   const stale=days>2, tmr=n.getDate()!==new Date().getDate();
   return `<span title="Last checked ${esc(exact)}">Checked ${ago}</span> · next check ${tmr?'tomorrow':'today'} ${hr} AM${stale?' · <b class="stale">may be out of date</b>':''}`;
 }
@@ -424,7 +431,7 @@ function catIcon(cat){
 function pickTags(e){
   return [e.find?'Hidden find':'',e.reddit?`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`:''].filter(Boolean).map(x=>' · '+x).join('');
 }
-const placeLine=(e,sep=', ')=>[esc(e.venue)+(e.hood?sep+esc(e.hood):''),e.drive?esc(e.drive)+' drive':'',e.valley?'<span class="vl">Valley</span>':'',e.daytrip?'<span class="vl dtrip">Day trip</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
+const placeLine=(e,sep=', ')=>[esc(e.venue)+(e.hood?sep+esc(e.hood):''),e.drive?esc(driveTxt(e.drive)):'',e.valley?'<span class="vl">Valley</span>':'',e.daytrip?'<span class="vl dtrip">Day trip</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
 function eyebrow(e){
   const bits=[];
   const c=CUR.get(e.id); if(c) bits.push(`<span class="tp">★ Top pick #${c.rank}</span>`);
@@ -1157,7 +1164,7 @@ function filmPick(f,i){
     <ul class="where">${(()=>{
       // Theaters with times get their own row. The rest share one line of links, nearest first.
       const live=ths.filter(([,it])=>it.some(x=>x.date)), rest=ths.filter(([,it])=>!it.some(x=>x.date));
-      return live.map(([t,items])=>`<li${myTh.includes(t.id)?' class="yours"':''}><div class="wt"><b>${esc(t.name)}</b>${myTh.includes(t.id)?'<em class="ytag">Your theater</em>':''}<span>${esc(t.hood||'')}${t.drive?` · ${esc(t.drive)} drive`:''}</span></div><div class="tchips">${timeChips(items,t,4,true)}</div>${showNotes(items).map(n=>`<p class="snote">${esc(n)}</p>`).join('')}</li>`).join('')+(rest.length?`<li><div class="wt"><b>${live.length?'Also playing this week':'Playing this week'}</b><span>times on each theater’s site</span></div><div class="tchips">${rest.map(([t])=>`<a class="tchip out${myTh.includes(t.id)?' yours':''}" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.short||t.name)}${t.drive?` <small>${esc(t.drive)}</small>`:''} →</a>`).join('')}</div></li>`:'');
+      return live.map(([t,items])=>`<li${myTh.includes(t.id)?' class="yours"':''}><div class="wt"><b>${esc(t.name)}</b>${myTh.includes(t.id)?'<em class="ytag">Your theater</em>':''}<span>${esc(t.hood||'')}${t.drive?` · ${esc(driveTxt(t.drive))}`:''}</span></div><div class="tchips">${timeChips(items,t,4,true)}</div>${showNotes(items).map(n=>`<p class="snote">${esc(n)}</p>`).join('')}</li>`).join('')+(rest.length?`<li><div class="wt"><b>${live.length?'Also playing this week':'Playing this week'}</b><span>times on each theater’s site</span></div><div class="tchips">${rest.map(([t])=>`<a class="tchip out${myTh.includes(t.id)?' yours':''}" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.short||t.name)}${t.drive?` <small>${esc(t.drive)}</small>`:''} →</a>`).join('')}</div></li>`:'');
     })()}</ul>
     ${nope(f)}${heart(f,'m')}
   </article>`;
@@ -1166,7 +1173,7 @@ function theaterBlock(t,films){
   const key='th|'+t.id, n=films.length;
   const dated=films.some(([,it])=>it.some(x=>x.date));
   return `<details class="team theater" data-key="${esc(key)}"${OPEN.has(key)?' open':''}>
-    <summary><span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span><span class="tn"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<span class="tsub">${[t.hood,t.drive&&t.drive+' drive',`${n} film${n===1?'':'s'}`].filter(Boolean).map(esc).join(' · ')}</span>${t.note?`<span class="tsub thn">${esc(t.note)}</span>`:''}</span></summary>
+    <summary><span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span><span class="tn"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<span class="tsub">${[t.hood,t.drive&&driveTxt(t.drive),`${n} film${n===1?'':'s'}`].filter(Boolean).map(esc).join(' · ')}</span>${t.note?`<span class="tsub thn">${esc(t.note)}</span>`:''}</span></summary>
     <ul class="flist">${films.map(([f,items])=>`<li class="frow${f.pick?' star':''}" data-ev="${esc(f.id)}">
       <div class="fr1"><b>${esc(f.title)}</b>${f.pick?' <span class="star-i" title="Movie pick">★</span>':''}${(f.match||f.ematch)&&tasteBadge(f)?` <span class="badge ${tasteBadge(f)[0]}">${esc(tasteBadge(f)[1])}</span>`:''} <span class="fm2">${[f.year,f.runtime,f.rating,[...new Set(items.map(x=>x.fmt).filter(Boolean))].join('/')].filter(Boolean).map(esc).join(' · ')}</span> ${planSlot(f.id)}</div>
       ${filmLinks(f,'sm')}
@@ -1187,7 +1194,7 @@ function theaterSetup(){
     <p>Choose up to ${MAXTH} you’d actually go to. Showtimes focus on them, and your picks list them first. Saved on this device.</p>
     <div class="thgrid">${MOV.theaters.map(t=>{const on=d.has(t.id);return `<button type="button" class="thopt" data-thpick="${esc(t.id)}" aria-pressed="${on}">
       <span class="tlogo" style="background:${t.bg||POSTER.film}" aria-hidden="true">${esc(t.ab||'')}</span>
-      <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&t.drive+' drive'].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
+      <span class="tot"><b>${esc(t.name)}</b>${t.valley?' <span class="vl">Valley</span>':''}<small>${[t.hood,t.drive&&driveTxt(t.drive)].filter(Boolean).map(esc).join(' · ')}</small>${t.note?`<small class="tnn">${esc(t.note)}</small>`:''}</span>
       <i class="ck" aria-hidden="true">✓</i></button>`}).join('')}</div>
     <div class="ebtns"><button type="button" class="pbtn" data-thsave${n?'':' disabled'}>${n?`Save ${n} theater${n===1?'':'s'}`:'Pick at least one'}</button><button type="button" class="pbtn ghost" data-thskip>${myTh.length?'Cancel':'Skip, show all'}</button></div>
   </section>`;
@@ -1677,7 +1684,8 @@ function addToCalendar(e){
   if(t){
     let end=t.end; if(!end){end=[t.start[0]+(e.team?3:2),t.start[1]+30];if(end[1]>=60){end[0]++;end[1]-=60}}
     const endIso=end[0]>=24?isoAdd(iso,1):iso; if(end[0]>=24) end[0]-=24;
-    lines.push('DTSTART;TZID=America/Los_Angeles:'+icsDate(iso,t.start),'DTEND;TZID=America/Los_Angeles:'+icsDate(endIso,end));
+    const tz=cityTz(); // the event's own city clock (a 7 PM show in Mexico City is 7 PM there)
+    lines.push('DTSTART;TZID='+tz+':'+icsDate(iso,t.start),'DTEND;TZID='+tz+':'+icsDate(endIso,end));
   }else{
     lines.push('DTSTART;VALUE=DATE:'+iso.replace(/-/g,''),'DTEND;VALUE=DATE:'+isoAdd(iso,1).replace(/-/g,''));
   }
@@ -2352,7 +2360,10 @@ const sportsSeed=()=>GUEST()?[]:SPORTS_SEED_LA;
 // Santa Barbara: local teams first, then the LA pro teams people there still follow. Guests start with no guess.
 const SPORTS_SB=[['sbsky','Santa Barbara Sky FC'],['gauchos','UCSB Gauchos'],['foresters','Santa Barbara Foresters'],['westmont','Westmont Warriors'],
   ['dodgers','Dodgers'],['lakers','Lakers'],['rams','Rams'],['chargers','Chargers'],['kings','Kings'],['lafc','LAFC'],['galaxy','Galaxy'],['clippers','Clippers'],['angels','Angels'],['ducks','Ducks'],['angelcity','Angel City FC']];
-const sportsList=()=>GUEST()&&HH.city==='sb'?SPORTS_SB:SPORTS;
+// Mexico City (Dec 8, 2026): the three big Liga MX clubs, the Diablos Rojos (baseball, about April to August),
+// El Tri at home and the yearly NFL game. No LA teams, and no guesses: Ricky ticks his own.
+const SPORTS_CDMX=[['america','Club América'],['cruzazul','Cruz Azul'],['pumas','Pumas UNAM'],['diablos','Diablos Rojos'],['eltri','Mexico national team'],['nflmx','NFL México game']];
+const sportsList=()=>GUEST()&&HH.city==='sb'?SPORTS_SB:GUEST()&&HH.city==='cdmx'?SPORTS_CDMX:SPORTS;
 // Venues to tick, per city. A city without a list just doesn't show the venue row.
 const VENUES_SB={
   music:['Santa Barbara Bowl','Arlington Theatre','Lobero Theatre','Granada Theatre','SOhO Music Club','Velvet Jones','Campbell Hall (UCSB)'],
@@ -2362,7 +2373,13 @@ const VENUES_SB={
 // Copy written for LA reads right in any city: "LA dates" becomes "Santa Barbara dates", and the
 // refresh is every morning (Harlan's runs went daily Dec 3, 2026 too).
 const cityText=t=>String(t||'').replace(/(each|every) Monday and Thursday/g,'every morning').replace(/\bLA\b/g,()=>cityName());
-const venuesFor=k=>GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k];
+const VENUES_CDMX={
+  music:['Lunario','Auditorio Nacional','Foro Indie Rocks!','El Cantoral','Teatro Metropolitan','Multiforo Alicia','Pepsi Center WTC','Palacio de los Deportes','Foro Puebla'],
+  stage:['Palacio de Bellas Artes','Teatro de la Ciudad Esperanza Iris','Centro Cultural del Bosque','Teatro Juan Ruiz de Alarcón (UNAM)','Teatro Insurgentes','Centro Cultural Helénico'],
+  comedy:['Woko Comedy Club','Bardo Speakeasy','Beer Hall (Roma)'],
+  books:['Librería Rosario Castellanos (FCE)','El Péndulo','Casa del Lago (UNAM)','Biblioteca Vasconcelos','Librería Gandhi']
+};
+const venuesFor=k=>GUEST()?(HH.city==='sb'?VENUES_SB[k]:HH.city==='cdmx'?VENUES_CDMX[k]:null):VENUES[k];
 const VENUES={
   music:['Troubadour','The Wiltern','Hollywood Palladium','The Bellwether','The Roxy','Hollywood Bowl','Greek Theatre','Hollywood Forever','Lodge Room','The Fonda','El Rey','Teragram Ballroom'],
   stage:['Hollywood Pantages','Ahmanson','Mark Taper Forum','Geffen Playhouse','Pasadena Playhouse','The Wallis','El Portal (NoHo)','Kirk Douglas Theatre'],
@@ -2871,7 +2888,8 @@ const IDEAS={
   fitness:()=>['Yoga','Pilates','Running and run clubs','Calisthenics','HIIT','Barre','Spin','Boxing','Climbing','Dance','Swimming','Meditation and sound baths'],
   beaches:()=>GUEST()?(HH.city==='sb'?['East Beach','Butterfly Beach','Leadbetter Beach','Arroyo Burro (Hendry’s)','Carpinteria State Beach','Goleta Beach','El Capitán']:[])
     :['Santa Monica','Zuma','El Matador','Manhattan Beach','Hermosa Beach','Venice','Will Rogers','Leo Carrillo'],
-  daytrips:()=>GUEST()?(HH.city==='sb'?['Ojai','Solvang','Los Olivos','Santa Ynez','Ventura','San Luis Obispo','Pismo Beach','Cambria']:[])
+  daytrips:()=>GUEST()?(HH.city==='sb'?['Ojai','Solvang','Los Olivos','Santa Ynez','Ventura','San Luis Obispo','Pismo Beach','Cambria']
+      :HH.city==='cdmx'?['Tepoztlán','Valle de Bravo','Puebla','Teotihuacán','Cuernavaca','Malinalco','Nevado de Toluca','Taxco']:[])
     :['Ojai','Santa Barbara','Palm Springs','Big Bear','Catalina','Temecula','Joshua Tree','Laguna Beach'],
   dogs:()=>['Dogs','Cats','Horses','Farm animals and petting zoos','Zoo events','Aquarium','Birds','Rabbits','Reptiles'],
   holidays:()=>['Halloween','Día de los Muertos','Thanksgiving','Christmas','Hanukkah','New Year’s Eve','Lunar New Year','Valentine’s Day','St. Patrick’s Day','Earth Day','Cinco de Mayo','Pride','Fourth of July','Diwali']
@@ -3617,6 +3635,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tripsrc]
 // sections that lead with the richest answer, one chip style, one orange button in a footer that never
 // scrolls away, and on laptop a step list on the left. It shows once: reaching "You're set" saves
 // activities.onboarded on the account; closing it early only stops it coming back on this device.
+// Cities with no beach to drive to for the day: the walkthrough skips the Beaches tile (Taste Profile keeps the section).
+const NOBEACH=new Set(['cdmx']);
 const WZ_BUCKETS=[['music','Live music'],['food','Food & drink'],['comedy','Comedy'],['activities','Outdoors & activities'],['beaches','Beaches'],['movies','Movies'],['fitness','Health & fitness'],['sports','Sports'],['stage','Theater & stage'],['books','Books & talks'],['daytrips','Day trips'],['dogs','Animals'],['holidays','Holidays']];
 const WZ_ICON={music:'music',food:'food',comedy:'comedy',activities:'outdoors',beaches:'beach',movies:'film',fitness:'fitness',sports:'sports',stage:'stage',books:'books',daytrips:'trip',dogs:'pets',holidays:'holiday'};
 const WZ_TILE={activities:'Outdoors',stage:'Theater'}; // shorter names on the welcome tiles
@@ -3681,6 +3701,7 @@ function wzStep(k){
   if(k==='sports'){
     const on=new Set(teamsOf()), l=sportsList(), chips=g=>`<div class="wz-chips">${g.map(([id,n])=>wzChip('data-tsteam',id,n,on.has(id))).join('')}</div>`;
     if(GUEST()&&HH.city==='sb') return wzSec('Santa Barbara','Local teams.',chips(l.slice(0,4)))+wzSec('Los Angeles','Worth the drive for a big game.',chips(l.slice(4)));
+    if(GUEST()&&HH.city==='cdmx') return wzSec('Mexico City','Tap any you follow.',chips(l));
     return wzSec('Your teams','Tap any you follow.',chips(l));
   }
   if(k==='activities'){
@@ -3725,7 +3746,7 @@ function renderWz(){
   const old=sh.querySelector('#wl-day'), had=old&&document.activeElement===old, caret=had?old.selectionStart:0;
   let head='',body='',foot='';
   if(WZ.phase==='welcome'){
-    const tiles=WZ_BUCKETS.filter(([k])=>k!=='holidays').map(([k,l])=>{const on=WZ.picked.includes(k);return `<button type="button" class="wz-tile" data-wlk="${k}" aria-pressed="${on}">${wzIcon(k)}<span>${esc(WZ_TILE[k]||l)}</span></button>`}).join('')
+    const tiles=WZ_BUCKETS.filter(([k])=>k!=='holidays'&&!(k==='beaches'&&NOBEACH.has(HH.city))).map(([k,l])=>{const on=WZ.picked.includes(k);return `<button type="button" class="wz-tile" data-wlk="${k}" aria-pressed="${on}">${wzIcon(k)}<span>${esc(WZ_TILE[k]||l)}</span></button>`}).join('')
       +(holidaySeason()?`<button type="button" class="wz-tile wide" data-wlk="holidays" aria-pressed="${WZ.picked.includes('holidays')}">${wzIcon('holidays')}<span>Holidays</span><em>In season now</em></button>`:'');
     head=wzHead('Welcome · about 2 minutes');
     body=wzTitle('',`Welcome${me&&me!=='You'?', '+me:''}`,'Two quick questions, then a few short steps.')
