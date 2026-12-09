@@ -1,1 +1,1089 @@
-{"updated": "2026-12-08", "scoring": 1, "headline": "This week in Santa Barbara", "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.", "footer": "Compiled Tue Dec 8, 2026, 4:50 AM. Check the event’s own page before you go, since plans change.", "windowEnd": "2026-12-20", "weeks": [{"id": "w1", "name": "Weeknights (midweek)", "range": "Mon Dec 7 – Thu Dec 10", "note": "Unusually good midweek: the Gay Men’s Chorus Tuesday, Demetri Martin and OCEAN with the Symphony Wednesday, Jake Shimabukuro Thursday, plus a free ocean festival at the library."}, {"id": "w2", "name": "Dec 11–13", "range": "Fri Dec 11 – Sun Dec 13", "note": "The strongest weekend: The Milk Carton Kids, a free downtown sing-along, the Parade of Lights and a Michael McDonald benefit at the Granada."}, {"id": "w3", "name": "Weeknights (midweek)", "range": "Mon Dec 14 – Thu Dec 17", "note": "Thin but good: Hélène Grimaud’s piano recital at the Lobero Monday, and Lucius in Ventura Tuesday."}, {"id": "w4", "name": "Dec 18–20", "range": "Fri Dec 18 – Sun Dec 20", "note": "Holiday stage weekend: The Nutcracker at the Granada, the Christmas Revels at the Lobero, and Chris Shiflett’s hometown show at SOhO."}], "curated": [{"title": "The Milk Carton Kids: Holiday Tour, with Vera Sola", "tag": "Intimate show", "why": "Close harmonies in the Lobero, one of the best small rooms anywhere."}, {"title": "Downtown Holiday Sing-Along with the Prime Time Band", "tag": "Free", "why": "A free one-night sing-along downtown with a live band."}, {"title": "Tina Schlieske & Friends: A Holiday Get Together", "tag": "Holiday show", "why": "A one-night holiday get-together with a big-voiced singer at the Lobero."}, {"title": "40th Santa Barbara Parade of Lights", "tag": "Waterfront", "why": "The harbor’s big night, with lit boats and fireworks over the wharf."}, {"title": "Divya Victor: “KIN: Essays on Reckless Devotion”", "tag": "Author talk", "why": "A one-time author talk at the town’s favorite independent bookstore."}, {"title": "Demetri Martin: Standup Comedy for Christmas", "tag": "Comedy", "why": "One of the sharpest one-liner comics, in a 600-seat theater."}, {"title": "Ocean Stories Festival", "tag": "Free", "why": "A free one-day ocean festival at the Central Library."}], "events": [{"wk": "w1", "cat": "holiday", "title": "IllumaNature: California Coastin’ at the Zoo", "day": "TUE", "d": "8", "mon": "DEC", "when": "Nightly through Jan 10 · evening hours", "venue": "Santa Barbara Zoo", "hood": "East Beach", "drive": "~10 min", "price": "$29.95–$39.95", "ok": false, "why": "The zoo after dark, lit up with a coastal theme, on any night through Jan 10. Check the zoo’s page for that night’s hours.", "url": "https://www.sbzoo.org/events-calendar/event/6491273", "src": "Visit Santa Barbara", "guess": {"h": 1}, "names": [], "end": "2027-01-10", "id": "w1-illumanature-california-coastin-at-the-zoo", "new": "2026-12-04"}, {"wk": "w1", "cat": "food", "title": "Miracle at Pearl Social", "day": "TUE", "d": "8", "mon": "DEC", "when": "Daily · 3–11 PM", "venue": "Pearl Social", "hood": "Funk Zone", "drive": "~5 min", "price": "$10 entry", "ok": true, "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended.", "url": "https://www.pearlsocialsb.com/", "src": "Visit Santa Barbara", "guess": {"h": 1}, "names": [], "end": "2026-12-31", "id": "w1-miracle-at-pearl-social", "new": "2026-12-04"}, {"wk": "w1", "cat": "museum", "title": "Cassatt & Friends at SBMA", "day": "TUE", "d": "8", "mon": "DEC", "when": "Through Sun Jan 3", "venue": "Santa Barbara Museum of Art", "hood": "Downtown", "drive": "~5 min", "price": "Museum admission", "ok": true, "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.", "url": "https://www.sbma.net/exhibitions/cassatt-friends", "src": "Santa Barbara Museum of Art", "guess": {"h": 1}, "names": ["Mary Cassatt"], "end": "2027-01-03", "limited": true, "id": "w1-cassatt-friends-at-sbma", "new": "2026-12-04"}, {"wk": "w1", "cat": "comedy", "title": "Demetri Martin: Standup Comedy for Christmas", "day": "WED", "d": "9", "mon": "DEC", "when": "Wed Dec 9 · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "$50–$160", "ok": true, "why": "Deadpan one-liners and drawings on a big pad, in the prettiest small theater in town.", "url": "https://www.lobero.org/events/demetri-martin-2/", "src": "Lobero Theatre", "guess": {"h": 2}, "names": ["Demetri Martin"], "oneoff": true, "midweek": true, "id": "w2-demetri-martin-standup-comedy-for-christmas", "new": "2026-12-04"}, {"wk": "w1", "cat": "music", "title": "OCEAN in Concert: the film, with the Santa Barbara Symphony", "day": "WED", "d": "9", "mon": "DEC", "when": "Wed Dec 9 · 7 PM", "venue": "The Granada Theatre", "hood": "Downtown", "drive": "~5 min", "price": "TBC", "ok": true, "why": "David Attenborough’s OCEAN on the big screen with the Symphony playing the score live. Very Santa Barbara.", "url": "https://thesymphony.org/concerts-events/orchestra-concerts/", "src": "Santa Barbara Symphony", "guess": {"h": 1}, "names": ["David Attenborough"], "oneoff": true, "midweek": true, "id": "w2-ocean-in-concert-the-film-with-the-santa-barbara-s", "new": "2026-12-04"}, {"wk": "w1", "cat": "music", "title": "Jake Shimabukuro: Holidays in Hawaii", "day": "THU", "d": "10", "mon": "DEC", "when": "Thu Dec 10 · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "$55–$100", "ok": true, "why": "The ukulele virtuoso’s holiday show. Even people who think they don’t like ukulele walk out converted.", "url": "https://www.lobero.org/events/jake-shimabukuro/", "src": "Lobero Theatre", "guess": {"h": 1}, "names": ["Jake Shimabukuro"], "oneoff": true, "midweek": true, "id": "w2-jake-shimabukuro-holidays-in-hawaii", "new": "2026-12-04"}, {"wk": "w1", "cat": "music", "title": "Jonathan Richman", "day": "WED", "d": "9", "mon": "DEC", "when": "Wed Dec 9 · time TBC", "venue": "Ventura Music Hall", "hood": "Ventura", "drive": "~35 min", "price": "TBC", "ok": false, "why": "The Modern Lovers founder, now a gentle, funny troubadour with drummer Tommy Larkins. Every show is different.", "url": "https://app.songkick.com/concerts/43409894-jonathan-richman-at-ventura-music-hall", "src": "Ventura Music Hall (via Songkick)", "guess": {"h": 1}, "names": ["Jonathan Richman"], "midweek": true, "id": "w2-jonathan-richman", "new": "2026-12-04"}, {"wk": "w1", "cat": "music", "title": "Santa Barbara Gay Men’s Chorus: Hard Candy Christmas", "day": "TUE", "d": "8", "mon": "DEC", "when": "Tue Dec 8 · 7 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "TBC", "ok": true, "why": "The chorus’s winter concert: big harmonies, camp and holiday songs in the Lobero.", "url": "https://www.lobero.org/events/hard-candy-sb-gay-mens-chorus-winter-concert/", "src": "Lobero Theatre", "guess": {"h": 1}, "names": ["Santa Barbara Gay Men’s Chorus"], "oneoff": true, "midweek": true, "iso": "2026-12-08", "id": "w2-santa-barbara-gay-men-s-chorus-hard-candy-christmas", "new": "2026-12-04"}, {"wk": "w2", "cat": "music", "title": "The Milk Carton Kids: Holiday Tour, with Vera Sola", "day": "FRI", "d": "11", "mon": "DEC", "when": "Fri Dec 11 · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "$45–$100", "ok": true, "why": "Two voices, two guitars and close harmonies in a 1873 theater that suits them perfectly.", "url": "https://www.lobero.org/events/milk-carton-kids-3/", "src": "Lobero Theatre", "guess": {"h": 2}, "names": ["The Milk Carton Kids", "Vera Sola"], "oneoff": true, "id": "w3-the-milk-carton-kids-holiday-tour-with-vera-sola", "new": "2026-12-04"}, {"wk": "w2", "cat": "music", "title": "Tina Schlieske & Friends: A Holiday Get Together", "day": "SAT", "d": "12", "mon": "DEC", "when": "Sat Dec 12 · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "$45–$75", "ok": true, "why": "A big-voiced blues and soul singer with a band of Minneapolis players, from the Jazz at the Lobero series.", "url": "https://www.lobero.org/events/tina-schlieske/", "src": "Lobero Theatre", "guess": {"h": 2}, "names": ["Tina Schlieske"], "oneoff": true, "id": "w3-tina-schlieske-friends-a-holiday-get-together", "new": "2026-12-04"}, {"wk": "w2", "cat": "outdoors", "title": "National Llama Day open house at El Capitan Canyon", "day": "SAT", "d": "12", "mon": "DEC", "when": "Sat Dec 12 · 10 AM–1 PM", "venue": "El Capitan Canyon", "hood": "Gaviota coast", "drive": "~30 min", "price": "TBC", "ok": true, "why": "Llamas and goats on the Gaviota coast, with a short 15-minute hike to the farm and live music. Arrive by noon.", "url": "https://www.eventbrite.com/e/community-llama-goat-farm-open-house-tickets-2002099117355", "src": "Visit Santa Barbara", "guess": {"h": 1}, "names": [], "id": "w3-national-llama-day-open-house-at-el-capitan-canyon", "new": "2026-12-04"}, {"wk": "w2", "cat": "holiday", "title": "40th Santa Barbara Parade of Lights", "day": "SUN", "d": "13", "mon": "DEC", "when": "Sun Dec 13 · 2–7:30 PM", "venue": "Santa Barbara Harbor & Stearns Wharf", "hood": "Waterfront", "drive": "~5 min", "price": "Free", "ok": true, "why": "Lit-up boats circle the wharf at 5:30 with fireworks around 7, after a paddle parade at 2. This year’s theme is “Hawaiian Holiday.”", "url": "https://santabarbaraca.gov/node/10874", "src": "City of Santa Barbara", "guess": {"h": 2}, "names": [], "oneoff": true, "id": "w3-40th-santa-barbara-parade-of-lights", "new": "2026-12-04"}, {"wk": "w2", "cat": "books", "title": "Divya Victor: “KIN: Essays on Reckless Devotion”", "day": "SUN", "d": "13", "mon": "DEC", "when": "Sun Dec 13 · 2 PM", "venue": "Mary Craig Auditorium, Santa Barbara Museum of Art", "hood": "Downtown", "drive": "~5 min", "price": "TBC", "ok": true, "why": "A poet’s essays on family and belonging, read in SBMA’s Parallel Stories series. Chaucer’s sells the book.", "url": "https://chaucersbooks.com/event/2026-12-13/parallel-stories-divya-victor-kin-essays-reckless-devotion-presented-santa-barbara", "src": "Chaucer’s Books", "guess": {"h": 2}, "names": ["Divya Victor"], "oneoff": true, "id": "w3-divya-victor-kin-essays-on-reckless-devotion", "new": "2026-12-04"}, {"wk": "w2", "cat": "music", "title": "A Winter Music Showcase, with Michael McDonald", "day": "SUN", "d": "13", "mon": "DEC", "when": "Sun Dec 13 · 6 PM", "venue": "The Granada Theatre", "hood": "Downtown", "drive": "~5 min", "price": "TBC", "ok": true, "why": "Michael McDonald headlines the Grace Fisher Foundation’s ninth annual benefit, with local players around him.", "url": "https://ticketing.granadasb.org/22848", "src": "Visit Santa Barbara", "guess": {"h": 1}, "names": ["Michael McDonald"], "oneoff": true, "id": "w3-a-winter-music-showcase-with-michael-mcdonald", "new": "2026-12-04"}, {"wk": "w2", "cat": "outdoors", "title": "Sierra Club Friday Evening Social Hike", "day": "FRI", "d": "11", "mon": "DEC", "when": "Fri Dec 11 · 6:15–8:15 PM", "venue": "Meet at the Mission fountain", "hood": "Mission Canyon", "drive": "~5 min", "price": "Free", "ok": true, "why": "A group night hike from the Old Mission, easy to join on your own. It runs every Friday, mornings too.", "url": "https://www.meetup.com/sierraclub-santabarbara/events/317532978/", "src": "Sierra Club Santa Barbara (Meetup)", "guess": {"h": 1}, "names": [], "iso": "2026-12-11", "id": "w3-sierra-club-friday-evening-social-hike", "new": "2026-12-04"}, {"wk": "w2", "cat": "holiday", "title": "Downtown Holiday Sing-Along with the Prime Time Band", "day": "FRI", "d": "11", "mon": "DEC", "when": "Fri Dec 11 · 6–7:30 PM", "venue": "Michael Towbes Library Plaza, 40 E. Anapamu St.", "hood": "Downtown", "drive": "~5 min", "price": "Free", "ok": true, "why": "Free: a 60-piece community band and school choirs leading holiday sing-alongs on the library plaza.", "url": "https://www.eventbrite.com/e/downtown-holiday-sing-along-with-the-prime-time-band-tickets-2005057182006", "src": "Visit Santa Barbara", "guess": {"h": 2}, "names": [], "oneoff": true, "iso": "2026-12-11", "id": "w3-downtown-holiday-sing-along-with-the-prime-time-band", "new": "2026-12-06"}, {"id": "w1-ocean-stories-festival-at-the-library", "wk": "w1", "cat": "books", "title": "Ocean Stories Festival", "day": "THU", "d": "10", "mon": "DEC", "when": "Thu Dec 10 · 10 AM–6 PM (drop in)", "venue": "Santa Barbara Public Library, 40 E. Anapamu St.", "hood": "Downtown", "drive": "~5 min", "price": "Free", "ok": true, "why": "A free day of ocean films, panels and author signings at the central library; drop in for one session or stay all day.", "url": "https://chaucersbooks.com/event/2026-12-10/ocean-stories-festival-presented-california-ocean-summit", "src": "Chaucer’s Books", "guess": {"h": 2}, "names": [], "oneoff": true, "iso": "2026-12-10", "new": "2026-12-07"}, {"id": "later-2026-12-15-lucius", "wk": "w3", "cat": "music", "title": "Lucius", "day": "TUE", "d": "15", "mon": "DEC", "when": "Tue Dec 15 · time TBC", "venue": "Ventura Music Hall", "hood": "Ventura", "drive": "~35 min", "price": "TBC", "ok": false, "why": "Two voices in matching outfits and huge harmonies: a strong indie-pop live act, worth the drive down the coast.", "url": "https://app.songkick.com/concerts/43397854-lucius-at-ventura-music-hall", "src": "Ventura Music Hall (via Songkick)", "guess": {"h": 1}, "names": ["Lucius"], "iso": "2026-12-15", "new": "2026-12-07"}, {"id": "later-2026-12-18-chris-shiflett-hometown-holiday-hoedown", "wk": "w4", "cat": "music", "title": "Chris Shiflett: Hometown Holiday Hoedown", "day": "FRI", "d": "18", "mon": "DEC", "when": "Fri Dec 18 · 8 PM", "venue": "SOhO Music Club", "hood": "Downtown", "drive": "~5 min", "price": "See page", "ok": true, "why": "The Foo Fighters guitarist plays a holiday country show in his hometown club.", "url": "https://www.ticketweb.com/event/chris-shiflett-hometown-holiday-hoedown-soho-restaurant-music-club-tickets/14362884", "src": "SOhO Music Club (via Songkick)", "guess": {"h": 1}, "names": ["Chris Shiflett"], "oneoff": true, "iso": "2026-12-18", "new": "2026-12-07"}, {"id": "w4-the-nutcracker-state-street-ballet", "wk": "w4", "cat": "stage", "title": "The Nutcracker: State Street Ballet", "day": "FRI", "d": "18", "mon": "DEC", "when": "Fri Dec 18 · 6 PM; Sat Dec 19 · 2 & 7:30 PM; Sun Dec 20 · 2 PM", "venue": "The Granada Theatre", "hood": "Downtown", "drive": "~5 min", "price": "See page (incl. $7 facility fee)", "ok": true, "why": "The town’s Nutcracker in the restored 1920s Granada, four shows only.", "url": "https://ticketing.granadasb.org/overview/22603", "src": "The Granada Theatre", "guess": {"h": 1}, "names": [], "end": "2026-12-20", "iso": "2026-12-18", "new": "2026-12-07"}, {"id": "later-2026-12-19-the-christmas-revels-a-victorian-winter-solstice", "wk": "w4", "cat": "stage", "title": "The Christmas Revels: A Victorian Winter Solstice", "day": "SAT", "d": "19", "mon": "DEC", "when": "Sat Dec 19 · 2:30 & 7:30 PM; Sun Dec 20 · 2:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "See page", "ok": true, "why": "Carols, dance and theater in costume. A local tradition with audience singing.", "url": "https://www.lobero.org/events/revels-2026/", "src": "Lobero Theatre", "guess": {"h": 1}, "names": [], "end": "2026-12-20", "iso": "2026-12-19", "new": "2026-12-07"}, {"id": "w4-stargazing-night-at-lake-cachuma", "wk": "w4", "cat": "outdoors", "title": "Stargazing Night at Lake Cachuma", "day": "FRI", "d": "18", "mon": "DEC", "when": "Fri Dec 18 · 6–7:30 PM (book ahead)", "venue": "Cachuma Lake Recreation Area", "hood": "Santa Ynez Valley", "drive": "~30 min", "price": "$55 (unconfirmed)", "ok": false, "why": "A guided night under dark skies over the lake, run by Alta Vista Tours. Booking ahead is required; price is from Visit Santa Barbara, not yet the tour’s own page.", "url": "http://altavistatours.com/under-the-stars/", "src": "Visit Santa Barbara", "guess": {"h": 1}, "names": [], "oneoff": true, "iso": "2026-12-18", "new": "2026-12-07"}, {"wk": "w3", "cat": "music", "title": "Hélène Grimaud: The Last Testament", "day": "MON", "d": "14", "mon": "DEC", "when": "Mon Dec 14 · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "drive": "~5 min", "price": "$17–$78 (+$3 fee)", "ok": true, "why": "A one-night solo recital by one of the world’s great pianists: Mozart, late Beethoven and Schubert in a 600-seat room.", "url": "https://www.lobero.org/events/helenegrimaud26/", "src": "Lobero Theatre", "guess": {"h": 1}, "names": ["Hélène Grimaud"], "oneoff": true, "midweek": true, "id": "w3-helene-grimaud-the-last-testament", "new": "2026-12-08"}], "later": [{"id": "later-2026-12-31-new-year-s-eve-with-the-symphony", "cat": "music", "title": "New Year’s Eve with the Symphony", "date": "2026-12-31", "when": "Thu · 8:30 PM", "venue": "The Granada Theatre", "hood": "Downtown", "why": "A dressed-up way to ring in the new year, then State Street after.", "url": "https://ticketing.granadasb.org/21752", "src": "Santa Barbara Symphony", "ok": true, "names": []}, {"id": "later-2027-01-08-big-bad-voodoo-daddy", "cat": "music", "title": "Big Bad Voodoo Daddy", "date": "2027-01-08", "when": "Fri · 7:30 PM", "venue": "Lobero Theatre", "hood": "Downtown", "why": "Swing revival at full volume. Hard to sit still.", "url": "https://www.independent.com/event-category/music-live/", "src": "SB Independent", "ok": false, "names": ["Big Bad Voodoo Daddy"]}, {"id": "later-2027-01-22-lara-downes-with-imani-perry-sounds-like-america", "cat": "books", "title": "Lara Downes with Imani Perry: “Sounds Like America”", "date": "2027-01-22", "when": "Fri · 7:30 PM", "venue": "Campbell Hall, UCSB", "hood": "Isla Vista", "why": "A pianist and a writer in conversation, with music, from UCSB Arts & Lectures.", "url": "https://chaucersbooks.com/event/2027-01-22/lara-downes-imani-perry-sounds-america-musical-conversation", "src": "Chaucer’s Books", "ok": true, "names": ["Lara Downes", "Imani Perry"]}, {"id": "later-2027-01-23-the-planets", "cat": "music", "title": "The Planets: Santa Barbara Symphony", "date": "2027-01-23", "when": "Sat · 7:30 PM (also Sun Jan 24, 3 PM)", "venue": "The Granada Theatre", "hood": "Downtown", "why": "Holst’s suite, big and loud in the Granada.", "url": "https://ticketing.granadasb.org/overview/21753", "src": "Santa Barbara Symphony", "ok": true, "names": [], "end": "2027-01-24"}, {"id": "later-2027-01-26-yiyun-li-in-conversation-with-pico-iyer", "cat": "books", "title": "Yiyun Li in conversation with Pico Iyer", "date": "2027-01-26", "when": "Tue · 7:30 PM", "venue": "Campbell Hall, UCSB", "hood": "Isla Vista", "why": "A Pulitzer-winning novelist with Santa Barbara’s own Pico Iyer.", "url": "https://chaucersbooks.com/event/2027-01-26/pulitzer-prize-winning-author-yiyun-li-conversation-pico-iyer-ucsb-arts-lectures", "src": "Chaucer’s Books", "ok": true, "names": ["Yiyun Li", "Pico Iyer"], "midweek": true}, {"id": "later-2027-01-30-pete-holmes", "cat": "comedy", "title": "Pete Holmes", "date": "2027-01-30", "when": "Sat · time TBC", "venue": "Majestic Ventura Theater", "hood": "Ventura", "why": "Joyful, silly stand-up in a grand old theater.", "url": "https://www.songkick.com/concerts/43438885-pete-holmes-at-majestic-ventura-theater", "src": "Majestic Ventura Theater (via Songkick)", "ok": false, "names": ["Pete Holmes"]}, {"id": "later-2027-01-31-anne-applebaum-history-memory-and-power", "cat": "books", "title": "Anne Applebaum: History, Memory and Power", "date": "2027-01-31", "when": "Sun · 7:30 PM", "venue": "The Granada Theatre", "hood": "Downtown", "why": "The Pulitzer-winning historian on democracy and autocracy, from Arts & Lectures.", "url": "https://chaucersbooks.com/event/2027-01-31/anne-applebaum-presented-ucsb-arts-lectures", "src": "Chaucer’s Books", "ok": true, "names": ["Anne Applebaum"]}, {"id": "later-2027-01-31-here-there-nowhere-landscape-variations", "cat": "museum", "title": "Here, There, Nowhere: Landscape Variations", "date": "2027-01-31", "when": "Opens Sun Jan 31", "venue": "Santa Barbara Museum of Art", "hood": "Downtown", "why": "A new landscape show at SBMA, through May 30.", "url": "https://www.sbma.net/exhibitions/here-there-nowhere-landscape-variations", "src": "Santa Barbara Museum of Art", "ok": true, "names": [], "end": "2027-05-30"}, {"id": "later-2027-02-03-santa-barbara-international-film-festival", "cat": "film", "title": "Santa Barbara International Film Festival", "date": "2027-02-03", "when": "Feb 3–13", "venue": "Arlington Theatre and around downtown", "hood": "Downtown", "why": "Eleven days of films and big-name tributes downtown. The lineup lands in January.", "url": "https://www.independent.com/2026/04/14/santa-barbara-international-film-festival-sets-dates-for-2027-edition-42nd-annual-festival-to-run-february-3-13-2027/", "src": "SB Independent", "ok": true, "names": [], "onsale": "Passes on sale now", "end": "2027-02-13"}, {"id": "later-2027-02-09-death-from-above-1979", "cat": "music", "title": "Death From Above 1979", "date": "2027-02-09", "when": "Tue · time TBC", "venue": "Ventura Music Hall", "hood": "Ventura", "why": "Two-piece dance-punk, very loud, in a small room.", "url": "https://app.songkick.com/concerts/43231892-death-from-above-1979-at-ventura-music-hall", "src": "Ventura Music Hall (via Songkick)", "ok": false, "names": ["Death From Above 1979"], "midweek": true}, {"id": "later-2027-02-13-john-williams-more-star-wars-50", "cat": "music", "title": "John Williams & More! STAR WARS @50", "date": "2027-02-13", "when": "Sat · 7:30 PM (also Sun Feb 14, 3 PM)", "venue": "The Granada Theatre", "hood": "Downtown", "why": "The Symphony marks fifty years of Star Wars with the scores live.", "url": "https://ticketing.granadasb.org/overview/21754", "src": "The Granada Theatre", "ok": true, "names": [], "end": "2027-02-14"}, {"id": "later-2027-02-19-michael-pollan-with-pico-iyer", "cat": "books", "title": "Michael Pollan with Pico Iyer", "date": "2027-02-19", "when": "Fri · 7:30 PM", "venue": "The Granada Theatre", "hood": "Downtown", "why": "Pollan on food, plants and the mind, with Pico Iyer, at the Granada.", "url": "https://chaucersbooks.com/event/2027-02-19/michael-pollan-pico-iyer-presented-ucsb-arts-lectures", "src": "Chaucer’s Books", "ok": true, "names": ["Michael Pollan", "Pico Iyer"]}, {"id": "later-2027-02-24-jazz-at-lincoln-center-orchestra-with-wynton-marsalis", "cat": "music", "title": "Jazz at Lincoln Center Orchestra with Wynton Marsalis", "date": "2027-02-24", "when": "Wed · 7:30 PM", "venue": "The Granada Theatre", "hood": "Downtown", "why": "One of the best big bands anywhere, one night only.", "url": "https://ticketing.granadasb.org/22751", "src": "The Granada Theatre", "ok": true, "names": []}, {"id": "later-2027-04-18-friendswithyou-sonarium", "cat": "museum", "title": "FriendsWithYou: Sonarium", "date": "2027-04-18", "when": "Opens Sun Apr 18", "venue": "Santa Barbara Museum of Art", "hood": "Downtown", "why": "An immersive sound-and-light installation by the art duo FriendsWithYou.", "url": "https://www.sbma.net/exhibitions/friendswithyou-sonarium", "src": "Santa Barbara Museum of Art", "ok": true, "names": [], "end": "2028-01-02"}, {"id": "later-2027-04-20-yuja-wang-piano", "cat": "music", "title": "Yuja Wang, piano", "date": "2027-04-20", "when": "Tue · 7 PM", "venue": "The Granada Theatre", "hood": "Downtown", "why": "A solo recital from one of the most exciting pianists alive.", "url": "https://ticketing.granadasb.org/22762", "src": "The Granada Theatre", "ok": true, "names": []}, {"id": "later-2027-06-04-stewart-copeland", "cat": "music", "title": "Stewart Copeland", "date": "2027-06-04", "when": "Fri · time TBC", "venue": "Santa Barbara Bowl", "hood": "Riviera", "why": "The Police’s drummer at the Bowl, the first announced show of its 2027 season.", "url": "https://songkick.com/concerts/43511672-stewart-copeland-at-santa-barbara-bowl", "src": "Santa Barbara Bowl (via Songkick)", "ok": false, "names": ["Stewart Copeland"]}], "games": [], "laterIntro": "The longer view, about 6 months out, grouped by month. Items marked unconfirmed come from listings sites, not yet the official page.", "panels": [{"title": "Good to know", "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>The Parade of Lights</b> closes Stearns Wharf to cars at 3:30 PM on Dec 13.</li><li><b>Visit Santa Barbara</b> still lists last year’s Parade of Lights date (Dec 14). This year’s is Sun Dec 13.</li></ol>"}], "booknow": [{"id": "w3-the-milk-carton-kids-holiday-tour-with-vera-sola", "title": "The Milk Carton Kids", "note": "A small theater for a touring duo; premium seats include a courtyard reception.", "tix": "https://checkout.lobero.com/22924"}, {"id": "later-2027-02-19-michael-pollan-with-pico-iyer", "title": "Michael Pollan with Pico Iyer", "note": "Arts & Lectures’ big Granada talks are likely to sell out.", "tix": "https://chaucersbooks.com/event/2027-02-19/michael-pollan-pico-iyer-presented-ucsb-arts-lectures"}, {"id": "later-2027-02-13-john-williams-more-star-wars-50", "title": "STAR WARS @50 with the Symphony", "note": "Film-score nights at the Granada tend to sell out early.", "tix": "https://ticketing.granadasb.org/overview/21754"}], "sources": [["Theaters & venues", [["Lobero Theatre", "lobero.org"], ["The Granada Theatre", "granadasb.org"], ["Santa Barbara Symphony", "thesymphony.org"], ["SOhO Music Club (via Songkick)", "songkick.com"], ["Santa Barbara Bowl (via Songkick)", "songkick.com"], ["Ventura Music Hall (via Songkick)", "songkick.com"], ["Majestic Ventura Theater (via Songkick)", "songkick.com"]]], ["Calendars", [["Visit Santa Barbara", "santabarbaraca.com"], ["City of Santa Barbara", "santabarbaraca.gov"], ["SB Independent", "independent.com"]]], ["Books & talks", [["Chaucer’s Books", "chaucersbooks.com"]]], ["Museums", [["Santa Barbara Museum of Art", "sbma.net"]]], ["Sports", [["UCSB Athletics (ESPN schedule)", "espn.com"]]], ["Outdoors", [["Sierra Club Santa Barbara (Meetup)", "meetup.com"]]]], "sourcesOther": [["Edhat", "edhat.com", "Blocks automated readers; its newsletter is read instead (no events in it yet)."], ["SOhO’s own site", "sohosb.com", "Its calendar is drawn by JavaScript, so it’s read through Songkick instead."], ["UCSB Arts & Lectures", "artsandlectures.ucsb.edu", "Blocks automated readers; its events come through Chaucer’s Books."], ["Land Trust for Santa Barbara County", "sblandtrust.org", "Its calendar is drawn by JavaScript."], ["The Scout Guide", "thescoutguide.com", "Page errors."], ["Tock (winery events)", "exploretock.com", "Blocks automated readers."]], "sourceRun": {"at": "2026-12-08", "ok": ["Lobero Theatre", "The Granada Theatre", "Santa Barbara Symphony", "SOhO Music Club (via Songkick)", "Santa Barbara Bowl (via Songkick)", "Ventura Music Hall (via Songkick)", "Majestic Ventura Theater (via Songkick)", "Visit Santa Barbara", "City of Santa Barbara", "SB Independent", "Chaucer’s Books", "Santa Barbara Museum of Art", "UCSB Athletics (ESPN schedule)", "Sierra Club Santa Barbara (Meetup)"], "partly": [{"name": "SB Independent", "why": "Only the first pages of its calendar loaded."}], "failed": [{"name": "Edhat", "why": "Blocks automated readers."}, {"name": "SOhO’s own site", "why": "Its calendar is drawn by JavaScript, so it’s read through Songkick instead."}, {"name": "UCSB Arts & Lectures", "why": "Blocks automated readers; its events come through Chaucer’s Books."}, {"name": "Land Trust for Santa Barbara County", "why": "Its calendar is drawn by JavaScript."}, {"name": "The Scout Guide", "why": "Page errors."}, {"name": "Tock (winery events)", "why": "Blocks automated readers."}], "ts": "2026-12-08T04:39:05-08:00"}}
+{
+ "updated": "2026-12-09",
+ "scoring": 1,
+ "headline": "This week in Santa Barbara",
+ "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
+ "footer": "Compiled Wed Dec 9, 2026, 4:45 AM. Check the event’s own page before you go, since plans change.",
+ "windowEnd": "2026-12-20",
+ "weeks": [
+  {
+   "id": "w1",
+   "name": "Weeknights (midweek)",
+   "range": "Mon Dec 7 – Thu Dec 10",
+   "note": "Still good midweek: Demetri Martin at the Lobero and OCEAN with the Symphony tonight, Jake Shimabukuro Thursday, plus a free ocean festival at the library."
+  },
+  {
+   "id": "w2",
+   "name": "Dec 11–13",
+   "range": "Fri Dec 11 – Sun Dec 13",
+   "note": "The strongest weekend: The Milk Carton Kids, a free downtown sing-along, the Parade of Lights and a Michael McDonald benefit at the Granada."
+  },
+  {
+   "id": "w3",
+   "name": "Weeknights (midweek)",
+   "range": "Mon Dec 14 – Thu Dec 17",
+   "note": "Thin but good: Hélène Grimaud’s piano recital at the Lobero Monday, and Lucius in Ventura Tuesday."
+  },
+  {
+   "id": "w4",
+   "name": "Dec 18–20",
+   "range": "Fri Dec 18 – Sun Dec 20",
+   "note": "Holiday stage weekend: The Nutcracker at the Granada, the Christmas Revels at the Lobero, and Chris Shiflett’s hometown show at SOhO."
+  }
+ ],
+ "curated": [
+  {
+   "title": "The Milk Carton Kids: Holiday Tour, with Vera Sola",
+   "tag": "Intimate show",
+   "why": "Close harmonies in the Lobero, one of the best small rooms anywhere."
+  },
+  {
+   "title": "Downtown Holiday Sing-Along with the Prime Time Band",
+   "tag": "Free",
+   "why": "A free one-night sing-along downtown with a live band."
+  },
+  {
+   "title": "Tina Schlieske & Friends: A Holiday Get Together",
+   "tag": "Holiday show",
+   "why": "A one-night holiday get-together with a big-voiced singer at the Lobero."
+  },
+  {
+   "title": "40th Santa Barbara Parade of Lights",
+   "tag": "Waterfront",
+   "why": "The harbor’s big night, with lit boats and fireworks over the wharf."
+  },
+  {
+   "title": "Divya Victor: “KIN: Essays on Reckless Devotion”",
+   "tag": "Author talk",
+   "why": "A one-time author talk at the town’s favorite independent bookstore."
+  },
+  {
+   "title": "Demetri Martin: Standup Comedy for Christmas",
+   "tag": "Comedy",
+   "why": "One of the sharpest one-liner comics, in a 600-seat theater."
+  },
+  {
+   "title": "Ocean Stories Festival",
+   "tag": "Free",
+   "why": "A free one-day ocean festival at the Central Library."
+  }
+ ],
+ "events": [
+  {
+   "wk": "w1",
+   "cat": "holiday",
+   "title": "IllumaNature: California Coastin’ at the Zoo",
+   "day": "TUE",
+   "d": "8",
+   "mon": "DEC",
+   "when": "Nightly through Jan 10 · evening hours",
+   "venue": "Santa Barbara Zoo",
+   "hood": "East Beach",
+   "drive": "~10 min",
+   "price": "$29.95–$39.95",
+   "ok": false,
+   "why": "The zoo after dark, lit up with a coastal theme, on any night through Jan 10. Check the zoo’s page for that night’s hours.",
+   "url": "https://www.sbzoo.org/events-calendar/event/6491273",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2027-01-10",
+   "id": "w1-illumanature-california-coastin-at-the-zoo",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "food",
+   "title": "Miracle at Pearl Social",
+   "day": "TUE",
+   "d": "8",
+   "mon": "DEC",
+   "when": "Daily · 3–11 PM",
+   "venue": "Pearl Social",
+   "hood": "Funk Zone",
+   "drive": "~5 min",
+   "price": "$10 entry",
+   "ok": true,
+   "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended.",
+   "url": "https://www.pearlsocialsb.com/",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2026-12-31",
+   "id": "w1-miracle-at-pearl-social",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "museum",
+   "title": "Cassatt & Friends at SBMA",
+   "day": "TUE",
+   "d": "8",
+   "mon": "DEC",
+   "when": "Through Sun Jan 3",
+   "venue": "Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Museum admission",
+   "ok": true,
+   "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.",
+   "url": "https://www.sbma.net/exhibitions/cassatt-friends",
+   "src": "Santa Barbara Museum of Art",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Mary Cassatt"
+   ],
+   "end": "2027-01-03",
+   "limited": true,
+   "id": "w1-cassatt-friends-at-sbma",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "comedy",
+   "title": "Demetri Martin: Standup Comedy for Christmas",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$50–$160",
+   "ok": true,
+   "why": "Deadpan one-liners and drawings on a big pad, in the prettiest small theater in town.",
+   "url": "https://www.lobero.org/events/demetri-martin-2/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 2
+   },
+   "names": [
+    "Demetri Martin"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w2-demetri-martin-standup-comedy-for-christmas",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "music",
+   "title": "OCEAN in Concert: the film, with the Santa Barbara Symphony",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · 7 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "David Attenborough’s OCEAN on the big screen with the Symphony playing the score live. Very Santa Barbara.",
+   "url": "https://thesymphony.org/concerts-events/orchestra-concerts/",
+   "src": "Santa Barbara Symphony",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "David Attenborough"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w2-ocean-in-concert-the-film-with-the-santa-barbara-s",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "music",
+   "title": "Jake Shimabukuro: Holidays in Hawaii",
+   "day": "THU",
+   "d": "10",
+   "mon": "DEC",
+   "when": "Thu Dec 10 · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$55–$100",
+   "ok": true,
+   "why": "The ukulele virtuoso’s holiday show. Even people who think they don’t like ukulele walk out converted.",
+   "url": "https://www.lobero.org/events/jake-shimabukuro/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Jake Shimabukuro"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w2-jake-shimabukuro-holidays-in-hawaii",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w1",
+   "cat": "music",
+   "title": "Jonathan Richman",
+   "day": "WED",
+   "d": "9",
+   "mon": "DEC",
+   "when": "Wed Dec 9 · time TBC",
+   "venue": "Ventura Music Hall",
+   "hood": "Ventura",
+   "drive": "~35 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "The Modern Lovers founder, now a gentle, funny troubadour with drummer Tommy Larkins. Every show is different.",
+   "url": "https://app.songkick.com/concerts/43409894-jonathan-richman-at-ventura-music-hall",
+   "src": "Ventura Music Hall (via Songkick)",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Jonathan Richman"
+   ],
+   "midweek": true,
+   "id": "w2-jonathan-richman",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "The Milk Carton Kids: Holiday Tour, with Vera Sola",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$45–$100",
+   "ok": true,
+   "why": "Two voices, two guitars and close harmonies in a 1873 theater that suits them perfectly.",
+   "url": "https://www.lobero.org/events/milk-carton-kids-3/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 2
+   },
+   "names": [
+    "The Milk Carton Kids",
+    "Vera Sola"
+   ],
+   "oneoff": true,
+   "id": "w3-the-milk-carton-kids-holiday-tour-with-vera-sola",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "Tina Schlieske & Friends: A Holiday Get Together",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$45–$75",
+   "ok": true,
+   "why": "A big-voiced blues and soul singer with a band of Minneapolis players, from the Jazz at the Lobero series.",
+   "url": "https://www.lobero.org/events/tina-schlieske/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 2
+   },
+   "names": [
+    "Tina Schlieske"
+   ],
+   "oneoff": true,
+   "id": "w3-tina-schlieske-friends-a-holiday-get-together",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "outdoors",
+   "title": "National Llama Day open house at El Capitan Canyon",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 10 AM–1 PM",
+   "venue": "El Capitan Canyon",
+   "hood": "Gaviota coast",
+   "drive": "~30 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Llamas and goats on the Gaviota coast, with a short 15-minute hike to the farm and live music. Arrive by noon.",
+   "url": "https://www.eventbrite.com/e/community-llama-goat-farm-open-house-tickets-2002099117355",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "id": "w3-national-llama-day-open-house-at-el-capitan-canyon",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "holiday",
+   "title": "40th Santa Barbara Parade of Lights",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 2–7:30 PM",
+   "venue": "Santa Barbara Harbor & Stearns Wharf",
+   "hood": "Waterfront",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Lit-up boats circle the wharf at 5:30 with fireworks around 7, after a paddle parade at 2. This year’s theme is “Hawaiian Holiday.”",
+   "url": "https://santabarbaraca.gov/node/10874",
+   "src": "City of Santa Barbara",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "oneoff": true,
+   "id": "w3-40th-santa-barbara-parade-of-lights",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "books",
+   "title": "Divya Victor: “KIN: Essays on Reckless Devotion”",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 2 PM",
+   "venue": "Mary Craig Auditorium, Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "A poet’s essays on family and belonging, read in SBMA’s Parallel Stories series. Chaucer’s sells the book.",
+   "url": "https://chaucersbooks.com/event/2026-12-13/parallel-stories-divya-victor-kin-essays-reckless-devotion-presented-santa-barbara",
+   "src": "Chaucer’s Books",
+   "guess": {
+    "h": 2
+   },
+   "names": [
+    "Divya Victor"
+   ],
+   "oneoff": true,
+   "id": "w3-divya-victor-kin-essays-on-reckless-devotion",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "music",
+   "title": "A Winter Music Showcase, with Michael McDonald",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 6 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Michael McDonald headlines the Grace Fisher Foundation’s ninth annual benefit, with local players around him.",
+   "url": "https://ticketing.granadasb.org/22848",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Michael McDonald"
+   ],
+   "oneoff": true,
+   "id": "w3-a-winter-music-showcase-with-michael-mcdonald",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "outdoors",
+   "title": "Sierra Club Friday Evening Social Hike",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 6:15–8:15 PM",
+   "venue": "Meet at the Mission fountain",
+   "hood": "Mission Canyon",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "A group night hike from the Old Mission, easy to join on your own. It runs every Friday, mornings too.",
+   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317532978/",
+   "src": "Sierra Club Santa Barbara (Meetup)",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "iso": "2026-12-11",
+   "id": "w3-sierra-club-friday-evening-social-hike",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w2",
+   "cat": "holiday",
+   "title": "Downtown Holiday Sing-Along with the Prime Time Band",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 6–7:30 PM",
+   "venue": "Michael Towbes Library Plaza, 40 E. Anapamu St.",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Free: a 60-piece community band and school choirs leading holiday sing-alongs on the library plaza.",
+   "url": "https://www.eventbrite.com/e/downtown-holiday-sing-along-with-the-prime-time-band-tickets-2005057182006",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "oneoff": true,
+   "iso": "2026-12-11",
+   "id": "w3-downtown-holiday-sing-along-with-the-prime-time-band",
+   "new": "2026-12-06"
+  },
+  {
+   "id": "w1-ocean-stories-festival-at-the-library",
+   "wk": "w1",
+   "cat": "books",
+   "title": "Ocean Stories Festival",
+   "day": "THU",
+   "d": "10",
+   "mon": "DEC",
+   "when": "Thu Dec 10 · 10 AM–6 PM (drop in)",
+   "venue": "Santa Barbara Public Library, 40 E. Anapamu St.",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "A free day of ocean films, panels and author signings at the central library; drop in for one session or stay all day.",
+   "url": "https://chaucersbooks.com/event/2026-12-10/ocean-stories-festival-presented-california-ocean-summit",
+   "src": "Chaucer’s Books",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "oneoff": true,
+   "iso": "2026-12-10",
+   "new": "2026-12-07"
+  },
+  {
+   "id": "later-2026-12-15-lucius",
+   "wk": "w3",
+   "cat": "music",
+   "title": "Lucius",
+   "day": "TUE",
+   "d": "15",
+   "mon": "DEC",
+   "when": "Tue Dec 15 · time TBC",
+   "venue": "Ventura Music Hall",
+   "hood": "Ventura",
+   "drive": "~35 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "Two voices in matching outfits and huge harmonies: a strong indie-pop live act, worth the drive down the coast.",
+   "url": "https://app.songkick.com/concerts/43397854-lucius-at-ventura-music-hall",
+   "src": "Ventura Music Hall (via Songkick)",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Lucius"
+   ],
+   "iso": "2026-12-15",
+   "new": "2026-12-07"
+  },
+  {
+   "id": "later-2026-12-18-chris-shiflett-hometown-holiday-hoedown",
+   "wk": "w4",
+   "cat": "music",
+   "title": "Chris Shiflett: Hometown Holiday Hoedown",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 8 PM",
+   "venue": "SOhO Music Club",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "See page",
+   "ok": true,
+   "why": "The Foo Fighters guitarist plays a holiday country show in his hometown club.",
+   "url": "https://www.ticketweb.com/event/chris-shiflett-hometown-holiday-hoedown-soho-restaurant-music-club-tickets/14362884",
+   "src": "SOhO Music Club (via Songkick)",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Chris Shiflett"
+   ],
+   "oneoff": true,
+   "iso": "2026-12-18",
+   "new": "2026-12-07"
+  },
+  {
+   "id": "w4-the-nutcracker-state-street-ballet",
+   "wk": "w4",
+   "cat": "stage",
+   "title": "The Nutcracker: State Street Ballet",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 6 PM; Sat Dec 19 · 2 & 7:30 PM; Sun Dec 20 · 2 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "See page (incl. $7 facility fee)",
+   "ok": true,
+   "why": "The town’s Nutcracker in the restored 1920s Granada, four shows only.",
+   "url": "https://ticketing.granadasb.org/overview/22603",
+   "src": "The Granada Theatre",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2026-12-20",
+   "iso": "2026-12-18",
+   "new": "2026-12-07"
+  },
+  {
+   "id": "later-2026-12-19-the-christmas-revels-a-victorian-winter-solstice",
+   "wk": "w4",
+   "cat": "stage",
+   "title": "The Christmas Revels: A Victorian Winter Solstice",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "when": "Sat Dec 19 · 2:30 & 7:30 PM; Sun Dec 20 · 2:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "See page",
+   "ok": true,
+   "why": "Carols, dance and theater in costume. A local tradition with audience singing.",
+   "url": "https://www.lobero.org/events/revels-2026/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2026-12-20",
+   "iso": "2026-12-19",
+   "new": "2026-12-07"
+  },
+  {
+   "id": "w4-stargazing-night-at-lake-cachuma",
+   "wk": "w4",
+   "cat": "outdoors",
+   "title": "Stargazing Night at Lake Cachuma",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 6–7:30 PM (book ahead)",
+   "venue": "Cachuma Lake Recreation Area",
+   "hood": "Santa Ynez Valley",
+   "drive": "~30 min",
+   "price": "$55 (unconfirmed)",
+   "ok": false,
+   "why": "A guided night under dark skies over the lake, run by Alta Vista Tours. Booking ahead is required; price is from Visit Santa Barbara, not yet the tour’s own page.",
+   "url": "http://altavistatours.com/under-the-stars/",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "oneoff": true,
+   "iso": "2026-12-18",
+   "new": "2026-12-07"
+  },
+  {
+   "wk": "w3",
+   "cat": "music",
+   "title": "Hélène Grimaud: The Last Testament",
+   "day": "MON",
+   "d": "14",
+   "mon": "DEC",
+   "when": "Mon Dec 14 · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$17–$78 (+$3 fee)",
+   "ok": true,
+   "why": "A one-night solo recital by one of the world’s great pianists: Mozart, late Beethoven and Schubert in a 600-seat room.",
+   "url": "https://www.lobero.org/events/helenegrimaud26/",
+   "src": "Lobero Theatre",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Hélène Grimaud"
+   ],
+   "oneoff": true,
+   "midweek": true,
+   "id": "w3-helene-grimaud-the-last-testament",
+   "new": "2026-12-08"
+  }
+ ],
+ "later": [
+  {
+   "id": "later-2026-12-31-new-year-s-eve-with-the-symphony",
+   "cat": "music",
+   "title": "New Year’s Eve with the Symphony",
+   "date": "2026-12-31",
+   "when": "Thu · 8:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "A dressed-up way to ring in the new year, then State Street after.",
+   "url": "https://ticketing.granadasb.org/21752",
+   "src": "Santa Barbara Symphony",
+   "ok": true,
+   "names": []
+  },
+  {
+   "id": "later-2027-01-08-big-bad-voodoo-daddy",
+   "cat": "music",
+   "title": "Big Bad Voodoo Daddy",
+   "date": "2027-01-08",
+   "when": "Fri · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Swing revival at full volume. Hard to sit still.",
+   "url": "https://www.independent.com/event-category/music-live/",
+   "src": "SB Independent",
+   "ok": false,
+   "names": [
+    "Big Bad Voodoo Daddy"
+   ]
+  },
+  {
+   "id": "later-2027-01-22-lara-downes-with-imani-perry-sounds-like-america",
+   "cat": "books",
+   "title": "Lara Downes with Imani Perry: “Sounds Like America”",
+   "date": "2027-01-22",
+   "when": "Fri · 7:30 PM",
+   "venue": "Campbell Hall, UCSB",
+   "hood": "Isla Vista",
+   "why": "A pianist and a writer in conversation, with music, from UCSB Arts & Lectures.",
+   "url": "https://chaucersbooks.com/event/2027-01-22/lara-downes-imani-perry-sounds-america-musical-conversation",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "Lara Downes",
+    "Imani Perry"
+   ]
+  },
+  {
+   "id": "later-2027-01-23-the-planets",
+   "cat": "music",
+   "title": "The Planets: Santa Barbara Symphony",
+   "date": "2027-01-23",
+   "when": "Sat · 7:30 PM (also Sun Jan 24, 3 PM)",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "Holst’s suite, big and loud in the Granada.",
+   "url": "https://ticketing.granadasb.org/overview/21753",
+   "src": "Santa Barbara Symphony",
+   "ok": true,
+   "names": [],
+   "end": "2027-01-24"
+  },
+  {
+   "id": "later-2027-01-26-yiyun-li-in-conversation-with-pico-iyer",
+   "cat": "books",
+   "title": "Yiyun Li in conversation with Pico Iyer",
+   "date": "2027-01-26",
+   "when": "Tue · 7:30 PM",
+   "venue": "Campbell Hall, UCSB",
+   "hood": "Isla Vista",
+   "why": "A Pulitzer-winning novelist with Santa Barbara’s own Pico Iyer.",
+   "url": "https://chaucersbooks.com/event/2027-01-26/pulitzer-prize-winning-author-yiyun-li-conversation-pico-iyer-ucsb-arts-lectures",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "Yiyun Li",
+    "Pico Iyer"
+   ],
+   "midweek": true
+  },
+  {
+   "id": "later-2027-01-30-pete-holmes",
+   "cat": "comedy",
+   "title": "Pete Holmes",
+   "date": "2027-01-30",
+   "when": "Sat · time TBC",
+   "venue": "Majestic Ventura Theater",
+   "hood": "Ventura",
+   "why": "Joyful, silly stand-up in a grand old theater.",
+   "url": "https://www.songkick.com/concerts/43438885-pete-holmes-at-majestic-ventura-theater",
+   "src": "Majestic Ventura Theater (via Songkick)",
+   "ok": false,
+   "names": [
+    "Pete Holmes"
+   ]
+  },
+  {
+   "id": "later-2027-01-31-anne-applebaum-history-memory-and-power",
+   "cat": "books",
+   "title": "Anne Applebaum: History, Memory and Power",
+   "date": "2027-01-31",
+   "when": "Sun · 7:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The Pulitzer-winning historian on democracy and autocracy, from Arts & Lectures.",
+   "url": "https://chaucersbooks.com/event/2027-01-31/anne-applebaum-presented-ucsb-arts-lectures",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "Anne Applebaum"
+   ]
+  },
+  {
+   "id": "later-2027-01-31-here-there-nowhere-landscape-variations",
+   "cat": "museum",
+   "title": "Here, There, Nowhere: Landscape Variations",
+   "date": "2027-01-31",
+   "when": "Opens Sun Jan 31",
+   "venue": "Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "why": "A new landscape show at SBMA, through May 30.",
+   "url": "https://www.sbma.net/exhibitions/here-there-nowhere-landscape-variations",
+   "src": "Santa Barbara Museum of Art",
+   "ok": true,
+   "names": [],
+   "end": "2027-05-30"
+  },
+  {
+   "id": "later-2027-02-03-santa-barbara-international-film-festival",
+   "cat": "film",
+   "title": "Santa Barbara International Film Festival",
+   "date": "2027-02-03",
+   "when": "Feb 3–13",
+   "venue": "Arlington Theatre and around downtown",
+   "hood": "Downtown",
+   "why": "Eleven days of films and big-name tributes downtown. The lineup lands in January.",
+   "url": "https://www.independent.com/2026/04/14/santa-barbara-international-film-festival-sets-dates-for-2027-edition-42nd-annual-festival-to-run-february-3-13-2027/",
+   "src": "SB Independent",
+   "ok": true,
+   "names": [],
+   "onsale": "Passes on sale now",
+   "end": "2027-02-13"
+  },
+  {
+   "id": "later-2027-02-09-death-from-above-1979",
+   "cat": "music",
+   "title": "Death From Above 1979",
+   "date": "2027-02-09",
+   "when": "Tue · time TBC",
+   "venue": "Ventura Music Hall",
+   "hood": "Ventura",
+   "why": "Two-piece dance-punk, very loud, in a small room.",
+   "url": "https://app.songkick.com/concerts/43231892-death-from-above-1979-at-ventura-music-hall",
+   "src": "Ventura Music Hall (via Songkick)",
+   "ok": false,
+   "names": [
+    "Death From Above 1979"
+   ],
+   "midweek": true
+  },
+  {
+   "id": "later-2027-02-13-john-williams-more-star-wars-50",
+   "cat": "music",
+   "title": "John Williams & More! STAR WARS @50",
+   "date": "2027-02-13",
+   "when": "Sat · 7:30 PM (also Sun Feb 14, 3 PM)",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The Symphony marks fifty years of Star Wars with the scores live.",
+   "url": "https://ticketing.granadasb.org/overview/21754",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [],
+   "end": "2027-02-14"
+  },
+  {
+   "id": "later-2027-02-19-michael-pollan-with-pico-iyer",
+   "cat": "books",
+   "title": "Michael Pollan with Pico Iyer",
+   "date": "2027-02-19",
+   "when": "Fri · 7:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "Pollan on food, plants and the mind, with Pico Iyer, at the Granada.",
+   "url": "https://chaucersbooks.com/event/2027-02-19/michael-pollan-pico-iyer-presented-ucsb-arts-lectures",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "Michael Pollan",
+    "Pico Iyer"
+   ]
+  },
+  {
+   "id": "later-2027-02-24-jazz-at-lincoln-center-orchestra-with-wynton-marsalis",
+   "cat": "music",
+   "title": "Jazz at Lincoln Center Orchestra with Wynton Marsalis",
+   "date": "2027-02-24",
+   "when": "Wed · 7:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "One of the best big bands anywhere, one night only.",
+   "url": "https://ticketing.granadasb.org/22751",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": []
+  },
+  {
+   "id": "later-2027-04-18-friendswithyou-sonarium",
+   "cat": "museum",
+   "title": "FriendsWithYou: Sonarium",
+   "date": "2027-04-18",
+   "when": "Opens Sun Apr 18",
+   "venue": "Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "why": "An immersive sound-and-light installation by the art duo FriendsWithYou.",
+   "url": "https://www.sbma.net/exhibitions/friendswithyou-sonarium",
+   "src": "Santa Barbara Museum of Art",
+   "ok": true,
+   "names": [],
+   "end": "2028-01-02"
+  },
+  {
+   "id": "later-2027-04-20-yuja-wang-piano",
+   "cat": "music",
+   "title": "Yuja Wang, piano",
+   "date": "2027-04-20",
+   "when": "Tue · 7 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "A solo recital from one of the most exciting pianists alive.",
+   "url": "https://ticketing.granadasb.org/22762",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": []
+  },
+  {
+   "id": "later-2027-06-04-stewart-copeland",
+   "cat": "music",
+   "title": "Stewart Copeland",
+   "date": "2027-06-04",
+   "when": "Fri · time TBC",
+   "venue": "Santa Barbara Bowl",
+   "hood": "Riviera",
+   "why": "The Police’s drummer at the Bowl, the first announced show of its 2027 season.",
+   "url": "https://songkick.com/concerts/43511672-stewart-copeland-at-santa-barbara-bowl",
+   "src": "Santa Barbara Bowl (via Songkick)",
+   "ok": false,
+   "names": [
+    "Stewart Copeland"
+   ]
+  }
+ ],
+ "games": [],
+ "laterIntro": "The longer view, about 6 months out, grouped by month. Items marked unconfirmed come from listings sites, not yet the official page.",
+ "panels": [
+  {
+   "title": "Good to know",
+   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>The Parade of Lights</b> closes Stearns Wharf to cars at 3:30 PM on Dec 13.</li><li><b>Visit Santa Barbara</b> still lists last year’s Parade of Lights date (Dec 14). This year’s is Sun Dec 13.</li></ol>"
+  }
+ ],
+ "booknow": [
+  {
+   "id": "w3-the-milk-carton-kids-holiday-tour-with-vera-sola",
+   "title": "The Milk Carton Kids",
+   "note": "A small theater for a touring duo; premium seats include a courtyard reception.",
+   "tix": "https://checkout.lobero.com/22924"
+  },
+  {
+   "id": "later-2027-02-19-michael-pollan-with-pico-iyer",
+   "title": "Michael Pollan with Pico Iyer",
+   "note": "Arts & Lectures’ big Granada talks are likely to sell out.",
+   "tix": "https://chaucersbooks.com/event/2027-02-19/michael-pollan-pico-iyer-presented-ucsb-arts-lectures"
+  },
+  {
+   "id": "later-2027-02-13-john-williams-more-star-wars-50",
+   "title": "STAR WARS @50 with the Symphony",
+   "note": "Film-score nights at the Granada tend to sell out early.",
+   "tix": "https://ticketing.granadasb.org/overview/21754"
+  }
+ ],
+ "sources": [
+  [
+   "Theaters & venues",
+   [
+    [
+     "Lobero Theatre",
+     "lobero.org"
+    ],
+    [
+     "The Granada Theatre",
+     "granadasb.org"
+    ],
+    [
+     "Santa Barbara Symphony",
+     "thesymphony.org"
+    ],
+    [
+     "SOhO Music Club (via Songkick)",
+     "songkick.com"
+    ],
+    [
+     "Santa Barbara Bowl (via Songkick)",
+     "songkick.com"
+    ],
+    [
+     "Ventura Music Hall (via Songkick)",
+     "songkick.com"
+    ],
+    [
+     "Majestic Ventura Theater (via Songkick)",
+     "songkick.com"
+    ]
+   ]
+  ],
+  [
+   "Calendars",
+   [
+    [
+     "Visit Santa Barbara",
+     "santabarbaraca.com"
+    ],
+    [
+     "City of Santa Barbara",
+     "santabarbaraca.gov"
+    ],
+    [
+     "SB Independent",
+     "independent.com"
+    ]
+   ]
+  ],
+  [
+   "Books & talks",
+   [
+    [
+     "Chaucer’s Books",
+     "chaucersbooks.com"
+    ]
+   ]
+  ],
+  [
+   "Museums",
+   [
+    [
+     "Santa Barbara Museum of Art",
+     "sbma.net"
+    ]
+   ]
+  ],
+  [
+   "Sports",
+   [
+    [
+     "UCSB Athletics (ESPN schedule)",
+     "espn.com"
+    ]
+   ]
+  ],
+  [
+   "Outdoors",
+   [
+    [
+     "Sierra Club Santa Barbara (Meetup)",
+     "meetup.com"
+    ]
+   ]
+  ]
+ ],
+ "sourcesOther": [
+  [
+   "Edhat",
+   "edhat.com",
+   "Blocks automated readers; its newsletter is read instead (no events in it yet)."
+  ],
+  [
+   "SOhO’s own site",
+   "sohosb.com",
+   "Its calendar is drawn by JavaScript, so it’s read through Songkick instead."
+  ],
+  [
+   "UCSB Arts & Lectures",
+   "artsandlectures.ucsb.edu",
+   "Blocks automated readers; its events come through Chaucer’s Books."
+  ],
+  [
+   "Land Trust for Santa Barbara County",
+   "sblandtrust.org",
+   "Its calendar is drawn by JavaScript."
+  ],
+  [
+   "The Scout Guide",
+   "thescoutguide.com",
+   "Page errors."
+  ],
+  [
+   "Tock (winery events)",
+   "exploretock.com",
+   "Blocks automated readers."
+  ]
+ ],
+ "sourceRun": {
+  "at": "2026-12-09",
+  "ok": [
+   "Lobero Theatre",
+   "The Granada Theatre",
+   "Santa Barbara Symphony",
+   "SOhO Music Club (via Songkick)",
+   "Santa Barbara Bowl (via Songkick)",
+   "Ventura Music Hall (via Songkick)",
+   "Majestic Ventura Theater (via Songkick)",
+   "Visit Santa Barbara",
+   "City of Santa Barbara",
+   "SB Independent",
+   "Chaucer’s Books",
+   "Santa Barbara Museum of Art",
+   "UCSB Athletics (ESPN schedule)",
+   "Sierra Club Santa Barbara (Meetup)"
+  ],
+  "partly": [
+   {
+    "name": "SB Independent",
+    "why": "Only the first pages of its calendar loaded."
+   }
+  ],
+  "failed": [
+   {
+    "name": "Edhat",
+    "why": "Blocks automated readers."
+   },
+   {
+    "name": "SOhO’s own site",
+    "why": "Its calendar is drawn by JavaScript, so it’s read through Songkick instead."
+   },
+   {
+    "name": "UCSB Arts & Lectures",
+    "why": "Blocks automated readers; its events come through Chaucer’s Books."
+   },
+   {
+    "name": "Land Trust for Santa Barbara County",
+    "why": "Its calendar is drawn by JavaScript."
+   },
+   {
+    "name": "The Scout Guide",
+    "why": "Page errors."
+   },
+   {
+    "name": "Tock (winery events)",
+    "why": "Blocks automated readers."
+   }
+  ],
+  "ts": "2026-12-09T04:37:39-08:00"
+ }
+}
