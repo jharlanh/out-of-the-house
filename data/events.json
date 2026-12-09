@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "scoring": 1,
  "headline": "Today through Dec 20",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Tue Dec 8, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Wed Dec 9, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w3",
    "name": "Weeknights (midweek)",
-   "range": "Tue Dec 8 – Thu Dec 10",
-   "note": "Still a strong weeknight run: Pete Holmes at Dynasty Typewriter Wednesday is the one, with Judd Apatow’s Largo benefit and Kamasi Washington tonight."
+   "range": "Wed Dec 9 – Thu Dec 10",
+   "note": "Two good weeknights: Comedy Crush (Glaser, Shlesinger, Jeselnik) and Dana Carvey tonight, Billy Bob Thornton Thursday."
   },
   {
    "id": "w4",
@@ -21,21 +21,16 @@
    "id": "w5",
    "name": "Weeknights (midweek)",
    "range": "Mon Dec 14 – Thu Dec 17",
-   "note": "Comedy-heavy: Demetri Martin and Jeselnik Monday; Tuesday stacks Ray Romano with Jay Leno, the Anniewood bill and Chris Fleming; Watkins Family Hour at Largo Thursday."
+   "note": "Comedy-heavy: Demetri Martin and Jeselnik Monday; Tuesday stacks Ray Romano, Jay Leno and Sebastian Maniscalco, the Anniewood bill and Chris Fleming; Kim Petras at the Palladium Thursday."
   },
   {
    "id": "w6",
    "name": "Dec 18–20",
    "range": "Fri Dec 18 – Sun Dec 20",
-   "note": "Lucius at Largo is the one to book; Nochebuena at the Soraya and Stevie Wonder fill Saturday. Thin for beaches this weekend."
+   "note": "Lucius at Largo is the one to book; Tim Allen at the Laugh Factory Friday, Nochebuena and Stevie Wonder Saturday, a stacked Comedy Store bill Sunday. Thin for beaches."
   }
  ],
  "curated": [
-  {
-   "title": "Pete Holmes",
-   "tag": "Comedy",
-   "why": "Pete Holmes’s own late set at Dynasty Typewriter, a full hour for under $30."
-  },
   {
    "title": "Lucius: “A History Worth Repeating”, songs and stories",
    "tag": "Intimate show",
@@ -82,16 +77,6 @@
    "title": "Manhattan Beach Holiday Fireworks",
    "tag": "Beach day",
    "why": "Fireworks over the ocean at one of your beaches, after an afternoon on the sand. You hearted the stroll; this is the bigger night."
-  },
-  {
-   "title": "Judd Apatow and Fred Armisen present “an absolute LEGEND”",
-   "tag": "One night only",
-   "why": "A Largo benefit with Apatow and Armisen bringing out a mystery legend. The kind of night people talk about after."
-  },
-  {
-   "title": "Kamasi Washington",
-   "tag": "Midweek special",
-   "why": "His first Disney Hall show in a decade. Big, spiritual jazz in the best room in town."
   },
   {
    "title": "King Harbor Holiday Boat Parade",
@@ -166,6 +151,18 @@
    "tag": "Comedy",
    "spare": true,
    "why": "Chris Fleming, fresh off his HBO special, with friends in Largo’s small room. $40."
+  },
+  {
+   "title": "Tim Allen LIVE",
+   "tag": "Comedy",
+   "why": "Tim Allen in a 300-seat club instead of a theater: Friday night at the Laugh Factory.",
+   "spare": true
+  },
+  {
+   "title": "Kim Petras: Detour",
+   "tag": "Midweek",
+   "why": "You’ve played her 33 times this year. Her only LA date, in the Palladium ballroom.",
+   "spare": true
   }
  ],
  "events": [
@@ -284,46 +281,6 @@
     "why": "Dogs are on your Animals list.",
     "src": "Taste Profile · Animals: Dogs"
    }
-  },
-  {
-   "wk": "w3",
-   "cat": "music",
-   "title": "Kamasi Washington",
-   "day": "TUE",
-   "d": "8",
-   "mon": "DEC",
-   "when": "Tue Dec 8 · 8 PM",
-   "venue": "Walt Disney Concert Hall",
-   "hood": "Downtown",
-   "drive": "~30 min",
-   "price": "From $101",
-   "ok": true,
-   "why": "LA’s jazz giant in Disney Hall, his first LA show there in a decade. The sound of that room with his big band is a rare thing.",
-   "url": "https://www.laphil.com/events/instances/sv7wtcct/2026-12-08/kamasi-washington-29mjhmnq",
-   "valley": false,
-   "new": "2026-11-30",
-   "midweek": true,
-   "match": {
-    "t": "like",
-    "n": 2,
-    "why": "You’ve played “Street Fighter Mas” 4 times, and he’s Thundercat’s longtime collaborator (you have Thundercat in your plays).",
-    "src": "Spotify: 4 plays"
-   },
-   "spotify": {
-    "song": "Street Fighter Mas",
-    "artist": "Kamasi Washington",
-    "url": "https://open.spotify.com/track/2kTWcP2fid9TKLdcRuiAq4",
-    "src": "played",
-    "plays": 4
-   },
-   "guess": {
-    "e": 1
-   },
-   "names": [
-    "Kamasi Washington"
-   ],
-   "oneoff": true,
-   "id": "w3-kamasi-washington"
   },
   {
    "wk": "w3",
@@ -588,14 +545,14 @@
    "day": "SAT",
    "d": "12",
    "mon": "DEC",
-   "when": "Sat Dec 12 · 10 AM–5 PM (also Sun)",
+   "when": "Sat Dec 12 · 11 AM–5 PM (also Sun)",
    "venue": "San Fernando Blvd",
    "hood": "Downtown Burbank",
    "drive": "~15 min",
    "price": "Free",
-   "ok": false,
-   "why": "170+ independent artists on Burbank’s main street. You hearted the Small Wonders and animators’ markets, so this is that, much bigger. (Hours from the fair’s usual schedule; check the site.)",
-   "url": "https://www.jackalopeartfair.com/burbank",
+   "ok": true,
+   "why": "170+ independent artists on Burbank’s main street (the Downtown Burbank Winter Arts Festival). You hearted the Small Wonders and animators’ markets, so this is that, much bigger. Free.",
+   "url": "https://visitburbank.com/events/winter-arts-festival/",
    "valley": true,
    "new": "2026-11-30",
    "end": "2026-12-13",
@@ -694,10 +651,10 @@
    "wk": "w3",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "TUE",
-   "d": "8",
+   "day": "WED",
+   "d": "9",
    "mon": "DEC",
-   "when": "Tue Dec 8 · 3–10 PM",
+   "when": "Wed Dec 9 · 3–10 PM",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -708,70 +665,16 @@
    "valley": false,
    "end": "2027-01-03",
    "guess": {
-    "h": 2,
     "e": 1
    },
    "names": [],
    "new": "2026-12-03",
-   "id": "w2-holiday-ice-rink-at-pershing-square"
-  },
-  {
-   "wk": "w3",
-   "cat": "comedy",
-   "title": "Mark Hayes & Friends: Nikki Glaser, Jack Whitehall, Craig Robinson & more",
-   "day": "TUE",
-   "d": "8",
-   "mon": "DEC",
-   "when": "Tue Dec 8 · 9:30 PM",
-   "venue": "Hollywood Improv, Main Room",
-   "hood": "Melrose",
-   "drive": "~25 min",
-   "price": "From $26",
-   "ok": true,
-   "midweek": true,
-   "why": "Three big names on one Tuesday bill: Nikki Glaser, Jack Whitehall and Craig Robinson. A late one, but stacked.",
-   "url": "https://improv.com/hollywood/event/mark+hayes+%26+friends+ft.+nikki+glaser%2c+jack+whitehall%2c+craig+robinson%2c+earthquake%2c+craig+conant%2c+mark+hayes+and+more+tba/14445944/",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "names": [
-    "Nikki Glaser",
-    "Jack Whitehall",
-    "Craig Robinson"
-   ],
-   "new": "2026-12-03",
-   "id": "w3-mark-hayes-friends-nikki-glaser-jack-whitehall-craig-robinson-more"
-  },
-  {
-   "wk": "w3",
-   "cat": "comedy",
-   "title": "Judd Apatow and Fred Armisen present “an absolute LEGEND”",
-   "day": "TUE",
-   "d": "8",
-   "mon": "DEC",
-   "when": "Tue Dec 8 · 8 PM",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$100",
-   "ok": true,
-   "midweek": true,
-   "oneoff": true,
-   "why": "A one-night benefit for Food on Foot, with Apatow and Armisen hosting a mystery legend. Largo surprises tend to be very good.",
-   "url": "https://wl.eventim.us/event/judd-apatow-and-fred-armisen-present-an-absolute-legend/710305?afflky=LargoAtTheCoronet",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "names": [
-    "Judd Apatow",
-    "Fred Armisen"
-   ],
-   "new": "2026-12-03",
-   "id": "w3-judd-apatow-and-fred-armisen-present-an-absolute-legend"
+   "id": "w2-holiday-ice-rink-at-pershing-square",
+   "match": {
+    "t": "liked",
+    "why": "Ice skating is on your Love doing list, and this rink is only up for the holidays.",
+    "src": "Activities: Ice skating"
+   }
   },
   {
    "wk": "w3",
@@ -957,10 +860,10 @@
    "wk": "w3",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "TUE",
-   "d": "8",
+   "day": "WED",
+   "d": "9",
    "mon": "DEC",
-   "when": "Tue Dec 8 · daily to Jan 3",
+   "when": "Wed Dec 9 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -1212,36 +1115,6 @@
     "e": 1
    },
    "id": "w4-geminid-meteor-shower-peak"
-  },
-  {
-   "wk": "w3",
-   "cat": "books",
-   "title": "Rose Smith with Kevin Kwan: “The Shared Life of Egan and Lucian”",
-   "day": "TUE",
-   "d": "8",
-   "mon": "DEC",
-   "when": "Tue Dec 8 · 7–8:30 PM",
-   "venue": "Chevalier’s Books",
-   "hood": "Larchmont",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "midweek": true,
-   "why": "A debut-novel launch with Kevin Kwan (Crazy Rich Asians) in conversation and Wendie Malick reading, at LA’s oldest indie bookstore.",
-   "url": "https://www.chevaliersbooks.com/events",
-   "valley": false,
-   "find": true,
-   "names": [
-    "Rose Smith",
-    "Kevin Kwan",
-    "Wendie Malick"
-   ],
-   "guess": {
-    "h": 2,
-    "e": 2
-   },
-   "new": "2026-12-05",
-   "id": "w3-rose-smith-with-kevin-kwan-the-shared-life-of-egan-and-lucian"
   },
   {
    "wk": "w3",
@@ -1509,10 +1382,10 @@
    "wk": "w3",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "TUE",
-   "d": "8",
+   "day": "WED",
+   "d": "9",
    "mon": "DEC",
-   "when": "Tue Dec 8 · 3 PM or 7:30 PM (daily through Thu Dec 17)",
+   "when": "Wed Dec 9 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -1650,7 +1523,7 @@
    "when": "Tue Dec 15 · 7:30 PM",
    "venue": "Hollywood Improv, Main Room",
    "hood": "Melrose",
-   "why": "You hearted Ray Romano’s Dec 4 show, and he’s no longer named on it. Here he is, confirmed, with Nikki Glaser and Jay Leno.",
+   "why": "You hearted Ray Romano’s Dec 4 show, and here he is, confirmed, with Nikki Glaser, Jay Leno and now Sebastian Maniscalco added to the bill.",
    "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+ray+romano%2c+jay+leno%2c+brian+monarch+and+very+special+guests/14390444/",
    "ok": true,
    "new": "2026-11-30",
@@ -1658,7 +1531,8 @@
    "names": [
     "Ray Romano",
     "Nikki Glaser",
-    "Jay Leno"
+    "Jay Leno",
+    "Sebastian Maniscalco"
    ],
    "drive": "~25 min",
    "id": "later-2026-12-15-tonight-at-the-improv-ray-romano-nikki-glaser-jay-leno",
@@ -2217,16 +2091,139 @@
    "find": true,
    "new": "2026-12-08",
    "id": "w5-watkins-family-hour-holiday-show"
+  },
+  {
+   "wk": "w5",
+   "cat": "music",
+   "title": "Kim Petras: Detour",
+   "day": "THU",
+   "d": "17",
+   "mon": "DEC",
+   "when": "Thu Dec 17 · 7 PM",
+   "venue": "Hollywood Palladium",
+   "hood": "Hollywood",
+   "drive": "~20 min",
+   "price": "From ~$129 (Ticketmaster)",
+   "ok": false,
+   "why": "Big, glossy dance-pop in the Palladium’s ballroom, her only LA date on this tour. Thoom and Mixed Feelings open. (Date from the Ticketmaster listing; the Palladium page didn’t load, so check the time.)",
+   "url": "https://www.ticketmaster.com/mixed-feelings-presents-kim-petras-detour-hollywood-california-12-17-2026/event/090065371323C327",
+   "valley": false,
+   "midweek": true,
+   "names": [
+    "Kim Petras"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "You’ve played Kim Petras 33 times this past year, “Detour” among them.",
+    "src": "Spotify: 33 plays in the last 12 months"
+   },
+   "guess": {
+    "e": 1
+   },
+   "spotify": {
+    "song": "Detour",
+    "artist": "Kim Petras",
+    "url": "https://open.spotify.com/track/4n2Gy75q4SgNuq5ZUKxnq3",
+    "src": "played",
+    "plays": 6
+   },
+   "new": "2026-12-09",
+   "id": "w5-kim-petras-detour"
+  },
+  {
+   "wk": "w6",
+   "cat": "comedy",
+   "title": "Tim Allen LIVE",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 8 PM",
+   "venue": "Laugh Factory",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Tim Allen doing a full set in the Laugh Factory’s small room, the club where he started out in LA. He plays theaters on tour, so this is a rare close-up. 21+.",
+   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002823268310",
+   "valley": false,
+   "names": [
+    "Tim Allen"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 2
+   },
+   "new": "2026-12-09",
+   "id": "w6-tim-allen-live"
+  },
+  {
+   "wk": "w6",
+   "cat": "comedy",
+   "title": "Shimmy Shimmy Ya: Josh Adam Meyers with Nikki Glaser, Craig Robinson, David Spade",
+   "day": "SUN",
+   "d": "20",
+   "mon": "DEC",
+   "when": "Sun Dec 20 · 7:30 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "A stacked Sunday Main Room bill: Nikki Glaser, Craig Robinson and David Spade with host Josh Adam Meyers and Justine Marino. A good way to close out a quiet weekend. (Listed on the Store’s calendar; open it there for tickets.)",
+   "url": "https://thecomedystore.com/calendar/by-month/2026-12",
+   "valley": false,
+   "names": [
+    "Josh Adam Meyers",
+    "Nikki Glaser",
+    "Craig Robinson",
+    "David Spade",
+    "Justine Marino"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "new": "2026-12-09",
+   "id": "w6-shimmy-shimmy-ya-josh-adam-meyers-with-nikki-glaser-craig-robinson-david-spad"
+  },
+  {
+   "wk": "w4",
+   "cat": "outdoors",
+   "title": "WeHo Winter Ice Rink opens",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · opens, weekdays from 4 PM",
+   "venue": "West Hollywood Park, Great Lawn",
+   "hood": "West Hollywood",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "A holiday-only outdoor rink, closer than downtown’s, opening Friday with a grand-opening ceremony and the Rainbow District Winter Market (4–9 PM). Runs daily to Jan 3. (Weekday hours from a roundup; the rink’s page doesn’t list them yet.)",
+   "url": "https://wehoicerink.simpletix.com",
+   "valley": false,
+   "end": "2027-01-03",
+   "names": [],
+   "match": {
+    "t": "liked",
+    "why": "Ice skating is on your Love doing list, and this rink is only up for the holidays.",
+    "src": "Activities: Ice skating"
+   },
+   "guess": {
+    "e": 1
+   },
+   "new": "2026-12-09",
+   "id": "w4-weho-winter-ice-rink-opens"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Tracked comics:</b> Pete Holmes (you hearted his Dynasty set Wednesday) still has Largo Jan 6 and Feb 24 and Ventura Jan 30 as cards. Bill Burr, Shane Gillis, Jeff Arcuri and Geoffrey Asmus: no new LA dates.</li>\n<li><b>Sold out since yesterday:</b> Dave Attell’s Tuesday show (tonight), so his card is gone; Ray Lau (Wed and Thu) and Joe Dombrowski are sold out or waitlist at the Store, Improv and Laugh Factory.</li>\n<li><b>Third Eye Blind at the Hollywood Bowl, Tue Jun 15, 2027</b> came in as a Bandsintown alert. It’s on Further out as unconfirmed until the Bowl posts it.</li>\n<li><b>Best Friends LA is waiving adoption fees through Dec 31</b> at its Mission Hills and West LA centers.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Tracked comics:</b> Bill Burr, Shane Gillis, Jeff Arcuri, Geoffrey Asmus and Pete Holmes: no new LA dates. Pete Holmes still has Largo Jan 6 and Feb 24 and Ventura Jan 30 on Further out.</li>\n<li><b>Bandsintown alerts:</b> MGMT (you’ve played them 136 times) has a DJ set, not a concert, Sat Feb 6 at “PS Studio”; not a card until a venue page confirms where. Beck at the Dolby May 8 and Passion Pit in Ventura Apr 16 were also announced.</li>\n<li><b>Changed since yesterday:</b> Sebastian Maniscalco joined Tuesday’s Ray Romano and Jay Leno bill at the Improv. Jackalope’s Burbank fair is confirmed, 11 AM–5 PM both days.</li>\n<li><b>Slayyyter presale is today (Dec 9)</b> for her July Kia Forum date.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> We Like LA (week of Dec 7), Secret LA. Comedy: Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter. Music: Troubadour, The Bellwether. Books: Book Soup, Skylight. Museums: LACMA, Hammer, Performance Art Museum. Meetup groups (5). Newsletters (email): 4 messages, 1 tip used (Third Eye Blind). Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today</b> (read Dec 3–7): TimeOut, DoLA, LAMag, Discover LA, SFV Local, Flappers, The Wiltern, Chevalier’s, Vroman’s, Getty, MOCA, The Broad, animal shelters, beach-city calendars, movie theaters. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> We Like LA (week of Dec 7 + December list), Secret LA (Dec 11–13), Discover LA, SFV Local. Comedy: Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter, Flappers (nothing posted). Museums: Getty, MOCA. Movies: Vista. Meetup groups (5). Newsletters (email): 6 Bandsintown alerts, 0 picks. Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Thrillist, BucketListers, Hollywood Palladium (page error), Santa Monica Pier events page (error), Ticketmaster. TimeOut still shows last weekend (Dec 4–6). <b>Not re-read today</b> (read Dec 3–8): DoLA, LAMag, Troubadour, Wiltern, Bellwether, bookstores, LACMA, Broad, Hammer, animal shelters, beach-city calendars, New Beverly. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -4420,7 +4417,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "through": "2026-12-20",
   "theaters": [
    {
@@ -5136,15 +5133,6 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-08",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-09",
     "times": [
      "7:30 PM"
@@ -5258,18 +5246,6 @@
     "tag": "Live podcast",
     "note": "House of R live taping with Mallory Rubin and Joanna Robinson; costumes encouraged",
     "url": "https://www.americancinematheque.com/now-showing/house-of-r-presents-the-lord-of-the-rings-the-fellowship-of-the-ring-12-13-2026/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-08",
-    "times": [
-     "11 AM",
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
     "film": "cliff-booth",
@@ -5520,7 +5496,7 @@
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    }
   ],
-  "note": "Times read Mon Dec 7 from the New Beverly schedule and the Vista’s session list (Vista posts through Dec 30); American Cinematheque featured screenings read from its homepage. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "Vista times re-read Wed Dec 9 from its session list (Cliff Booth runs there through Dec 17); New Beverly times are from the Mon Dec 7 read. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -5603,36 +5579,43 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-08",
+  "at": "2026-12-09",
   "ok": [
    "We Like LA",
    "Secret Los Angeles",
+   "Discover LA",
+   "SFV Local",
    "The Comedy Store",
    "Hollywood Improv",
    "Laugh Factory",
    "Largo",
    "Dynasty Typewriter",
-   "Troubadour",
-   "The Bellwether",
-   "Book Soup",
-   "Hammer Museum",
+   "MOCA",
    "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "Skylight Books",
-    "why": "No events posted for December."
+    "name": "TimeOut LA",
+    "why": "Its weekend page still showed Dec 4–6."
    },
    {
-    "name": "LACMA",
-    "why": "Only kids’ workshops listed for the next two weeks."
+    "name": "Flappers",
+    "why": "No headliner shows posted for the next two weeks."
+   },
+   {
+    "name": "Getty",
+    "why": "No talks or events posted for the next two weeks."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
+   },
+   {
+    "name": "Hollywood Palladium",
+    "why": "Its events page returned an error."
    },
    {
     "name": "Ticketmaster",
