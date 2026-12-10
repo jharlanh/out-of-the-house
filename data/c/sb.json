@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Wed Dec 9, 2026, 4:45 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Thu Dec 10, 2026, 4:45 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2026-12-20",
  "weeks": [
   {
    "id": "w1",
    "name": "Weeknights (midweek)",
-   "range": "Mon Dec 7 – Thu Dec 10",
-   "note": "Still good midweek: Demetri Martin at the Lobero and OCEAN with the Symphony tonight, Jake Shimabukuro Thursday, plus a free ocean festival at the library."
+   "range": "Thu Dec 10",
+   "note": "Tonight: Jake Shimabukuro’s holiday ukulele show at the Lobero, and the free Ocean Stories Festival at the library until 6."
   },
   {
    "id": "w2",
@@ -58,14 +58,14 @@
    "why": "A one-time author talk at the town’s favorite independent bookstore."
   },
   {
-   "title": "Demetri Martin: Standup Comedy for Christmas",
-   "tag": "Comedy",
-   "why": "One of the sharpest one-liner comics, in a 600-seat theater."
-  },
-  {
    "title": "Ocean Stories Festival",
    "tag": "Free",
    "why": "A free one-day ocean festival at the Central Library."
+  },
+  {
+   "title": "The Nutcracker: State Street Ballet",
+   "tag": "Holiday ballet",
+   "why": "State Street Ballet’s Nutcracker at the Granada: the city’s holiday ballet, four shows only, Dec 18 to 20."
   }
  ],
  "events": [
@@ -73,8 +73,8 @@
    "wk": "w1",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "TUE",
-   "d": "8",
+   "day": "THU",
+   "d": "10",
    "mon": "DEC",
    "when": "Nightly through Jan 10 · evening hours",
    "venue": "Santa Barbara Zoo",
@@ -97,8 +97,8 @@
    "wk": "w1",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "TUE",
-   "d": "8",
+   "day": "THU",
+   "d": "10",
    "mon": "DEC",
    "when": "Daily · 3–11 PM",
    "venue": "Pearl Social",
@@ -121,8 +121,8 @@
    "wk": "w1",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "TUE",
-   "d": "8",
+   "day": "THU",
+   "d": "10",
    "mon": "DEC",
    "when": "Through Sun Jan 3",
    "venue": "Santa Barbara Museum of Art",
@@ -142,60 +142,6 @@
    "end": "2027-01-03",
    "limited": true,
    "id": "w1-cassatt-friends-at-sbma",
-   "new": "2026-12-04"
-  },
-  {
-   "wk": "w1",
-   "cat": "comedy",
-   "title": "Demetri Martin: Standup Comedy for Christmas",
-   "day": "WED",
-   "d": "9",
-   "mon": "DEC",
-   "when": "Wed Dec 9 · 7:30 PM",
-   "venue": "Lobero Theatre",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "$50–$160",
-   "ok": true,
-   "why": "Deadpan one-liners and drawings on a big pad, in the prettiest small theater in town.",
-   "url": "https://www.lobero.org/events/demetri-martin-2/",
-   "src": "Lobero Theatre",
-   "guess": {
-    "h": 2
-   },
-   "names": [
-    "Demetri Martin"
-   ],
-   "oneoff": true,
-   "midweek": true,
-   "id": "w2-demetri-martin-standup-comedy-for-christmas",
-   "new": "2026-12-04"
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "OCEAN in Concert: the film, with the Santa Barbara Symphony",
-   "day": "WED",
-   "d": "9",
-   "mon": "DEC",
-   "when": "Wed Dec 9 · 7 PM",
-   "venue": "The Granada Theatre",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "David Attenborough’s OCEAN on the big screen with the Symphony playing the score live. Very Santa Barbara.",
-   "url": "https://thesymphony.org/concerts-events/orchestra-concerts/",
-   "src": "Santa Barbara Symphony",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "David Attenborough"
-   ],
-   "oneoff": true,
-   "midweek": true,
-   "id": "w2-ocean-in-concert-the-film-with-the-santa-barbara-s",
    "new": "2026-12-04"
   },
   {
@@ -223,32 +169,6 @@
    "oneoff": true,
    "midweek": true,
    "id": "w2-jake-shimabukuro-holidays-in-hawaii",
-   "new": "2026-12-04"
-  },
-  {
-   "wk": "w1",
-   "cat": "music",
-   "title": "Jonathan Richman",
-   "day": "WED",
-   "d": "9",
-   "mon": "DEC",
-   "when": "Wed Dec 9 · time TBC",
-   "venue": "Ventura Music Hall",
-   "hood": "Ventura",
-   "drive": "~35 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "The Modern Lovers founder, now a gentle, funny troubadour with drummer Tommy Larkins. Every show is different.",
-   "url": "https://app.songkick.com/concerts/43409894-jonathan-richman-at-ventura-music-hall",
-   "src": "Ventura Music Hall (via Songkick)",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "Jonathan Richman"
-   ],
-   "midweek": true,
-   "id": "w2-jonathan-richman",
    "new": "2026-12-04"
   },
   {
@@ -548,7 +468,7 @@
    "url": "https://ticketing.granadasb.org/overview/22603",
    "src": "The Granada Theatre",
    "guess": {
-    "h": 1
+    "h": 2
    },
    "names": [],
    "end": "2026-12-20",
@@ -1035,7 +955,7 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-09",
+  "at": "2026-12-10",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1084,6 +1004,6 @@
     "why": "Blocks automated readers."
    }
   ],
-  "ts": "2026-12-09T04:37:39-08:00"
+  "ts": "2026-12-10T04:37:44-08:00"
  }
 }
