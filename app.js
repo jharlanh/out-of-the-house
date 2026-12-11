@@ -2532,10 +2532,11 @@ function slotStrip(k){
 }
 // The line above the + pills: the two ways to fill a section in, in that section's words (Harlan, Dec 10, 2026).
 // Rule: one line, naming what to type and what to upload. Shown only while a + pill is still there.
-const SLOT_NOUN={music:'artists',movies:'films or directors',stage:'shows',comedy:'comics',books:'authors or topics',food:'kinds of food events',activities:'things you love doing',fitness:'classes or sports',beaches:'beaches',daytrips:'places',dogs:'animals or breeds',holidays:'holidays'};
+const SLOT_NOUN={music:'artists',movies:'films or directors',stage:'shows',comedy:'comics',books:'authors or topics',food:'kinds of food events',fitness:'classes or sports',beaches:'beaches',daytrips:'places',dogs:'animals or breeds',holidays:'holidays'};
 const SLOT_FILE={music:'your Spotify history',movies:'your IMDb or Letterboxd ratings',books:'your Goodreads list',comedy:'your Netflix history'};
 function slotHow(k,up){
-  if(k==='sports') return 'Tick the teams you follow, or upload any list of teams.';
+  const own={sports:'Tick the teams you follow, or upload any list of teams.',activities:'Type what you love doing or want to try, or tap an idea below.',holidays:'Type the holidays you celebrate, or tap one below.',beaches:'Type beaches you love, or tap one below.',daytrips:'Type places you love, or tap one below.',dogs:'Type animals or breeds you love, or upload any list.'};
+  if(own[k]) return own[k];
   const n=SLOT_NOUN[k]||'names';
   return up?`Type ${n} you love, or upload ${SLOT_FILE[k]||'any list of '+n}.`:`Type ${n} you love, or tap an idea below.`;
 }
