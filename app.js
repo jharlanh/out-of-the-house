@@ -3229,7 +3229,7 @@ $('tastesheet').addEventListener('click',ev=>{
     else {saveActs(love,tries,[n]); toast(`${n} is yours now`)}
     tsRerender(); return}
   const as=t.closest('[data-actsug]'); if(as){const n=as.dataset.actsug; saveActs([...likesOf('activities'),n].filter((x,i,a)=>a.findIndex(y=>nkey(y)===nkey(x))===i),[...triesOf()],[n]); tsRerender('#act-love'); toast(`Added ${n}`); return}
-  const ti=t.closest('[data-tsidea]'); if(ti){const n=ti.dataset.tsidea; saveLikes(tsKind,[...(isGuess(tsKind)?[]:likesOf(tsKind)).filter(x=>nkey(x)!==nkey(n)),n].slice(-60),[n]); tsRerender(); toast(`Added ${n}`); return}
+  const ti=t.closest('[data-tsidea]'); if(ti){const n=ti.dataset.tsidea; saveLikes(tsKind,[...likesOf(tsKind).filter(x=>nkey(x)!==nkey(n)),n].slice(-60),[n]); tsRerender(); toast(`Added ${n}`); return}
   const tr=t.closest('[data-tsrange]'); if(tr){setProfile('daytrips',{range:+tr.dataset.tsrange}); tsRerender(`[data-tsrange="${tr.dataset.tsrange}"]`); return}
   const del=t.closest('[data-tsdel]'); if(del){const l=[...likesOf(tsKind)]; l.splice(+del.dataset.tsdel,1); saveLikes(tsKind,l); tsRerender('#ts-add'); return}
   const mn=t.closest('[data-tsmine]'); if(mn){const l=likesOf(tsKind), n=l[+mn.dataset.tsmine]; saveLikes(tsKind,[...l],[n]); tsRerender(); toast(`${n} is yours now: it counts most`); return}
@@ -3273,9 +3273,10 @@ $('tastesheet').addEventListener('submit',ev=>{
   // Paste a whole list at once: commas, semicolons or new lines split it into names.
   const vs=[...new Set(f.querySelector('input').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,80)).filter(Boolean))]; if(!vs.length) return;
   const low=new Set(vs.map(nkey));
-  // Typing your own names into our starting guess replaces the guess: the list becomes only yours.
-  // (Removing a guess with ✕ keeps the rest, marked as guesses.)
-  const l=[...(isGuess(tsKind)?[]:likesOf(tsKind)).filter(x=>!low.has(nkey(x))),...vs];
+  // Adding your own names keeps our starting guess: the guesses stay (dashed, they count as a like)
+  // and what you typed is added as yours. Only ✕ removes a name. (Dec 11, 2026: Emily added one
+  // artist and lost the five Harlan had told us about, because adding used to replace the guess.)
+  const l=[...likesOf(tsKind).filter(x=>!low.has(nkey(x))),...vs];
   saveLikes(tsKind,l.slice(-60),vs); tsRerender('#ts-add'); if(vs.length>1) toast(`Added ${vs.length} to your list`);
 });
 $('tastesheet').addEventListener('change',async ev=>{
