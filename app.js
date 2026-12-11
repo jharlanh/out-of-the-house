@@ -2362,7 +2362,11 @@ const VENUES_SB={
 // Copy written for LA reads right in any city: "LA dates" becomes "Santa Barbara dates", and the
 // refresh is every morning (Harlan's runs went daily Dec 3, 2026 too).
 const cityText=t=>String(t||'').replace(/(each|every) Monday and Thursday/g,'every morning').replace(/\bLA\b/g,()=>cityName());
-const venuesFor=k=>GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k];
+// Sections where you can name venues (Harlan, Dec 10, 2026: "for most categories"). Where we have no starter list
+// (Food & drink, Health & fitness, a pilot city's Comedy) the block is just the type-in box.
+const VEN_WORD={music:['Venues you like','venues','a venue'],stage:['Theaters you like','theaters','a theater'],comedy:['Clubs you like','clubs','a club'],
+  books:['Bookstores and venues you like','bookstores','a bookstore or venue'],food:['Restaurants and places you like','restaurants','a restaurant or place'],fitness:['Studios and gyms you like','studios','a studio or gym']};
+const venuesFor=k=>{const l=GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k]; return l||(VEN_WORD[k]?[]:null)};
 const VENUES={
   music:['Troubadour','The Wiltern','Hollywood Palladium','The Bellwether','The Roxy','Hollywood Bowl','Greek Theatre','Hollywood Forever','Lodge Room','The Fonda','El Rey','Teragram Ballroom'],
   stage:['Hollywood Pantages','Ahmanson','Mark Taper Forum','Geffen Playhouse','Pasadena Playhouse','The Wallis','El Portal (NoHo)','Kirk Douglas Theatre'],
@@ -2374,7 +2378,7 @@ const VENUES={
 // rules (Food & drink, Health & fitness, Beaches, Day trips name dated things). Written in whats-on-instructions.md.
 const TCOPY={
   music:{h:'Artists we think you like',add:'Add an artist',lede:'Concerts by artists you love, at venues you like.'},
-  movies:{h:'What we think you like',add:'Add a film or director',lede:'New films, revivals and special screenings.'},
+  movies:{h:'What we think you like',add:'Add a film, director or actor',lede:'New films, revivals and special screenings.'},
   sports:{h:'Teams you follow',lede:'Home games for the teams you follow.'},
   stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Plays, musicals, live podcasts and storytelling.'},
   comedy:{h:'Comics you love',add:'Add a comic',lede:'Stand-up and live comedy shows.',track:true},
@@ -2479,7 +2483,7 @@ const hasData=k=>!ONESLOT.has(k)&&!!topOf(k);
 const NEXTS=[['music','d','Upload your Spotify history so concert picks know what you play'],['books','d','Add Goodreads so we catch author talks'],
   ['comedy','t','Name the comics you love so we catch their LA dates'],['music','t','Type a few artists you love: they count most'],
   ['movies','d','Upload your IMDb or Letterboxd ratings'],['sports','t','Tick the teams you follow'],['books','t','Name authors you love so we catch their talks'],
-  ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films or directors you love'],
+  ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films, directors or actors you love'],
   ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Pick animals you’d love to meet'],['food','t','Pick the food and drink you love'],['fitness','t','Pick the classes and sports you do'],['beaches','t','Pick your beaches'],['daytrips','t','Pick places worth the drive'],['holidays','t','Pick the holidays you celebrate'],['stage','d','Add a list of shows you’ve seen'],
   ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
 function progressOf(){
@@ -2527,17 +2531,19 @@ function slotStrip(k){
   const P=progressOf(); if(!P.S[k]) return '';
   const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
   const t=P.S[k].t, d=P.S[k].d, tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
-  const how=(!t||(!d&&up))?`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`:'';
+  const how=`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`;
   return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
 }
-// The line above the + pills: how to fill a section in (Harlan, Dec 10, 2026): "Type or upload any <subject> you like."
-// Sections with no upload yet say "Type or tap any <subject> you like." Shown only while a + pill is still there.
-const SLOT_NOUN={music:'artists',movies:'films or directors',sports:'teams',stage:'shows',comedy:'comics',books:'authors or topics',dogs:'animals or breeds',
-  food:'food events',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'};
+// The how line, under the description: how to fill a section in (Harlan's format, Dec 10, 2026):
+// "Type or upload any <everything the section takes> you like." Sections with no upload say "Type or tap…".
+// Where the section also takes venues, a second sentence points to them. Rule in whats-on-instructions.md, item 18.
+const SLOT_NOUN={music:'artists',movies:'films, directors or actors',sports:'teams',stage:'shows or kinds of show',comedy:'comics',books:'authors or topics',dogs:'animals or breeds',
+  food:'cuisines or food events',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'};
 function slotHow(k,up){
-  const n=SLOT_NOUN[k]||'names';
+  const n=SLOT_NOUN[k]||'names', v=k==='movies'?((MOV.theaters||[]).length?' Pick your theaters further down.':''):(venuesFor(k)?` Add ${VEN_WORD[k][1]} further down.`:'');
   if(k==='sports') return 'Tick or upload any teams you like.';
-  return k==='holidays'?'Type or tap any holidays you celebrate.':`Type or ${up?'upload':'tap'} any ${n} you like.`;
+  const tail=k==='holidays'?'you celebrate':k==='activities'?'you like or want to try':'you like';
+  return `Type or ${up?'upload':'tap'} any ${n} ${tail}.${v}`;
 }
 function textPartnerTaste(){
   const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
@@ -2916,10 +2922,11 @@ function venueBlock(k){
   }
   const base=venuesFor(k); if(!base) return '';
   const v=venuesOf(k), list=[...base,...v.fav.filter(n=>!base.includes(n)),...v.avoid.filter(n=>!base.includes(n))];
-  return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
-    <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
+  const vw=VEN_WORD[k]||['Venues you like','venues','a venue'];
+  return `<div class="ts-blk" id="ts-ven"><div class="ts-h"><h3>${vw[0]}</h3><span class="muted small">Optional</span></div>
+    <p class="muted small">${list.length?'Type any you like, or tap one: once for a favorite, twice to skip it.':'Type any you like.'} Nothing gets hidden, it only nudges the picks.</p>
     <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div>
-    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add a venue</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add a venue you love" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
+    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add ${vw[2]}</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add ${vw[2]}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
 }
 // Uploads: a visible card at the top of Music and Movies, so it's clear you can add a file.
 // It shows what you've uploaded before (the upload log) and its own status: busy, ✓ done, or a problem,
@@ -3640,7 +3647,7 @@ const WZC={
   comedy:{d:'Comics you’d drop everything to see.',l:'Comics you love',h:'We check each one for local dates.',p:'Add comics'},
   activities:{d:'Things you love doing, or want to try.',l:'Love doing',h:'Type your own, or tap an idea below.',p:'Add something you love doing'},
   beaches:{d:'Beach days with something happening.',l:'Beaches you love',h:'Type your own, or tap one below.',p:'Add a beach'},
-  movies:{d:'Films you love. We name them in your picks.',l:'Films and directors',h:'Separate several with commas.',p:'Add films or directors'},
+  movies:{d:'Films you love. We name them in your picks.',l:'Films, directors and actors',h:'Separate several with commas.',p:'Add films, directors or actors'},
   fitness:{d:'Classes, runs and races you’d sign up for.',l:'What keeps you moving',h:'Type your own, or tap an idea below.',p:'Add a class or sport'},
   sports:{d:'Teams you follow. Home games show up in your feed.'},
   stage:{d:'Shows, companies and kinds of theater.',l:'What you’d go see',h:'Separate several with commas.',p:'Add shows or kinds of show'},
@@ -3683,7 +3690,7 @@ function wzIdeas(k){
   return l.length?`<p class="wz-h wz-ih">Ideas</p><div class="wz-chips">${l.map(n=>`<button type="button" class="wz-chip" data-tsidea="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:'';
 }
 function wzVenues(k,label){
-  const base=venuesFor(k); if(!base) return '';
+  const base=venuesFor(k); if(!base||!base.length) return ''; // the walkthrough only shows venues where we have a starter list
   const fav=venuesOf(k).fav, list=[...base,...fav.filter(n=>!base.includes(n))];
   return wzSec(label||'Venues you like','Tap your favorites.',`<div class="wz-chips">${list.map(n=>wzChip('data-wzven',n,n,fav.includes(n))).join('')}</div>${wzField('data-tsvenadd','ts-venadd','Add a venue',400)}`);
 }
