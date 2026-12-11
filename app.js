@@ -2530,15 +2530,14 @@ function slotStrip(k){
   const how=(!t||(!d&&up))?`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`:'';
   return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
 }
-// The line above the + pills: the two ways to fill a section in, in that section's words (Harlan, Dec 10, 2026).
-// Rule: one line, naming what to type and what to upload. Shown only while a + pill is still there.
-const SLOT_NOUN={music:'artists',movies:'films or directors',stage:'shows',comedy:'comics',books:'authors or topics',food:'kinds of food events',fitness:'classes or sports',beaches:'beaches',daytrips:'places',dogs:'animals or breeds',holidays:'holidays'};
-const SLOT_FILE={music:'your Spotify history',movies:'your IMDb or Letterboxd ratings',books:'your Goodreads list',comedy:'your Netflix history'};
+// The line above the + pills: how to fill a section in (Harlan, Dec 10, 2026): "Type or upload any <subject> you like."
+// Sections with no upload yet say "Type or tap any <subject> you like." Shown only while a + pill is still there.
+const SLOT_NOUN={music:'artists',movies:'films or directors',sports:'teams',stage:'shows',comedy:'comics',books:'authors or topics',dogs:'animals or breeds',
+  food:'food events',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'};
 function slotHow(k,up){
-  const own={sports:'Tick the teams you follow, or upload any list of teams.',activities:'Type what you love doing or want to try, or tap an idea below.',holidays:'Type the holidays you celebrate, or tap one below.',beaches:'Type beaches you love, or tap one below.',daytrips:'Type places you love, or tap one below.',dogs:'Type animals or breeds you love, or upload any list.'};
-  if(own[k]) return own[k];
   const n=SLOT_NOUN[k]||'names';
-  return up?`Type ${n} you love, or upload ${SLOT_FILE[k]||'any list of '+n}.`:`Type ${n} you love, or tap an idea below.`;
+  if(k==='sports') return 'Tick or upload any teams you like.';
+  return k==='holidays'?'Type or tap any holidays you celebrate.':`Type or ${up?'upload':'tap'} any ${n} you like.`;
 }
 function textPartnerTaste(){
   const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
