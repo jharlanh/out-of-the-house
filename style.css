@@ -760,6 +760,7 @@ dialog.tastesheet{max-width:640px;height:88vh;padding-top:10px}
 .pm-em .linkbtn{font-size:13px}
 .pmeter.done .pm-h{font-weight:600}
 .pstrip{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.ps-how{font-size:13.5px;color:var(--muted);margin:-4px 0 10px}
 .ps{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;font:600 12.5px var(--body);border:0}
 .ps.y{background:var(--match-bg);color:var(--match-fg)}
 button.ps.n{background:var(--warn-bg);color:var(--warn-fg);cursor:pointer}
@@ -768,7 +769,7 @@ button.ps.n{background:var(--warn-bg);color:var(--warn-fg);cursor:pointer}
 .fstat.dym .linkbtn{margin-left:auto;font-weight:700}
 .upcard.flash,.tteams.flash{box-shadow:0 0 0 3px var(--accent);border-radius:16px}
 .ts-body{min-width:0}
-.ts-sl{font-size:14px;color:var(--muted);margin:16px 0 0}
+.ts-sl{font-size:15px;line-height:1.4;color:var(--soft);margin:16px 0 10px}
 .ts-blk{margin-top:18px}
 .ts-blk+.ts-blk{border-top:1px solid var(--line);padding-top:16px}
 .ts-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}

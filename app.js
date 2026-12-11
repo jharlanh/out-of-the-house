@@ -2447,28 +2447,35 @@ const VENUES_SB={
 // Copy written for LA reads right in any city: "LA dates" becomes "Santa Barbara dates", and the
 // refresh is every morning (Harlan's runs went daily Dec 3, 2026 too).
 const cityText=t=>String(t||'').replace(/(each|every) Monday and Thursday/g,'every morning').replace(/\bLA\b/g,()=>cityName());
-const venuesFor=k=>GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k];
+// Sections where you can name venues (Harlan, Dec 10, 2026: "for most categories"). Where we have no starter list
+// (Food & drink, Health & fitness, a pilot city's Comedy) the block is just the type-in box.
+const VEN_WORD={music:['Venues you like','venues','a venue'],stage:['Theaters you like','theaters','a theater'],comedy:['Clubs you like','clubs','a club'],
+  books:['Bookstores and venues you like','bookstores','a bookstore or venue'],food:['Restaurants and places you like','restaurants','a restaurant or place'],fitness:['Studios and gyms you like','studios','a studio or gym']};
+const venuesFor=k=>{const l=GUEST()?(HH.city==='sb'?VENUES_SB[k]:null):VENUES[k]; return l||(VEN_WORD[k]?[]:null)};
 const VENUES={
   music:['Troubadour','The Wiltern','Hollywood Palladium','The Bellwether','The Roxy','Hollywood Bowl','Greek Theatre','Hollywood Forever','Lodge Room','The Fonda','El Rey','Teragram Ballroom'],
   stage:['Hollywood Pantages','Ahmanson','Mark Taper Forum','Geffen Playhouse','Pasadena Playhouse','The Wallis','El Portal (NoHo)','Kirk Douglas Theatre'],
   comedy:['The Comedy Store','Laugh Factory','Hollywood Improv','UCB','Flappers (Burbank)','The Starlight (Studio City)','Largo','Dynasty Typewriter'],
   books:['Chevalier’s Books','Book Soup','Skylight Books','Vroman’s','Diesel','The Last Bookstore','Iliad Bookshop (NoHo)','Library Foundation ALOUD','Live Talks LA']
 };
+// lede = the section description, the first line under the tabs (Harlan, Dec 10, 2026). Rule: one line, 50 characters
+// or fewer, naming what kinds of events the section covers (not how we use it, no “our guess”), and matching the run
+// rules (Food & drink, Health & fitness, Beaches, Day trips name dated things). Written in whats-on-instructions.md.
 const TCOPY={
-  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concert picks that fit this list get a ✦ badge, with a line on why.'},
-  movies:{h:'What we think you like',add:'Add a film or director',lede:'Movie picks get a 🎬 badge and a line naming a film you loved.'},
-  sports:{h:'Teams you follow',lede:'Tick as many as you like. Home games show up in the feed, and the best seats get flagged.'},
-  stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
-  comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
-  books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
-  activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try. We look for dated versions: a seasonal rink, a guided hike, an intro class you can book. Never just “go for a hike”.'},
-  dogs:{h:'Animals you’d love to meet',add:'Add an animal or breed',lede:'Adoption days (dogs, cats and more), petting zoos and events at the zoo or aquarium. The animals and breeds here score higher in your picks.',mine:'Typed by you. Adoption days and animal events with these move up.'},
-  food:{h:'Food and drink you love',add:'Add a cuisine or kind of food event',lede:'Dinners, pop-ups and tastings that only happen once: a chef or winemaker dinner, a supper club, a food truck night, a festival. A new opening shows once, in its first 6 weeks. Never a standing restaurant listing.',mine:'Typed by you. Dated food events that fit these get a ✦ and a why line.'},
-  fitness:{h:'What keeps you moving',add:'Add a class or sport',lede:'Free community classes, outdoor yoga, run clubs, races and workshops, when something dated is happening. Never just a gym listing.',mine:'Typed by you. Dated classes, runs and races that fit these get a ✦ and a why line.'},
-  beaches:{h:'Beaches you love',add:'Add a beach',lede:'Beach days with something happening: a cleanup, a bonfire, a festival, a full-moon swim, a guided tide-pool walk.',mine:'Typed by you. Something happening at one of these gets a ✦ and a why line.'},
-  daytrips:{h:'Places worth the drive',add:'Add a place',lede:'We flag festivals, harvests and one-off events in these places. A card only appears when something dated is happening there, and says how long the drive is.',mine:'Typed by you. A one-off event in one of these places, within your range, gets a ✦.'},
-  holidays:{h:'Holidays you celebrate',add:'Add a holiday',lede:'The holidays you pick get a lift in the weeks before: parades, markets, light shows, dinners. The Holidays filter only appears when something is in season.',mine:'Typed by you. Events for these holidays move up in the weeks before.'},
-  sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
+  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concerts by artists you love, at venues you like.'},
+  movies:{h:'What we think you like',add:'Add a film, director or actor',lede:'New films, revivals and special screenings.'},
+  sports:{h:'Teams you follow',lede:'Home games for the teams you follow.'},
+  stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Plays, musicals, live podcasts and storytelling.'},
+  comedy:{h:'Comics you love',add:'Add a comic',lede:'Stand-up and live comedy shows.',track:true},
+  books:{h:'Authors and topics you love',add:'Add an author',lede:'Author talks, book signings and lectures.',track:true},
+  activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try.'},
+  dogs:{h:'Animals you’d love to meet',add:'Add an animal or breed',lede:'Adoption days, petting zoos and zoo events.',mine:'Typed by you. Adoption days and animal events with these move up.'},
+  food:{h:'Food and drink you love',add:'Add a cuisine or kind of food event',lede:'Chef dinners, pop-ups and food festivals.',mine:'Typed by you. Dated food events that fit these get a ✦ and a why line.'},
+  fitness:{h:'What keeps you moving',add:'Add a class or sport',lede:'Classes, run clubs, races and workshops.',mine:'Typed by you. Dated classes, runs and races that fit these get a ✦ and a why line.'},
+  beaches:{h:'Beaches you love',add:'Add a beach',lede:'Beach days with something happening.',mine:'Typed by you. Something happening at one of these gets a ✦ and a why line.'},
+  daytrips:{h:'Places worth the drive',add:'Add a place',lede:'Places worth the drive, when something’s on.',mine:'Typed by you. A one-off event in one of these places, within your range, gets a ✦.'},
+  holidays:{h:'Holidays you celebrate',add:'Add a holiday',lede:'Holidays you celebrate, and events around them.',mine:'Typed by you. Events for these holidays move up in the weeks before.'},
+  sources:{h:'Your sources',lede:'The sites and venues we read to find your picks.'}
 };
 const LTS='la-taste', LMT='la-movie-taste';
 let TASTE={}, tsKind='music', tsParsed=null, tsTimer=null, tsBusy=false;
@@ -2561,7 +2568,7 @@ const hasData=k=>!ONESLOT.has(k)&&!!topOf(k);
 const NEXTS=[['music','d','Upload your Spotify history so concert picks know what you play'],['books','d','Add Goodreads so we catch author talks'],
   ['comedy','t','Name the comics you love so we catch their LA dates'],['music','t','Type a few artists you love: they count most'],
   ['movies','d','Upload your IMDb or Letterboxd ratings'],['sports','t','Tick the teams you follow'],['books','t','Name authors you love so we catch their talks'],
-  ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films or directors you love'],
+  ['comedy','d','Upload your Netflix history to find comics you watch'],['movies','t','Name a few films, directors or actors you love'],
   ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Pick animals you’d love to meet'],['food','t','Pick the food and drink you love'],['fitness','t','Pick the classes and sports you do'],['beaches','t','Pick your beaches'],['daytrips','t','Pick places worth the drive'],['holidays','t','Pick the holidays you celebrate'],['stage','d','Add a list of shows you’ve seen'],
   ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
 function progressOf(){
@@ -2608,8 +2615,19 @@ function meterBlock(){
 function slotStrip(k){
   const P=progressOf(); if(!P.S[k]) return '';
   const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
-  const t=P.S[k].t, d=P.S[k].d, tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
-  return `<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
+  const t=P.S[k].t, d=!!topOf(k), tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
+  const how=`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`;
+  return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
+}
+// The how line, under the description: how to fill a section in (Harlan's format, Dec 10, 2026):
+// "Type or upload any <everything the section takes> you like." Every section takes an upload (Dec 10, 2026).
+// Where the section also takes venues, a second sentence points to them. Rule in whats-on-instructions.md, item 18.
+const SLOT_NOUN={music:'artists',movies:'films, directors or actors',sports:'teams',stage:'shows or kinds of show',comedy:'comics',books:'authors or topics',dogs:'animals or breeds',
+  food:'cuisines or food events',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'};
+function slotHow(k){
+  const n=SLOT_NOUN[k]||'names', v=k==='movies'?((MOV.theaters||[]).length?' Pick your theaters further down.':''):(venuesFor(k)?` Add ${VEN_WORD[k][1]} further down.`:'');
+  const tail=k==='holidays'?'you celebrate':k==='activities'?'you like or want to try':'you like';
+  return `${k==='sports'?'Tick':'Type'} or upload any ${n} ${tail}.${v}`;
 }
 function textPartnerTaste(){
   const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
@@ -2883,7 +2901,7 @@ function buildList(sources,k){
     items=items.map(x=>{const t=sportsList().find(([id,l])=>x.n.toLowerCase().includes(l.toLowerCase())||l.toLowerCase().includes(x.n.toLowerCase()));return t?{n:t[1],c:x.c}:null}).filter(Boolean);
     const m=new Map(); items.forEach(x=>m.set(x.n,(m.get(x.n)||0)+x.c)); items=[...m].map(([nm,c])=>({n:nm,c}));
   }
-  return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs'}[k]||'names',
+  return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs',food:'kinds of food',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'}[k]||'names',
     how:'Names that come up more often rank higher.',count:n,
     items:items.sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,60).map(x=>[x.n,x.c>1?`${x.c} times in your file`:'In your file',x.c])};
 }
@@ -2988,10 +3006,11 @@ function venueBlock(k){
   }
   const base=venuesFor(k); if(!base) return '';
   const v=venuesOf(k), list=[...base,...v.fav.filter(n=>!base.includes(n)),...v.avoid.filter(n=>!base.includes(n))];
-  return `<div class="ts-blk"><div class="ts-h"><h3>Venues</h3><span class="muted small">Optional</span></div>
-    <p class="muted small">Tap once for a favorite, twice to skip it. Nothing gets hidden, it only nudges the picks.</p>
+  const vw=VEN_WORD[k]||['Venues you like','venues','a venue'];
+  return `<div class="ts-blk" id="ts-ven"><div class="ts-h"><h3>${vw[0]}</h3><span class="muted small">Optional</span></div>
+    <p class="muted small">${list.length?'Type any you like, or tap one: once for a favorite, twice to skip it.':'Type any you like.'} Nothing gets hidden, it only nudges the picks.</p>
     <div class="vchips">${list.map(n=>{const st=v.fav.includes(n)?'fav':v.avoid.includes(n)?'avoid':'';return `<button type="button" class="vchip ${st}" data-tsven="${esc(n)}" aria-label="${esc(n)}${st==='fav'?', favorite':st==='avoid'?', skip':''}">${st==='fav'?'♥ ':st==='avoid'?'✕ ':''}${esc(n)}</button>`}).join('')}</div>
-    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add a venue</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add a venue you love" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
+    <form class="tadd venadd" data-tsvenadd><label class="vh" for="ts-venadd">Add ${vw[2]}</label><input id="ts-venadd" class="ts-in" type="text" maxlength="400" placeholder="Add ${vw[2]}, or paste a list…" autocomplete="off" enterkeyhint="done"><button type="submit" class="pbtn ghost">Add</button></form><p class="tadd-hint">Add several at once by separating them with commas.</p></div>`;
 }
 // Uploads: a visible card at the top of Music and Movies, so it's clear you can add a file.
 // It shows what you've uploaded before (the upload log) and its own status: busy, ✓ done, or a problem,
@@ -3016,7 +3035,19 @@ const UPCOPY={
   sports:{t:'Upload a list of games or teams',s:'A spreadsheet of games you’ve been to, or a plain list. We count the teams and you can tick them.',btn:'Choose file',src:'your list',
     accept:'.csv,.txt,text/csv,text/plain',how:'<li>One team or game per line, or a spreadsheet with a <b>Team</b> column.</li><li>Ticket apps don’t offer an export, so a quick list from your order history works best.</li>'},
   dogs:{t:'Upload a list of dogs',s:'Breeds, sizes or ages, one per line. We rank what comes up most.',btn:'Choose file',src:'your list',
-    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One breed, size or age per line, or a spreadsheet with a <b>Breed</b> column.</li>'}
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One breed, size or age per line, or a spreadsheet with a <b>Breed</b> column.</li>'},
+  food:{t:'Upload a list of food you love',s:'Any list works: cuisines, kinds of food events, a notes file. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One cuisine or kind of food event per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  activities:{t:'Upload a list of activities',s:'Any list works: hobbies, things you do, things you want to try. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One activity per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  fitness:{t:'Upload a list of classes or sports',s:'Any list works: classes you take, sports you play, races you’ve run. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One class or sport per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  beaches:{t:'Upload a list of beaches',s:'Any list of beaches you love, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One beach per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  daytrips:{t:'Upload a list of places',s:'Any list of towns and places worth the drive, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One place per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  holidays:{t:'Upload a list of holidays',s:'Any list of the holidays you celebrate, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One holiday per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'}
 };
 function upDate(iso){const d=new Date(iso);return isNaN(d)?'':`${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`}
 function uploadLog(k){
@@ -3713,7 +3744,7 @@ const WZC={
   comedy:{d:'Comics you’d drop everything to see.',l:'Comics you love',h:'We check each one for local dates.',p:'Add comics'},
   activities:{d:'Things you love doing, or want to try.',l:'Love doing',h:'Type your own, or tap an idea below.',p:'Add something you love doing'},
   beaches:{d:'Beach days with something happening.',l:'Beaches you love',h:'Type your own, or tap one below.',p:'Add a beach'},
-  movies:{d:'Films you love. We name them in your picks.',l:'Films and directors',h:'Separate several with commas.',p:'Add films or directors'},
+  movies:{d:'Films you love. We name them in your picks.',l:'Films, directors and actors',h:'Separate several with commas.',p:'Add films, directors or actors'},
   fitness:{d:'Classes, runs and races you’d sign up for.',l:'What keeps you moving',h:'Type your own, or tap an idea below.',p:'Add a class or sport'},
   sports:{d:'Teams you follow. Home games show up in your feed.'},
   stage:{d:'Shows, companies and kinds of theater.',l:'What you’d go see',h:'Separate several with commas.',p:'Add shows or kinds of show'},
@@ -3756,7 +3787,7 @@ function wzIdeas(k){
   return l.length?`<p class="wz-h wz-ih">Ideas</p><div class="wz-chips">${l.map(n=>`<button type="button" class="wz-chip" data-tsidea="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:'';
 }
 function wzVenues(k,label){
-  const base=venuesFor(k); if(!base) return '';
+  const base=venuesFor(k); if(!base||!base.length) return ''; // the walkthrough only shows venues where we have a starter list
   const fav=venuesOf(k).fav, list=[...base,...fav.filter(n=>!base.includes(n))];
   return wzSec(label||'Venues you like','Tap your favorites.',`<div class="wz-chips">${list.map(n=>wzChip('data-wzven',n,n,fav.includes(n))).join('')}</div>${wzField('data-tsvenadd','ts-venadd','Add a venue',400)}`);
 }
