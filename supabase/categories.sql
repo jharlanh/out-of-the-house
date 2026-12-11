@@ -1,3 +1,6 @@
+-- WARNING (Dec 10, 2026): do NOT re-run this whole file. Its taste_progress() below is out of date: it lacks
+-- the household filter, so re-running it shows every household's names on the Taste Profile meter.
+-- The current version is in meter-uploads.sql. Only the taste_kind_check part here is still needed.
 -- Out'n'about: new Taste Profile sections (Dec 4, 2026): Food & drink, Health & fitness, Beaches,
 -- Day trips and Holidays. Dogs becomes Animals on screen but keeps its name ('dogs') underneath.
 -- Paste into Supabase > SQL Editor as a new query and run it once, BEFORE merging the categories PR.
