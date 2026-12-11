@@ -129,7 +129,8 @@ const saveSeen=()=>store.set(LSS,JSON.stringify([...seen].slice(-200)));
 // The point is getting from one person's heart to a plan you chose together (♥♥ Both in), not engagement.
 // Written rules (also in the refresh instructions, "Labels, flags and lists"):
 // 1. Waiting on you: someone else in your household hearted it, and you haven't hearted, booked or hidden it,
-//    and it hasn't happened yet. These sit in their own group at the top of Saved, "♥ Emily's in. You?",
+//    and it hasn't happened yet. These sit in their own group in Saved, "♥ Emily's in. You?" (below Booked
+//    and Both in, capped at 3 on All: see the rules above whoBuckets),
 //    with two answers: ♥ Me too (it becomes ♥♥ Both in) or Pass (the same as ✕ Not for me: private to you).
 // 2. It leaves that group when you answer, it's booked, they take their heart back, or the date passes. No timer.
 // 3. New: a waiting item whose latest heart from someone else came after the last time you opened Saved,
@@ -138,7 +139,7 @@ const saveSeen=()=>store.set(LSS,JSON.stringify([...seen].slice(-200)));
 //    and the NEW tags stay until you leave Saved, so you can see which ones they were.
 //    The very first time (nothing marked seen yet), only hearts from the last 3 days count as new.
 // 5. Several at once: the banner gives the count and names who. One new item: "See it" jumps to that card.
-//    Two or more: "See them" opens the group, soonest date first.
+//    Two or more: "See them" opens Saved on All and jumps to the group, most recently hearted first.
 // 6. Always a number with a word ("2 new"), never a bare dot. Your own hearts never count.
 //    A household of one never sees any of this. With three or more people it names them: "Ana and Leo".
 const LSN='la-hearts-seen';
@@ -1454,7 +1455,7 @@ function render(){
     setStatus(`<b>${esc(filterLabel())}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
   // Opening Saved marks household hearts as seen; their NEW tags stay until you leave Saved.
-  if(tab!=='saved') newShown.clear();
+  if(tab!=='saved'){newShown.clear();savedWho='';waitOpen=false}
   if(tab==='saved'){const fresh=newItems(); fresh.forEach(e=>newShown.add(e.id)); $('view-saved').hidden=false;renderSaved();setTimeout(replayForMe,0); if(fresh.length) markSeen()}
   else if(tab==='later'){$('view-later').hidden=false;renderLater()}
   else{$('view-now').hidden=false;renderNow()}
@@ -1618,7 +1619,7 @@ function hiddenBox(){
 // the categories that are there, and narrow the Booked / Both in / Hearted groups instead of replacing them.
 let savedCats=new Set();
 const svCat=e=>CATS[e.cat]?e.cat:'stage';
-function savedChips(items){
+function savedChips(items,allTxt='All'){
   const n=new Map(); items.forEach(e=>n.set(svCat(e),(n.get(svCat(e))||0)+1));
   [...savedCats].forEach(k=>{if(!n.has(k))savedCats.delete(k)});
   if(n.size<2){savedCats.clear();return ''}
@@ -1626,7 +1627,7 @@ function savedChips(items){
   const order=[...new Set(['comedy','music','film',...Object.keys(CATS)])].filter(k=>n.has(k));
   const label=k=>({film:'Movies'})[k]||CATS[k];
   const chip=(k,txt,count,icon='')=>`<button type="button" class="chip" data-svc="${k}" aria-pressed="${k?savedCats.has(k):!savedCats.size}">${icon}${esc(txt)}<span class="n">${count}</span></button>`;
-  return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('','All',items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
+  return `<div class="chips svchips" role="group" aria-label="Filter saved by type">${chip('',allTxt,items.length)}${order.map(k=>chip(k,label(k),n.get(k),catIcon(k))).join('')}</div>`;
 }
 // Place chips above the type chips, once saves span two or more places (Harlan, Dec 2, 2026).
 let savedPlace='';
@@ -1638,23 +1639,66 @@ function placeChips(items){
   const chip=(k,txt,count)=>`<button type="button" class="chip" data-svp="${esc(k)}" aria-pressed="${k===savedPlace}">${k?SVG(k==='la'?'<path d="M3 11 12 4l9 7v9H3z"/>':XHAIR,16):''}${esc(txt)}<span class="n">${count}</span></button>`;
   return `<div class="chips svchips svplaces" role="group" aria-label="Filter saved by place">${chip('','All places',items.length)}${[...n].map(([k,c])=>chip(k,lab(k),c)).join('')}</div>`;
 }
+// Whose hearts: All / Mine / Emily's / Both (Harlan, Dec 10, 2026 PT). Written rules, also in the refresh
+// instructions, "Labels, flags and lists", item 24:
+// 1. Saved always opens on All, and All shows everything, in this order: 🎟 Booked, ♥♥ Both in,
+//    "♥ Emily's in. You?", then "♥ Just you so far" (your own hearts nobody else has matched yet).
+// 2. Cap: on All, the "You?" group shows the 3 hearted most recently, then a "See all 12" line. Anything new
+//    since you last opened Saved always shows, even past 3. "See all" opens the whole group until you leave Saved.
+//    Your own hearts, Booked and Both in are never capped.
+// 3. The chips narrow All and hide nothing for good: Mine = only you hearted it; Emily's = the whole "You?"
+//    group, no cap; Both = Booked plus Both in. Each chip shows its count. Leaving Saved puts it back on All.
+// 4. The chips only show for a household of two or more, and only when at least two of Mine / theirs / Both
+//    have something in them. A household of one never sees them, and its last group stays "♥ Hearted".
+// 5. Three or more people: still four chips. The third reads "Others’" and each card names who.
+// 6. Something you passed on (Pass, or ✕ Not for me) is in Hidden, not in any of these groups.
+// 7. Row order above the list: place chips, these chips, then type chips. Each row narrows the ones below it.
+//    With these chips showing, the type row's first chip reads "All types", so there are never two plain "All"s.
+const WAITCAP=3;
+let savedWho='', waitOpen=false;
+const household2=()=>!!me&&(people.filter(n=>n&&n!==me).length>0||!!partnerName()&&[...others.values()].some(x=>x.size));
+function whoBuckets(items){
+  const wait=new Set(waitingItems().map(e=>e.id));
+  const theirs=items.filter(e=>wait.has(e.id)).sort((a,b)=>heartAt(b.id)-heartAt(a.id));
+  const rest=items.filter(e=>!wait.has(e.id));
+  return {theirs,booked:rest.filter(e=>planState(e.id)==='booked'),both:rest.filter(e=>planState(e.id)==='both'),
+    // A lone heart that is yours. Someone else's lone heart you passed on stays out (it is in Hidden).
+    mine:rest.filter(e=>planState(e.id)==='int'&&(mine.has(e.id)||!isHidden(e)))};
+}
+function whoChips(B){
+  const names=whoOf(B.theirs), their=names.length===1?names[0]+'’s':names.length>1?'Others’':(partnerName()?partnerName()+'’s':'Theirs');
+  const n={mine:B.mine.length,theirs:B.theirs.length,both:B.booked.length+B.both.length};
+  if(savedWho&&!n[savedWho]) savedWho='';
+  if(!household2()||Object.values(n).filter(Boolean).length<2){savedWho='';return ''}
+  const chip=(k,txt,count)=>`<button type="button" class="chip" data-svw="${k}" aria-pressed="${k===savedWho}">${esc(txt)}<span class="n">${count}</span></button>`;
+  return `<div class="chips svchips svwho" role="group" aria-label="Filter saved by who hearted it">${chip('','All',n.mine+n.theirs+n.both)}${n.mine?chip('mine','Mine',n.mine):''}${n.theirs?chip('theirs',their,n.theirs):''}${n.both?chip('both','♥♥ Both',n.both):''}</div>`;
+}
 function renderSaved(){
-  const allP=savedItems(), pchips=placeChips(allP), all=savedPlace?allP.filter(e=>(e.place||'la')===savedPlace):allP, chips=pchips+savedChips(all);
+  const allP=savedItems(), pchips=placeChips(allP), allPl=savedPlace?allP.filter(e=>(e.place||'la')===savedPlace):allP;
+  const wchips=whoChips(whoBuckets(allPl)), B0=whoBuckets(allPl);
+  const all=savedWho==='mine'?B0.mine:savedWho==='theirs'?B0.theirs:savedWho==='both'?[...B0.booked,...B0.both]:allPl;
+  const chips=pchips+wchips+savedChips(all,wchips?'All types':'All');
   const items=savedCats.size?all.filter(e=>savedCats.has(svCat(e))):all;
   if(!items.length){
     $('view-saved').innerHTML=`<div class="empty big"><div class="eico heart-e">♡</div><h3>Nothing saved yet</h3><p>Tap the heart on anything that looks good, in either tab. When you’ve both hearted something it shows ♥♥ Both in. ${session?'You both see the same list.':'Sign in and you both see the same list.'}</p><div class="ebtns"><button type="button" class="pbtn" data-do="now">Browse the next 2 weeks</button></div></div>${hiddenBox()}`;
     return;
   }
-  // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
-  // Waiting on you comes first: someone else in your household hearted it and it's your call (rules above famBand).
-  const wait=new Set(waitingItems().map(e=>e.id)), wl=items.filter(e=>wait.has(e.id)), ws=whoOf(wl);
-  const waitBox=wl.length?`<section class="sres pgroup wait" id="pg-wait"><h2>♥ ${esc(joinNames(ws))}${ws.length>1?' are':'’s'} in. You? <span>${wl.length}</span></h2><p class="psub">${esc(joinNames(ws))} hearted ${wl.length===1?'this':'these'}. Your call: ♥ Me too or Pass.</p><div class="grid">${wl.map(e=>card(e,'sv',askRow(e))).join('')}</div></section>`:'';
-  const G=[['booked','🎟 Booked','Tickets in hand.'],['both','♥♥ Both in','You both hearted it. Next step: book it.'],['int','♥ Hearted','One of you hearted it.']];
-  $('view-saved').innerHTML=chips+waitBox+G.map(([k,h,sub])=>{const list=items.filter(e=>!wait.has(e.id)&&planState(e.id)===k);
-    return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
+  // Grouped by where each plan stands (rules above): Booked, Both in, waiting on you, then your own.
+  const B=whoBuckets(items), two=household2(), wl=B.theirs, ws=whoOf(wl), oth=people.filter(n=>n&&n!==me);
+  // The cap only applies on All. New ones are the most recently hearted, so they always fit inside it.
+  const capped=!savedWho&&!waitOpen, keep=Math.max(WAITCAP,wl.filter(e=>newShown.has(e.id)).length), shown=capped?wl.slice(0,keep):wl;
+  const moreLine=shown.length<wl.length?`<button type="button" class="svmore" data-svmore aria-label="See all ${wl.length} that ${esc(joinNames(ws))} hearted">See all ${wl.length} ›</button>`:'';
+  const waitBox=wl.length?`<section class="sres pgroup wait" id="pg-wait"><h2>♥ ${esc(joinNames(ws))}${ws.length>1?' are':'’s'} in. You? <span>${wl.length}</span></h2><p class="psub">${esc(joinNames(ws))} hearted ${wl.length===1?'this':'these'}. Your call: ♥ Me too or Pass.</p><div class="grid">${shown.map(e=>card(e,'sv',askRow(e))).join('')}</div>${moreLine}</section>`:'';
+  const grp=(k,h,sub,list)=>list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:'';
+  const one=B.mine.length===1;
+  $('view-saved').innerHTML=chips+grp('booked','🎟 Booked','Tickets in hand.',B.booked)+grp('both','♥♥ Both in','You both hearted it. Next step: book it.',B.both)+waitBox+
+    (two?grp('int','♥ Just you so far',`Only you hearted ${one?'this':'these'}. ${esc(oth.length>1?'Everyone else sees':(oth[0]||partnerName()||'Your partner')+' sees')} ${one?'it':'them'} under “You?”.`,B.mine)
+        :grp('int','♥ Hearted','You hearted '+(one?'this.':'these.'),B.mine))+hiddenBox();
 }
 $('view-saved').addEventListener('click',ev=>{
   const pb=ev.target.closest('[data-svp]'); if(pb){savedPlace=pb.dataset.svp;savedCats.clear();rerender();return}
+  const wb=ev.target.closest('[data-svw]'); if(wb){savedWho=wb.dataset.svw;savedCats.clear();render();window.scrollTo({top:0});return}
+  if(ev.target.closest('[data-svmore]')){waitOpen=true;rerender();return}
   const b=ev.target.closest('[data-svc]'); if(!b) return;
   const k=b.dataset.svc;
   if(!k) savedCats.clear(); else if(savedCats.has(k)) savedCats.delete(k); else savedCats.add(k);
@@ -2303,7 +2347,7 @@ document.addEventListener('click',ev=>{
   const fam=ev.target.closest('[data-fam]');
   if(fam){
     if(fam.dataset.fam==='x'){markSeen();return}
-    const list=newItems(); go('saved');
+    const list=newItems(); savedWho='';waitOpen=false; go('saved');
     setTimeout(()=>{const el=list.length===1?document.querySelector(`#view-saved .card[data-ev="${CSS.escape(list[0].id)}"]`):$('pg-wait');
       if(el){scrollToEl(el,true); if(list.length===1){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}},60);
     return;
