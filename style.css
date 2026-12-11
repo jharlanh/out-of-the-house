@@ -1577,3 +1577,22 @@ dialog.tastesheet.wz[open]{display:flex;flex-direction:column}
   .wz-tile.wide{min-height:44px}
   .wz-foot{padding:16px 40px 20px}
 }
+
+/* ---------- Hearts from your household (Dec 11, 2026) ----------
+   Banner on open, "2 new" on the Saved tab (ink, so it never reads as the orange total), and the
+   "Emily's in. You?" group with ♥ Me too / Pass. Rules: app.js, above famBand(). */
+.famband{display:flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);border-radius:16px;padding:8px 8px 8px 14px;margin:4px 0 18px;font-size:14px;line-height:1.35}
+.famband .fb-i{color:var(--accent);font-size:16px;flex:none}
+.famband .fb-t{flex:1 1 auto;min-width:0}
+.famband .fb-t b{color:var(--accent)}
+.famband .fb-go{flex:none;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 13.5px var(--body);min-height:40px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.famband .fb-x{flex:none;border:0;background:transparent;color:inherit;opacity:.65;width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:15px}
+.newn:not([hidden]){display:inline-block;padding:0 6px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 11px var(--body);line-height:18px;margin-left:3px;white-space:nowrap}
+.tabbar .newn:not([hidden]){font-size:10px;line-height:16px;padding:0 5px}
+.pgroup.wait h2{color:var(--title)}
+.ask{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.askwho{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.asknew{display:inline-block;font:800 10.5px var(--body);letter-spacing:.03em;padding:1px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent-text);margin-right:2px}
+.askbtns{display:flex;gap:8px;align-items:center}
+.askbtns .pbtn{flex:1;margin:0;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}
+.askbtns .askyes{background:var(--accent);color:var(--accent-ink);font-weight:700}

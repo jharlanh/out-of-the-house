@@ -125,6 +125,72 @@ let bookedBy=new Map(), people=[];
 const LSS='la-booked-seen';
 let seen=new Set(); try{seen=new Set(JSON.parse(store.get(LSS)||'[]'))}catch(_){}
 const saveSeen=()=>store.set(LSS,JSON.stringify([...seen].slice(-200)));
+// ---------- Hearts from your household (Dec 11, 2026) ----------
+// The point is getting from one person's heart to a plan you chose together (♥♥ Both in), not engagement.
+// Written rules (also in the refresh instructions, "Labels, flags and lists"):
+// 1. Waiting on you: someone else in your household hearted it, and you haven't hearted, booked or hidden it,
+//    and it hasn't happened yet. These sit in their own group at the top of Saved, "♥ Emily's in. You?",
+//    with two answers: ♥ Me too (it becomes ♥♥ Both in) or Pass (the same as ✕ Not for me: private to you).
+// 2. It leaves that group when you answer, it's booked, they take their heart back, or the date passes. No timer.
+// 3. New: a waiting item whose latest heart from someone else came after the last time you opened Saved,
+//    on any device. Only new items get the banner, the "2 new" count on the Saved tab and the NEW tag.
+// 4. Opening Saved, or ✕ on the banner, marks everything seen: the banner and the count clear at once,
+//    and the NEW tags stay until you leave Saved, so you can see which ones they were.
+//    The very first time (nothing marked seen yet), only hearts from the last 3 days count as new.
+// 5. Several at once: the banner gives the count and names who. One new item: "See it" jumps to that card.
+//    Two or more: "See them" opens the group, soonest date first.
+// 6. Always a number with a word ("2 new"), never a bare dot. Your own hearts never count.
+//    A household of one never sees any of this. With three or more people it names them: "Ana and Leo".
+const LSN='la-hearts-seen';
+let seenAt=+store.get(LSN)||0, newShown=new Set(), seenSrv=false;
+const tms=s=>{const t=Date.parse(s||'');return isNaN(t)?0:t};
+// When someone else last hearted it (server time, from get_signals).
+// Preview builds pass DEMO.othersAt {id: ISO time} instead of a database.
+const famHearts=()=>(SIG&&SIG.hearts)||(DEMO&&DEMO.othersAt?Object.entries(DEMO.othersAt).map(([id,at])=>({id,mine:false,at})):[]);
+function heartAt(id){let t=0;famHearts().forEach(h=>{if(h.id===id&&!h.mine){const x=tms(h.at);if(x>t)t=x}});return t}
+function waitingItems(){
+  if(!me) return [];
+  return savedItems().filter(e=>others.has(e.id)&&!mine.has(e.id)&&!booked.has(e.id)&&!isHidden(e));
+}
+// Before you've ever opened Saved with this on, only hearts from the last 3 days count as new.
+const newItems=()=>{const since=seenAt||Date.now()-3*864e5;return waitingItems().filter(e=>heartAt(e.id)>since)};
+const whoOf=list=>[...new Set(list.flatMap(e=>[...(others.get(e.id)||[])]))].filter(n=>n&&n!=='?');
+const joinNames=a=>!a.length?(partnerName()||'Your partner'):a.length===1?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+// Seen = the newest heart from someone else that you've now been shown (server time, so clocks never disagree).
+async function markSeen(){
+  let t=0;famHearts().forEach(h=>{if(!h.mine){const x=tms(h.at);if(x>t)t=x}});
+  if(!t||t<=seenAt) return;
+  seenAt=t; store.set(LSN,String(t)); syncNew();
+  if(enabled&&session&&seenSrv!==false){try{await api('hearts_seen',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({seen_at:new Date(t).toISOString()})})}catch(_){/* seen.sql not run yet: this device remembers */}}
+}
+async function pullSeen(){
+  try{const s=await api('hearts_seen?select=seen_at'); seenSrv=true; const t=tms(s&&s[0]&&s[0].seen_at);
+    if(t>seenAt){seenAt=t;store.set(LSN,String(t))}}catch(_){seenSrv=false}
+}
+// "Emily hearted 2 new things": a one-line band at the top of Next 2 weeks and Further out.
+function famBand(){
+  if(tab==='saved'||query.trim()) return '';
+  const list=newItems(); if(!list.length) return '';
+  const who=whoOf(list), n=list.length;
+  return `<div class="famband" role="status"><span class="fb-i" aria-hidden="true">♥</span><span class="fb-t"><b>${esc(joinNames(who))}</b> hearted ${n===1?'something new':n+' new things'}</span><button type="button" class="fb-go" data-fam="go">${n===1?'See it':'See them'} ›</button><button type="button" class="fb-x" data-fam="x" aria-label="Dismiss. Mark these as seen">✕</button></div>`;
+}
+function syncNew(){
+  const n=newItems().length, who=joinNames(whoOf(newItems()));
+  document.querySelectorAll('[data-newn]').forEach(c=>{c.textContent=n?n+' new':'';c.hidden=!n;c.title=n?`${n} new from ${who}`:''});
+  const b=$('famband'); if(b){const h=famBand(); if(b.innerHTML!==h) b.innerHTML=h}
+}
+// Answers on a waiting card, plus who hearted it and when.
+function askRow(e){
+  const who=joinNames([...(others.get(e.id)||[])].filter(n=>n&&n!=='?')), t=heartAt(e.id);
+  const ago=t?agoLabel(t):'';
+  return `<div class="ask"><p class="askwho">${newShown.has(e.id)?'<b class="asknew">NEW</b> ':''}${esc(who)} hearted this${ago?' · '+ago:''}</p><div class="askbtns"><button type="button" class="pbtn askyes" data-metoo="${esc(e.id)}">♥ Me too</button><button type="button" class="pbtn ghost" data-pass="${esc(e.id)}">Pass</button></div></div>`;
+}
+function agoLabel(t){
+  const m=Math.round((Date.now()-t)/60000);
+  if(m<2) return 'just now'; if(m<60) return m+' min ago';
+  const h=Math.round(m/60); if(h<24) return h+(h===1?' hour ago':' hours ago');
+  const d=Math.round(h/24); return d===1?'yesterday':d+' days ago';
+}
 const partnerName=()=>people.find(n=>n&&n!==me)||[...new Set([...others.values()].flatMap(x=>[...x]))].find(n=>n&&n!==me)||(DEMO&&DEMO.partner)||'';
 // ---------- Households (Dec 3, 2026) ----------
 // A household is the group that shares hearts, bookings and a feed. Harlan and Emily are household
@@ -389,7 +455,7 @@ function syncHearts(){
   document.querySelectorAll('[data-nope]').forEach(b=>{const e=BYID.get(b.dataset.nope);if(!e)return;const [t,l]=nopeLabel(e);b.title=t;b.setAttribute('aria-label',l)});
   const n=savedItems().length;
   document.querySelectorAll('[data-count]').forEach(c=>c.textContent=n?String(n):'');
-  renderRail();
+  syncNew(); renderRail();
 }
 
 // ---------- Cards ----------
@@ -457,7 +523,7 @@ function cardModel(e0,why){
     why:why||e.why||'', match:matchBox(e), spot:spotifyLink(e,1), links:evLinks(e,'sm'),
     note:x&&x.note?noteLine(x):''};
 }
-function card(e0,ctx='c'){
+function card(e0,ctx='c',ask=''){
   const m=cardModel(e0), e=m.e, d=m.d;
   const extra=[e.sub&&`<span class="price"><small>${esc(e.sub)}</small></span>`, e.onsale&&`<span>${esc(e.onsale)}</span>`].filter(Boolean).join('<span class="dot">·</span>');
   const why=m.why;
@@ -480,6 +546,7 @@ function card(e0,ctx='c'){
       ${m.match}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
+      ${ask}
     </div>
     ${ctx==='sv'?'':nope(e0)}${heart(e0,ctx)}
   </article>`;
@@ -1374,7 +1441,9 @@ function render(){
     const n=fn+(tab==='later'?LATER.filter(e=>(e.end||e.date)>=today&&matches(e)).length:EVENTS.filter(e=>upcoming(e,today)&&matches(e)).length)+gn;
     setStatus(`<b>${esc(filterLabel())}</b> · ${n} ${n===1?'result':'results'}${tab==='later'?' further out':' in the next 2 weeks'}`);
   }
-  if(tab==='saved'){$('view-saved').hidden=false;renderSaved();setTimeout(replayForMe,0)}
+  // Opening Saved marks household hearts as seen; their NEW tags stay until you leave Saved.
+  if(tab!=='saved') newShown.clear();
+  if(tab==='saved'){const fresh=newItems(); fresh.forEach(e=>newShown.add(e.id)); $('view-saved').hidden=false;renderSaved();setTimeout(replayForMe,0); if(fresh.length) markSeen()}
   else if(tab==='later'){$('view-later').hidden=false;renderLater()}
   else{$('view-now').hidden=false;renderNow()}
   renderRail(); syncHearts(); measureBar();
@@ -1565,8 +1634,11 @@ function renderSaved(){
     return;
   }
   // Grouped by where each plan stands, soonest first inside each group. No extra filters needed.
+  // Waiting on you comes first: someone else in your household hearted it and it's your call (rules above famBand).
+  const wait=new Set(waitingItems().map(e=>e.id)), wl=items.filter(e=>wait.has(e.id)), ws=whoOf(wl);
+  const waitBox=wl.length?`<section class="sres pgroup wait" id="pg-wait"><h2>♥ ${esc(joinNames(ws))}${ws.length>1?' are':'’s'} in. You? <span>${wl.length}</span></h2><p class="psub">${esc(joinNames(ws))} hearted ${wl.length===1?'this':'these'}. Your call: ♥ Me too or Pass.</p><div class="grid">${wl.map(e=>card(e,'sv',askRow(e))).join('')}</div></section>`:'';
   const G=[['booked','🎟 Booked','Tickets in hand.'],['both','♥♥ Both in','You both hearted it. Next step: book it.'],['int','♥ Hearted','One of you hearted it.']];
-  $('view-saved').innerHTML=chips+G.map(([k,h,sub])=>{const list=items.filter(e=>planState(e.id)===k);
+  $('view-saved').innerHTML=chips+waitBox+G.map(([k,h,sub])=>{const list=items.filter(e=>!wait.has(e.id)&&planState(e.id)===k);
     return list.length?`<section class="sres pgroup ${k}"><h2>${h} <span>${list.length}</span></h2><p class="psub">${sub}</p><div class="grid">${list.map(e=>card(e,'sv')).join('')}</div></section>`:''}).join('')+hiddenBox();
 }
 $('view-saved').addEventListener('click',ev=>{
@@ -1805,7 +1877,7 @@ async function pull(){
     mine=nm; others=no; booked=new Set((r.booked||[]).filter(id=>IDS.has(id))); me=r.me||'';
     if(Array.isArray(r.people)) people=r.people.filter(Boolean);
     if(r.booked_by&&typeof r.booked_by==='object') bookedBy=new Map(Object.entries(r.booked_by));
-    pullSignals();
+    pullSeen().then(pullSignals);
     let hchanged=false;
     try{
       const hs=await api('hidden?select=event_id,title');
@@ -2216,6 +2288,19 @@ document.addEventListener('click',ev=>{
     }else if(on) toast('Hearted. It’s in Saved.');
     push('hearts',id,on); return;
   }
+  const fam=ev.target.closest('[data-fam]');
+  if(fam){
+    if(fam.dataset.fam==='x'){markSeen();return}
+    const list=newItems(); go('saved');
+    setTimeout(()=>{const el=list.length===1?document.querySelector(`#view-saved .card[data-ev="${CSS.escape(list[0].id)}"]`):$('pg-wait');
+      if(el){scrollToEl(el,true); if(list.length===1){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}},60);
+    return;
+  }
+  const yes=ev.target.closest('[data-metoo]');
+  if(yes){const hb=yes.closest('.card')?.querySelector('.heart[data-id]'); if(hb&&!mine.has(yes.dataset.metoo)) hb.click(); return}
+  const pass=ev.target.closest('[data-pass]');
+  if(pass){const pid=pass.dataset.pass, w=joinNames([...(others.get(pid)||[])].filter(n=>n&&n!=='?'));
+    hideEvent(pid,pass.closest('.card'),false,`Passed. It stays in ${w}’s hearts; only you see that you passed.`);return}
   const no=ev.target.closest('[data-nope]');
   if(no){hideEvent(no.dataset.nope,no.closest('.card,.tile,.feature,.grow,.fpick,.frow'),!!no.dataset.pick);return}
   const un=ev.target.closest('[data-unhide]');
@@ -2262,7 +2347,7 @@ document.addEventListener('click',ev=>{
 });
 // Not for me: the card fades out, the list closes up, and Undo brings it straight back.
 function rerender(){const y=scrollY;render();window.scrollTo({top:y})}
-function hideEvent(id,el,pick){
+function hideEvent(id,el,pick,msg){
   const e=BYID.get(id); if(!e) return;
   // Something you already hearted or booked: you've dealt with it, so it leaves the feed and the picks
   // (the next pick moves up). Heart, booking and Saved stay as they are, and nothing counts against your taste.
@@ -2273,7 +2358,7 @@ function hideEvent(id,el,pick){
     return;
   }
   hidden.set(id,e.title||''); reindexHidden(); saveHidden(); pushHidden(id,e.title,true);
-  const done=()=>{rerender();toast('Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
+  const done=()=>{rerender();toast(msg||'Hidden. Find it at the bottom of Saved.','Undo',()=>unhide(id))};
   if(el&&!reduceMotion()){el.classList.add('going');setTimeout(done,220)}else done();
 }
 // Un-hearting (or un-booking) something you cleared puts it back in the feed and picks, and forgets the clear,
