@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "scoring": 1,
  "headline": "Today through Dec 20",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Thu Dec 10, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Fri Dec 11, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
-  {
-   "id": "w3",
-   "name": "Weeknights (midweek)",
-   "range": "Thu Dec 10",
-   "note": "One good weeknight: Billy Bob Thornton in Sherman Oaks or Stephen Lynch at Largo tonight."
-  },
   {
    "id": "w4",
    "name": "Dec 11–13",
    "range": "Fri Dec 11 – Sun Dec 13",
-   "note": "Your best weekend: Tig Notaro and Deon Cole Friday, KROQ’s Almost Acoustic Christmas (5:30 PM), Dane Cook and the Milk Carton Kids Saturday, the Manhattan Beach fireworks and the Geminids Sunday."
+   "note": "Your best weekend: Tig Notaro and Deon Cole Friday, KROQ’s Almost Acoustic Christmas, Dane Cook and the Milk Carton Kids Saturday, the Manhattan Beach fireworks Sunday. New for Emily: a Christmas horse race tonight and free dressage Saturday."
   },
   {
    "id": "w5",
@@ -27,7 +21,7 @@
    "id": "w6",
    "name": "Dec 18–20",
    "range": "Fri Dec 18 – Sun Dec 20",
-   "note": "Lucius at Largo is the one to book; Tim Allen at the Laugh Factory Friday, Nochebuena and Stevie Wonder Saturday, reduced-fee adoptions at the Van Nuys shelter all weekend, a stacked Comedy Store bill Sunday."
+   "note": "Lucius at Largo is the one to book (now three nights, Dec 18–20); a night hike above Studio City Friday, Nochebuena and Stevie Wonder Saturday, reduced-fee adoptions in Van Nuys all weekend."
   }
  ],
  "curated": [
@@ -80,12 +74,6 @@
    "why": "Lit boats in Redondo’s harbor at dusk, after a beach afternoon. Emily’s kind of Saturday."
   },
   {
-   "title": "An Evening with Billy Bob Thornton",
-   "tag": "Five minutes away",
-   "spare": true,
-   "why": "Stories and Q&A in a tiny Sherman Oaks theater. Easy weeknight, no driving."
-  },
-  {
    "title": "L.A. Zoo Lights",
    "tag": "Christmas + animals",
    "why": "The zoo lit for the holidays, twenty minutes away. Christmas and animals, both on your new lists, with a cash bar on weekends."
@@ -102,7 +90,7 @@
   },
   {
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "tag": "Midweek lights",
+   "tag": "Christmas lights",
    "why": "One of LA's best Christmas light walks, twenty minutes away. Go on a weeknight and skip the crowds."
   },
   {
@@ -152,6 +140,24 @@
    "tag": "Midweek",
    "why": "You’ve played her 33 times this year. Her only LA date, in the Palladium ballroom.",
    "spare": true
+  },
+  {
+   "title": "Cowboy Christmas: Barrels & Bells at Gibson Ranch",
+   "tag": "Horses at Christmas",
+   "spare": true,
+   "why": "Emily just put horses and Christmas in her Taste Profile. Tonight a Sunland ranch runs a Christmas barrel race, twenty minutes away, for $5."
+  },
+  {
+   "title": "TreePeople Moonlight Hike with Sonoda",
+   "tag": "Night hike",
+   "spare": true,
+   "why": "You both love hiking. Live music, then a guided night hike ten minutes from home."
+  },
+  {
+   "title": "Five-Star Reads Show: comedians pitch books",
+   "tag": "Comics + an author",
+   "spare": true,
+   "why": "Exactly your favorite kind of night: comedians and an author in one small room. $10, Sunday in Glendale."
   }
  ],
  "events": [
@@ -234,36 +240,6 @@
     "why": "Dogs are on your Animals list.",
     "src": "Taste Profile · Animals: Dogs"
    }
-  },
-  {
-   "wk": "w3",
-   "cat": "stage",
-   "title": "An Evening with Billy Bob Thornton",
-   "day": "THU",
-   "d": "10",
-   "mon": "DEC",
-   "when": "Thu Dec 10 · 8 PM",
-   "venue": "The Whitefire Theatre",
-   "hood": "Sherman Oaks",
-   "drive": "~5 min",
-   "price": "$50",
-   "ok": true,
-   "why": "An hour of stories and Q&A with Billy Bob Thornton in a tiny Ventura Blvd theater, five minutes from home.",
-   "url": "https://sfvlocal.com/events/e/an-evening-with-billy-bob-thornton-bcb16b",
-   "valley": true,
-   "new": "2026-11-30",
-   "midweek": true,
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "names": [
-    "Billy Bob Thornton"
-   ],
-   "oneoff": true,
-   "discover": true,
-   "discoverWhy": "Nothing in your profile points to an actor Q&A, but a movie star telling stories in a 100-seat room on Ventura Blvd is a very LA, very close one-off.",
-   "id": "w3-an-evening-with-billy-bob-thornton"
   },
   {
    "wk": "w4",
@@ -475,8 +451,8 @@
    "new": "2026-11-30",
    "ematch": {
     "t": "liked",
-    "why": "Fireworks over the water at the beach. Beach things are her favorite.",
-    "src": "Your answers: beach things"
+    "why": "Manhattan Beach is one of her beaches, and it’s Christmas fireworks over the water.",
+    "src": "Taste Profile · Beaches: Manhattan Beach"
    },
    "guess": {},
    "names": [],
@@ -514,13 +490,13 @@
    "id": "w4-patton-oswalt-and-friends"
   },
   {
-   "wk": "w3",
+   "wk": "w4",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "THU",
-   "d": "10",
+   "day": "FRI",
+   "d": "11",
    "mon": "DEC",
-   "when": "Thu Dec 10 · 3–10 PM",
+   "when": "Fri Dec 11 · 3–10 PM (weekends from noon)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -541,35 +517,6 @@
     "why": "Ice skating is on your Love doing list, and this rink is only up for the holidays.",
     "src": "Activities: Ice skating"
    }
-  },
-  {
-   "wk": "w3",
-   "cat": "books",
-   "title": "Robbie Whelan with Amy Chozick: “The House of Mouse”",
-   "day": "THU",
-   "d": "10",
-   "mon": "DEC",
-   "when": "Thu Dec 10 · 7 PM",
-   "venue": "Chevalier’s Books",
-   "hood": "Larchmont",
-   "drive": "~25 min",
-   "price": "Free, RSVP",
-   "ok": true,
-   "midweek": true,
-   "why": "The WSJ reporter’s inside story of Bob Iger’s return and the Disney succession fight, out this week. A business-and-design town story, Gladwell-style.",
-   "url": "https://chevaliersbooks.com/event/2026-12-10/robbie-whelan-author-house-mouse-conversation-amy-chozick",
-   "valley": false,
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "names": [
-    "Robbie Whelan",
-    "Amy Chozick"
-   ],
-   "find": true,
-   "new": "2026-12-03",
-   "id": "w3-robbie-whelan-with-amy-chozick-the-house-of-mouse"
   },
   {
    "wk": "w4",
@@ -720,16 +667,17 @@
     "Jack Whitehall"
    ],
    "new": "2026-12-03",
-   "id": "w4-jack-whitehall"
+   "id": "w4-jack-whitehall",
+   "soldout": true
   },
   {
-   "wk": "w3",
+   "wk": "w4",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "THU",
-   "d": "10",
+   "day": "FRI",
+   "d": "11",
    "mon": "DEC",
-   "when": "Thu Dec 10 · daily to Jan 3",
+   "when": "Fri Dec 11 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -746,19 +694,22 @@
     "why": "Christmas plus Santa Monica, both in your Taste Profile.",
     "src": "Taste Profile · Holidays: Christmas; Beaches: Santa Monica"
    },
-   "guess": {
-    "e": 2
-   },
-   "id": "w2-swiss-winter-village-on-the-santa-monica-pier"
+   "guess": {},
+   "id": "w2-swiss-winter-village-on-the-santa-monica-pier",
+   "ematch": {
+    "t": "liked",
+    "why": "Santa Monica is one of her beaches, and Christmas is one of her holidays.",
+    "src": "Taste Profile · Beaches: Santa Monica, Holidays: Christmas"
+   }
   },
   {
-   "wk": "w3",
+   "wk": "w4",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "THU",
-   "d": "10",
+   "day": "FRI",
+   "d": "11",
    "mon": "DEC",
-   "when": "Thu Dec 10 · evenings, timed entry",
+   "when": "Fri Dec 11 · evenings, timed entry",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -769,75 +720,19 @@
    "valley": true,
    "names": [],
    "new": "2026-12-04",
-   "midweek": true,
    "end": "2027-01-09",
    "match": {
     "t": "liked",
     "why": "Christmas is one of your holidays.",
     "src": "Taste Profile · Holidays: Christmas"
    },
-   "guess": {
-    "e": 1
-   },
-   "id": "w3-enchanted-forest-of-light-at-descanso-gardens"
-  },
-  {
-   "wk": "w3",
-   "cat": "books",
-   "title": "ProductTank LA: Making Better Bets",
-   "day": "THU",
-   "d": "10",
-   "mon": "DEC",
-   "when": "Thu Dec 10 · 5:30 PM",
-   "venue": "Plug",
-   "hood": "West LA",
-   "drive": "~30 min",
-   "price": "Free, RSVP",
-   "ok": true,
-   "why": "A product talk from ProductTank Los Angeles, a group you joined. Good for the work brain on a weeknight.",
-   "url": "https://www.meetup.com/producttank-los-angeles/events/317506603/",
-   "valley": false,
-   "names": [],
-   "new": "2026-12-04",
-   "midweek": true,
-   "guess": {
-    "h": 2,
-    "e": 0
-   },
-   "find": true,
-   "id": "w3-producttank-la-making-better-bets"
-  },
-  {
-   "wk": "w3",
-   "cat": "comedy",
-   "title": "Stephen Lynch: The Me Tour",
-   "day": "THU",
-   "d": "10",
-   "mon": "DEC",
-   "when": "Thu Dec 10 · 8 PM",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$40 + fees",
-   "ok": true,
-   "why": "Musical comedy with a guitar in a 280-seat room. If you are picking up guitar again, this is the funny version.",
-   "url": "https://wl.eventim.us/event/stephen-lynch-the-me-tour/704175?afflky=LargoAtTheCoronet",
-   "valley": false,
-   "names": [
-    "Stephen Lynch"
-   ],
-   "new": "2026-12-04",
-   "midweek": true,
-   "match": {
-    "t": "like",
-    "why": "Comedy songs on guitar; guitar is on your Love doing list.",
-    "src": "Activities: Guitar",
-    "n": 1
-   },
-   "guess": {
-    "e": 1
-   },
-   "id": "w3-stephen-lynch-the-me-tour"
+   "guess": {},
+   "id": "w3-enchanted-forest-of-light-at-descanso-gardens",
+   "ematch": {
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
+   }
   },
   {
    "wk": "w4",
@@ -862,11 +757,14 @@
     "why": "Cats are on your Animals list.",
     "src": "Taste Profile · Animals: Cats"
    },
-   "guess": {
-    "e": 1
-   },
+   "guess": {},
    "find": true,
-   "id": "w4-kitten-adoption-fair-at-the-burbank-animal-shelter"
+   "id": "w4-kitten-adoption-fair-at-the-burbank-animal-shelter",
+   "ematch": {
+    "t": "liked",
+    "why": "Cats are on her Animals list too.",
+    "src": "Taste Profile · Animals: Cats"
+   }
   },
   {
    "wk": "w4",
@@ -892,10 +790,13 @@
     "why": "Christmas lights at the zoo: Christmas and animals are both on your lists.",
     "src": "Taste Profile · Holidays: Christmas"
    },
-   "guess": {
-    "e": 1
-   },
-   "id": "w4-l-a-zoo-lights"
+   "guess": {},
+   "id": "w4-l-a-zoo-lights",
+   "ematch": {
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
+   }
   },
   {
    "wk": "w4",
@@ -1007,7 +908,9 @@
     "e": 2
    },
    "new": "2026-12-05",
-   "id": "w4-ali-wong-work-in-progress"
+   "id": "w4-ali-wong-work-in-progress",
+   "waitlist": true,
+   "note": "The Improv now shows a wait list for this show."
   },
   {
    "wk": "w4",
@@ -1070,10 +973,9 @@
     "Arturo Sandoval"
    ],
    "ematch": {
-    "t": "like",
-    "n": 2,
-    "why": "Latin music that isn’t reggaeton, like the Bomba Estéreo side of your taste.",
-    "src": "Your answers: Latin music"
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
    },
    "match": {
     "t": "liked",
@@ -1087,7 +989,8 @@
     "src": "top"
    },
    "new": "2026-12-05",
-   "id": "w4-spanish-harlem-orchestra-salsa-navidad-with-arturo-sandoval"
+   "id": "w4-spanish-harlem-orchestra-salsa-navidad-with-arturo-sandoval",
+   "guess": {}
   },
   {
    "wk": "w4",
@@ -1144,13 +1047,13 @@
    "id": "w4-deon-cole-does-this-work"
   },
   {
-   "wk": "w3",
+   "wk": "w4",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "THU",
-   "d": "10",
+   "day": "FRI",
+   "d": "11",
    "mon": "DEC",
-   "when": "Thu Dec 10 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
+   "when": "Fri Dec 11 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -1504,13 +1407,16 @@
     "why": "Christmas is on your Holidays list.",
     "src": "Taste Profile · Holidays: Christmas"
    },
-   "guess": {
-    "e": 2
-   },
+   "guess": {},
    "valley": false,
    "new": "2026-12-07",
    "names": [],
-   "id": "w5-las-posadas-on-olvera-street"
+   "id": "w5-las-posadas-on-olvera-street",
+   "ematch": {
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
+   }
   },
   {
    "wk": "w6",
@@ -1519,7 +1425,7 @@
    "day": "SAT",
    "d": "19",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (doors 7)",
+   "when": "Sat Dec 19 · 8 PM (doors 7; also Fri Dec 18 and Sun Dec 20)",
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "drive": "~25 min",
@@ -1577,10 +1483,9 @@
     "src": "Taste Profile · Holidays: Christmas"
    },
    "ematch": {
-    "t": "like",
-    "n": 2,
-    "why": "A mariachi Christmas: mariachi and boleros are in her Latin-music lane.",
-    "src": "Emily’s music: Latin, mariachi"
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
    },
    "spotify": {
     "song": "Te Vas a Quedar Con las Ganas",
@@ -1589,7 +1494,8 @@
     "src": "top"
    },
    "new": "2026-12-07",
-   "id": "w6-nochebuena-a-christmas-spectacular-with-aida-cuevas"
+   "id": "w6-nochebuena-a-christmas-spectacular-with-aida-cuevas",
+   "guess": {}
   },
   {
    "wk": "w6",
@@ -1676,13 +1582,16 @@
     "why": "Christmas is on your Holidays list.",
     "src": "Taste Profile · Holidays: Christmas"
    },
-   "guess": {
-    "e": 2
-   },
+   "guess": {},
    "valley": false,
    "new": "2026-12-07",
    "names": [],
-   "id": "w6-67th-l-a-county-holiday-celebration"
+   "id": "w6-67th-l-a-county-holiday-celebration",
+   "ematch": {
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
+   }
   },
   {
    "wk": "w4",
@@ -1818,14 +1727,18 @@
     "Sean Watkins"
    ],
    "guess": {
-    "h": 2,
-    "e": 2
+    "h": 2
    },
    "find": true,
    "new": "2026-12-08",
    "id": "w5-watkins-family-hour-holiday-show",
    "discover": true,
-   "discoverWhy": "Nothing in your profile points here, but Sara and Sean Watkins’ holiday night at Largo is a long-running LA tradition: bluegrass-rooted harmonies, Christmas songs and surprise guests in a 280-seat room."
+   "discoverWhy": "Nothing in your profile points here, but Sara and Sean Watkins’ holiday night at Largo is a long-running LA tradition: bluegrass-rooted harmonies, Christmas songs and surprise guests in a 280-seat room.",
+   "ematch": {
+    "t": "liked",
+    "why": "Christmas is one of her holidays.",
+    "src": "Taste Profile · Holidays: Christmas"
+   }
   },
   {
    "wk": "w5",
@@ -1979,16 +1892,138 @@
    "find": true,
    "new": "2026-12-10",
    "id": "w6-whisker-wonderland-adoption-weekend-at-the-east-valley-shelter"
+  },
+  {
+   "wk": "w4",
+   "cat": "pets",
+   "title": "Cowboy Christmas: Barrels & Bells at Gibson Ranch",
+   "day": "FRI",
+   "d": "11",
+   "mon": "DEC",
+   "when": "Fri Dec 11 · 4–10 PM (barrel race 6:30 PM)",
+   "venue": "Gibson Ranch",
+   "hood": "Sunland-Tujunga",
+   "drive": "~20 min",
+   "price": "$5 (Eventbrite) · paid parking",
+   "ok": true,
+   "why": "A Christmas horse barrel race under the lights at a working Valley ranch, with a holiday market, food vendors and a cowboy Santa. Tonight only.",
+   "url": "https://www.eventbrite.com/e/cowboy-christmas-barrels-bells-at-gibson-ranch-tickets-2004973775535",
+   "valley": true,
+   "find": true,
+   "oneoff": false,
+   "names": [],
+   "new": "2026-12-11",
+   "ematch": {
+    "t": "liked",
+    "why": "Horses are on her Animals list, and Christmas is one of her holidays.",
+    "src": "Taste Profile · Animals: Horses, Holidays: Christmas"
+   },
+   "guess": {
+    "h": 1
+   },
+   "id": "w4-cowboy-christmas-barrels-bells-at-gibson-ranch"
+  },
+  {
+   "wk": "w4",
+   "cat": "pets",
+   "title": "LA Holiday Surprise: free dressage show",
+   "day": "SAT",
+   "d": "12",
+   "mon": "DEC",
+   "when": "Sat Dec 12 · 8 AM–5 PM (also Sun)",
+   "venue": "Los Angeles Equestrian Center",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "Free to watch",
+   "ok": false,
+   "why": "Cornerstone Dressage’s holiday competition, free for spectators, fifteen minutes away. Drop in for an hour and pair it with lunch in Burbank. Times are from a listing; the Equestrian Center doesn’t post the schedule.",
+   "url": "https://sfvlocal.com/events/e/la-holiday-surprise-a5740d",
+   "end": "2026-12-13",
+   "valley": true,
+   "find": true,
+   "names": [],
+   "new": "2026-12-11",
+   "ematch": {
+    "t": "liked",
+    "why": "Horses are on her Animals list.",
+    "src": "Taste Profile · Animals: Horses"
+   },
+   "guess": {
+    "h": 1
+   },
+   "id": "w4-la-holiday-surprise-free-dressage-show"
+  },
+  {
+   "wk": "w4",
+   "cat": "books",
+   "title": "Five-Star Reads Show: comedians pitch books",
+   "day": "SUN",
+   "d": "13",
+   "mon": "DEC",
+   "when": "Sun Dec 13 · 7 PM (doors 6:30)",
+   "venue": "The Glendale Room",
+   "hood": "Glendale",
+   "drive": "~20 min",
+   "price": "$10",
+   "ok": true,
+   "why": "Comedians (Jason Horton, Liz Greenwood, James Sommers, Hannah Killian, hosted by Dana Sayles) each pitch a book, then mystery author Veronica Bane does a Q&A and signs. Comedy plus an author, for ten bucks.",
+   "url": "https://www.eventbrite.com/e/five-star-reads-show-tickets-2005169648396",
+   "valley": true,
+   "find": true,
+   "names": [
+    "Veronica Bane",
+    "Dana Sayles",
+    "Jason Horton"
+   ],
+   "new": "2026-12-11",
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "id": "w4-five-star-reads-show-comedians-pitch-books"
+  },
+  {
+   "wk": "w6",
+   "cat": "outdoors",
+   "title": "TreePeople Moonlight Hike with Sonoda",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 7 PM music, then the hike",
+   "venue": "TreePeople, Coldwater Canyon Park",
+   "hood": "Studio City",
+   "drive": "~10 min",
+   "price": "$10–20 (TBC)",
+   "ok": false,
+   "why": "A short live set from the meditative pop band Sonoda, then a guided night hike above Studio City. Bring a picnic and carpool; parking is tight. Listed for Dec 18; TreePeople’s own page only says “fourth Fridays”, so check before you go.",
+   "url": "https://sfvlocal.com/events/e/moonlight-hike-sonoda-28053c",
+   "valley": true,
+   "find": true,
+   "names": [
+    "Sonoda"
+   ],
+   "new": "2026-12-11",
+   "match": {
+    "t": "liked",
+    "why": "Hiking is on your Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "Hiking is on her Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "id": "w6-treepeople-moonlight-hike-with-sonoda"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Tracked comics:</b> Bill Burr, Shane Gillis, Jeff Arcuri, Geoffrey Asmus and Pete Holmes: no new LA dates. Pete Holmes still has Largo Jan 6 and Feb 24 and Ventura Jan 30 on Further out.</li>\n<li><b>Here We Go Magic</b> (you’ve played “Alone But Moving” 6 times) announced a 15th-anniversary show for <i>A Different Ship</i> at Lodge Room, Wed Feb 24, and the venue already marks it sold out, so it has no card.</li>\n<li><b>Slayyyter general sale is Fri Dec 11 at 10 AM</b> for her July Kia Forum date. U2 also announced SoFi Stadium for Tue Oct 5, 2027 (not a card; only 2 plays).</li>\n<li><b>Changed since yesterday:</b> Jim James is listed at 7 PM, $65 (still unconfirmed, the ticket page can’t be read). Mondo Cozmo at the Troubadour still shows low tickets. Sunday’s Muppet Christmas Carol matinee at the New Bev is sold out online.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> two Las Vegas nights, Fri Feb 5 and Sat Feb 6 at the Encore Theater (Wynn), general sale today, Fri Dec 11, at 10 AM. No LA date yet, so it has no card. Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new.</li>\n<li><b>Changed since yesterday:</b> Jack Whitehall (Sun) is sold out. Ali Wong (Sat) is wait list only. Lucius added Dec 18 and Dec 20 to its Largo run.</li>\n<li><b>Slayyyter general sale is today at 10 AM</b> for her July Kia Forum date.</li>\n<li><b>Allah-Las</b> at Lodge Room Sat Dec 12 (you’ve played “Raspberry Jam”) is already sold out, so it has no card.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> We Like LA (December list), Secret LA (Dec 11–13), DoLA. Comedy: Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter. Music: Troubadour, Lodge Room. Museums: Hammer, The Broad, LACMA. Books: Chevalier’s. Movies: New Beverly. LA Animal Services. Meetup groups (5). Newsletters (email): 7 Bandsintown alerts, 0 new picks. Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), The Comedy Store (calendar errored today), Skylight Books and The Last Bookstore (pages errored), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today</b> (read Dec 3–9): TimeOut, LAMag, Discover LA, SFV Local, Wiltern, Bellwether, Palladium, Getty, MOCA, beach-city calendars, Vista. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 11–13), Secret LA, TimeOut (Dec 11–13), DoLA. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo. Music: Troubadour, Lodge Room. Museums: Hammer. Animals and outdoors: TreePeople, Visit Pasadena (EquestFest). Meetup groups (5). Newsletters (email): no new tips since yesterday. Bill Burr and tracked-comic search; Emily’s new artists (Green Day, Carlos Vives, La Oreja de Van Gogh, The Beatles): no LA dates found.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Chevalier’s Books (server error), The Last Bookstore (page error), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today:</b> LAMag, Discover LA, Wiltern, Bellwether, Palladium, LACMA, Broad, MOCA, Getty, Academy Museum, Skylight, Book Soup, shelters, beach-city calendars, theaters. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -3254,6 +3289,31 @@
     "url": "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0",
     "src": "top"
    }
+  },
+  {
+   "date": "2026-12-29",
+   "title": "EquestFest: the Rose Parade horses, up close",
+   "when": "Tue Dec 29 · 10 AM–3 PM (show noon–2)",
+   "venue": "Los Angeles Equestrian Center",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "$26.50 · VIP $51.50 · parking $20",
+   "ok": true,
+   "onsale": "On sale",
+   "cat": "pets",
+   "valley": true,
+   "why": "The Rose Parade’s equestrian units rehearse in the arena three days before the parade: drill teams, trick riders and costumed horses, fifteen minutes from home.",
+   "url": "https://visitpasadena.com/events/equestfest",
+   "id": "later-2026-12-29-equestfest-the-rose-parade-horses-up-close",
+   "new": "2026-12-11",
+   "ematch": {
+    "t": "liked",
+    "why": "Horses are on her Animals list.",
+    "src": "Taste Profile · Animals: Horses"
+   },
+   "guess": {
+    "h": 1
+   }
   }
  ],
  "laterIntro": "The longer view, about 12 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
@@ -4200,7 +4260,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "through": "2026-12-20",
   "theaters": [
    {
@@ -4916,15 +4976,6 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-10",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-11",
     "times": [
      "7 PM"
@@ -5020,18 +5071,6 @@
     "tag": "Live podcast",
     "note": "House of R live taping with Mallory Rubin and Joanna Robinson; costumes encouraged",
     "url": "https://www.americancinematheque.com/now-showing/house-of-r-presents-the-lord-of-the-rings-the-fellowship-of-the-ring-12-13-2026/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-10",
-    "times": [
-     "11 AM",
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
     "film": "cliff-booth",
@@ -5345,31 +5384,25 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-10",
+  "at": "2026-12-11",
   "ok": [
+   "SFV Local",
    "We Like LA",
    "Secret Los Angeles",
+   "TimeOut LA",
    "DoLA",
+   "The Comedy Store",
    "Hollywood Improv",
    "Largo",
-   "Dynasty Typewriter",
    "Troubadour",
    "Hammer Museum",
-   "The Broad",
-   "Chevalier's Books",
-   "New Beverly",
-   "LA Animal Services",
    "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "LACMA",
-    "why": "Its events page only previewed Dec 10–11."
-   },
-   {
     "name": "Laugh Factory",
-    "why": "It only lists shows through Sun Dec 13."
+    "why": "It only listed 18 of 148 shows."
    }
   ],
   "failed": [
@@ -5378,12 +5411,8 @@
     "why": "No screenshots this week (Reddit blocks automated readers)."
    },
    {
-    "name": "The Comedy Store",
-    "why": "Its month calendar returned an error today."
-   },
-   {
-    "name": "Skylight Books",
-    "why": "Its events page returned an error."
+    "name": "Chevalier's Books",
+    "why": "Its events page returned a server error."
    },
    {
     "name": "The Last Bookstore",
