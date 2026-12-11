@@ -2369,21 +2369,24 @@ const VENUES={
   comedy:['The Comedy Store','Laugh Factory','Hollywood Improv','UCB','Flappers (Burbank)','The Starlight (Studio City)','Largo','Dynasty Typewriter'],
   books:['Chevalier’s Books','Book Soup','Skylight Books','Vroman’s','Diesel','The Last Bookstore','Iliad Bookshop (NoHo)','Library Foundation ALOUD','Live Talks LA']
 };
+// lede = the section description, the first line under the tabs (Harlan, Dec 10, 2026). Rule: one line, 50 characters
+// or fewer, naming what kinds of events the section covers (not how we use it, no “our guess”), and matching the run
+// rules (Food & drink, Health & fitness, Beaches, Day trips name dated things). Written in whats-on-instructions.md.
 const TCOPY={
-  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concert picks that fit this list get a ✦ badge, with a line on why.'},
-  movies:{h:'What we think you like',add:'Add a film or director',lede:'Movie picks get a 🎬 badge and a line naming a film you loved.'},
-  sports:{h:'Teams you follow',lede:'Tick as many as you like. Home games show up in the feed, and the best seats get flagged.'},
-  stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Our guess so far. Tell us more and stage picks get sharper.'},
-  comedy:{h:'Comics you love',add:'Add a comic',lede:'We check every name here for LA dates each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
-  books:{h:'Authors and topics you love',add:'Add an author',lede:'We check every author here for LA talks and signings each Monday and Thursday. Any LA date jumps straight to the top picks.',track:true},
-  activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try. We look for dated versions: a seasonal rink, a guided hike, an intro class you can book. Never just “go for a hike”.'},
-  dogs:{h:'Animals you’d love to meet',add:'Add an animal or breed',lede:'Adoption days (dogs, cats and more), petting zoos and events at the zoo or aquarium. The animals and breeds here score higher in your picks.',mine:'Typed by you. Adoption days and animal events with these move up.'},
-  food:{h:'Food and drink you love',add:'Add a cuisine or kind of food event',lede:'Dinners, pop-ups and tastings that only happen once: a chef or winemaker dinner, a supper club, a food truck night, a festival. A new opening shows once, in its first 6 weeks. Never a standing restaurant listing.',mine:'Typed by you. Dated food events that fit these get a ✦ and a why line.'},
-  fitness:{h:'What keeps you moving',add:'Add a class or sport',lede:'Free community classes, outdoor yoga, run clubs, races and workshops, when something dated is happening. Never just a gym listing.',mine:'Typed by you. Dated classes, runs and races that fit these get a ✦ and a why line.'},
-  beaches:{h:'Beaches you love',add:'Add a beach',lede:'Beach days with something happening: a cleanup, a bonfire, a festival, a full-moon swim, a guided tide-pool walk.',mine:'Typed by you. Something happening at one of these gets a ✦ and a why line.'},
-  daytrips:{h:'Places worth the drive',add:'Add a place',lede:'We flag festivals, harvests and one-off events in these places. A card only appears when something dated is happening there, and says how long the drive is.',mine:'Typed by you. A one-off event in one of these places, within your range, gets a ✦.'},
-  holidays:{h:'Holidays you celebrate',add:'Add a holiday',lede:'The holidays you pick get a lift in the weeks before: parades, markets, light shows, dinners. The Holidays filter only appears when something is in season.',mine:'Typed by you. Events for these holidays move up in the weeks before.'},
-  sources:{h:'Your sources',lede:'Where your picks come from. We read these every Monday and Thursday. Add any publication or site you trust and we’ll read it too.'}
+  music:{h:'Artists we think you like',add:'Add an artist',lede:'Concerts by artists you love, at venues you like.'},
+  movies:{h:'What we think you like',add:'Add a film or director',lede:'New films, revivals and special screenings.'},
+  sports:{h:'Teams you follow',lede:'Home games for the teams you follow.'},
+  stage:{h:'What we think you like',add:'Add a show or kind of show',lede:'Plays, musicals, live podcasts and storytelling.'},
+  comedy:{h:'Comics you love',add:'Add a comic',lede:'Stand-up and live comedy shows.',track:true},
+  books:{h:'Authors and topics you love',add:'Add an author',lede:'Author talks, book signings and lectures.',track:true},
+  activities:{h:'Things you love doing',add:'Add an activity',lede:'Things you love doing, or want to try.'},
+  dogs:{h:'Animals you’d love to meet',add:'Add an animal or breed',lede:'Adoption days, petting zoos and zoo events.',mine:'Typed by you. Adoption days and animal events with these move up.'},
+  food:{h:'Food and drink you love',add:'Add a cuisine or kind of food event',lede:'Chef dinners, pop-ups and food festivals.',mine:'Typed by you. Dated food events that fit these get a ✦ and a why line.'},
+  fitness:{h:'What keeps you moving',add:'Add a class or sport',lede:'Classes, run clubs, races and workshops.',mine:'Typed by you. Dated classes, runs and races that fit these get a ✦ and a why line.'},
+  beaches:{h:'Beaches you love',add:'Add a beach',lede:'Beach days with something happening.',mine:'Typed by you. Something happening at one of these gets a ✦ and a why line.'},
+  daytrips:{h:'Places worth the drive',add:'Add a place',lede:'Places worth the drive, when something’s on.',mine:'Typed by you. A one-off event in one of these places, within your range, gets a ✦.'},
+  holidays:{h:'Holidays you celebrate',add:'Add a holiday',lede:'Holidays you celebrate, and events around them.',mine:'Typed by you. Events for these holidays move up in the weeks before.'},
+  sources:{h:'Your sources',lede:'The sites and venues we read to find your picks.'}
 };
 const LTS='la-taste', LMT='la-movie-taste';
 let TASTE={}, tsKind='music', tsParsed=null, tsTimer=null, tsBusy=false;

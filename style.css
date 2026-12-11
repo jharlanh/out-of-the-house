@@ -768,7 +768,7 @@ button.ps.n{background:var(--warn-bg);color:var(--warn-fg);cursor:pointer}
 .fstat.dym .linkbtn{margin-left:auto;font-weight:700}
 .upcard.flash,.tteams.flash{box-shadow:0 0 0 3px var(--accent);border-radius:16px}
 .ts-body{min-width:0}
-.ts-sl{font-size:14px;color:var(--muted);margin:16px 0 0}
+.ts-sl{font-size:15px;line-height:1.4;color:var(--soft);margin:16px 0 10px}
 .ts-blk{margin-top:18px}
 .ts-blk+.ts-blk{border-top:1px solid var(--line);padding-top:16px}
 .ts-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
