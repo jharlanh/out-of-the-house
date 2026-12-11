@@ -2527,7 +2527,17 @@ function slotStrip(k){
   const P=progressOf(); if(!P.S[k]) return '';
   const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
   const t=P.S[k].t, d=P.S[k].d, tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
-  return `<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
+  const how=(!t||(!d&&up))?`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`:'';
+  return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
+}
+// The line above the + pills: the two ways to fill a section in, in that section's words (Harlan, Dec 10, 2026).
+// Rule: one line, naming what to type and what to upload. Shown only while a + pill is still there.
+const SLOT_NOUN={music:'artists',movies:'films or directors',stage:'shows',comedy:'comics',books:'authors or topics',food:'kinds of food events',activities:'things you love doing',fitness:'classes or sports',beaches:'beaches',daytrips:'places',dogs:'animals or breeds',holidays:'holidays'};
+const SLOT_FILE={music:'your Spotify history',movies:'your IMDb or Letterboxd ratings',books:'your Goodreads list',comedy:'your Netflix history'};
+function slotHow(k,up){
+  if(k==='sports') return 'Tick the teams you follow, or upload any list of teams.';
+  const n=SLOT_NOUN[k]||'names';
+  return up?`Type ${n} you love, or upload ${SLOT_FILE[k]||'any list of '+n}.`:`Type ${n} you love, or tap an idea below.`;
 }
 function textPartnerTaste(){
   const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
