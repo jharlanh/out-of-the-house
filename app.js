@@ -333,8 +333,10 @@ function badges(e){
   // "new territory" and can't be mistaken for a taste match (green H, purple E) or Midweek (yellow).
   if(e.discover&&!tb) all.push(['disc','Something new',COMPASS]);
   if(!e.ok) all.push(['un','Unconfirmed']);
-  if(justAdded(e)) all.push(['new','Just added']);
-  return {html:all.map(b=>`<span class="badge ${b[0]}">${b[2]||''}${esc(b[1])}</span>`).join(''),unconfirmedText:false};
+  // The glance order (card audit, Dec 11, 2026): the ✦ badge leads the why line, status pills sit under the facts,
+  // and where a card came from (Hidden find, Reddit tip, Just added) is one quiet line at the bottom.
+  const pill=b=>`<span class="badge ${b[0]}">${b[2]||''}${esc(b[1])}</span>`;
+  return {html:all.map(pill).join(''),taste:tb?pill(tb):'',status:all.filter(b=>b!==tb).map(pill).join(''),unconfirmedText:false};
 }
 // Two symbols, two meanings, never mixed (Harlan, Dec 2, 2026):
 //   ✦ = a Taste Profile match: our guess from what the person typed or uploaded. H = Harlan (match),
@@ -490,13 +492,14 @@ function catIcon(cat){
 function pickTags(e){
   return [e.find?'Hidden find':'',e.reddit?`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`:''].filter(Boolean).map(x=>' · '+x).join('');
 }
+const venueLine=e=>esc(e.venue)+(e.hood?', '+esc(e.hood):'');
+const factLine=e=>[e.drive?esc(e.drive)+' drive':'',e.valley?'<span class="vl">Valley</span>':'',e.daytrip?'<span class="vl dtrip">Day trip</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
+const provLine=e=>{const x=[e.find?'Hidden find':'',e.reddit?`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`:'',justAdded(e)?'Just added':''].filter(Boolean);return x.length?`<div class="prov">${x.join(' · ')}</div>`:''};
 const placeLine=(e,sep=', ')=>[esc(e.venue)+(e.hood?sep+esc(e.hood):''),e.drive?esc(e.drive)+' drive':'',e.valley?'<span class="vl">Valley</span>':'',e.daytrip?'<span class="vl dtrip">Day trip</span>':'',e.price?esc(e.price==='TBC'?'Price TBC':e.price):''].filter(Boolean).join(' · ');
 function eyebrow(e){
   const bits=[];
   const c=CUR.get(e.id); if(c) bits.push(`<span class="tp">★ Top pick #${c.rank}</span>`);
   bits.push(`<span class="cat">${catIcon(e.cat)}${esc(CATS[e.cat]||e.cat)}</span>`);
-  if(e.find) bits.push('Hidden find');
-  if(e.reddit) bits.push(`<span class="rdt">${RD}${esc(redditLabel(e))}</span>`);
   return `<div class="eyebrow">${bits.join(' · ')}</div>`;
 }
 // ---------- The card model: one place decides what every single-event card shows ----------
@@ -519,7 +522,8 @@ function cardModel(e0,why){
     big:`${own?`<span class="yours">${yours} ·</span> `:''}${bigDate(e)}`,
     mw:mwTag(e), pen:whenSlot(e0.id),
     listed:own&&e.listed?`<div class="listed">Venue listing: ${esc(withMonth(e.listed,dt(e0.iso||evISO(e0))))}</div>`:'',
-    tags:pickTags(e), place:placeLine(e), badges:`${planSlot(e.id)}${b.html}`,
+    tags:pickTags(e), place:placeLine(e), badges:`${planSlot(e.id)}${b.status}`, taste:b.taste,
+    venue:venueLine(e), facts:factLine(e), prov:provLine(e),
     why:why||e.why||'', match:matchBox(e), spot:spotifyLink(e,1), links:evLinks(e,'sm'),
     note:x&&x.note?noteLine(x):''};
 }
@@ -538,12 +542,14 @@ function card(e0,ctx='c',ask=''){
       <div class="when${m.own?' own':''}">${esc(m.when)}${m.mw}${ctx!=='r'?' '+m.pen:''}</div>
       ${m.listed}
       <h3>${esc(e.title)}</h3>
-      <div class="meta">${m.place}</div>
+      <div class="meta">${m.venue}</div>
+      ${m.facts?`<div class="fx">${m.facts}</div>`:''}
       ${m.links}
-      <div class="badges">${m.badges}</div>
-      ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
+      <div class="badges">${m.badges}${why?'':m.taste}</div>
+      ${why?`<p class="why" id="why-${esc(e.id)}-${ctx}">${m.taste} ${esc(why)}</p><button type="button" class="more" aria-expanded="false" aria-controls="why-${esc(e.id)}-${ctx}">More</button>`:''}
       ${m.note}
       ${m.match}
+      ${m.prov}
       ${extra?`<div class="foot">${extra}</div>`:''}
       ${actions(e)}
       ${ask}
@@ -894,15 +900,17 @@ function renderCurated(){
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t.cat]||ICONS.stage}</svg>
       </div>
       <div class="txt">
-        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}${pickTags(t)}${tileScore(t)}</div>
+        <div class="eyebrow fe">#1 · If you only do one thing · ${esc(relTag(first.c.tag,t))}${tileScore(t)}</div>
         <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
         ${m.listed}
-        <div class="badges pbadges">${m.badges}</div>
         <h2>${esc(t.title)}</h2>
-        <p class="fmeta">${m.place}</p>
-        <p class="fwhy">${esc(m.why)}</p>
+        <p class="fmeta">${m.venue}</p>
+        ${m.facts?`<p class="fx">${m.facts}</p>`:''}
+        <div class="badges pbadges">${m.badges}</div>
+        <p class="fwhy">${m.taste} ${esc(m.why)}</p>
         ${m.note}
         ${m.match}
+        ${m.prov}
         ${evLinks(t)}
         ${actions(m.e,true)}
       </div>
@@ -911,12 +919,14 @@ function renderCurated(){
     ${rest.length?`<div class="tiles" style="--n:${rest.length>4?3:rest.length}">${rest.map((x,i)=>(m=>`
       <article class="tile" data-ev="${esc(x.e.id)}">
         <a class="tilelink" href="#ev-${esc(x.e.id)}-c" data-jump="${esc(x.e.id)}"><span class="vh">Open ${esc(x.e.title)}</span></a>
-        <div class="rank"><span class="rn" aria-label="Pick ${i+2}">${i+2}</span><span>${esc(relTag(x.c.tag,x.e))}${pickTags(x.e)}${tileScore(x.e)}</span></div>
+        <div class="rank"><span class="rn" aria-label="Pick ${i+2}">${i+2}</span><span class="rk">${esc(relTag(x.c.tag,x.e))}${tileScore(x.e)}</span></div>
         <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
-        <div class="badges pbadges">${m.badges}</div>
         <h3>${esc(x.e.title)}</h3>
-        <div class="tv">${m.place}</div>
-        <p class="tw">${esc(m.why)}</p>
+        <div class="tv">${m.venue}</div>
+        ${m.facts?`<div class="fx">${m.facts}</div>`:''}
+        <div class="badges pbadges">${m.badges}</div>
+        <p class="tw">${m.taste} ${esc(m.why)}</p>
+        ${m.prov}
         ${m.note}
         ${m.spot}
         ${evLinks(x.e,'sm tl')}
@@ -932,14 +942,16 @@ function discCard(n){
   return `<article class="tile wide" data-ev="${esc(e.id)}">
       <a class="tilelink" href="#ev-${esc(e.id)}-c" data-jump="${esc(e.id)}"><span class="vh">Open ${esc(e.title)}</span></a>
       <div class="wl">
-        <div class="rank"><span class="rn o" aria-label="Pick ${n||8}">${n||8}</span><span>Outside your usual · ${esc(CATS[e.cat]||'Pick')}${pickTags(e)}${tileScore(e)}</span></div>
+        <div class="rank"><span class="rn o" aria-label="Pick ${n||8}">${n||8}</span><span class="rk">Outside your usual · ${esc(CATS[e.cat]||'Pick')}${tileScore(e)}</span></div>
         <div class="bigdate">${m.big}${m.mw} ${m.pen}</div>
-        <div class="badges pbadges">${m.badges}</div>
         <h3>${esc(e.title)}</h3>
-        <div class="tv">${m.place}</div>
+        <div class="tv">${m.venue}</div>
+        ${m.facts?`<div class="fx">${m.facts}</div>`:''}
+        <div class="badges pbadges">${m.badges}</div>
       </div>
       <div class="wr">
-        <p class="tw">${esc(m.why)}</p>
+        <p class="tw">${m.taste} ${esc(m.why)}</p>
+        ${m.prov}
         ${m.note}
         ${m.spot}
         ${evLinks(e,'sm tl')}
@@ -1661,13 +1673,13 @@ function howtoGuest(){
   return `<p>Picks for ${two?'the two of you':'you'} in ${esc(cityName())}, from the sources we read every morning and your Taste Profile. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit ${two?'you two':'you'} best this week, by score</span></li>`+
     (two?`<li><span class="badge mt">✦ ${esc(IN.h)}</span><span class="lt">✦ always means a Taste Profile match: fits ${esc(NM.h)}’s taste. The why box says how strong</span></li><li><span class="badge mt em">✦ ${esc(IN.e)}</span><span class="lt">the same, for ${esc(NM.e)}’s taste</span></li><li><span class="badge mt both">✦ ${esc(bothTag())}</span><span class="lt">fits you both</span></li>`
         :`<li><span class="badge mt">✦ For you</span><span class="lt">✦ always means a Taste Profile match: something you named, or close to it. Never a tap. The why box says how strong: Favorite, Strong match or Close match</span></li>`)+
-    `<li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside your Taste Profile on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it${two?'. A small initial on the heart = your partner did':''}</span></li>${two?'<li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li>':''}<li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li></ol>`;
+    `<li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside your Taste Profile on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><b class="lk">Just added</b><span class="lt">new on the site in the last 3 days</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it${two?'. A small initial on the heart = your partner did':''}</span></li>${two?'<li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li>':''}<li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li></ol>`;
 }
 function renderStatic(){
   $('footer').textContent=DATA.footer||'';
   // "How this works" is fixed text, not refresh copy (Harlan, Dec 1, 2026: every label has a written rule,
   // and the intro only changes through a preview). Each line says the rule behind the label in plain words.
-  if(GUEST()){$('howto').innerHTML=howtoGuest()} else $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly, an activity he loves or wants to try) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><span class="badge new">Just added</span><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
+  if(GUEST()){$('howto').innerHTML=howtoGuest()} else $('howto').innerHTML=`<p>Picks for two, from Sherman Oaks: comedy, live music, books and author talks, beach days, museums, food and the distinctly LA. Every label on a card follows a written rule:</p><ol class="legendlist"><li><b class="lk">★ Top pick</b><span class="lt">one of the seven that fit you two best this week, by score</span></li><li><span class="badge mt">✦ H</span><span class="lt">✦ always means a Taste Profile match: fits Harlan’s taste, whether he typed the name or it came from an upload. Never a tap. The why box says how strong: Favorite (someone he named, always a top pick), Strong match (an artist he plays, a team he follows, a director he rates highly, an activity he loves or wants to try) or Close match (close to one of those)</span></li><li><span class="badge mt em">✦ E</span><span class="lt">the same, for Emily’s taste</span></li><li><span class="badge mt both">✦ EH!</span><span class="lt">fits you both</span></li><li><span class="badge disc">${COMPASS}Something new</span><span class="lt">outside both your profiles on purpose, but excellent</span></li><li><span class="badge book">Book now</span><span class="lt">on sale soon, another date already sold out, or a reservation that closes</span></li><li><span class="badge book">Going fast</span><span class="lt">the official page shows low tickets</span></li><li><b class="lk">Just added</b><span class="lt">new on the site in the last 3 days</span></li><li><b class="lk">Hidden find</b><span class="lt">none of the big roundups listed it</span></li><li><span class="vl">Valley</span><span class="lt">mostly Sherman Oaks, Studio City, Toluca Lake and Burbank, plus a little Glendale and Pasadena</span></li><li><span class="badge mw">Midweek</span><span class="lt">Monday to Thursday</span></li><li><span class="badge un">Unconfirmed</span><span class="lt">the date or time isn’t on the official page yet</span></li><li><b class="lk">♥ Heart</b><span class="lt">♥ always means someone tapped it. Filled = you hearted it. A small initial on the heart = your partner did. No label needed</span></li><li><span class="pl both">♥♥ Both in</span><span class="lt">you both hearted it</span></li><li><span class="pl bk">🎟 Booked</span><span class="lt">tickets in hand</span></li><li><b class="lk">~20 min drive</b><span class="lt">a typical evening drive from Sherman Oaks</span></li></ol>`;
   const src=(DATA.panels||[]).find(p=>/source/i.test(p.title));
   $('sources').innerHTML=src?sanitize(src.html):'';
 }
