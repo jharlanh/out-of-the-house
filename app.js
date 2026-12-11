@@ -2530,20 +2530,19 @@ function meterBlock(){
 function slotStrip(k){
   const P=progressOf(); if(!P.S[k]) return '';
   const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
-  const t=P.S[k].t, d=P.S[k].d, tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
+  const t=P.S[k].t, d=!!topOf(k), tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
   const how=`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`;
   return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
 }
 // The how line, under the description: how to fill a section in (Harlan's format, Dec 10, 2026):
-// "Type or upload any <everything the section takes> you like." Sections with no upload say "Type or tap…".
+// "Type or upload any <everything the section takes> you like." Every section takes an upload (Dec 10, 2026).
 // Where the section also takes venues, a second sentence points to them. Rule in whats-on-instructions.md, item 18.
 const SLOT_NOUN={music:'artists',movies:'films, directors or actors',sports:'teams',stage:'shows or kinds of show',comedy:'comics',books:'authors or topics',dogs:'animals or breeds',
   food:'cuisines or food events',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'};
-function slotHow(k,up){
+function slotHow(k){
   const n=SLOT_NOUN[k]||'names', v=k==='movies'?((MOV.theaters||[]).length?' Pick your theaters further down.':''):(venuesFor(k)?` Add ${VEN_WORD[k][1]} further down.`:'');
-  if(k==='sports') return 'Tick or upload any teams you like.';
   const tail=k==='holidays'?'you celebrate':k==='activities'?'you like or want to try':'you like';
-  return `Type or ${up?'upload':'tap'} any ${n} ${tail}.${v}`;
+  return `${k==='sports'?'Tick':'Type'} or upload any ${n} ${tail}.${v}`;
 }
 function textPartnerTaste(){
   const pn=PARTNER_P&&(PARTNER_P.name||partnerName())||'';
@@ -2817,7 +2816,7 @@ function buildList(sources,k){
     items=items.map(x=>{const t=sportsList().find(([id,l])=>x.n.toLowerCase().includes(l.toLowerCase())||l.toLowerCase().includes(x.n.toLowerCase()));return t?{n:t[1],c:x.c}:null}).filter(Boolean);
     const m=new Map(); items.forEach(x=>m.set(x.n,(m.get(x.n)||0)+x.c)); items=[...m].map(([nm,c])=>({n:nm,c}));
   }
-  return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs'}[k]||'names',
+  return {src:'your list',what:{music:'artists',movies:'films',stage:'shows',comedy:'comics',books:'authors',sports:'teams',dogs:'dogs',food:'kinds of food',activities:'activities',fitness:'classes or sports',beaches:'beaches',daytrips:'places',holidays:'holidays'}[k]||'names',
     how:'Names that come up more often rank higher.',count:n,
     items:items.sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,60).map(x=>[x.n,x.c>1?`${x.c} times in your file`:'In your file',x.c])};
 }
@@ -2951,7 +2950,19 @@ const UPCOPY={
   sports:{t:'Upload a list of games or teams',s:'A spreadsheet of games you’ve been to, or a plain list. We count the teams and you can tick them.',btn:'Choose file',src:'your list',
     accept:'.csv,.txt,text/csv,text/plain',how:'<li>One team or game per line, or a spreadsheet with a <b>Team</b> column.</li><li>Ticket apps don’t offer an export, so a quick list from your order history works best.</li>'},
   dogs:{t:'Upload a list of dogs',s:'Breeds, sizes or ages, one per line. We rank what comes up most.',btn:'Choose file',src:'your list',
-    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One breed, size or age per line, or a spreadsheet with a <b>Breed</b> column.</li>'}
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One breed, size or age per line, or a spreadsheet with a <b>Breed</b> column.</li>'},
+  food:{t:'Upload a list of food you love',s:'Any list works: cuisines, kinds of food events, a notes file. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One cuisine or kind of food event per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  activities:{t:'Upload a list of activities',s:'Any list works: hobbies, things you do, things you want to try. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One activity per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  fitness:{t:'Upload a list of classes or sports',s:'Any list works: classes you take, sports you play, races you’ve run. We rank what comes up most.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One class or sport per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  beaches:{t:'Upload a list of beaches',s:'Any list of beaches you love, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One beach per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  daytrips:{t:'Upload a list of places',s:'Any list of towns and places worth the drive, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One place per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'},
+  holidays:{t:'Upload a list of holidays',s:'Any list of the holidays you celebrate, one per line.',btn:'Choose file',src:'your list',
+    accept:'.csv,.txt,text/csv,text/plain',how:'<li>One holiday per line, or a spreadsheet with a <b>Name</b> column.</li><li>Export a notes list as text, or a spreadsheet as CSV.</li>'}
 };
 function upDate(iso){const d=new Date(iso);return isNaN(d)?'':`${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}`}
 function uploadLog(k){
