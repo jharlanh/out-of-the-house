@@ -2487,7 +2487,8 @@ const NEXTS=[['music','d','Upload your Spotify history so concert picks know wha
   ['stage','t','Name a few shows or kinds of show you love'],['activities','t','Name things you love doing or want to try'],['dogs','t','Pick animals you’d love to meet'],['food','t','Pick the food and drink you love'],['fitness','t','Pick the classes and sports you do'],['beaches','t','Pick your beaches'],['daytrips','t','Pick places worth the drive'],['holidays','t','Pick the holidays you celebrate'],['stage','d','Add a list of shows you’ve seen'],
   ['sports','d','Add a list of games you’ve been to'],['dogs','d','Add a list of breeds']];
 function progressOf(){
-  const S={}; PKINDS.forEach(k=>{S[k]={t:hasTyped(k),d:hasData(k)}});
+  // One-slot sections (Food & drink, Activities, Health & fitness, Beaches, Day trips, Holidays): typing or an upload fills the slot (Harlan, Dec 10, 2026).
+  const S={}; PKINDS.forEach(k=>{S[k]={t:hasTyped(k)||(ONESLOT.has(k)&&!!topOf(k)),d:hasData(k)}});
   const n=PKINDS.reduce((a,k)=>a+(S[k].t?1:0)+(S[k].d?1:0),0), miss=x=>!S[x[0]][x[1]];
   // One nudge at a time, in the meter: an empty section first, then the rest.
   const next=NEXTS.find(x=>miss(x)&&!S[x[0]].t&&!S[x[0]].d)||NEXTS.find(miss)||null;
@@ -2511,7 +2512,7 @@ async function loadPartnerProgress(){
   if(!enabled||!session) return;
   try{const r=await api('rpc/taste_progress',{method:'POST',body:'{}'}); PARTNER_P=Array.isArray(r)&&r.length?r[0]:null}catch(_){PARTNER_P=null}
 }
-function partnerN(x){if(!x) return 0; const t=new Set(x.typed||[]), d=new Set(x.data||[]); return PKINDS.reduce((a,k)=>a+(t.has(k)?1:0)+(d.has(k)?1:0),0)}
+function partnerN(x){if(!x) return 0; const t=new Set(x.typed||[]), d=new Set(x.data||[]); return PKINDS.reduce((a,k)=>a+(ONESLOT.has(k)?(t.has(k)||d.has(k)?1:0):(t.has(k)?1:0)+(d.has(k)?1:0)),0)}
 let meterOpen=null;
 function meterBlock(){
   const P=progressOf(), pn=PARTNER_P&&(PARTNER_P.name||partnerName()), pN=partnerN(PARTNER_P);
@@ -2530,7 +2531,7 @@ function meterBlock(){
 function slotStrip(k){
   const P=progressOf(); if(!P.S[k]) return '';
   const up=UPCOPY[k], src=k==='music'?'Spotify':k==='movies'?'IMDb or Letterboxd':k==='books'?'Goodreads':k==='comedy'?'Netflix':'a list';
-  const t=P.S[k].t, d=!!topOf(k), tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
+  const t=hasTyped(k), d=!!topOf(k), tl=k==='sports'?'Teams ticked':'Typed', dl=d?(topOf(k)||{}).src||'Your data':'';
   const how=`<p class="ps-how">${esc(cityText(slotHow(k,!!up)))}</p>`;
   return `${how}<div class="pstrip">${t?`<span class="ps y">✓ ${tl}</span>`:`<button type="button" class="ps n" data-pnext="${k}:t">+ ${k==='sports'?'Tick your teams':'Type names'}</button>`}${d?`<span class="ps y">✓ ${esc(dl)}</span>`:up?`<button type="button" class="ps n" data-pnext="${k}:d">+ ${src==='a list'?'Add a list':'Upload '+src}</button>`:''}</div>`;
 }
