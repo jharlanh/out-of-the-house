@@ -41,6 +41,10 @@ const check=()=>{
     if(T.midweek(e)&&!has(el,'.mwd')) fails.push(`${where}: "${e.title}" is midweek but has no Midweek tag`);
     if((e.match||e.ematch)&&!has(el,'.badge.mt')) fails.push(`${where}: "${e.title}" has no H / E badge`);
     if(T.spotifyLink(e)&&!has(el,'.spot')) fails.push(`${where}: "${e.title}" has no Spotify link`);
+    // Glance order (rule 23): the ✦ badge opens the why line, the facts line stands alone, Just added is never a pill.
+    if((e.match||e.ematch)&&(e.why||T.isPick(id))&&!has(el,'.fwhy .badge.mt,.tw .badge.mt,.why .badge.mt')) fails.push(`${where}: "${e.title}" ✦ badge is not on the why line`);
+    if((e.drive||e.price)&&!has(el,'.fx')) fails.push(`${where}: "${e.title}" has no facts line`);
+    if(has(el,'.badge.new')) fails.push(`${where}: "${e.title}" shows Just added as a pill`);
   });
   run('#curated .feature','hero','#1 pick'); run('#curated .tile','tile','Pick tile'); run('#sections .card','card','Feed card');
   // Grouped rows: dates with the month, and the same plan actions.
