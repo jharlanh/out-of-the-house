@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "scoring": 1,
  "headline": "Today through Dec 20",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Fri Dec 11, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Dec 12, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w4",
    "name": "Dec 11–13",
    "range": "Fri Dec 11 – Sun Dec 13",
-   "note": "Your best weekend: Tig Notaro and Deon Cole Friday, KROQ’s Almost Acoustic Christmas, Dane Cook and the Milk Carton Kids Saturday, the Manhattan Beach fireworks Sunday. New for Emily: a Christmas horse race tonight and free dressage Saturday."
+   "note": "Your best weekend: KROQ’s Almost Acoustic Christmas, Dane Cook and the Milk Carton Kids tonight, Patton Oswalt and the Manhattan Beach fireworks Sunday. Tig Notaro’s Largo night moved to Jan 31."
   },
   {
    "id": "w5",
@@ -21,7 +21,7 @@
    "id": "w6",
    "name": "Dec 18–20",
    "range": "Fri Dec 18 – Sun Dec 20",
-   "note": "Lucius at Largo is the one to book (now three nights, Dec 18–20); a night hike above Studio City Friday, Nochebuena and Stevie Wonder Saturday, reduced-fee adoptions in Van Nuys all weekend."
+   "note": "Lucius at Largo is the one to book (three nights, Dec 18–20); the Griffith star party you both hearted Saturday, Nochebuena and Stevie Wonder, a night hike above Studio City Friday, reduced-fee adoptions in Van Nuys all weekend."
   }
  ],
  "curated": [
@@ -42,6 +42,11 @@
    "why": "Stevie Wonder the week before Christmas. Emily’s Motown favorite, and every song is a singalong."
   },
   {
+   "title": "Griffith Observatory Public Star Party",
+   "tag": "Free stargazing",
+   "why": "You both hearted this one, and stargazing is on your Love doing list: free telescopes on the lawn with the local astronomy clubs, a week from today."
+  },
+  {
    "title": "Las Posadas on Olvera Street",
    "tag": "Christmas",
    "spare": true,
@@ -56,11 +61,6 @@
    "title": "KROQ Almost Acoustic Christmas: Foo Fighters, Weezer, Interpol & more",
    "tag": "Big night",
    "why": "Interpol (26 plays of “Evil”) and Foo Fighters on one bill, plus Weezer and Sublime. A one-night 2000s mixtape for charity."
-  },
-  {
-   "title": "Jim James: solo acoustic “Wowed Out” tour",
-   "tag": "Intimate show",
-   "why": "You’ve played Jim James and My Morning Jacket 27 times between them. Hearing that voice alone in a Glendale church is rare."
   },
   {
    "title": "Manhattan Beach Holiday Fireworks",
@@ -106,18 +106,6 @@
    "why": "One of the biggest names in stand-up, testing new jokes in a room of about 100. These Lab nights rarely last."
   },
   {
-   "title": "Spanish Harlem Orchestra: Salsa Navidad, with Arturo Sandoval",
-   "tag": "Christmas in the Valley",
-   "spare": true,
-   "why": "Salsa Christmas for Emily, 20 minutes away at the Soraya, with Arturo Sandoval on trumpet."
-  },
-  {
-   "title": "Tig Has Friends",
-   "tag": "Comedy",
-   "why": "Tig Notaro’s own night at Largo, with friends who drop in unannounced. Small room, no phones, $40.",
-   "spare": true
-  },
-  {
    "title": "Anniewood & Friends: David Spade, Tim Dillon, Nikki Glaser, Andrew Santino & more",
    "tag": "Comedy",
    "spare": true,
@@ -142,12 +130,6 @@
    "spare": true
   },
   {
-   "title": "Cowboy Christmas: Barrels & Bells at Gibson Ranch",
-   "tag": "Horses at Christmas",
-   "spare": true,
-   "why": "Emily just put horses and Christmas in her Taste Profile. Tonight a Sunland ranch runs a Christmas barrel race, twenty minutes away, for $5."
-  },
-  {
    "title": "TreePeople Moonlight Hike with Sonoda",
    "tag": "Night hike",
    "spare": true,
@@ -165,10 +147,10 @@
    "wk": "w4",
    "cat": "stage",
    "title": "Elfton (the Troubies)",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · 8 PM (also Sat Dec 12 and Sun Dec 13)",
+   "when": "Sat Dec 12 · 8 PM (also Sun Dec 13)",
    "venue": "Colony Theatre",
    "hood": "Burbank",
    "drive": "~15 min",
@@ -186,33 +168,6 @@
    "names": [
     "The Troubies"
    ]
-  },
-  {
-   "id": "later-2026-12-11-best-friends-holiday-foster-open-house",
-   "wk": "w4",
-   "cat": "pets",
-   "title": "Best Friends Holiday Foster Open House",
-   "day": "FRI",
-   "d": "11",
-   "mon": "DEC",
-   "when": "Fri Dec 11 · 5–7 PM",
-   "venue": "Best Friends Pet Adoption Center",
-   "hood": "West LA",
-   "drive": "~30 min",
-   "price": "Free",
-   "ok": true,
-   "why": "Not an adoption day: it's for people thinking about fostering a dog over the holidays, a no-commitment way to start.",
-   "url": "https://bestfriends.org/los-angeles",
-   "valley": false,
-   "guess": {
-    "e": 1
-   },
-   "names": [],
-   "match": {
-    "t": "liked",
-    "why": "Dogs are on your Animals list.",
-    "src": "Taste Profile · Animals: Dogs"
-   }
   },
   {
    "id": "later-2026-12-12-amazing-dogs-rescue-adoption-day",
@@ -240,74 +195,6 @@
     "why": "Dogs are on your Animals list.",
     "src": "Taste Profile · Animals: Dogs"
    }
-  },
-  {
-   "wk": "w4",
-   "cat": "comedy",
-   "title": "Comedy Night at Anheuser-Busch",
-   "day": "FRI",
-   "d": "11",
-   "mon": "DEC",
-   "when": "Fri Dec 11 · doors 7 PM, show 8 PM",
-   "venue": "Anheuser-Busch Brewery",
-   "hood": "Van Nuys",
-   "drive": "~15 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Stand-up inside the Van Nuys brewery, raising money for the Valley’s first Rose Parade float. Local comics, cold beer, and it sells out every year.",
-   "url": "https://tickets.myvalleypass.com/e/comedy-night-at-anheuser-busch-fall-2026",
-   "valley": true,
-   "new": "2026-11-30",
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "names": [
-    "David Rosenberg",
-    "Alexis Prigo",
-    "Shannon Klein",
-    "Luz Pazos",
-    "Paul Moomjean"
-   ],
-   "find": true,
-   "id": "w4-comedy-night-at-anheuser-busch"
-  },
-  {
-   "wk": "w4",
-   "cat": "music",
-   "title": "Jim James: solo acoustic “Wowed Out” tour",
-   "day": "FRI",
-   "d": "11",
-   "mon": "DEC",
-   "when": "Fri Dec 11 · 7 PM",
-   "venue": "Glendale Presbyterian Church",
-   "hood": "Glendale",
-   "drive": "~20 min",
-   "price": "$65",
-   "ok": false,
-   "why": "My Morning Jacket’s singer alone with a guitar in a Glendale church, with Jenny O. opening. That voice in that room is the whole point. (7 PM and $65 come from listings; the DICE ticket page can’t be read, so it stays unconfirmed.)",
-   "url": "https://dice.fm/event/avr8ax-jim-james-solo-acoustic-wowed-out-tour-11th-dec-glendale-presbyterian-church-glendale-tickets?lng=en-US",
-   "valley": false,
-   "new": "2026-11-30",
-   "match": {
-    "t": "liked",
-    "why": "You’ve played his “No Secrets” 13 times and My Morning Jacket’s “Big Decisions” 14 times.",
-    "src": "Spotify: 27 plays"
-   },
-   "spotify": {
-    "song": "No Secrets",
-    "artist": "Jim James",
-    "url": "https://open.spotify.com/track/7sCZ72mmlOCjoUQJisJLSJ",
-    "src": "played",
-    "plays": 13
-   },
-   "guess": {
-    "e": 0
-   },
-   "names": [
-    "Jim James"
-   ],
-   "id": "w4-jim-james-solo-acoustic-wowed-out-tour"
   },
   {
    "wk": "w4",
@@ -493,10 +380,10 @@
    "wk": "w4",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · 3–10 PM (weekends from noon)",
+   "when": "Sat Dec 12 · from noon (weekdays 3–10 PM)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -561,7 +448,7 @@
    "drive": "~25 min",
    "price": "From $34",
    "ok": true,
-   "why": "An afternoon special event with Nikki Glaser and Kevin Nealon, done by 6, so it leaves the evening free (the King Harbor boats light up at 5:30).",
+   "why": "An afternoon special event with Nikki Glaser and Kevin Nealon, done by 6, so it leaves the evening free (the King Harbor boats light up at 5:30). Now wait list only.",
    "url": "https://improv.com/hollywood/event/helping+families+thrive+ft.+nikki+glaser%2c+kevin+nealon%2c+rick+glassman%2c+malik+b%2c+charles+greaves+and+more+tba/15064253/",
    "valley": false,
    "guess": {
@@ -573,7 +460,8 @@
     "Kevin Nealon"
    ],
    "new": "2026-12-03",
-   "id": "w4-helping-families-thrive-nikki-glaser-kevin-nealon-more"
+   "id": "w4-helping-families-thrive-nikki-glaser-kevin-nealon-more",
+   "waitlist": true
   },
   {
    "wk": "w4",
@@ -674,10 +562,10 @@
    "wk": "w4",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · daily to Jan 3",
+   "when": "Sat Dec 12 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -706,10 +594,10 @@
    "wk": "w4",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · evenings, timed entry",
+   "when": "Sat Dec 12 · evenings, timed entry",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -993,47 +881,20 @@
    "guess": {}
   },
   {
-   "wk": "w4",
-   "cat": "comedy",
-   "title": "Tig Has Friends",
-   "day": "FRI",
-   "d": "11",
-   "mon": "DEC",
-   "when": "Fri Dec 11 · 8 PM (doors 7)",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$40 + fees",
-   "ok": true,
-   "why": "Tig Notaro’s own Largo night, where she brings friends up unannounced. A 280-seat room, no phones.",
-   "url": "https://wl.eventim.us/event/tig-has-friends/696628?afflky=LargoAtTheCoronet",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 2
-   },
-   "names": [
-    "Tig Notaro"
-   ],
-   "new": "2026-12-06",
-   "id": "w4-tig-has-friends"
-  },
-  {
-   "wk": "w4",
+   "wk": "w6",
    "cat": "comedy",
    "title": "Deon Cole: Does This Work?",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 11 · 7:30 PM",
+   "when": "Sat Dec 19 · 9:45 PM",
    "venue": "Hollywood Improv, The Lab",
    "hood": "Melrose",
    "drive": "~25 min",
    "price": "From $24",
    "ok": true,
-   "limited": true,
-   "why": "Deon Cole testing new material in the Improv’s small Lab room. The club shows fewer than 10 tickets left for Dec 11; he has more Lab dates through Dec 29 if it goes.",
-   "url": "https://improv.com/hollywood/event/deon+cole%3a+does+this+work%3f/14411204/",
+   "why": "Deon Cole testing new material in the Improv’s small Lab room. Also Mon Dec 14 at 9:30, Wed Dec 16 at 8:30 and Sun Dec 20 at 9 PM.",
+   "url": "https://improv.com/hollywood/event/deon+cole%3a+does+this+work%3f/14411274/",
    "valley": false,
    "find": true,
    "guess": {
@@ -1050,10 +911,10 @@
    "wk": "w4",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
+   "when": "Sat Dec 12 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -1838,10 +1699,10 @@
    "wk": "w4",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "FRI",
-   "d": "11",
+   "day": "SAT",
+   "d": "12",
    "mon": "DEC",
-   "when": "Fri Dec 11 · opens, weekdays from 4 PM",
+   "when": "Sat Dec 12 · open daily to Jan 3 (weekdays from 4 PM)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -1892,36 +1753,6 @@
    "find": true,
    "new": "2026-12-10",
    "id": "w6-whisker-wonderland-adoption-weekend-at-the-east-valley-shelter"
-  },
-  {
-   "wk": "w4",
-   "cat": "pets",
-   "title": "Cowboy Christmas: Barrels & Bells at Gibson Ranch",
-   "day": "FRI",
-   "d": "11",
-   "mon": "DEC",
-   "when": "Fri Dec 11 · 4–10 PM (barrel race 6:30 PM)",
-   "venue": "Gibson Ranch",
-   "hood": "Sunland-Tujunga",
-   "drive": "~20 min",
-   "price": "$5 (Eventbrite) · paid parking",
-   "ok": true,
-   "why": "A Christmas horse barrel race under the lights at a working Valley ranch, with a holiday market, food vendors and a cowboy Santa. Tonight only.",
-   "url": "https://www.eventbrite.com/e/cowboy-christmas-barrels-bells-at-gibson-ranch-tickets-2004973775535",
-   "valley": true,
-   "find": true,
-   "oneoff": false,
-   "names": [],
-   "new": "2026-12-11",
-   "ematch": {
-    "t": "liked",
-    "why": "Horses are on her Animals list, and Christmas is one of her holidays.",
-    "src": "Taste Profile · Animals: Horses, Holidays: Christmas"
-   },
-   "guess": {
-    "h": 1
-   },
-   "id": "w4-cowboy-christmas-barrels-bells-at-gibson-ranch"
   },
   {
    "wk": "w4",
@@ -2014,16 +1845,54 @@
     "src": "Activities: Hiking"
    },
    "id": "w6-treepeople-moonlight-hike-with-sonoda"
+  },
+  {
+   "wk": "w6",
+   "cat": "music",
+   "title": "Gracie Abrams: The Look at My Life Tour",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "when": "Sat Dec 19 · 8 PM (also Dec 14, 18, 20)",
+   "venue": "Kia Forum",
+   "hood": "Inglewood",
+   "drive": "~35 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "Four Kia Forum nights. Big, sing-along arena pop; the Forum lists the dates but not the start time yet (8 PM per ticket listings).",
+   "url": "https://thekiaforum.com/event/gracie-abrams-4/",
+   "valley": false,
+   "names": [
+    "Gracie Abrams"
+   ],
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "You’ve played “us.” (her duet with Taylor Swift) 4 times.",
+    "src": "Spotify: 4 plays"
+   },
+   "guess": {
+    "e": 1
+   },
+   "spotify": {
+    "song": "us. (feat. Taylor Swift)",
+    "artist": "Gracie Abrams",
+    "url": "https://open.spotify.com/track/0hhzNPE68LWLfgZwdpxVdR",
+    "src": "played",
+    "plays": 4
+   },
+   "new": "2026-12-12",
+   "id": "w6-gracie-abrams-the-look-at-my-life-tour"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> two Las Vegas nights, Fri Feb 5 and Sat Feb 6 at the Encore Theater (Wynn), general sale today, Fri Dec 11, at 10 AM. No LA date yet, so it has no card. Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new.</li>\n<li><b>Changed since yesterday:</b> Jack Whitehall (Sun) is sold out. Ali Wong (Sat) is wait list only. Lucius added Dec 18 and Dec 20 to its Largo run.</li>\n<li><b>Slayyyter general sale is today at 10 AM</b> for her July Kia Forum date.</li>\n<li><b>Allah-Las</b> at Lodge Room Sat Dec 12 (you’ve played “Raspberry Jam”) is already sold out, so it has no card.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> no LA date yet (only the Las Vegas Feb 5–6 nights). Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new.</li>\n<li><b>Changed since yesterday:</b> Tig Notaro’s Dec 11 Largo show moved to Sun Jan 31 (now in Further out). Helping Families Thrive (today, 4 PM) and Ali Wong (tonight) are wait list only.</li>\n<li><b>Just announced:</b> Yo La Tengo, three nights at the Teragram Ballroom, Jun 24–26. On-sale date not posted yet.</li>\n<li><b>Gracie Abrams</b> plays the Kia Forum four nights (Dec 14, 18, 19, 20); the Forum hasn’t posted start times.</li>\n<li><b>L.A. Zoo Lights</b> is closed Dec 14–16.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 11–13), Secret LA, TimeOut (Dec 11–13), DoLA. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo. Music: Troubadour, Lodge Room. Museums: Hammer. Animals and outdoors: TreePeople, Visit Pasadena (EquestFest). Meetup groups (5). Newsletters (email): no new tips since yesterday. Bill Burr and tracked-comic search; Emily’s new artists (Green Day, Carlos Vives, La Oreja de Van Gogh, The Beatles): no LA dates found.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Chevalier’s Books (server error), The Last Bookstore (page error), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today:</b> LAMag, Discover LA, Wiltern, Bellwether, Palladium, LACMA, Broad, MOCA, Getty, Academy Museum, Skylight, Book Soup, shelters, beach-city calendars, theaters. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 11–13 and Saturday list), Secret LA. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo. Music: Troubadour, Teragram Ballroom, Kia Forum. Books: LA Literature, Skylight (no events until Jan 12). Meetup groups (5). Newsletters (email): Bandsintown alerts (Yo La Tengo, Gracie Abrams). Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Thrillist, BucketListers, Ticketmaster. <b>Not re-read today:</b> TimeOut, LAMag, DoLA, Discover LA, Wiltern, Bellwether, Palladium, Roxy, LACMA, Broad, MOCA, Hammer, Getty, Academy Museum, Book Soup, Vroman’s, Chevalier’s, shelters, beach-city calendars, theaters. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -2078,6 +1947,31 @@
    "ok": true,
    "drive": "",
    "end": "2026-12-31"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "EquestFest: the Rose Parade horses, up close",
+   "when": "Tue Dec 29 · 10 AM–3 PM (show noon–2)",
+   "venue": "Los Angeles Equestrian Center",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "$26.50 · VIP $51.50 · parking $20",
+   "ok": true,
+   "onsale": "On sale",
+   "cat": "pets",
+   "valley": true,
+   "why": "The Rose Parade’s equestrian units rehearse in the arena three days before the parade: drill teams, trick riders and costumed horses, fifteen minutes from home.",
+   "url": "https://visitpasadena.com/events/equestfest",
+   "id": "later-2026-12-29-equestfest-the-rose-parade-horses-up-close",
+   "new": "2026-12-11",
+   "ematch": {
+    "t": "liked",
+    "why": "Horses are on her Animals list.",
+    "src": "Taste Profile · Animals: Horses"
+   },
+   "guess": {
+    "h": 1
+   }
   },
   {
    "cat": "outdoors",
@@ -2404,6 +2298,30 @@
    },
    "new": "2026-12-07",
    "id": "later-2027-01-30-pete-holmes-in-ventura"
+  },
+  {
+   "cat": "comedy",
+   "title": "Tig Has Friends",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40 + fees",
+   "ok": true,
+   "valley": false,
+   "guess": {
+    "h": 3,
+    "e": 2
+   },
+   "names": [
+    "Tig Notaro"
+   ],
+   "new": "2026-12-06",
+   "id": "w4-tig-has-friends",
+   "date": "2027-01-31",
+   "when": "Sun · 8 PM (doors 7)",
+   "url": "https://wl.seetickets.us/event/tig-has-friends-moved-from-1211/696628?afflky=LargoAtTheCoronet",
+   "why": "Tig Notaro’s own Largo night, moved here from Dec 11. She brings friends up unannounced; a 280-seat room, no phones. $40.",
+   "onsale": "On sale"
   },
   {
    "id": "later-2027-02-04-mark-lonow-with-paula-poundstone",
@@ -3183,6 +3101,41 @@
    "id": "later-2027-06-15-third-eye-blind-at-the-hollywood-bowl"
   },
   {
+   "id": "later-2027-06-24-an-evening-with-yo-la-tengo",
+   "cat": "music",
+   "title": "An Evening with Yo La Tengo",
+   "date": "2027-06-24",
+   "end": "2027-06-26",
+   "when": "Thu Jun 24, Fri Jun 25 or Sat Jun 26 · 7 PM doors",
+   "venue": "Teragram Ballroom",
+   "hood": "Westlake",
+   "drive": "~25 min",
+   "why": "Three nights of a full “evening with” set in a 600-capacity room. Just announced; on-sale date not posted yet.",
+   "url": "https://teragramballroom.com/tm-event/an-evening-with-yo-la-tengo/",
+   "onsale": "TBA",
+   "ok": true,
+   "valley": false,
+   "names": [
+    "Yo La Tengo"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "You’ve played “Autumn Sweater” 8 times; same hushed indie lane as Pinback and Valley Maker.",
+    "src": "Spotify: Autumn Sweater, 8 plays"
+   },
+   "guess": {
+    "e": 0
+   },
+   "spotify": {
+    "song": "Autumn Sweater",
+    "artist": "Yo La Tengo",
+    "url": "https://open.spotify.com/track/19Qi2Cymjh7HDQESDrDBzs",
+    "src": "played",
+    "plays": 8
+   },
+   "new": "2026-12-12"
+  },
+  {
    "cat": "music",
    "title": "The B-52s: July 4th Fireworks at the Bowl",
    "date": "2027-07-02",
@@ -3288,31 +3241,6 @@
     "artist": "Fontaines D.C.",
     "url": "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0",
     "src": "top"
-   }
-  },
-  {
-   "date": "2026-12-29",
-   "title": "EquestFest: the Rose Parade horses, up close",
-   "when": "Tue Dec 29 · 10 AM–3 PM (show noon–2)",
-   "venue": "Los Angeles Equestrian Center",
-   "hood": "Burbank",
-   "drive": "~15 min",
-   "price": "$26.50 · VIP $51.50 · parking $20",
-   "ok": true,
-   "onsale": "On sale",
-   "cat": "pets",
-   "valley": true,
-   "why": "The Rose Parade’s equestrian units rehearse in the arena three days before the parade: drill teams, trick riders and costumed horses, fifteen minutes from home.",
-   "url": "https://visitpasadena.com/events/equestfest",
-   "id": "later-2026-12-29-equestfest-the-rose-parade-horses-up-close",
-   "new": "2026-12-11",
-   "ematch": {
-    "t": "liked",
-    "why": "Horses are on her Animals list.",
-    "src": "Taste Profile · Animals: Horses"
-   },
-   "guess": {
-    "h": 1
    }
   }
  ],
@@ -5374,49 +5302,29 @@
    "title": "Sylvan Esso",
    "note": "One of your top five all-time. You hearted it.",
    "tix": "https://www.ticketmaster.com/sylvan-esso-tickets/artist/1878194"
-  },
-  {
-   "id": "later-2027-07-20-slayyyter-wor-t-man-in-the-world-tour",
-   "title": "Slayyyter at the Kia Forum",
-   "note": "General sale Fri Dec 11 at 10 AM (presale was Dec 9).",
-   "tix": "https://slayyyter.com/tour",
-   "tixLabel": "Check venue"
   }
  ],
  "sourceRun": {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "ok": [
    "SFV Local",
    "We Like LA",
    "Secret Los Angeles",
-   "TimeOut LA",
-   "DoLA",
    "The Comedy Store",
    "Hollywood Improv",
+   "Laugh Factory",
    "Largo",
    "Troubadour",
-   "Hammer Museum",
+   "Skylight Books",
+   "LA Literature",
    "Meetup",
    "Newsletters (email)"
   ],
-  "partly": [
-   {
-    "name": "Laugh Factory",
-    "why": "It only listed 18 of 148 shows."
-   }
-  ],
+  "partly": [],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
-   },
-   {
-    "name": "Chevalier's Books",
-    "why": "Its events page returned a server error."
-   },
-   {
-    "name": "The Last Bookstore",
-    "why": "Its events page returned an error."
    },
    {
     "name": "Ticketmaster",
