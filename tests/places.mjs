@@ -106,11 +106,12 @@ ok(await pg.evaluate(()=>{const t=[...document.querySelectorAll('.svwho .chip')]
 await shot(pg,'phone-1-places');
 // Sort by my rating: stars high to low, unrated last, ties keep My order; no ranks or handles.
 await tap(pg,'[data-gpsort="stars"]'); c=await cards(pg);
-ok(ids(c)==='r1,k2,b1,k1,r2,m1,r3,b2,o1','My rating order: '+ids(c));
+ok(ids(c)==='r1,r2,r3,b1,b2,m1,k2,k1,o1','My rating order (grouped by type): '+ids(c));
+ok(await pg.evaluate(()=>document.querySelectorAll('#view-saved .gpg-s').length===5),'My rating should be grouped by type');
 ok(c.every(x=>!x.drag&&!x.rank),'My rating: no ranks or handles');
 await shot(pg,'phone-2-my-rating',false);
 await tap(pg,'[data-gpsort="google"]'); c=await cards(pg);
-ok(ids(c)==='o1,k2,k1,r2,b1,m1,r3,r1,b2','Google rating order (ties to more reviews): '+ids(c));
+ok(ids(c)==='r2,r3,r1,b1,b2,m1,k2,k1,o1','Google rating order (ties to more reviews): '+ids(c));
 await shot(pg,'phone-3-google-rating',false);
 await tap(pg,'[data-gpsort="mine"]');
 // Type and who chips narrow.

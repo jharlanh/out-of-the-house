@@ -4212,8 +4212,9 @@ function start(){
 //     or ♥♥ Both. Chips All / Mine / theirs / Both follow the same buckets as Saved events.
 //  6. Sort: My order (drag ⋮⋮, shared by the household, the only view with rank numbers and handles),
 //     My rating (your stars, high to low; unrated last; ties keep My order), Google rating (high to low;
-//     ties go to the place with more reviews; places with no rating last). Every sort is one list across
-//     all types, each card tagged with its type; the type chips narrow the list (Harlan, Dec 13).
+//     ties go to the place with more reviews; places with no rating last). My order is one list across
+//     all types; the two rating sorts are grouped by type, sorted inside each group (Harlan, Dec 13).
+//     Every card is tagged with its type, and the type chips narrow any of them.
 //  7. Stars are yours, 1 to 5. Before you've been: how much you want to go. After: how it was.
 //     Tapping your current star again clears it. Your partner's stars show beside yours.
 //  8. Been there moves a place to the Been there list (newest visit first) with today's date. Go again
@@ -4391,10 +4392,12 @@ function gpHtml(){
     const l=byWho.filter(p=>!gpKind||p.kind===gpKind);
     body=`<section class="sres pgroup gpg-s"><h2>✓ Been there <span>${l.length}</span></h2><p class="psub">Newest visit first. Your stars say how it was.</p><div class="grid gpgrid">${l.map((p,i)=>gpCard(p,i,false)).join('')}</div></section>`;
   }else{
-    // One list across every type (rule 6); the type chips narrow it.
+    // My order is one list across every type; the two rating sorts are grouped by type (rule 6).
     const l=gpSorted(byWho.filter(p=>!gpKind||p.kind===gpKind));
-    body=l.length?`<div class="grid gpgrid gpflat" data-gpgrid>${l.map((p,i)=>gpCard(p,i,drag)).join('')}</div>`
-      :`<p class="gpnote">${gpKind||gpWho?'Nothing here with those filters.':'Everything’s been visited. Search above to add somewhere new.'}</p>`;
+    body=!l.length?`<p class="gpnote">${gpKind||gpWho?'Nothing here with those filters.':'Everything’s been visited. Search above to add somewhere new.'}</p>`
+      :drag?`<div class="grid gpgrid gpflat" data-gpgrid>${l.map((p,i)=>gpCard(p,i,true)).join('')}</div>`
+      :GP_KINDS.filter(K=>l.some(p=>p.kind===K[0])).map(K=>{const g=l.filter(p=>p.kind===K[0]);
+        return `<section class="sres pgroup gpg-s"><h2><span aria-hidden="true">${K[3]}</span> ${K[2]} <span>${g.length}</span></h2><div class="grid gpgrid">${g.map((p,i)=>gpCard(p,i,false)).join('')}</div></section>`}).join('');
   }
   const beenRow=gpBeen?`<button type="button" class="gpbeenrow" data-gpview="togo">‹ Back to places to go <b>${togo.length}</b></button>`
     :went.length?`<button type="button" class="gpbeenrow" data-gpview="been">✓ Been there <b>${went.length}</b><span>Your ratings, newest first ›</span></button>`:'';
