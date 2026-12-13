@@ -77,8 +77,10 @@ async function open(m,phone=true,dark=false){
 const shot=async(pg,name,full=true)=>{if(OUT){await pg.evaluate(()=>window.scrollTo(0,0));await pg.screenshot({path:`${OUT}/${name}.png`,fullPage:full})}};
 const tap=async(pg,sel)=>{await pg.evaluate(s=>document.querySelector(s).click(),sel);await pg.waitForTimeout(250)};
 const toPlaces=async pg=>{await pg.evaluate(()=>window.OOTH_TEST.places('places'));await pg.waitForTimeout(400)};
-const cards=pg=>pg.evaluate(()=>[...document.querySelectorAll('#view-saved .gpc')].map(c=>({id:c.dataset.gp,name:c.querySelector('h3').textContent.trim(),rank:(c.querySelector('.gprank')||{}).textContent||'',drag:!!c.querySelector('.gpdrag'),group:c.closest('section').querySelector('h2').textContent.trim()})));
+const cards=pg=>pg.evaluate(()=>[...document.querySelectorAll('#view-saved .gpc')].map(c=>({id:c.dataset.gp,name:c.querySelector('h3').textContent.trim(),rank:(c.querySelector('.gprank')||{}).textContent||'',drag:!!c.querySelector('.gpdrag'),tag:(c.querySelector('.gptag')||{textContent:''}).textContent.trim()})));
 const ids=l=>l.map(c=>c.id).join(',');
+const pick=async(pg,sel,val)=>{await pg.evaluate(([s,v])=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},[sel,val]);await pg.waitForTimeout(250)};
+const find=async(pg,q)=>{if(!(await pg.$('#gp-q'))) await tap(pg,'[data-gpadd]'); await pg.fill('#gp-q',q)};
 
 // 1. Switch off (rule 1): no control, no Places, nothing odd in Saved.
 let pg=await open('off');
@@ -87,37 +89,41 @@ ok(await pg.evaluate(()=>!document.querySelector('.gpseg')&&!document.querySelec
 ok(await pg.evaluate(()=>!window.OOTH_TEST.gp().on),'switch off: hasPlaces() is true');
 await pg.context().close();
 
-// 2. Switch on: Saved opens on Events with the control; Places groups by type in My order.
+// 2. Switch on: Saved opens on Events with the control; Places is one list across all types in My order.
 pg=await open('on');
 await tap(pg,'.tab[data-tab="saved"]');
 ok(await pg.evaluate(()=>document.querySelector('.gpseg [data-gpmode="events"]').getAttribute('aria-pressed')==='true'),'Saved should open on Events');
 await tap(pg,'[data-gpmode="places"]'); await pg.waitForTimeout(300);
 let c=await cards(pg);
 ok(ids(c)==='r1,r2,r3,b1,b2,m1,k1,k2,o1','My order: wrong cards or order: '+ids(c));
-ok(c.every(x=>x.drag)&&c.map(x=>x.rank).join('')==='123121121','My order: ranks should restart per type with handles, got '+c.map(x=>x.rank).join(''));
-ok(/Restaurants/.test(c[0].group)&&/Bars/.test(c[3].group)&&/Museums/.test(c[5].group)&&/Bookstores/.test(c[6].group)&&/Outdoors/.test(c[8].group),'groups out of order');
-ok(await pg.evaluate(()=>/9 to go · ✓ 2 been/.test(document.body.innerText)),'head line should say 9 to go, 2 been');
+ok(c.every(x=>x.drag)&&c.map(x=>x.rank).join('')==='123456789','My order: one list ranked 1 to 9 with handles, got '+c.map(x=>x.rank).join(''));
+ok(/Restaurant/.test(c[0].tag)&&/Bar/.test(c[3].tag)&&/Museum/.test(c[5].tag)&&/Bookstore/.test(c[6].tag)&&/Outdoors/.test(c[8].tag),'each card should carry its type tag');
+ok(await pg.evaluate(()=>!document.querySelector('#view-saved .gpg-s')&&document.querySelectorAll('#view-saved [data-gpgrid]').length===1),'My order should be one list, not a section per type');
+ok(await pg.evaluate(()=>document.querySelectorAll('#view-saved .gpc [data-gpedit]').length===9),'every place needs its Edit pencil');
+ok(await pg.evaluate(()=>!document.querySelector('#gp-form')&&!!document.querySelector('[data-gpadd]')&&!document.querySelector('.svwho')&&!document.querySelector('[data-gpsort]')),'calm top: search sits behind ＋, and Sort and Show are menus (rule 12)');
+ok(await pg.evaluate(()=>/Places\s*9/.test(document.querySelector('[data-gpmode="places"]').textContent)&&/Been there\s*2/.test(document.querySelector('.gpbeenrow').textContent)),'counts: 9 on the Places tab, 2 on the Been there row');
 ok(await pg.evaluate(()=>!!document.querySelector('[data-gp="o1"] .gphook.ev')),'no "On here" hook on the place with an event');
 ok(await pg.evaluate(()=>document.querySelectorAll('.gphook.ev').length===1),'"On here" hook on a place with no event');
 ok(await pg.evaluate(()=>/Google Maps/.test(document.querySelector('.gpattr.gpfoot').textContent)&&/212 of 900 lookups/.test(document.querySelector('.gpuse').textContent)),'footer needs Google Maps credit and the month’s usage');
-ok(await pg.evaluate(()=>{const t=[...document.querySelectorAll('.svwho .chip')].map(x=>x.textContent.trim()).join('|');return t==='All 9|Mine 4|Emily’s 2|♥♥ Both 3'}),'who chips: '+await pg.evaluate(()=>[...document.querySelectorAll('.svwho .chip')].map(x=>x.textContent.trim()).join('|')));
+{const w=await pg.evaluate(()=>[...document.querySelectorAll('[data-gpwhosel] option')].map(x=>x.textContent.trim()).join('|')); ok(w==='Everyone’s (9)|Mine (4)|Emily’s (2)|♥♥ Both (3)','Show menu: '+w);}
 await shot(pg,'phone-1-places');
 // Sort by my rating: stars high to low, unrated last, ties keep My order; no ranks or handles.
-await tap(pg,'[data-gpsort="stars"]'); c=await cards(pg);
-ok(ids(c)==='r1,r2,r3,b1,b2,m1,k2,k1,o1','My rating order: '+ids(c));
+await pick(pg,'[data-gpsortsel]','stars'); c=await cards(pg);
+ok(ids(c)==='r1,r2,r3,b1,b2,m1,k2,k1,o1','My rating order (grouped by type): '+ids(c));
+ok(await pg.evaluate(()=>document.querySelectorAll('#view-saved .gpg-s').length===5),'My rating should be grouped by type');
 ok(c.every(x=>!x.drag&&!x.rank),'My rating: no ranks or handles');
 await shot(pg,'phone-2-my-rating',false);
-await tap(pg,'[data-gpsort="google"]'); c=await cards(pg);
+await pick(pg,'[data-gpsortsel]','google'); c=await cards(pg);
 ok(ids(c)==='r2,r3,r1,b1,b2,m1,k2,k1,o1','Google rating order (ties to more reviews): '+ids(c));
 await shot(pg,'phone-3-google-rating',false);
-await tap(pg,'[data-gpsort="mine"]');
+await pick(pg,'[data-gpsortsel]','mine');
 // Type and who chips narrow.
 await tap(pg,'[data-gpkind="bookstore"]'); c=await cards(pg);
-ok(ids(c)==='k1,k2','Bookstore chip: '+ids(c));
+ok(ids(c)==='k1,k2'&&c.map(x=>x.rank).join('')==='12','Bookstore chip: '+ids(c));
 await shot(pg,'phone-4-bookstores',false);
-await tap(pg,'[data-gpkind=""]'); await tap(pg,'[data-gpwho="theirs"]'); c=await cards(pg);
+await tap(pg,'[data-gpkind=""]'); await pick(pg,'[data-gpwhosel]','theirs'); c=await cards(pg);
 ok(ids(c)==='r3,m1','Emily’s chip: '+ids(c));
-await tap(pg,'[data-gpwho=""]');
+await pick(pg,'[data-gpwhosel]','');
 // Stars: tap sets, tap the same star again clears (rule 7).
 await tap(pg,'[data-gp="r2"] [data-gpstar="5"]');
 ok(await pg.evaluate(()=>window.OOTH_TEST.gp().list.find(p=>p.id==='r2').stars===5),'tapping star 5 should set 5');
@@ -136,8 +142,8 @@ ok(await pg.evaluate(()=>{const l=window.OOTH_TEST.gp().list;return l.find(p=>p.
  const a=await (await pg.$('[data-gp="b2"] [data-gpdrag]')).boundingBox(), t=await (await pg.$('[data-gp="b1"]')).boundingBox();
  await pg.mouse.move(a.x+a.width/2,a.y+a.height/2); await pg.mouse.down(); await pg.mouse.move(a.x+a.width/2,a.y+a.height/2-30,{steps:3});
  if(OUT) await pg.screenshot({path:`${OUT}/phone-5-dragging.png`});
- await pg.mouse.move(t.x+t.width/2,t.y+20,{steps:6}); await pg.mouse.up();
- await pg.waitForTimeout(250); c=await cards(pg);
+ await pg.mouse.move(t.x+t.width/2,t.y+t.height/2,{steps:8}); await pg.waitForTimeout(250); await pg.mouse.move(t.x+t.width/2,t.y+t.height/2-3); await pg.waitForTimeout(250); await pg.mouse.up();
+ await pg.waitForTimeout(350); c=await cards(pg);
  ok(ids(c).includes('b2,b1'),'drag should put Idle Hour above Tiki-Ti: '+ids(c));}
 // Been there moves it to the Been there list, newest first; Go again brings it back.
 await tap(pg,'[data-gp="b1"] [data-gpbeen]'); c=await cards(pg);
@@ -153,7 +159,7 @@ ok(await pg.evaluate(()=>!!document.querySelector('[data-gp="m1"] .gpx.arm')),'f
 await tap(pg,'[data-gp="m1"] [data-gpx]'); c=await cards(pg);
 ok(!c.some(x=>x.id==='m1'),'second tap should remove');
 // Search runs on Search, shows results with Google credit, and marks what's already saved.
-await pg.fill('#gp-q','chevalier'); await pg.waitForTimeout(200);
+await find(pg,'chevalier'); await pg.waitForTimeout(200);
 ok(await pg.evaluate(()=>!document.querySelector('.gpres')),'typing alone must not search (rule 3)');
 await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
 ok(await pg.evaluate(()=>document.querySelectorAll('.gprow').length===2&&/Google Maps/.test(document.querySelector('.gpres .gpattr').textContent)),'search should list 2 results with the Google Maps credit');
@@ -163,8 +169,21 @@ ok(await pg.evaluate(()=>document.getElementById('gpsheet').open&&document.query
 if(OUT) await pg.screenshot({path:`${OUT}/phone-8-save-sheet.png`});
 await pg.fill('#gp-note','signed first editions');
 await tap(pg,'#gp-save'); await pg.waitForTimeout(300); c=await cards(pg);
-ok(c.filter(x=>/Bookstores/.test(x.group)).map(x=>x.id).join(',')==='k1,k2,s1','a new place goes to the bottom of its type (rule 9): '+ids(c));
+ok(c[c.length-1].id==='s1'&&/Bookstore/.test(c[c.length-1].tag),'a new place goes to the bottom of the list (rule 9): '+ids(c));
 ok(await pg.evaluate(()=>/signed first editions/.test(document.querySelector('[data-gp="s1"]').textContent)&&/You/.test(document.querySelector('[data-gp="s1"] .gpw').textContent)),'saved place should show the note and my heart');
+// The next save sheet starts with an empty note (bug Harlan found Dec 13: the last note carried over).
+await find(pg,'chevalier'); await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
+await pg.evaluate(()=>document.querySelectorAll('.gprow .gpadd')[1].click()); await pg.waitForTimeout(300);
+ok(await pg.evaluate(()=>document.getElementById('gp-note').value===''),'a new save sheet must not carry the last place’s note');
+await pg.evaluate(()=>document.getElementById('gpsheet').close()); await tap(pg,'[data-gpadd]');
+ok(await pg.evaluate(()=>!document.querySelector('#gp-form')),'✕ beside the tabs should close search');
+// The pencil changes a place's type and note, and keeps its spot (rule 11).
+const spot=(await cards(pg)).findIndex(x=>x.id==='b2');
+await tap(pg,'[data-gp="b2"] [data-gpedit]'); await pg.waitForTimeout(300);
+ok(await pg.evaluate(()=>document.getElementById('gpsheet').open&&document.querySelector('[data-gpdkind="bar"]').getAttribute('aria-pressed')==='true'&&document.getElementById('gp-note').value==='the barrel patio'&&/Save changes/.test(document.getElementById('gp-save').textContent)),'pencil should open the sheet with the current type and note');
+if(OUT) await pg.screenshot({path:`${OUT}/phone-11-edit-sheet.png`});
+await tap(pg,'[data-gpdkind="restaurant"]'); await pg.fill('#gp-note','go for the burger'); await tap(pg,'#gp-save'); await pg.waitForTimeout(300); c=await cards(pg);
+ok(/Restaurant/.test(c.find(x=>x.id==='b2').tag)&&c.findIndex(x=>x.id==='b2')===spot&&await pg.evaluate(()=>/go for the burger/.test(document.querySelector('[data-gp="b2"]').textContent)&&window.OOTH_TEST.gp().list.find(p=>p.id==='b2').kind==='restaurant'),'edit should change the type and note and keep the spot');
 // Events side still works and the control stays.
 await tap(pg,'[data-gpmode="events"]');
 ok(await pg.evaluate(()=>!!document.querySelector('.gpseg')&&!document.querySelector('.gpc')),'Events side should keep the control and hide places');
@@ -177,7 +196,7 @@ await shot(pg,'phone-9-empty',false);
 await pg.context().close();
 pg=await open('paused'); await toPlaces(pg);
 ok(await pg.evaluate(()=>/paused until/.test((document.querySelector('.gpnote.warn')||{}).textContent||'')&&document.querySelectorAll('.gpc').length===9),'over the cap: list should still show, with the paused note');
-await pg.fill('#gp-q','chevalier'); await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
+await find(pg,'chevalier'); await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
 ok(await pg.evaluate(()=>/Search is paused/.test(document.querySelector('.gpres').textContent)),'over the cap: search should say paused');
 await shot(pg,'phone-10-paused',false);
 await pg.context().close();
@@ -189,7 +208,7 @@ if(OUT){
   await pg.context().close();
   for(const dark of [false,true]){
     pg=await open('on',false,dark); await toPlaces(pg); await shot(pg,`laptop-${dark?'dark':'light'}-1-places`);
-    await pg.fill('#gp-q','chevalier'); await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
+    await find(pg,'chevalier'); await pg.evaluate(()=>document.getElementById('gp-form').requestSubmit()); await pg.waitForTimeout(400);
     await tap(pg,'.gprow .gpadd'); await pg.waitForTimeout(300); await pg.screenshot({path:`${OUT}/laptop-${dark?'dark':'light'}-2-save-sheet.png`});
     await pg.context().close();
   }

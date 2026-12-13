@@ -1431,7 +1431,7 @@ function viewHead(){
     $('vsub').innerHTML=`${range}${range?' · ':''}${L.length} events${G.length?` · ${G.length} home games`:''} <button type="button" class="infobtn" id="legend" aria-expanded="false" aria-controls="legend-txt">${I.info}<span class="vh">What the labels mean</span></button><span class="legend" id="legend-txt" hidden>${esc(DATA.laterIntro||'“Book now” means it’s likely to sell out. “On the radar” means it’s listed somewhere but not yet confirmed on the official page.')}</span>`;
   }else{
     $('vtitle').textContent='Saved';
-    if(hasPlaces()&&savedMode==='places'){const n=gpTogo().length, w=gpWent().length; $('vsub').innerHTML=GP.length?`📍 ${n} to go${w?` · ✓ ${w} been`:''}${session?' · shared between you two':''}`:'Places you’ve been meaning to go'; return}
+    if(hasPlaces()&&savedMode==='places'){$('vsub').innerHTML=GP.length?'':'Places you’ve been meaning to go'; return}
     const it=savedItems(), c={booked:0,both:0,int:0}; it.forEach(e=>c[planState(e.id)]++);
     $('vsub').innerHTML=it.length?[c.booked&&`🎟 ${c.booked} booked`,c.both&&`♥♥ ${c.both} both in`,c.int&&`♥ ${c.int} hearted`].filter(Boolean).join(' · ')+`${session?' · shared between you two':''}`:'Your “things we want to do” list';
   }
@@ -4212,15 +4212,23 @@ function start(){
 //     or ♥♥ Both. Chips All / Mine / theirs / Both follow the same buckets as Saved events.
 //  6. Sort: My order (drag ⋮⋮, shared by the household, the only view with rank numbers and handles),
 //     My rating (your stars, high to low; unrated last; ties keep My order), Google rating (high to low;
-//     ties go to the place with more reviews; places with no rating last). All types groups by type.
+//     ties go to the place with more reviews; places with no rating last). My order is one list across
+//     all types; the two rating sorts are grouped by type, sorted inside each group (Harlan, Dec 13).
+//     Every card is tagged with its type, and the type chips narrow any of them.
 //  7. Stars are yours, 1 to 5. Before you've been: how much you want to go. After: how it was.
 //     Tapping your current star again clears it. Your partner's stars show beside yours.
 //  8. Been there moves a place to the Been there list (newest visit first) with today's date. Go again
 //     moves it back, keeping its stars. Remove takes it off the list for the whole household (two taps).
-//  9. A new place goes to the bottom of its type in My order.
+//  9. A new place goes to the bottom of My order.
 // 10. "Event here": an upcoming event on the site whose venue contains the place's name (or the other
 //     way round; names under 5 letters never match). The soonest one shows, and opens its card.
 //     "Near you now": a trip is on, it has a location, and the place is within 5 miles of it.
+// 11. Edit: the ✎ Edit chip beside a place's type tag (the same chip events use for "Edit") opens the save
+//     sheet to change its type or note. Its spot in My order, hearts and stars stay as they are.
+// 12. The top stays short: Events | Places with a ＋ beside it (opens search; ✕ closes it), the type chips,
+//     then one line with two menus: Show (Everyone's / Mine / theirs / Both, only when item 5's chips would
+//     show) and Sort. The counts live on the Places tab and the Been there row, not under the title.
+//     The tip line shows on the first 3 visits per device. With no places yet, search is already open.
 const GP_KINDS=[['restaurant','Restaurant','Restaurants','🍝'],['bar','Bar','Bars','🍸'],['museum','Museum','Museums','🏛'],['bookstore','Bookstore','Bookstores','📚'],['outdoors','Outdoors','Outdoors','🌲'],['other','Other','Other','📍']];
 const gpK=k=>GP_KINDS.find(x=>x[0]===k)||GP_KINDS[5];
 const GP_HOME={lat:34.1508,lng:-118.449,name:'Sherman Oaks'};
@@ -4228,7 +4236,10 @@ const GP_CAP=900, GP_NEAR_MI=5;
 const hasPlaces=()=>DEMO?!!DEMO.places:Array.isArray(HH.features)&&HH.features.includes('places');
 let savedMode='events';
 let GP=[], gpSig='', gpLoaded=false, gpErr='', gpFilling=false, gpUsage=null;
-let gpSort='mine', gpKind='', gpWho='', gpBeen=false, gpQ='', gpRes=null, gpBusy=false, gpArm='';
+let gpSort='mine', gpKind='', gpWho='', gpBeen=false, gpQ='', gpRes=null, gpBusy=false, gpArm='', gpAdd=false;
+// The one-line tip under the menus shows on the first 3 visits to Places on this device, then stays away (rule 12).
+let gpHintN=null;
+const gpHintOn=()=>{if(gpHintN===null){gpHintN=(+store.get('oo-gp-tip')||0)+1; if(gpHintN<=4) store.set('oo-gp-tip',String(gpHintN))} return gpHintN<=3};
 const gpPaused={search:false,details:false,photo:false}, gpTried=new Set();
 // This visit's copy of what Google told us (rule 2): gone when the tab or app closes.
 const GPD=new Map(), GPPH=new Map();
@@ -4344,7 +4355,7 @@ function gpCard(p,i,drag){
     ${gpTile(d,p.kind,drag?i+1:0)}
     <div class="gpb">
       <h3><a href="${safeUrl(maps)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></h3>
-      <p class="gpm">${esc([K[1],d&&d.addr,went?'Went '+gpDay(p.visited):''].filter(Boolean).join(' · '))}</p>
+      <p class="gpm"><span class="gptag"><span aria-hidden="true">${K[3]}</span> ${K[1]}</span><span class="gpad">${esc([d&&d.addr,went?'Went '+gpDay(p.visited):''].filter(Boolean).join(' · '))}</span><button type="button" class="wpen" data-gpedit aria-label="Edit the type and note for ${esc(name)}">${PEN}Edit</button></p>
       ${d&&d.sum?`<p class="gps">${esc(d.sum)}</p>`:''}${p.note?`<p class="gpn">“${esc(p.note)}”</p>`:''}
       ${d&&d.rating!=null?`<p class="gpr"><span class="gpg${gpSort==='google'?' hl':''}"><b aria-hidden="true">G</b><span class="vh">Google rating </span>${d.rating.toFixed(1)} ★ <i>(${gpCount(d.count)})</i></span>${d.price?`<span class="gpp">${esc(d.price)}</span>`:''}</p>`:''}
       ${gpStars(p)}${hook}
@@ -4366,21 +4377,26 @@ function gpResults(){
   return `<div class="gpres"><p class="gprh">Results near ${esc(near)}</p>${gpRes.map(d=>`<div class="gprow"><button type="button" class="gprmain" data-gpopen="${esc(d.id)}">${gpTile(null,gpGuess(d),0)}<span class="gprb"><b>${esc(d.name)}</b><span>${esc([d.type,d.addr].filter(Boolean).join(' · '))}</span>${d.rating!=null?`<span class="gpg"><b aria-hidden="true">G</b>${d.rating.toFixed(1)} ★ <i>(${gpCount(d.count)})</i></span>`:''}</span></button><button type="button" class="gpadd${saved.has(d.id)?' done':''}" data-gpopen="${esc(d.id)}">${saved.has(d.id)?'✓ Saved':'＋ Save'}</button></div>`).join('')}<p class="gpattr">Results from <b>Google Maps</b></p></div>`;
 }
 function gpHtml(){
-  const head=gpSeg()+gpSearchBox();
+  // The top stays short (rule 12): search sits behind ＋ until asked for, or while the list is empty.
+  const open=gpAdd||gpRes!==null||!!gpQ||(gpLoaded&&!GP.length);
+  const head=`<div class="gptop">${gpSeg()}<button type="button" class="gpplus" data-gpadd aria-expanded="${open}" aria-label="${open?'Close search':'Add a place'}">${open&&GP.length?'✕':'＋'}</button></div>`+(open?gpSearchBox():'');
   if(gpRes!==null) return head+gpResults();
   if(!gpLoaded) return head+`<p class="gpnote">${gpErr==='load'?'Couldn’t load your places. Pull down to try again.':'Loading your places…'}</p>`;
   const went=gpWent(), togo=gpTogo();
-  if(!GP.length) return head+`<div class="empty big"><div class="eico" aria-hidden="true">📍</div><h3>No places yet</h3><p>Search above for a restaurant, bar, bookstore or anywhere you’ve been meaning to go. Saved places are shared between you two, and one lights up when something’s on there.</p></div>`;
+  if(!GP.length) return head+`<div class="empty big"><div class="eico" aria-hidden="true">📍</div><h3>No places yet</h3><p>Search for a restaurant, bar, bookstore or anywhere you’ve been meaning to go. Saved places are shared between you two, and one lights up when something’s on there.</p></div>`;
   const base=gpBeen?went:togo, two=household2()||base.some(p=>gpTheirs(p).length);
   const bk={mine:0,theirs:0,both:0}; base.forEach(p=>{const b=gpBucket(p); if(bk[b]!=null) bk[b]++});
   const names=[...new Set(base.flatMap(gpTheirs))], theirLab=names.length===1?names[0]+'’s':(partnerName()?partnerName()+'’s':'Theirs');
   const wchip=(k,l,n)=>`<button type="button" class="chip" data-gpwho="${k}" aria-pressed="${gpWho===k}">${l} <span class="n">${n}</span></button>`;
-  const who=two&&[bk.mine,bk.theirs,bk.both].filter(Boolean).length>=2?`<div class="chips svchips svwho" role="group" aria-label="Filter places by who saved them">${wchip('','All',base.length)}${bk.mine?wchip('mine','Mine',bk.mine):''}${bk.theirs?wchip('theirs',esc(theirLab),bk.theirs):''}${bk.both?wchip('both','♥♥ Both',bk.both):''}</div>`:'';
+  const wopt=(k,l,n)=>`<option value="${k}"${gpWho===k?' selected':''}>${l} (${n})</option>`;
+  const who=two&&[bk.mine,bk.theirs,bk.both].filter(Boolean).length>=2?`<label class="gpsel"><span>Show</span><select data-gpwhosel aria-label="Show places by who saved them">${wopt('','Everyone’s',base.length)}${bk.mine?wopt('mine','Mine',bk.mine):''}${bk.theirs?wopt('theirs',esc(theirLab),bk.theirs):''}${bk.both?wopt('both','♥♥ Both',bk.both):''}</select></label>`:'';
   const byWho=gpWho?base.filter(p=>gpBucket(p)===gpWho):base;
   const kc=k=>byWho.filter(p=>p.kind===k).length;
   const types=`<div class="chips svchips" role="group" aria-label="Filter places by type"><button type="button" class="chip" data-gpkind="" aria-pressed="${!gpKind}">All types</button>${GP_KINDS.map(K=>`<button type="button" class="chip" data-gpkind="${K[0]}" aria-pressed="${gpKind===K[0]}"><span aria-hidden="true">${K[3]}</span> ${K[1]} <span class="n">${kc(K[0])||''}</span></button>`).join('')}</div>`;
-  const hint={mine:'Drag ⋮⋮ to move a place up or down. This order is shared between you two.',stars:'Your stars, high to low. Ties keep your order. Tap a star to change it.',google:'Highest on Google first. Ties go to the place with more reviews.'}[gpSort];
-  const sort=gpBeen?'':`<div class="gpsort"><span id="gp-sl">Sort</span><div class="gpseg sm" role="group" aria-labelledby="gp-sl">${[['mine','My order'],['stars','My rating'],['google','Google rating']].map(([k,l])=>`<button type="button" data-gpsort="${k}" aria-pressed="${gpSort===k}">${l}</button>`).join('')}</div></div><p class="gphint">${hint}</p>`;
+  const hint={mine:'One list, every type. Drag ⋮⋮ to move a place up or down. This order is shared between you two.',stars:'Grouped by type. Your stars, high to low; ties keep your order.',google:'Grouped by type. Highest on Google first; ties go to the place with more reviews.'}[gpSort];
+  const sort=gpBeen?'':`<label class="gpsel"><span>Sort</span><select data-gpsortsel aria-label="Sort places">${[['mine','My order'],['stars','My rating'],['google','Google rating']].map(([k,l])=>`<option value="${k}"${gpSort===k?' selected':''}>${l}</option>`).join('')}</select></label>`;
+  const bar=who||sort?`<div class="gpbar">${who||'<span></span>'}${sort}</div>`:'';
+  const tip=!gpBeen&&gpHintOn()?`<p class="gphint">${hint}</p>`:'';
   const paused=gpPaused.details?`<p class="gpnote warn">Place details are paused until ${gpNextMonth()}. This month’s free Google lookups are used up, so nothing is charged. Your list, order and stars still work.</p>`:'';
   const drag=!gpBeen&&gpSort==='mine';
   let body='';
@@ -4388,15 +4404,17 @@ function gpHtml(){
     const l=byWho.filter(p=>!gpKind||p.kind===gpKind);
     body=`<section class="sres pgroup gpg-s"><h2>✓ Been there <span>${l.length}</span></h2><p class="psub">Newest visit first. Your stars say how it was.</p><div class="grid gpgrid">${l.map((p,i)=>gpCard(p,i,false)).join('')}</div></section>`;
   }else{
-    const groups=GP_KINDS.filter(K=>(!gpKind||K[0]===gpKind)&&kc(K[0]));
-    body=groups.map(K=>{const l=gpSorted(byWho.filter(p=>p.kind===K[0]));
-      return `<section class="sres pgroup gpg-s"><h2><span aria-hidden="true">${K[3]}</span> ${K[2]} <span>${l.length}</span></h2><div class="grid gpgrid" data-gpgrid="${K[0]}">${l.map((p,i)=>gpCard(p,i,drag)).join('')}</div></section>`}).join('')
-      ||`<p class="gpnote">${gpKind||gpWho?'Nothing here with those filters.':'Everything’s been visited. Search above to add somewhere new.'}</p>`;
+    // My order is one list across every type; the two rating sorts are grouped by type (rule 6).
+    const l=gpSorted(byWho.filter(p=>!gpKind||p.kind===gpKind));
+    body=!l.length?`<p class="gpnote">${gpKind||gpWho?'Nothing here with those filters.':'Everything’s been visited. Search above to add somewhere new.'}</p>`
+      :drag?`<div class="grid gpgrid gpflat" data-gpgrid>${l.map((p,i)=>gpCard(p,i,true)).join('')}</div>`
+      :GP_KINDS.filter(K=>l.some(p=>p.kind===K[0])).map(K=>{const g=l.filter(p=>p.kind===K[0]);
+        return `<section class="sres pgroup gpg-s"><h2><span aria-hidden="true">${K[3]}</span> ${K[2]} <span>${g.length}</span></h2><div class="grid gpgrid">${g.map((p,i)=>gpCard(p,i,false)).join('')}</div></section>`}).join('');
   }
   const beenRow=gpBeen?`<button type="button" class="gpbeenrow" data-gpview="togo">‹ Back to places to go <b>${togo.length}</b></button>`
     :went.length?`<button type="button" class="gpbeenrow" data-gpview="been">✓ Been there <b>${went.length}</b><span>Your ratings, newest first ›</span></button>`:'';
   const u=gpUsage, use=u?`<span class="gpuse">This month: ${u.details||0} of ${GP_CAP} lookups, ${u.photo||0} of ${GP_CAP} photos, ${u.search||0} of ${GP_CAP} searches. Free up to 1,000 each.</span>`:'';
-  return head+paused+who+types+sort+body+beenRow+`<p class="gpattr gpfoot">Place details and photos from <b>Google Maps</b>. ${use}</p>`;
+  return head+paused+types+bar+tip+body+beenRow+`<p class="gpattr gpfoot">Place details and photos from <b>Google Maps</b>. ${use}</p>`;
 }
 // Photos load one at a time as their cards scroll into view: one counted request each (rule 3).
 let gpIO=null, gpPhQ=[], gpPhBusy=false;
@@ -4432,11 +4450,17 @@ async function gpSearch(){
 let gpDraft=null;
 function gpOpenSheet(id){
   const d=(gpRes||[]).find(x=>x.id===id)||GPD.get(id); if(!d) return;
-  gpDraft={d,kind:gpGuess(d),note:''}; gpSheet(); $('gpsheet').showModal();
+  gpDraft={d,kind:gpGuess(d),note:''}; $('gp-sheet-body').innerHTML=''; gpSheet(); $('gpsheet').showModal();
   if(d.photo&&!GPPH.has(d.photo)&&!DEMO&&!gpPaused.photo) gpCall({action:'photo',name:d.photo,w:800}).then(r=>{if(r.paused){gpPaused.photo=true;return} if(r.uri){GPPH.set(d.photo,r.uri);gpCache();if(gpDraft&&gpDraft.d===d)gpSheet()}}).catch(()=>{});
 }
+// The pencil on a saved place opens the same sheet to change its type or note (rule 11).
+function gpOpenEdit(id){
+  const p=GP.find(x=>x.id===id); if(!p) return;
+  const d=GPD.get(id)||{id,name:'Saved place',url:'https://www.google.com/maps/place/?q=place_id:'+encodeURIComponent(id)};
+  gpDraft={d,kind:p.kind,note:p.note||'',edit:p}; $('gp-sheet-body').innerHTML=''; gpSheet(); $('gpsheet').showModal();
+}
 function gpSheet(){
-  const {d,kind}=gpDraft, uri=d.photo&&GPPH.get(d.photo), K=gpK(kind), had=GP.find(p=>p.id===d.id);
+  const {d,kind,edit}=gpDraft, uri=d.photo&&GPPH.get(d.photo), K=gpK(kind), had=!edit&&GP.find(p=>p.id===d.id);
   const noteEl=$('gp-note'); if(noteEl) gpDraft.note=noteEl.value;
   const pn=partnerName();
   $('gp-sheet-body').innerHTML=`<div class="gpban k-${kind}"${d.bg?` style="background:${esc(d.bg)}"`:''}><span aria-hidden="true">${K[3]}</span>${uri?`<img src="${safeUrl(uri)}" alt="" data-gpimg="${esc(d.photo)}">`:''}${uri&&d.credit?`<small>Photo: ${esc(d.credit)} · Google Maps</small>`:''}</div>
@@ -4447,16 +4471,20 @@ function gpSheet(){
     ${had?`<p class="gpfine">Already on your list${had.visited?', under Been there':''}.</p><button type="button" class="pbtn wide" data-close>Done</button>`
     :`<p class="gplab" id="gp-tl">Type</p><div class="chips gpmini" role="group" aria-labelledby="gp-tl">${GP_KINDS.map(k=>`<button type="button" class="chip" data-gpdkind="${k[0]}" aria-pressed="${k[0]===kind}"><span aria-hidden="true">${k[3]}</span> ${k[1]}</button>`).join('')}</div>
     <label class="gplab" for="gp-note">Why go? <i>optional</i></label><input id="gp-note" class="gpnotein" maxlength="200" autocomplete="off" placeholder="e.g. the patio, then a walk after" value="${esc(gpDraft.note)}">
-    <p class="gpfine">Goes to the bottom of your ${esc(K[2])} (drag to move it up).${pn?` ${esc(pn)} sees it as “${esc(me||'You')} · Me too?”.`:''}</p>
-    <button type="button" class="pbtn wide gpsave" id="gp-save">♥ Save to Places</button>`}
+    <p class="gpfine">${edit?`Changes the type and note for ${pn?'both of you':'this place'}. Its spot in your order and your stars stay as they are.`:`Goes to the bottom of your list (drag to move it up).${pn?` ${esc(pn)} sees it as “${esc(me||'You')} · Me too?”.`:''}`}</p>
+    <button type="button" class="pbtn wide gpsave" id="gp-save">${edit?'Save changes':'♥ Save to Places'}</button>`}
     <p class="gpattr"><a href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>`;
 }
 async function gpSave(){
-  const {d,kind}=gpDraft, note=($('gp-note').value||'').trim().slice(0,200);
+  const {d,kind,edit}=gpDraft, note=($('gp-note').value||'').trim().slice(0,200);
+  if(edit){
+    const was={kind:edit.kind,note:edit.note}; if(was.kind===kind&&was.note===note){$('gpsheet').close();return}
+    edit.kind=kind; edit.note=note; $('gpsheet').close(); gpPaint(); toast('Saved.');
+    gpPatch(edit,{kind,note:note||null}).catch(gpFail); return}
   const rank=(GP.length?Math.max(...GP.map(p=>p.rank)):0)+1; // rule 9: bottom of My order
   const p=gpNorm({id:d.id,kind,note,rank,by:me,mine:true});
   GP.push(p); GPD.set(d.id,d); gpCache();
-  $('gpsheet').close(); gpRes=null; gpQ=''; gpBeen=false; gpPaint();
+  $('gpsheet').close(); gpRes=null; gpQ=''; gpAdd=false; gpBeen=false; gpPaint();
   toast(`Saved to ${gpK(kind)[2]}.`);
   if(DEMO) return;
   try{
@@ -4472,12 +4500,16 @@ const gpMark=p=>DEMO?Promise.resolve():api('place_marks?on_conflict=household_id
 const gpPatch=(p,body)=>DEMO?Promise.resolve():api(`saved_places?place_id=eq.${encodeURIComponent(p.id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)});
 const gpFail=()=>{toast('Couldn’t save that change. Check your connection.');gpLoad()};
 $('view-saved').addEventListener('submit',ev=>{if(ev.target.id==='gp-form'){ev.preventDefault();gpSearch()}});
+$('view-saved').addEventListener('change',ev=>{const t=ev.target;
+  if(t.matches&&t.matches('[data-gpsortsel]')){gpSort=t.value;gpPaint()}
+  else if(t.matches&&t.matches('[data-gpwhosel]')){gpWho=t.value;gpPaint()}});
 $('view-saved').addEventListener('click',ev=>{
   const m=ev.target.closest('[data-gpmode]');
   if(m){savedMode=m.dataset.gpmode; gpArm=''; if(savedMode==='places'&&!gpLoaded) gpLoad(); render(); return}
   if(savedMode!=='places') return;
   const t=ev.target, c=t.closest('.gpc'), p=c&&GP.find(x=>x.id===c.dataset.gp);
-  if(t.closest('[data-gpclear]')){gpQ='';gpRes=null;gpErr='';if($('gp-q'))$('gp-q').value='';gpPaint();return}
+  if(t.closest('[data-gpclear]')){gpQ='';gpRes=null;gpErr='';if($('gp-q'))$('gp-q').value='';gpPaint();if($('gp-q'))$('gp-q').focus();return}
+  if(t.closest('[data-gpadd]')){const was=gpAdd||gpRes!==null||!!gpQ; gpAdd=!was; gpQ='';gpRes=null;gpErr=''; if($('gp-q'))$('gp-q').value=''; gpPaint(); if(gpAdd&&$('gp-q'))$('gp-q').focus(); return}
   const o=t.closest('[data-gpopen]'); if(o){gpOpenSheet(o.dataset.gpopen);return}
   const s=t.closest('[data-gpsort]'); if(s){gpSort=s.dataset.gpsort;gpPaint();return}
   const k=t.closest('[data-gpkind]'); if(k){gpKind=k.dataset.gpkind;gpPaint();return}
@@ -4486,6 +4518,7 @@ $('view-saved').addEventListener('click',ev=>{
   if(!p) return;
   const st=t.closest('[data-gpstar]');
   if(st){const n=+st.dataset.gpstar; p.stars=p.stars===n?0:n; gpPaint(); gpMark(p).catch(gpFail); return}
+  if(t.closest('[data-gpedit]')){gpOpenEdit(p.id);return}
   if(t.closest('[data-gpheart]')){p.mine=!p.mine; gpPaint(); gpMark(p).catch(gpFail); return}
   if(t.closest('[data-gpbeen]')){
     const was=p.visited; p.visited=was?'':todayISO(); gpPaint();
@@ -4504,7 +4537,18 @@ $('gpsheet').addEventListener('click',ev=>{
 // Drag to rank (rule 6). The card moves between slots as you drag; letting go saves the new spot as a
 // number halfway between its new neighbours, so only the moved place changes.
 let gpDrag=null;
+const gpCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gpRenumber=grid=>[...grid.children].forEach((el,i)=>{const r=el.querySelector('.gprank'); if(r) r.textContent=i+1});
+// Move things in the list, then slide every other card from where it was to where it now sits.
+function gpFlip(grid,skip,change){
+  const kids=[...grid.children].filter(el=>el!==skip), was=new Map(kids.map(el=>[el,el.getBoundingClientRect()]));
+  change();
+  if(gpCalm()) return;
+  kids.forEach(el=>{const a=was.get(el), b=el.getBoundingClientRect(), dx=a.left-b.left, dy=a.top-b.top; if(!dx&&!dy) return;
+    el.style.transition='none'; el.style.transform=`translate(${dx}px,${dy}px)`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='transform .2s cubic-bezier(.2,.7,.3,1)'; el.style.transform='';
+      setTimeout(()=>{el.style.transition=''},220)}))});
+}
 function gpDrop(card){
   const grid=card.parentNode, p=GP.find(x=>x.id===card.dataset.gp); if(!p) return;
   const rk=el=>el&&(GP.find(x=>x.id===el.dataset.gp)||{}).rank, a=rk(card.previousElementSibling), b=rk(card.nextElementSibling);
@@ -4512,31 +4556,42 @@ function gpDrop(card){
   if(nr===p.rank) return;
   p.rank=nr; GP.sort((x,y)=>x.rank-y.rank); gpRenumber(grid); gpPatch(p,{rank:nr}).catch(gpFail);
 }
+const gpDragAt=()=>{const g=gpDrag; g.c.style.transform=`translate(${g.x-g.x0}px,${g.y-g.y0+(scrollY-g.sy)}px) scale(1.02)`};
 $('view-saved').addEventListener('pointerdown',ev=>{
-  const h=ev.target.closest('[data-gpdrag]'); if(!h||ev.button>0) return;
+  const h=ev.target.closest('[data-gpdrag]'); if(!h||ev.button>0||gpDrag) return;
   const c=h.closest('.gpc'); ev.preventDefault();
-  gpDrag={c,grid:c.parentNode,h,moved:false}; c.classList.add('lift'); try{h.setPointerCapture(ev.pointerId)}catch(_){}
+  gpDrag={c,grid:c.parentNode,h,moved:false,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,sy:scrollY,lock:0};
+  c.style.transition='none'; c.classList.add('lift'); gpDragAt(); try{h.setPointerCapture(ev.pointerId)}catch(_){}
 });
+// The card follows your finger. When its middle crosses another card's middle, that card slides out of the way.
 $('view-saved').addEventListener('pointermove',ev=>{
-  if(!gpDrag) return;
-  const {c,grid}=gpDrag;
-  if(ev.clientY<90) window.scrollBy(0,-14); else if(ev.clientY>innerHeight-130) window.scrollBy(0,14);
-  const el=document.elementFromPoint(ev.clientX,ev.clientY), over=el&&el.closest('.gpc');
-  if(!over||over===c||over.parentNode!==grid) return;
-  const kids=[...grid.children], a=kids.indexOf(c), b=kids.indexOf(over), r=over.getBoundingClientRect(), mine=c.getBoundingClientRect();
-  // Only swap once the pointer is past the middle of the card it's over, so two cards of different heights don't flicker.
-  const sameRow=Math.abs(r.top-mine.top)<12, past=sameRow?(a<b?ev.clientX>r.left+r.width/2:ev.clientX<r.left+r.width/2):(a<b?ev.clientY>r.top+r.height/2:ev.clientY<r.top+r.height/2);
-  if(!past) return;
-  grid.insertBefore(c,a<b?over.nextSibling:over); gpDrag.moved=true; gpRenumber(grid);
+  const g=gpDrag; if(!g) return;
+  g.x=ev.clientX; g.y=ev.clientY;
+  if(ev.clientY<90) window.scrollBy(0,-12); else if(ev.clientY>innerHeight-130) window.scrollBy(0,12);
+  gpDragAt();
+  if(performance.now()<g.lock) return;
+  const {c,grid}=g, kids=[...grid.children], a=kids.indexOf(c), m=c.getBoundingClientRect(), cx=m.left+m.width/2, cy=m.top+m.height/2;
+  const over=kids.find(el=>{if(el===c) return false; const r=el.getBoundingClientRect(); return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom});
+  if(!over) return;
+  const b=kids.indexOf(over), l0=c.offsetLeft, t0=c.offsetTop;
+  gpFlip(grid,c,()=>grid.insertBefore(c,a<b?over.nextSibling:over));
+  // The card's own slot moved: shift the starting point by the same amount so it stays under the finger.
+  g.x0+=c.offsetLeft-l0; g.y0+=c.offsetTop-t0; gpDragAt();
+  g.moved=true; g.lock=performance.now()+(gpCalm()?0:160); gpRenumber(grid);
 });
-const gpDragEnd=()=>{if(!gpDrag) return; const {c,moved}=gpDrag; gpDrag=null; c.classList.remove('lift'); if(moved) gpDrop(c)};
+const gpDragEnd=()=>{
+  if(!gpDrag) return; const {c,moved}=gpDrag; gpDrag=null;
+  const done=()=>{c.classList.remove('lift'); c.style.transition=''; c.style.transform=''};
+  if(gpCalm()) done(); else{c.style.transition='transform .18s cubic-bezier(.2,.7,.3,1)'; c.style.transform=''; setTimeout(done,190)}
+  if(moved) gpDrop(c);
+};
 $('view-saved').addEventListener('pointerup',gpDragEnd);
 $('view-saved').addEventListener('pointercancel',gpDragEnd);
 $('view-saved').addEventListener('keydown',ev=>{
   const h=ev.target.closest&&ev.target.closest('[data-gpdrag]'); if(!h||!/^Arrow(Up|Down)$/.test(ev.key)) return;
   const c=h.closest('.gpc'), grid=c.parentNode, sib=ev.key==='ArrowUp'?c.previousElementSibling:c.nextElementSibling;
   ev.preventDefault(); if(!sib) return;
-  grid.insertBefore(c,ev.key==='ArrowUp'?sib:sib.nextSibling); gpRenumber(grid); gpDrop(c); c.querySelector('[data-gpdrag]').focus();
+  gpFlip(grid,null,()=>grid.insertBefore(c,ev.key==='ArrowUp'?sib:sib.nextSibling)); gpRenumber(grid); gpDrop(c); c.querySelector('[data-gpdrag]').focus();
 });
 // Preview builds only: hands the card check (tests/cards.mjs) what it needs. Never set on the live site.
 if(DEMO) window.OOTH_TEST={byId:id=>BYID.get(id),shareAll:()=>[...BYID.values()].map(shareInfo),cardLink:id=>cardLink(id),isPick:id=>CUR.has(id),CARD_PARTS,midweek,spotifyLink,
