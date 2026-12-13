@@ -65,3 +65,55 @@ do $$ begin
   exception when insufficient_privilege then null; end;
 end $$;
 commit;
+
+-- ===== Places (Dec 13, 2026): only a household with the 'places' switch, and the counter is server-only. =====
+-- As Harlan: save a place, heart and rate it.
+begin; set local role authenticated; select set_config('request.jwt.claims','{"email":"h@x.com"}',true);
+insert into public.saved_places(place_id,kind,rank) values('gp1','restaurant',1);
+insert into public.place_marks(place_id,hearted,stars) values('gp1',true,4);
+do $$ begin
+  if (public.my_household_info()->'features')::text not like '%places%' then raise exception 'PLACES: home household lost its switch'; end if;
+  if json_array_length(public.get_places()) <> 1 then raise exception 'PLACES: Harlan cannot see his saved place'; end if;
+  if (public.get_places()->0->>'stars')::int <> 4 or not (public.get_places()->0->>'mine')::boolean then raise exception 'PLACES: own heart or stars missing'; end if;
+end $$;
+commit;
+-- As Emily (same household): she sees it with Harlan's heart, can add her own stars, can't change his.
+begin; set local role authenticated; select set_config('request.jwt.claims','{"email":"e@x.com"}',true);
+insert into public.place_marks(place_id,hearted,stars) values('gp1',true,5);
+update public.place_marks set stars=1 where email='h@x.com';
+do $$ begin
+  if public.get_places()->0->'who'->>0 <> 'Harlan' then raise exception 'PLACES: Emily should see Harlan''s heart'; end if;
+  if (public.get_places()->0->'their'->>'Harlan')::int <> 4 then raise exception 'LEAK: Emily changed Harlan''s stars'; end if;
+  begin
+    perform public.places_use('search',1,900);
+    raise exception 'LEAK: a signed-in person can move the Google counter';
+  exception when insufficient_privilege then null; end;
+end $$;
+commit;
+-- As the sister (switch off): nothing to see, nothing to add, not even under her own household.
+begin; set local role authenticated; select set_config('request.jwt.claims','{"email":"s@x.com"}',true);
+do $$ begin
+  if public.has_feature('places') then raise exception 'LEAK: sister has the places switch'; end if;
+  if public.get_places() is not null then raise exception 'LEAK: sister gets a places list'; end if;
+  if (select count(*) from public.saved_places) <> 0 or (select count(*) from public.place_marks) <> 0 then raise exception 'LEAK: sister sees LA places'; end if;
+  begin
+    insert into public.saved_places(place_id,kind) values('gp2','bar');
+    raise exception 'LEAK: sister saved a place without the switch';
+  exception when insufficient_privilege then null; end;
+  begin
+    insert into public.saved_places(place_id,kind,household_id) values('gp3','bar','home');
+    raise exception 'LEAK: sister saved a place into household home';
+  exception when insufficient_privilege then null; end;
+  begin
+    perform 1 from public.places_usage;
+    raise exception 'LEAK: sister can read the counter table';
+  exception when insufficient_privilege then null; end;
+end $$;
+commit;
+-- The server role counts, and stops at the cap.
+begin; set local role service_role;
+do $$ begin
+  if public.places_use('search',1,2) <> 1 or public.places_use('search',1,2) <> 2 then raise exception 'PLACES: counter does not count'; end if;
+  if public.places_use('search',1,2) <> -1 then raise exception 'PLACES: counter went past the cap'; end if;
+end $$;
+commit;

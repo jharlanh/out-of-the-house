@@ -12,6 +12,6 @@ run_sql(){ if [ -f supabase/$1.sql ]; then run supabase/$1.sql; else echo "note:
 run tests/db/supabase-shim.sql
 for f in setup plans hidden details taste learn trips progress activities; do run_sql $f; done
 run tests/db/seed.sql
-for f in households categories onboarding security-dec10 meter-uploads; do run_sql $f; done
+for f in households categories onboarding security-dec10 meter-uploads places; do run_sql $f; done
 psql -qX -v ON_ERROR_STOP=1 -d $DB -f tests/db/households-leak.sql
 echo "PASS: household privacy checks"

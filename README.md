@@ -81,5 +81,13 @@ node tests/cards.mjs
 
 It opens the site in preview mode and fails if any card is missing a required piece (date with month, Midweek, badges, why line, Spotify, heart, ✕, Calendar, Share, Booked?). The required pieces per card size are `CARD_PARTS` in `app.js`. It needs Playwright with Chromium.
 
+## Places
+
+Saved has a second list for one household: places to go someday (restaurants, bars, bookstores), with no dates. It shows only when the household's `features` list in Supabase holds `places` (`supabase/places.sql`). Place names, photos and ratings come from Google Places and are never stored: the database keeps only Google's place ID plus the household's own type, note, order, hearts and stars. The Google key never reaches the page. It lives in the Supabase secret `GOOGLE_PLACES_KEY`, and the page asks the `places` edge function (`supabase/functions/places/index.ts`), which checks the caller, counts every request and stops each kind at 900 a month, under Google's free 1,000. The written rules sit above `GP_KINDS` in `app.js`. Check with:
+
+```
+node tests/places.mjs
+```
+
 ## Trip mode
 The ⌖ pill next to the logo sets a place (one tap uses your location, rounded to about a kilometer), dates and how far you'll go. The site saves the request in Supabase `trips` (`supabase/trips.sql`, behind sign-in), and a Claude run answers it by publishing `data/trips/<trip id>.json`. That file is encrypted with the key in Supabase `trip_key` (`tools/trip-encrypt.mjs`), because the repo is public and a trip feed says when you're away. Signed-in members read the key, the site decrypts the feed in memory and shows it in place of the LA feed until "Back to LA". Hearts work the same, and Saved gets a chip per place once saves span two places. Searches run at the hourly trip check (17 past the hour, 7:17 AM to 10:17 PM Pacific), and the amber box shows when the picks should land. `supabase/trips-instant.sql` also tries to start the search the moment a trip is saved, but as of Dec 2, 2026 Anthropic refuses that call (403, "this project is paused"), so the hourly check does the work. Rules for the run: "Trip requests" in `whats-on-instructions.md`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://*.supabase.co https://accounts.spotify.com https://api.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://*.supabase.co https://accounts.spotify.com https://api.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#f5f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=94">
+<link rel="stylesheet" href="style.css?v=95">
 </head>
 <body>
 <section class="splash" id="splash" aria-labelledby="sp-h" hidden>
@@ -170,6 +170,11 @@
   <div id="pl-body"></div>
 </dialog>
 
+<dialog class="sheet gpsheet" id="gpsheet" aria-labelledby="gp-sh">
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <div id="gp-sheet-body"></div>
+</dialog>
 <dialog class="sheet editsheet" id="editsheet" aria-labelledby="ed-h">
   <div class="grab" aria-hidden="true"></div>
   <button type="button" class="close" data-close aria-label="Close">✕</button>
@@ -192,6 +197,6 @@
 
 <script src="config.js?v=78"></script>
 <script src="celebrate.js?v=78"></script>
-<script src="app.js?v=105"></script>
+<script src="app.js?v=106"></script>
 </body>
 </html>
