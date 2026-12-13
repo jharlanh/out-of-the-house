@@ -4218,7 +4218,8 @@ function start(){
 //  7. Stars are yours, 1 to 5. Before you've been: how much you want to go. After: how it was.
 //     Tapping your current star again clears it. Your partner's stars show beside yours.
 //  8. Been there moves a place to the Been there list (newest visit first) with today's date. Go again
-//     moves it back, keeping its stars. Remove takes it off the list for the whole household (two taps).
+//     moves it back, keeping its stars. ✕ works like ✕ on an event card: one tap, the card fades, and the
+//     toast offers Undo. It removes the place for the whole household once the Undo has gone.
 //  9. A new place goes to the bottom of My order.
 // 10. "Event here": an upcoming event on the site whose venue contains the place's name (or the other
 //     way round; names under 5 letters never match). The soonest one shows, and opens its card.
@@ -4236,7 +4237,7 @@ const GP_CAP=900, GP_NEAR_MI=5;
 const hasPlaces=()=>DEMO?!!DEMO.places:Array.isArray(HH.features)&&HH.features.includes('places');
 let savedMode='events';
 let GP=[], gpSig='', gpLoaded=false, gpErr='', gpFilling=false, gpUsage=null;
-let gpSort='mine', gpKind='', gpWho='', gpBeen=false, gpQ='', gpRes=null, gpBusy=false, gpArm='', gpAdd=false;
+let gpSort='mine', gpKind='', gpWho='', gpBeen=false, gpQ='', gpRes=null, gpBusy=false, gpAdd=false;
 // The one-line tip under the menus shows on the first 3 visits to Places on this device, then stays away (rule 12).
 let gpHintN=null;
 const gpHintOn=()=>{if(gpHintN===null){gpHintN=(+store.get('oo-gp-tip')||0)+1; if(gpHintN<=4) store.set('oo-gp-tip',String(gpHintN))} return gpHintN<=3};
@@ -4272,13 +4273,22 @@ async function gpCall(body){
   return r.json();
 }
 const gpNorm=p=>({id:String(p.id),kind:gpK(p.kind)[0],note:p.note||'',rank:+p.rank||0,visited:p.visited||'',by:p.by||'',mine:!!p.mine,stars:p.stars||0,who:Array.isArray(p.who)?p.who:[],their:p.their&&typeof p.their==='object'?p.their:{}});
+// Places removed with ✕ whose Undo is still showing: id -> {place, timer}. Deleted for real when the timer ends,
+// or straight away if the page is put away first.
+const gpGone=new Map();
+function gpGoneFlush(id){
+  const g=gpGone.get(id); if(!g) return; clearTimeout(g.t); gpGone.delete(id);
+  if(!DEMO) api(`saved_places?place_id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:{Prefer:'return=minimal'},keepalive:true}).catch(gpFail);
+}
+addEventListener('pagehide',()=>[...gpGone.keys()].forEach(gpGoneFlush));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)[...gpGone.keys()].forEach(gpGoneFlush)});
 async function gpLoad(){
   if(!hasPlaces()||(!DEMO&&(!enabled||!session))) return;
   try{
     const r=DEMO?DEMO.places.list:await api('rpc/get_places',{method:'POST',body:'{}'});
     if(r===null&&!DEMO) throw new Error('off');
     if(gpDrag) return; // mid-drag: the next refresh picks it up
-    const l=(r||[]).map(gpNorm).sort((a,b)=>a.rank-b.rank), sig=JSON.stringify(l);
+    const l=(r||[]).map(gpNorm).filter(p=>!gpGone.has(p.id)).sort((a,b)=>a.rank-b.rank), sig=JSON.stringify(l);
     if(gpLoaded&&sig===gpSig&&!gpErr){gpFill(); return}
     GP=l; gpSig=sig; gpLoaded=true; gpErr='';
   }catch(_){gpErr=gpLoaded?'':'load'}
@@ -4361,7 +4371,7 @@ function gpCard(p,i,drag){
       ${gpStars(p)}${hook}
       <div class="gpa">${gpPill(p)}<button type="button" class="gpbeen" data-gpbeen>${went?'↺ Go again':'✓ Been there'}</button></div>
     </div>
-    <button type="button" class="gpx${gpArm===p.id?' arm':''}" data-gpx aria-label="${gpArm===p.id?'Tap again to remove for everyone':'Remove this place'}">${gpArm===p.id?'Remove?':'✕'}</button>
+    <button type="button" class="gpx" data-gpx aria-label="Remove ${esc(name)} from Places" title="Remove">${SVG('<path d="M6 6l12 12M18 6 6 18"/>',16)}</button>
     ${drag?`<button type="button" class="gpdrag" data-gpdrag aria-label="Reorder ${esc(name)}: drag, or use the up and down arrow keys"><svg viewBox="0 0 12 20" width="12" height="20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.8"/><circle cx="9" cy="3" r="1.8"/><circle cx="3" cy="10" r="1.8"/><circle cx="9" cy="10" r="1.8"/><circle cx="3" cy="17" r="1.8"/><circle cx="9" cy="17" r="1.8"/></svg></button>`:''}
   </article>`;
 }
@@ -4389,12 +4399,16 @@ function gpHtml(){
   const names=[...new Set(base.flatMap(gpTheirs))], theirLab=names.length===1?names[0]+'’s':(partnerName()?partnerName()+'’s':'Theirs');
   const wchip=(k,l,n)=>`<button type="button" class="chip" data-gpwho="${k}" aria-pressed="${gpWho===k}">${l} <span class="n">${n}</span></button>`;
   const wopt=(k,l,n)=>`<option value="${k}"${gpWho===k?' selected':''}>${l} (${n})</option>`;
-  const who=two&&[bk.mine,bk.theirs,bk.both].filter(Boolean).length>=2?`<label class="gpsel"><span>Show</span><select data-gpwhosel aria-label="Show places by who saved them">${wopt('','Everyone’s',base.length)}${bk.mine?wopt('mine','Mine',bk.mine):''}${bk.theirs?wopt('theirs',esc(theirLab),bk.theirs):''}${bk.both?wopt('both','♥♥ Both',bk.both):''}</select></label>`:'';
+  const wlab={'':'Everyone’s',mine:'Mine',theirs:theirLab,both:'♥♥ Both'}[gpWho]||'Everyone’s';
+  // A menu reads "Sort My order ▾": the words are ours, and the phone's own picker lies invisibly on top (rule 12).
+  const menu=(lab,cur,sel)=>`<label class="gpsel"><span>${lab}</span><b>${esc(cur)}</b><i aria-hidden="true">▾</i>${sel}</label>`;
+  const who=two&&[bk.mine,bk.theirs,bk.both].filter(Boolean).length>=2?menu('Show',wlab,`<select data-gpwhosel aria-label="Show places by who saved them">${wopt('','Everyone’s',base.length)}${bk.mine?wopt('mine','Mine',bk.mine):''}${bk.theirs?wopt('theirs',esc(theirLab),bk.theirs):''}${bk.both?wopt('both','♥♥ Both',bk.both):''}</select>`):'';
   const byWho=gpWho?base.filter(p=>gpBucket(p)===gpWho):base;
   const kc=k=>byWho.filter(p=>p.kind===k).length;
   const types=`<div class="chips svchips" role="group" aria-label="Filter places by type"><button type="button" class="chip" data-gpkind="" aria-pressed="${!gpKind}">All types</button>${GP_KINDS.map(K=>`<button type="button" class="chip" data-gpkind="${K[0]}" aria-pressed="${gpKind===K[0]}"><span aria-hidden="true">${K[3]}</span> ${K[1]} <span class="n">${kc(K[0])||''}</span></button>`).join('')}</div>`;
   const hint={mine:'One list, every type. Drag ⋮⋮ to move a place up or down. This order is shared between you two.',stars:'Grouped by type. Your stars, high to low; ties keep your order.',google:'Grouped by type. Highest on Google first; ties go to the place with more reviews.'}[gpSort];
-  const sort=gpBeen?'':`<label class="gpsel"><span>Sort</span><select data-gpsortsel aria-label="Sort places">${[['mine','My order'],['stars','My rating'],['google','Google rating']].map(([k,l])=>`<option value="${k}"${gpSort===k?' selected':''}>${l}</option>`).join('')}</select></label>`;
+  const SORTS=[['mine','My order'],['stars','My rating'],['google','Google rating']];
+  const sort=gpBeen?'':menu('Sort',(SORTS.find(x=>x[0]===gpSort)||SORTS[0])[1],`<select data-gpsortsel aria-label="Sort places">${SORTS.map(([k,l])=>`<option value="${k}"${gpSort===k?' selected':''}>${l}</option>`).join('')}</select>`);
   const bar=who||sort?`<div class="gpbar">${who||'<span></span>'}${sort}</div>`:'';
   const tip=!gpBeen&&gpHintOn()?`<p class="gphint">${hint}</p>`:'';
   const paused=gpPaused.details?`<p class="gpnote warn">Place details are paused until ${gpNextMonth()}. This month’s free Google lookups are used up, so nothing is charged. Your list, order and stars still work.</p>`:'';
@@ -4501,18 +4515,20 @@ const gpPatch=(p,body)=>DEMO?Promise.resolve():api(`saved_places?place_id=eq.${e
 const gpFail=()=>{toast('Couldn’t save that change. Check your connection.');gpLoad()};
 $('view-saved').addEventListener('submit',ev=>{if(ev.target.id==='gp-form'){ev.preventDefault();gpSearch()}});
 $('view-saved').addEventListener('change',ev=>{const t=ev.target;
-  if(t.matches&&t.matches('[data-gpsortsel]')){gpSort=t.value;gpPaint()}
-  else if(t.matches&&t.matches('[data-gpwhosel]')){gpWho=t.value;gpPaint()}});
+  if(t.matches&&t.matches('[data-gpsortsel]')){gpSort=t.value;gpEase()}
+  else if(t.matches&&t.matches('[data-gpwhosel]')){gpWho=t.value;gpEase()}});
+// After a new sort or filter the list eases in instead of snapping.
+function gpEase(){gpPaint(); if(gpCalm()) return; $('view-saved').querySelectorAll('.gpgrid').forEach(g=>{g.classList.remove('gpin');void g.offsetWidth;g.classList.add('gpin')})}
 $('view-saved').addEventListener('click',ev=>{
   const m=ev.target.closest('[data-gpmode]');
-  if(m){savedMode=m.dataset.gpmode; gpArm=''; if(savedMode==='places'&&!gpLoaded) gpLoad(); render(); return}
+  if(m){savedMode=m.dataset.gpmode; if(savedMode==='places'&&!gpLoaded) gpLoad(); render(); return}
   if(savedMode!=='places') return;
   const t=ev.target, c=t.closest('.gpc'), p=c&&GP.find(x=>x.id===c.dataset.gp);
   if(t.closest('[data-gpclear]')){gpQ='';gpRes=null;gpErr='';if($('gp-q'))$('gp-q').value='';gpPaint();if($('gp-q'))$('gp-q').focus();return}
   if(t.closest('[data-gpadd]')){const was=gpAdd||gpRes!==null||!!gpQ; gpAdd=!was; gpQ='';gpRes=null;gpErr=''; if($('gp-q'))$('gp-q').value=''; gpPaint(); if(gpAdd&&$('gp-q'))$('gp-q').focus(); return}
   const o=t.closest('[data-gpopen]'); if(o){gpOpenSheet(o.dataset.gpopen);return}
   const s=t.closest('[data-gpsort]'); if(s){gpSort=s.dataset.gpsort;gpPaint();return}
-  const k=t.closest('[data-gpkind]'); if(k){gpKind=k.dataset.gpkind;gpPaint();return}
+  const k=t.closest('[data-gpkind]'); if(k){gpKind=k.dataset.gpkind;gpEase();return}
   const w=t.closest('[data-gpwho]'); if(w){gpWho=w.dataset.gpwho;gpPaint();return}
   const v=t.closest('[data-gpview]'); if(v){gpBeen=v.dataset.gpview==='been';gpWho='';gpKind='';gpPaint();window.scrollTo({top:0});return}
   if(!p) return;
@@ -4525,9 +4541,11 @@ $('view-saved').addEventListener('click',ev=>{
     toast(was?'Back on your places to go.':'Moved to Been there. Give it your stars.','Undo',()=>{p.visited=was;gpPaint();gpPatch(p,{visited_on:was||null}).catch(gpFail)});
     gpPatch(p,{visited_on:p.visited||null}).catch(gpFail); return}
   if(t.closest('[data-gpx]')){
-    if(gpArm!==p.id){gpArm=p.id;gpPaint();setTimeout(()=>{if(gpArm===p.id){gpArm='';gpPaint()}},4000);return}
-    gpArm=''; GP=GP.filter(x=>x!==p); gpPaint(); toast('Removed from Places.');
-    if(!DEMO) api(`saved_places?place_id=eq.${encodeURIComponent(p.id)}`,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(gpFail);
+    // Same as ✕ on an event card: one tap, the card fades, and Undo in the toast brings it back (rule 8).
+    // The database row is only deleted once the Undo has gone, so your partner's stars survive an Undo.
+    const go=()=>{GP=GP.filter(x=>x!==p); gpGone.set(p.id,{p,t:setTimeout(()=>gpGoneFlush(p.id),7600)}); gpPaint();
+      toast('Removed from Places.','Undo',()=>{const g=gpGone.get(p.id); if(!g) return; clearTimeout(g.t); gpGone.delete(p.id); GP.push(p); GP.sort((a,b)=>a.rank-b.rank); gpPaint()})};
+    if(c&&!gpCalm()){c.classList.add('going');setTimeout(go,220)}else go();
     return}
 });
 $('gpsheet').addEventListener('click',ev=>{
@@ -4561,15 +4579,20 @@ $('view-saved').addEventListener('pointerdown',ev=>{
   const h=ev.target.closest('[data-gpdrag]'); if(!h||ev.button>0||gpDrag) return;
   const c=h.closest('.gpc'); ev.preventDefault();
   gpDrag={c,grid:c.parentNode,h,moved:false,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,sy:scrollY,lock:0};
+  // A long press must not start selecting text under the finger (iPhone did, Dec 13).
+  document.documentElement.classList.add('gp-dragging'); try{getSelection().removeAllRanges()}catch(_){}
+  // Near the top or bottom edge the page keeps scrolling while the finger rests there.
+  const roll=()=>{const g=gpDrag; if(!g) return; const d=g.y<110?-9:g.y>innerHeight-150?9:0; if(d){window.scrollBy(0,d);gpDragAt();gpDragOver()} requestAnimationFrame(roll)}; requestAnimationFrame(roll);
   c.style.transition='none'; c.classList.add('lift'); gpDragAt(); try{h.setPointerCapture(ev.pointerId)}catch(_){}
 });
 // The card follows your finger. When its middle crosses another card's middle, that card slides out of the way.
 $('view-saved').addEventListener('pointermove',ev=>{
   const g=gpDrag; if(!g) return;
   g.x=ev.clientX; g.y=ev.clientY;
-  if(ev.clientY<90) window.scrollBy(0,-12); else if(ev.clientY>innerHeight-130) window.scrollBy(0,12);
-  gpDragAt();
-  if(performance.now()<g.lock) return;
+  gpDragAt(); gpDragOver();
+});
+function gpDragOver(){
+  const g=gpDrag; if(!g||performance.now()<g.lock) return;
   const {c,grid}=g, kids=[...grid.children], a=kids.indexOf(c), m=c.getBoundingClientRect(), cx=m.left+m.width/2, cy=m.top+m.height/2;
   const over=kids.find(el=>{if(el===c) return false; const r=el.getBoundingClientRect(); return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom});
   if(!over) return;
@@ -4578,13 +4601,15 @@ $('view-saved').addEventListener('pointermove',ev=>{
   // The card's own slot moved: shift the starting point by the same amount so it stays under the finger.
   g.x0+=c.offsetLeft-l0; g.y0+=c.offsetTop-t0; gpDragAt();
   g.moved=true; g.lock=performance.now()+(gpCalm()?0:160); gpRenumber(grid);
-});
+}
 const gpDragEnd=()=>{
-  if(!gpDrag) return; const {c,moved}=gpDrag; gpDrag=null;
+  if(!gpDrag) return; const {c,moved}=gpDrag; gpDrag=null; document.documentElement.classList.remove('gp-dragging');
   const done=()=>{c.classList.remove('lift'); c.style.transition=''; c.style.transform=''};
   if(gpCalm()) done(); else{c.style.transition='transform .18s cubic-bezier(.2,.7,.3,1)'; c.style.transform=''; setTimeout(done,190)}
   if(moved) gpDrop(c);
 };
+document.addEventListener('selectstart',ev=>{if(gpDrag) ev.preventDefault()});
+$('view-saved').addEventListener('contextmenu',ev=>{if(gpDrag||(ev.target.closest&&ev.target.closest('[data-gpdrag]'))) ev.preventDefault()});
 $('view-saved').addEventListener('pointerup',gpDragEnd);
 $('view-saved').addEventListener('pointercancel',gpDragEnd);
 $('view-saved').addEventListener('keydown',ev=>{

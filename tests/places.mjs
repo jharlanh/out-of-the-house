@@ -153,11 +153,16 @@ ok(c[0].id==='b1'&&c.length===3&&c.every(x=>!x.drag),'Been there list: newest fi
 await shot(pg,'phone-6-been-there');
 await tap(pg,'[data-gp="b1"] [data-gpbeen]'); await tap(pg,'[data-gpview="togo"]'); c=await cards(pg);
 ok(c.some(x=>x.id==='b1'),'Go again should bring it back');
-// Remove takes two taps (rule 8).
-await tap(pg,'[data-gp="m1"] [data-gpx]');
-ok(await pg.evaluate(()=>!!document.querySelector('[data-gp="m1"] .gpx.arm')),'first tap on ✕ should ask, not remove');
-await tap(pg,'[data-gp="m1"] [data-gpx]'); c=await cards(pg);
-ok(!c.some(x=>x.id==='m1'),'second tap should remove');
+// ✕ works like ✕ on an event card: one tap removes, and Undo in the toast brings it back (rule 8).
+await tap(pg,'[data-gp="m1"] [data-gpx]'); await pg.waitForTimeout(350); c=await cards(pg);
+ok(!c.some(x=>x.id==='m1')&&await pg.evaluate(()=>!document.getElementById('toast').hidden&&/Undo/.test(document.getElementById('toast-btn').textContent)),'✕ should remove in one tap and offer Undo');
+if(OUT) await pg.screenshot({path:`${OUT}/phone-12-removed-undo.png`});
+await tap(pg,'#toast-btn'); c=await cards(pg);
+ok(c.some(x=>x.id==='m1'),'Undo should bring the place back');
+await tap(pg,'[data-gp="m1"] [data-gpx]'); await pg.waitForTimeout(350); c=await cards(pg);
+ok(!c.some(x=>x.id==='m1'),'✕ should remove');
+ok(await pg.evaluate(()=>getComputedStyle(document.querySelector('.gpdrag')).userSelect==='none'||getComputedStyle(document.querySelector('.gpdrag')).webkitUserSelect==='none'),'the drag handle must not allow text selection');
+ok(await pg.evaluate(()=>/Sort\s*My order/.test(document.querySelector('.gpbar').textContent.replace(/\(.*?\)/g,''))||/My order/.test(document.querySelector('.gpsel b:last-of-type').textContent)),'Sort menu should read "Sort My order"');
 // Search runs on Search, shows results with Google credit, and marks what's already saved.
 await find(pg,'chevalier'); await pg.waitForTimeout(200);
 ok(await pg.evaluate(()=>!document.querySelector('.gpres')),'typing alone must not search (rule 3)');
