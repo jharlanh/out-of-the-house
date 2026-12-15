@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "scoring": 1,
  "headline": "Today through Dec 27",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Mon Dec 14, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Tue Dec 15, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w5",
    "name": "Weeknights (midweek)",
-   "range": "Mon Dec 14 – Thu Dec 17",
-   "note": "Comedy-heavy: Jeselnik and Demetri Martin tonight; Tuesday stacks Ray Romano and Jay Leno, the Anniewood bill and Chris Fleming; Kim Petras at the Palladium Thursday, when Zoo Lights reopens."
+   "range": "Tue Dec 15 – Thu Dec 17",
+   "note": "Comedy-heavy: Chris Fleming at Largo tonight (Anniewood is now sold out), the Watkins Family Hour Thursday and Kim Petras at the Palladium, when Zoo Lights reopens."
   },
   {
    "id": "w6",
    "name": "Dec 18–20",
    "range": "Fri Dec 18 – Sun Dec 20",
-   "note": "Lucius at Largo is the one to book (Dec 18–20); the Griffith star party you both hearted Saturday, the TreePeople moonlight hike Friday, Stevie Wonder, and reduced-fee adoptions in Van Nuys all weekend."
+   "note": "Lucius at Largo is the one to book (Dec 18–20); the Griffith star party you both hearted Saturday, the TreePeople moonlight hike Friday, Stevie Wonder, the new LAIKA show at the Academy Museum, and reduced-fee adoptions in Van Nuys all weekend."
   },
   {
    "id": "w7",
@@ -71,12 +71,6 @@
    "tag": "Big night",
    "spare": true,
    "why": "Stevie Wonder the week before Christmas. Emily’s Motown favorite, and every song is a singalong."
-  },
-  {
-   "title": "Anniewood & Friends: David Spade, Tim Dillon, Nikki Glaser, Andrew Santino & more",
-   "tag": "Comedy",
-   "spare": true,
-   "why": "David Spade, Tim Dillon, Nikki Glaser and Andrew Santino on one Comedy Store bill, a Tuesday you can actually make."
   },
   {
    "title": "Chris Fleming and Friends",
@@ -141,10 +135,10 @@
    "wk": "w5",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "MON",
-   "d": "14",
+   "day": "TUE",
+   "d": "15",
    "mon": "DEC",
-   "when": "Mon Dec 14 · 3–10 PM (weekends from noon)",
+   "when": "Tue Dec 15 · 3–10 PM (weekends from noon)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -171,10 +165,10 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "MON",
-   "d": "14",
+   "day": "TUE",
+   "d": "15",
    "mon": "DEC",
-   "when": "Mon Dec 14 · daily to Jan 3",
+   "when": "Tue Dec 15 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -296,10 +290,10 @@
    "wk": "w5",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "MON",
-   "d": "14",
+   "day": "TUE",
+   "d": "15",
    "mon": "DEC",
-   "when": "Mon Dec 14 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
+   "when": "Tue Dec 15 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -378,62 +372,6 @@
   },
   {
    "cat": "comedy",
-   "title": "Demetri Martin",
-   "when": "Mon Dec 14 · 8 PM",
-   "venue": "The Comedy Store, Main Room",
-   "hood": "Sunset Strip",
-   "why": "Deadpan one-liners and drawings on a big pad, in the Comedy Store Main Room. His Wednesday show is already sold out.",
-   "url": "https://thecomedystore.com/calendar/show/4837/2026-12-14t200000-0800-demetri-martin",
-   "ok": true,
-   "new": "2026-11-30",
-   "midweek": true,
-   "names": [
-    "Demetri Martin"
-   ],
-   "drive": "~20 min",
-   "id": "later-2026-12-14-demetri-martin",
-   "wk": "w5",
-   "day": "MON",
-   "d": "14",
-   "mon": "DEC",
-   "price": "TBC",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 2
-   }
-  },
-  {
-   "cat": "comedy",
-   "title": "Jess Hopkins & Friends: Nikki Glaser, Anthony Jeselnik, Craig Robinson",
-   "when": "Mon Dec 14 · 7:15 PM",
-   "venue": "Hollywood Improv, Main Room",
-   "hood": "Melrose",
-   "why": "Anthony Jeselnik, Nikki Glaser and Andrew Santino on one Improv bill. Jeselnik is also the one interviewing Chuck Palahniuk in January.",
-   "url": "https://improv.com/hollywood/event/jess+hopkins+%26+friends+ft.+jess+hopkins%2c+nikki+glaser%2c+anthony+jeselnik%2c+craig+robinson+and+more+tba/14384644/",
-   "ok": true,
-   "new": "2026-11-30",
-   "midweek": true,
-   "names": [
-    "Anthony Jeselnik",
-    "Nikki Glaser",
-    "Craig Robinson"
-   ],
-   "drive": "~25 min",
-   "id": "later-2026-12-14-jess-hopkins-friends-nikki-glaser-anthony-jeselnik-craig-robins",
-   "wk": "w5",
-   "day": "MON",
-   "d": "14",
-   "mon": "DEC",
-   "price": "TBC",
-   "valley": false,
-   "guess": {
-    "h": 3,
-    "e": 1
-   }
-  },
-  {
-   "cat": "comedy",
    "title": "Tonight at the Improv: Ray Romano, Nikki Glaser, Jay Leno",
    "when": "Tue Dec 15 · 7:30 PM",
    "venue": "Hollywood Improv, Main Room",
@@ -460,33 +398,9 @@
    "guess": {
     "h": 2,
     "e": 2
-   }
-  },
-  {
-   "id": "later-2026-12-14-sam-wasson-on-frank-capra",
-   "cat": "books",
-   "title": "Sam Wasson on Frank Capra",
-   "when": "Mon Dec 14 · 7 PM",
-   "venue": "Book Soup",
-   "hood": "West Hollywood",
-   "why": "The best living writer on Hollywood history talks through his new Capra biography. A film-lover's author night in a small room on Sunset.",
-   "url": "https://booksoup.com/event/2026-12-14/sam-wasson-discusses-signs-frank-capra-life",
-   "ok": false,
-   "midweek": true,
-   "names": [
-    "Sam Wasson"
-   ],
-   "wk": "w5",
-   "day": "MON",
-   "d": "14",
-   "mon": "DEC",
-   "drive": "~25 min",
-   "price": "Free",
-   "valley": false,
-   "guess": {
-    "h": 2,
-    "e": 1
-   }
+   },
+   "waitlist": true,
+   "note": "The Improv now lists it as wait list only."
   },
   {
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
@@ -817,7 +731,7 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Four headliners on one Main Room bill: David Spade, Tim Dillon, Nikki Glaser and Andrew Santino, hosted by Annie Lederman.",
+   "why": "Four headliners on one Main Room bill: David Spade, Tim Dillon, Nikki Glaser and Andrew Santino, hosted by Annie Lederman. Sold out on the Store’s calendar as of this morning.",
    "url": "https://thecomedystore.com/calendar/show/4877/2026-12-15t200000-0800-anniewood-friends-with-annie-lederman",
    "valley": false,
    "names": [
@@ -832,7 +746,8 @@
     "e": 1
    },
    "new": "2026-12-08",
-   "id": "w5-anniewood-friends-david-spade-tim-dillon-nikki-glaser-andrew-santino-more"
+   "id": "w5-anniewood-friends-david-spade-tim-dillon-nikki-glaser-andrew-santino-more",
+   "soldout": true
   },
   {
    "wk": "w5",
@@ -973,7 +888,7 @@
    "drive": "~20 min",
    "price": "TBC",
    "ok": false,
-   "why": "A stacked Sunday Main Room bill: Nikki Glaser, Craig Robinson and David Spade with host Josh Adam Meyers and Justine Marino. A good way to close out a quiet weekend. (Listed on the Store’s calendar; open it there for tickets.)",
+   "why": "A stacked Sunday Main Room bill: Nikki Glaser, Craig Robinson and David Spade with host Josh Adam Meyers and Justine Marino. A good way to close out a quiet weekend. The Store flags low tickets. (Listed on the Store’s calendar; open it there for tickets.)",
    "url": "https://thecomedystore.com/calendar/by-month/2026-12",
    "valley": false,
    "names": [
@@ -988,16 +903,17 @@
     "e": 1
    },
    "new": "2026-12-09",
-   "id": "w6-shimmy-shimmy-ya-josh-adam-meyers-with-nikki-glaser-craig-robinson-david-spad"
+   "id": "w6-shimmy-shimmy-ya-josh-adam-meyers-with-nikki-glaser-craig-robinson-david-spad",
+   "limited": true
   },
   {
    "wk": "w5",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "MON",
-   "d": "14",
+   "day": "TUE",
+   "d": "15",
    "mon": "DEC",
-   "when": "Mon Dec 14 · from 4 PM (weekends from noon, to Jan 3)",
+   "when": "Tue Dec 15 · from 4 PM (weekends from noon, to Jan 3)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -1303,12 +1219,65 @@
    "when": "Sat Dec 26 · 7:30 PM",
    "id": "w8-melissa-villasen-or-workin-on-bits",
    "new": "2026-12-14"
+  },
+  {
+   "wk": "w6",
+   "cat": "books",
+   "title": "Judy Sandler in conversation with Annabelle Gurwitch",
+   "day": "FRI",
+   "d": "18",
+   "mon": "DEC",
+   "when": "Fri Dec 18 · 7–8:30 PM",
+   "venue": "Chevalier’s Books",
+   "hood": "Larchmont",
+   "drive": "~25 min",
+   "price": "Free, RSVP",
+   "ok": true,
+   "why": "A bookstore night with a humorist at the mic: Annabelle Gurwitch (I See You Made an Effort, the original Dinner and a Movie) moderates Judy Sandler’s memoir about raising a son through addiction. Funny and frank, in LA’s oldest bookstore.",
+   "url": "https://chevaliersbooks.com/event/2026-12-18/what-kind-mother-judy-sandler-conversation-annabelle-gurwitch",
+   "valley": false,
+   "names": [
+    "Judy Sandler",
+    "Annabelle Gurwitch"
+   ],
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "find": true,
+   "new": "2026-12-15",
+   "id": "w6-judy-sandler-in-conversation-with-annabelle-gurwitch"
+  },
+  {
+   "wk": "w6",
+   "cat": "museum",
+   "title": "Hidden Worlds: The Films of LAIKA",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "when": "Sat Dec 19 · 10 AM–6 PM (closed Tuesdays; runs to Sep 9)",
+   "end": "2027-09-09",
+   "venue": "Academy Museum of Motion Pictures",
+   "hood": "Miracle Mile",
+   "drive": "~25 min",
+   "price": "Free with museum admission",
+   "ok": true,
+   "why": "The Academy Museum’s new big show, opened Dec 12: the real puppets, sets and props from Coraline, ParaNorman, Kubo and the Two Strings and more. First weekend after the opening crowds, and a good rainy-day pairing with dinner on the Miracle Mile.",
+   "url": "https://www.academymuseum.org/exhibitions/hidden-worlds-the-films-of-laika",
+   "valley": false,
+   "names": [],
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "new": "2026-12-15",
+   "id": "w6-hidden-worlds-the-films-of-laika"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (Las Vegas Feb 5–6 only). Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new beyond the Largo dates already listed.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect it to be the priciest ticket of the season.</li>\n<li><b>Sold out since yesterday’s check:</b> the New Beverly’s Christmas Eve <i>Die Hard</i> matinee (online; some tickets at the door) and Ian Fidance at the Comedy Store Dec 22. Sarah Silverman also plays Dynasty Typewriter Dec 22 and 23 if Largo fills.</li>\n<li><b>Just announced:</b> Interpol’s biggest US show ever, BMO Stadium May 14 with IDLES (in Further out). Beck closes his 2027 tour at the Dolby; date not posted yet.</li>\n<li><b>Christmas week is thin</b> by design: most venues go dark Dec 24–25. The rinks, Zoo Lights, Descanso and the Swiss Village all stay open through early January.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (Las Vegas Feb 5–6 only). Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new beyond the Largo dates already listed.</li>\n<li><b>Sold out or wait list since yesterday:</b> Anniewood &amp; Friends tonight at the Comedy Store (sold out) and Tonight at the Improv with Ray Romano and Sebastian Maniscalco (wait list only). Shimmy Shimmy Ya Sunday now shows a low-ticket warning.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect it to be the priciest ticket of the season.</li>\n<li><b>Sarah Silverman</b> also plays Dynasty Typewriter Dec 22 and 23 if Largo fills, and again at Largo Jan 20.</li>\n<li><b>Christmas week is thin</b> by design: most venues go dark Dec 24–25. The rinks, Zoo Lights, Descanso and the Swiss Village all stay open through early January.</li>\n</ol>"
   },
   {
    "title": "Sources",
@@ -1584,6 +1553,30 @@
     "Grace Ives",
     "Olivia Rodrigo"
    ]
+  },
+  {
+   "id": "later-2027-01-12-gilbert-and-jaime-hernandez-love-and-rockets",
+   "cat": "books",
+   "title": "Gilbert and Jaime Hernandez: Love and Rockets",
+   "date": "2027-01-12",
+   "when": "Tue Jan 12 · time TBA",
+   "venue": "Skylight Books",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "why": "The two brothers behind Love and Rockets, one of the great American comics, launching a new volume after 40+ years. A rare joint LA appearance in a small bookstore.",
+   "url": "https://skylightbooks.com/event/2027-01-12/gilbert-and-jaime-hernandez-love-and-rockets-vol-iv-book-one",
+   "onsale": "TBA",
+   "ok": false,
+   "midweek": true,
+   "names": [
+    "Gilbert Hernandez",
+    "Jaime Hernandez"
+   ],
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "new": "2026-12-15"
   },
   {
    "id": "later-2027-01-15-dinela-restaurant-week",
@@ -4836,36 +4829,48 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-14",
+  "at": "2026-12-15",
   "ok": [
    "SFV Local",
    "We Like LA",
    "Secret Los Angeles",
-   "TimeOut LA",
-   "Discover LA",
    "The Comedy Store",
    "Hollywood Improv",
+   "Laugh Factory",
    "Largo",
    "Dynasty Typewriter",
    "Troubadour",
-   "New Beverly",
+   "Hammer Museum",
+   "The Broad",
+   "MOCA",
+   "Academy Museum",
+   "Skylight Books",
+   "Chevalier's Books",
    "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "Laugh Factory",
-    "why": "The club page only listed shows through Dec 16."
+    "name": "Getty",
+    "why": "The calendar page loaded without any event listings."
+   },
+   {
+    "name": "LACMA",
+    "why": "The events page showed no listings for these dates."
+   },
+   {
+    "name": "LA Animal Services",
+    "why": "The events page only shows old 2024 items."
+   },
+   {
+    "name": "Flappers",
+    "why": "No December shows listed on the club page."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
-   },
-   {
-    "name": "The Wiltern",
-    "why": "The show list loads with JavaScript and came back empty."
    },
    {
     "name": "Ticketmaster",
