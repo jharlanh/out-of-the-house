@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "scoring": 1,
  "headline": "Today through Dec 27",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Tue Dec 15, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Wed Dec 16, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w5",
    "name": "Weeknights (midweek)",
-   "range": "Tue Dec 15 – Thu Dec 17",
-   "note": "Comedy-heavy: Chris Fleming at Largo tonight (Anniewood is now sold out), the Watkins Family Hour Thursday and Kim Petras at the Palladium, when Zoo Lights reopens."
+   "range": "Wed Dec 16 – Thu Dec 17",
+   "note": "Two nights left before the weekend: the Watkins Family Hour at Largo and Kim Petras at the Palladium Thursday, plus a free locals’ night on the Santa Monica Pier."
   },
   {
    "id": "w6",
@@ -21,7 +21,7 @@
    "id": "w7",
    "name": "Christmas week (midweek)",
    "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Sarah Silverman at Largo and a stacked Comedy Store bill (Glaser, Spade, Cummings) Monday; the Glen Hansard tribute and Pentatonix Tuesday. Quiet after that, as you’d expect."
+   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. The Glen Hansard tribute and Pentatonix Tuesday, then quiet."
   },
   {
    "id": "w8",
@@ -71,12 +71,6 @@
    "tag": "Big night",
    "spare": true,
    "why": "Stevie Wonder the week before Christmas. Emily’s Motown favorite, and every song is a singalong."
-  },
-  {
-   "title": "Chris Fleming and Friends",
-   "tag": "Comedy",
-   "spare": true,
-   "why": "Chris Fleming, fresh off his HBO special, with friends in Largo’s small room. $40."
   },
   {
    "title": "Kim Petras: Detour",
@@ -135,10 +129,10 @@
    "wk": "w5",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "TUE",
-   "d": "15",
+   "day": "WED",
+   "d": "16",
    "mon": "DEC",
-   "when": "Tue Dec 15 · 3–10 PM (weekends from noon)",
+   "when": "Wed Dec 16 · 3–10 PM (weekends from noon)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -165,10 +159,10 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "TUE",
-   "d": "15",
+   "day": "WED",
+   "d": "16",
    "mon": "DEC",
-   "when": "Tue Dec 15 · daily to Jan 3",
+   "when": "Wed Dec 16 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -272,7 +266,7 @@
    "drive": "~25 min",
    "price": "From $24",
    "ok": true,
-   "why": "Deon Cole testing new material in the Improv’s small Lab room. Also Mon Dec 14 at 9:30, Wed Dec 16 at 8:30 and Sun Dec 20 at 9 PM.",
+   "why": "Deon Cole testing new material in the Improv’s small Lab room. Also tonight at 8:30, Sun Dec 20 at 9 PM, and most nights through Dec 29.",
    "url": "https://improv.com/hollywood/event/deon+cole%3a+does+this+work%3f/14411274/",
    "valley": false,
    "find": true,
@@ -290,10 +284,10 @@
    "wk": "w5",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "TUE",
-   "d": "15",
+   "day": "WED",
+   "d": "16",
    "mon": "DEC",
-   "when": "Tue Dec 15 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
+   "when": "Wed Dec 16 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -371,50 +365,18 @@
    "midweek": true
   },
   {
-   "cat": "comedy",
-   "title": "Tonight at the Improv: Ray Romano, Nikki Glaser, Jay Leno",
-   "when": "Tue Dec 15 · 7:30 PM",
-   "venue": "Hollywood Improv, Main Room",
-   "hood": "Melrose",
-   "why": "You hearted Ray Romano’s Dec 4 show, and here he is, confirmed, with Nikki Glaser, Jay Leno and now Sebastian Maniscalco added to the bill.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+ray+romano%2c+jay+leno%2c+brian+monarch+and+very+special+guests/14390444/",
-   "ok": true,
-   "new": "2026-11-30",
-   "midweek": true,
-   "names": [
-    "Ray Romano",
-    "Nikki Glaser",
-    "Jay Leno",
-    "Sebastian Maniscalco"
-   ],
-   "drive": "~25 min",
-   "id": "later-2026-12-15-tonight-at-the-improv-ray-romano-nikki-glaser-jay-leno",
-   "wk": "w5",
-   "day": "TUE",
-   "d": "15",
-   "mon": "DEC",
-   "price": "TBC",
-   "valley": false,
-   "guess": {
-    "h": 2,
-    "e": 2
-   },
-   "waitlist": true,
-   "note": "The Improv now lists it as wait list only."
-  },
-  {
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
-   "when": "Opens Tue Dec 15 · runs to Mar 14",
+   "when": "Opens Wed Dec 16 · runs to Mar 14",
    "venue": "Getty Center, Research Institute Galleries",
    "hood": "Brentwood",
    "why": "The architect who shaped the look of mid-century LA, from Beverly Hills homes to the LAX Theme Building team. Design history in the Getty’s galleries, with the gardens and the sunset view after.",
    "url": "https://www.getty.edu/exhibitions/paul-r-williams/",
    "ok": true,
    "wk": "w5",
-   "day": "TUE",
-   "d": "15",
+   "day": "WED",
+   "d": "16",
    "mon": "DEC",
    "end": "2027-03-14",
    "drive": "~20 min",
@@ -719,65 +681,6 @@
   },
   {
    "wk": "w5",
-   "cat": "comedy",
-   "title": "Anniewood & Friends: David Spade, Tim Dillon, Nikki Glaser, Andrew Santino & more",
-   "day": "TUE",
-   "d": "15",
-   "mon": "DEC",
-   "when": "Tue Dec 15 · 8 PM",
-   "venue": "The Comedy Store, Main Room",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "midweek": true,
-   "why": "Four headliners on one Main Room bill: David Spade, Tim Dillon, Nikki Glaser and Andrew Santino, hosted by Annie Lederman. Sold out on the Store’s calendar as of this morning.",
-   "url": "https://thecomedystore.com/calendar/show/4877/2026-12-15t200000-0800-anniewood-friends-with-annie-lederman",
-   "valley": false,
-   "names": [
-    "Annie Lederman",
-    "David Spade",
-    "Tim Dillon",
-    "Nikki Glaser",
-    "Andrew Santino"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "new": "2026-12-08",
-   "id": "w5-anniewood-friends-david-spade-tim-dillon-nikki-glaser-andrew-santino-more",
-   "soldout": true
-  },
-  {
-   "wk": "w5",
-   "cat": "comedy",
-   "title": "Chris Fleming and Friends",
-   "day": "TUE",
-   "d": "15",
-   "mon": "DEC",
-   "when": "Tue Dec 15 · 8 PM (doors 7)",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$40 + fees",
-   "ok": true,
-   "midweek": true,
-   "why": "Chris Fleming, fresh off his HBO special, hosting his own night in Largo’s 280-seat room. Weird, physical, very funny.",
-   "url": "https://wl.seetickets.us/event/chris-fleming-and-friends/708504?afflky=LargoAtTheCoronet",
-   "valley": false,
-   "names": [
-    "Chris Fleming"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 2
-   },
-   "new": "2026-12-08",
-   "id": "w5-chris-fleming-and-friends"
-  },
-  {
-   "wk": "w5",
    "cat": "music",
    "title": "Watkins Family Hour Holiday Show",
    "day": "THU",
@@ -910,10 +813,10 @@
    "wk": "w5",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "TUE",
-   "d": "15",
+   "day": "WED",
+   "d": "16",
    "mon": "DEC",
-   "when": "Tue Dec 15 · from 4 PM (weekends from noon, to Jan 3)",
+   "when": "Wed Dec 16 · from 4 PM (weekends from noon, to Jan 3)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -1272,16 +1175,111 @@
    },
    "new": "2026-12-15",
    "id": "w6-hidden-worlds-the-films-of-laika"
+  },
+  {
+   "wk": "w5",
+   "cat": "holiday",
+   "title": "Locals’ Night on the Santa Monica Pier: Sandy Cane Lane",
+   "day": "THU",
+   "d": "17",
+   "mon": "DEC",
+   "when": "Thu Dec 17 · 3:30–8 PM",
+   "venue": "Santa Monica Pier",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "Free",
+   "ok": true,
+   "why": "The pier’s last holiday night: a decorated-car contest at 7, a vinyl DJ set, Bob Baker marionette shows at 5:30 and 6:30. Pairs with the Swiss Village next door.",
+   "url": "https://www.santamonicapier.org/sandycanelane",
+   "valley": false,
+   "names": [],
+   "new": "2026-12-16",
+   "midweek": true,
+   "match": {
+    "t": "liked",
+    "why": "Christmas plus Santa Monica, both in your Taste Profile.",
+    "src": "Taste Profile · Holidays: Christmas; Beaches: Santa Monica"
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "Santa Monica is one of her beaches, and Christmas is one of her holidays.",
+    "src": "Taste Profile · Beaches: Santa Monica, Holidays: Christmas"
+   },
+   "id": "w5-locals-night-on-the-santa-monica-pier-sandy-cane-lane"
+  },
+  {
+   "wk": "w6",
+   "cat": "comedy",
+   "title": "Hollywood’s Hottest with Dane Cook",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "when": "Sat Dec 19 · 7:30 PM",
+   "venue": "Laugh Factory",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Dane Cook, who still headlines arenas, in the Laugh Factory’s small room with Orny Adams, Ron G and Justine Marino. He’s on the 9:45 PM show too.",
+   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002824230187",
+   "valley": false,
+   "names": [
+    "Dane Cook",
+    "Orny Adams",
+    "Ron G",
+    "Justine Marino"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "new": "2026-12-16",
+   "id": "w6-hollywood-s-hottest-with-dane-cook"
+  },
+  {
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "Tonight at the Improv: Nikki Glaser, Anthony Jeselnik, Jay Leno",
+   "day": "MON",
+   "d": "21",
+   "mon": "DEC",
+   "when": "Mon Dec 21 · 7:15 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "why": "Anthony Jeselnik a month before the Palahniuk talk you hearted, on a Main Room bill with Nikki Glaser and Jay Leno.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+anthony+jeselnik%2c+jay+leno%2c+brian+monarch+and+very+special+guests/14430074/",
+   "valley": false,
+   "names": [
+    "Anthony Jeselnik",
+    "Nikki Glaser",
+    "Jay Leno",
+    "Brian Monarch"
+   ],
+   "new": "2026-12-16",
+   "midweek": true,
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "You hearted Chuck Palahniuk with Anthony Jeselnik (Jan 20); this is Jeselnik’s own set.",
+    "src": "Your hearts: Anthony Jeselnik"
+   },
+   "guess": {
+    "e": 1
+   },
+   "id": "w7-tonight-at-the-improv-nikki-glaser-anthony-jeselnik-jay-leno"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (Las Vegas Feb 5–6 only). Shane Gillis, Jeff Arcuri, Geoffrey Asmus, Pete Holmes: nothing new beyond the Largo dates already listed.</li>\n<li><b>Sold out or wait list since yesterday:</b> Anniewood &amp; Friends tonight at the Comedy Store (sold out) and Tonight at the Improv with Ray Romano and Sebastian Maniscalco (wait list only). Shimmy Shimmy Ya Sunday now shows a low-ticket warning.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect it to be the priciest ticket of the season.</li>\n<li><b>Sarah Silverman</b> also plays Dynasty Typewriter Dec 22 and 23 if Largo fills, and again at Largo Jan 20.</li>\n<li><b>Christmas week is thin</b> by design: most venues go dark Dec 24–25. The rinks, Zoo Lights, Descanso and the Swiss Village all stay open through early January.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date. Shane Gillis, Geoffrey Asmus, Pete Holmes: nothing new beyond the Largo and Ventura dates already listed. Jeff Arcuri’s 2027 tour skips LA (nearest is El Cajon, Jan 19–20).</li>\n<li><b>The Last Bookstore says it’s at risk of closing</b> (LAMag, Dec 15). If it matters to you, a visit or a gift card this month is the most direct help.</li>\n<li><b>Sold out since yesterday:</b> The Flaming Lips’ two Bellwether nights (Feb 23–24). Shimmy Shimmy Ya Sunday and the Comedy Store’s Dec 21 bill still show low tickets.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect it to be the priciest ticket of the season.</li>\n<li><b>Christmas week is thin</b> by design: the Troubadour is dark Dec 20–21 and most venues close Dec 24–25. The rinks, Zoo Lights, Descanso and the Swiss Village stay open into January.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA, TimeOut (December calendar), Discover LA (Coming Soon), Grimy Goods. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory (only showed through Dec 16), Largo, Dynasty Typewriter. Music: Troubadour, Kia Forum. Movies: New Beverly. Burbank Parks. Meetup groups (5). Newsletters (email): Bandsintown alerts. Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Wiltern (show list didn’t load), Ticketmaster, Thrillist, BucketListers. <b>Not re-read today:</b> LAMag, DoLA, Bellwether, Palladium, Roxy, LACMA, Broad, MOCA, Getty, Hammer, Academy Museum, Book Soup, Vroman’s, Chevalier’s, Skylight, shelters, beach-city calendars, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA, TimeOut (weekend page, still dated Dec 11–13), Discover LA, DoLA (first page only), LAMag. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory (only shows through Dec 20), Largo, Dynasty Typewriter, UCB. Music: Troubadour, The Bellwether, Lodge Room. Museums: LACMA, Hammer, The Broad. Books: Vroman’s. Movies: New Beverly. Meetup groups (5). Newsletters (email): Bandsintown alerts. Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Skylight (site error), Manhattan Beach calendar (site error), Ticketmaster, Thrillist, BucketListers. <b>Not re-read today:</b> Wiltern, Palladium, Roxy, MOCA, Getty, Academy Museum, Book Soup, Chevalier’s, shelters, Hermosa and Redondo calendars, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -2022,8 +2020,7 @@
    "hood": "Hollywood",
    "why": "A confetti-and-balloons arena show squeezed into a 1,600-cap room. Rare and likely to sell out.",
    "url": "https://labs.songkick.com/concerts/43484273-flaming-lips-at-bellwether",
-   "onsale": "Check venue",
-   "booknow": true,
+   "onsale": "Sold out",
    "midweek": true,
    "ok": false,
    "match": {
@@ -2867,15 +2864,6 @@
  ],
  "laterIntro": "The longer view, about 12 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
  "games": [
-  {
-   "team": "kings",
-   "date": "2026-12-12",
-   "opp": "Vancouver Canucks",
-   "time": "7 PM",
-   "venue": "Crypto.com Arena, DTLA",
-   "url": "https://www.nhl.com/kings/tickets",
-   "note": "A Saturday-night game to kick off the holidays. Ask about club seats."
-  },
   {
    "team": "ducks",
    "date": "2026-12-16",
@@ -4525,28 +4513,6 @@
    {
     "film": "cliff-booth",
     "th": "vista",
-    "date": "2026-12-14",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-15",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
     "date": "2026-12-16",
     "times": [
      "3 PM",
@@ -4565,26 +4531,6 @@
     ],
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-14",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-14-the-further-mis-adventures-of-cliff-booth/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-15",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-15-the-further-mis-adventures-of-cliff-booth/"
    },
    {
     "film": "cliff-booth",
@@ -4766,7 +4712,7 @@
     "url": "https://thenewbev.com/schedule/"
    }
   ],
-  "note": "New Beverly re-read Mon Dec 14 (now through Dec 27). Vista times are from the Wed Dec 9 read. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "New Beverly re-read Wed Dec 16 (now through Dec 27). Vista times are from the Wed Dec 9 read. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -4829,48 +4775,57 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-15",
+  "at": "2026-12-16",
   "ok": [
    "SFV Local",
    "We Like LA",
    "Secret Los Angeles",
+   "Discover LA",
+   "LAMag",
    "The Comedy Store",
    "Hollywood Improv",
-   "Laugh Factory",
    "Largo",
    "Dynasty Typewriter",
+   "UCB",
    "Troubadour",
+   "The Bellwether",
    "Hammer Museum",
    "The Broad",
-   "MOCA",
-   "Academy Museum",
-   "Skylight Books",
-   "Chevalier's Books",
+   "Vroman's",
+   "New Beverly",
    "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "Getty",
-    "why": "The calendar page loaded without any event listings."
+    "name": "TimeOut LA",
+    "why": "The weekend page is still the Dec 11–13 edition."
+   },
+   {
+    "name": "DoLA",
+    "why": "Only the first 20 listings load."
+   },
+   {
+    "name": "Laugh Factory",
+    "why": "Only lists shows through Dec 20."
    },
    {
     "name": "LACMA",
-    "why": "The events page showed no listings for these dates."
-   },
-   {
-    "name": "LA Animal Services",
-    "why": "The events page only shows old 2024 items."
-   },
-   {
-    "name": "Flappers",
-    "why": "No December shows listed on the club page."
+    "why": "Only two gallery tours listed for these dates."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
+   },
+   {
+    "name": "Skylight Books",
+    "why": "The events page returned a site error."
+   },
+   {
+    "name": "Manhattan Beach",
+    "why": "The events calendar returned a site error."
    },
    {
     "name": "Ticketmaster",
