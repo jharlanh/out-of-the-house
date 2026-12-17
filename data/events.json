@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "scoring": 1,
  "headline": "Today through Dec 27",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Wed Dec 16, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Thu Dec 17, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w5",
    "name": "Weeknights (midweek)",
-   "range": "Wed Dec 16 – Thu Dec 17",
-   "note": "Two nights left before the weekend: the Watkins Family Hour at Largo and Kim Petras at the Palladium Thursday, plus a free locals’ night on the Santa Monica Pier."
+   "range": "Thu Dec 17",
+   "note": "One night left before the weekend: the Watkins Family Hour at Largo, Kim Petras at the Palladium, and a free locals’ night on the Santa Monica Pier."
   },
   {
    "id": "w6",
@@ -21,13 +21,13 @@
    "id": "w7",
    "name": "Christmas week (midweek)",
    "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. The Glen Hansard tribute and Pentatonix Tuesday, then quiet."
+   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. The Glen Hansard tribute and Pentatonix Tuesday, then a moonlight hike in Burbank Wednesday."
   },
   {
    "id": "w8",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "A thin weekend, honestly: Lakers vs. LeBron’s Sixers on Christmas Day, Kings hockey Saturday, Melissa Villaseñor at the Comedy Store and a dog adoption day in Burbank. The holiday lights and rinks are still running."
+   "note": "A thin weekend, honestly: Lakers vs. LeBron’s Sixers on Christmas Day, Kings hockey Saturday, Melissa Villaseñor at the Comedy Store, a dog adoption day and a wildlife walk in Burbank. The rinks and holiday lights are still running."
   }
  ],
  "curated": [
@@ -95,6 +95,18 @@
    "tag": "Christmas",
    "spare": true,
    "why": "Christmas is on both your Holidays lists: an arena of a cappella carols, three days before Christmas."
+  },
+  {
+   "title": "Frost on Fifth ice rink",
+   "tag": "Skate by the beach",
+   "spare": true,
+   "why": "You love ice skating, and it’s a few blocks from Santa Monica beach for Emily: skate, then the pier."
+  },
+  {
+   "title": "Moonlight Hike at Stough Canyon",
+   "tag": "Night hike",
+   "spare": true,
+   "why": "You both love hiking: a staff-led night hike up to the Valley view, fifteen minutes from home."
   }
  ],
  "events": [
@@ -129,10 +141,10 @@
    "wk": "w5",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
-   "when": "Wed Dec 16 · 3–10 PM (weekends from noon)",
+   "when": "Thu Dec 17 · 3–10 PM (weekends from noon)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -159,10 +171,10 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
-   "when": "Wed Dec 16 · daily to Jan 3",
+   "when": "Thu Dec 17 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -284,10 +296,10 @@
    "wk": "w5",
    "cat": "film",
    "title": "Cliff Booth on 35mm at the Vista",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
-   "when": "Wed Dec 16 · 11 AM, 3 PM or 7:30 PM (daily through Dec 17)",
+   "when": "Thu Dec 17 · 11 AM, 3 PM or 7:30 PM (last day)",
    "venue": "Vista Theater",
    "hood": "Los Feliz",
    "drive": "~25 min",
@@ -368,15 +380,15 @@
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
-   "when": "Opens Wed Dec 16 · runs to Mar 14",
+   "when": "Thu Dec 17 · on view to Mar 14",
    "venue": "Getty Center, Research Institute Galleries",
    "hood": "Brentwood",
    "why": "The architect who shaped the look of mid-century LA, from Beverly Hills homes to the LAX Theme Building team. Design history in the Getty’s galleries, with the gardens and the sunset view after.",
    "url": "https://www.getty.edu/exhibitions/paul-r-williams/",
    "ok": true,
    "wk": "w5",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
    "end": "2027-03-14",
    "drive": "~20 min",
@@ -446,11 +458,11 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Las Posadas on Olvera Street",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
    "end": "2026-12-24",
-   "when": "Wed Dec 16 · 6:30 PM (nightly through Dec 24)",
+   "when": "Thu Dec 17 · 6:30 PM (nightly through Dec 24)",
    "venue": "Olvera Street, by the Avila Adobe",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -655,10 +667,10 @@
    "wk": "w5",
    "cat": "museum",
    "title": "Paul McCarthy’s Chocolate Factory",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
-   "when": "Wed Dec 16 · 2–7 PM (Wed–Sat to Dec 26)",
+   "when": "Thu Dec 17 · 2–7 PM (Wed–Sat to Dec 26)",
    "venue": "Performance Art Museum",
    "hood": "Chinatown",
    "drive": "~30 min",
@@ -813,10 +825,10 @@
    "wk": "w5",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "WED",
-   "d": "16",
+   "day": "THU",
+   "d": "17",
    "mon": "DEC",
-   "when": "Wed Dec 16 · from 4 PM (weekends from noon, to Jan 3)",
+   "when": "Thu Dec 17 · from 4 PM (weekends from noon, to Jan 3)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -1270,16 +1282,113 @@
     "e": 1
    },
    "id": "w7-tonight-at-the-improv-nikki-glaser-anthony-jeselnik-jay-leno"
+  },
+  {
+   "wk": "w6",
+   "cat": "outdoors",
+   "title": "Frost on Fifth ice rink",
+   "day": "SAT",
+   "d": "19",
+   "mon": "DEC",
+   "when": "Sat Dec 19 · noon–10 PM (weekdays from 3 PM)",
+   "venue": "Frost on Fifth, 1324 5th St",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "$22 with skates",
+   "ok": true,
+   "why": "Downtown Santa Monica’s holiday rink, a block off the Promenade: skate, then walk to the pier or dinner. Open daily, holidays included, noon to 10 PM on weekends; TimeOut lists it through Jan 18.",
+   "url": "https://frostonfifth.com/",
+   "valley": false,
+   "names": [],
+   "new": "2026-12-17",
+   "end": "2027-01-18",
+   "match": {
+    "t": "liked",
+    "why": "Ice skating is on your Love doing list, and this rink is only up for the season.",
+    "src": "Activities: Ice skating"
+   },
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "A few blocks from Santa Monica beach, one of her beaches.",
+    "src": "Taste Profile · Beaches: Santa Monica"
+   },
+   "id": "w6-frost-on-fifth-ice-rink"
+  },
+  {
+   "wk": "w7",
+   "cat": "outdoors",
+   "title": "Moonlight Hike at Stough Canyon",
+   "day": "WED",
+   "d": "23",
+   "mon": "DEC",
+   "when": "Wed Dec 23 · 7–8 PM",
+   "venue": "Stough Canyon Nature Center, 2300 Walnut Ave",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "TBC (sign up on burbankparks.com)",
+   "ok": true,
+   "why": "A staff-led night hike up to “the view” over the Valley, fifteen minutes from home, two nights before Christmas. Bring a headlamp; Burbank asks you to sign up and call to confirm the start time.",
+   "url": "https://www.burbankca.gov/calendar/-/calendar/event/4426753/0",
+   "valley": true,
+   "find": true,
+   "midweek": true,
+   "names": [],
+   "new": "2026-12-17",
+   "match": {
+    "t": "liked",
+    "why": "Hiking is on your Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "Hiking is on her Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "id": "w7-moonlight-hike-at-stough-canyon"
+  },
+  {
+   "wk": "w8",
+   "cat": "outdoors",
+   "title": "Wild Creatures Walk in the Verdugos",
+   "day": "SUN",
+   "d": "27",
+   "mon": "DEC",
+   "when": "Sun Dec 27 · 11:30 AM",
+   "venue": "Stough Canyon Nature Center, 2300 Walnut Ave",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "TBC (sign up on burbankparks.com)",
+   "ok": false,
+   "why": "A docent-led walk in the Verdugo Mountains looking for the local wildlife, an easy late-morning outing for the slow week after Christmas. Burbank lists it for the last Sunday of each month; the Dec 27 date is on SFV Local, so sign up to confirm.",
+   "url": "https://www.burbankca.gov/web/parks-recreation/nature-center",
+   "valley": true,
+   "find": true,
+   "names": [],
+   "new": "2026-12-17",
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "A guided nature walk, close to hiking on your Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "A guided nature walk, close to hiking on her Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "id": "w8-wild-creatures-walk-in-the-verdugos"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date. Shane Gillis, Geoffrey Asmus, Pete Holmes: nothing new beyond the Largo and Ventura dates already listed. Jeff Arcuri’s 2027 tour skips LA (nearest is El Cajon, Jan 19–20).</li>\n<li><b>The Last Bookstore says it’s at risk of closing</b> (LAMag, Dec 15). If it matters to you, a visit or a gift card this month is the most direct help.</li>\n<li><b>Sold out since yesterday:</b> The Flaming Lips’ two Bellwether nights (Feb 23–24). Shimmy Shimmy Ya Sunday and the Comedy Store’s Dec 21 bill still show low tickets.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect it to be the priciest ticket of the season.</li>\n<li><b>Christmas week is thin</b> by design: the Troubadour is dark Dec 20–21 and most venues close Dec 24–25. The rinks, Zoo Lights, Descanso and the Swiss Village stay open into January.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (a 2027 Las Vegas run was announced Dec 7). Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Modest Mouse:</b> Bandsintown says a presale is live with the code <b>NARC</b>. The only LA date we know is iHeartRadio ALTer EGO on Jan 16 (in Further out); Isaac Brock’s 2027 solo tour with Kevin Morby skips the West Coast.</li>\n<li><b>The Last Bookstore says it’s at risk of closing</b> (LAMag, Dec 15). If it matters to you, a visit or a gift card this month is the most direct help.</li>\n<li><b>Still going fast:</b> Shimmy Shimmy Ya Sunday and the Comedy Store’s Dec 21 bill show low tickets. Billy Gibbons’ three Troubadour nights are sold out, then the Troubadour is dark Dec 20–22.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect the priciest ticket of the season.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA, TimeOut (weekend page, still dated Dec 11–13), Discover LA, DoLA (first page only), LAMag. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory (only shows through Dec 20), Largo, Dynasty Typewriter, UCB. Music: Troubadour, The Bellwether, Lodge Room. Museums: LACMA, Hammer, The Broad. Books: Vroman’s. Movies: New Beverly. Meetup groups (5). Newsletters (email): Bandsintown alerts. Bill Burr and tracked-comic search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Skylight (site error), Manhattan Beach calendar (site error), Ticketmaster, Thrillist, BucketListers. <b>Not re-read today:</b> Wiltern, Palladium, Roxy, MOCA, Getty, Academy Museum, Book Soup, Chevalier’s, shelters, Hermosa and Redondo calendars, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA (no new weekend post yet), Secret LA, Discover LA, TimeOut (weekend page still dated Dec 11–13). Comedy: The Comedy Store, Hollywood Improv, Laugh Factory (now through Dec 27), Largo. Music: Troubadour, The Bellwether. Museums: Hammer. Books: Chevalier’s. Outdoors: Burbank parks and nature center. Movies: New Beverly. Newsletters (email): Bandsintown alerts. Bill Burr and Modest Mouse search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, Thrillist, BucketListers. <b>Not re-read today:</b> LAMag, DoLA, Dynasty Typewriter, UCB, Flappers, Wiltern, Palladium, Roxy, LACMA, The Broad, MOCA, Getty, Academy Museum, Skylight, Book Soup, Vroman’s, shelters, beach-city calendars, Vista and Laemmle, Meetup. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -2866,14 +2975,6 @@
  "games": [
   {
    "team": "ducks",
-   "date": "2026-12-16",
-   "opp": "Vancouver Canucks",
-   "time": "6 PM",
-   "venue": "Honda Center, Anaheim",
-   "url": "https://www.nhl.com/ducks/schedule"
-  },
-  {
-   "team": "ducks",
    "date": "2026-12-22",
    "opp": "Vegas Golden Knights",
    "time": "7 PM",
@@ -3797,7 +3898,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "through": "2026-12-27",
   "theaters": [
    {
@@ -4513,17 +4614,6 @@
    {
     "film": "cliff-booth",
     "th": "vista",
-    "date": "2026-12-16",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
     "date": "2026-12-17",
     "times": [
      "3 PM",
@@ -4531,16 +4621,6 @@
     ],
     "fmt": "35mm",
     "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-16",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-16-the-further-mis-adventures-of-cliff-booth/"
    },
    {
     "film": "cliff-booth",
@@ -4775,57 +4855,36 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-16",
+  "at": "2026-12-17",
   "ok": [
    "SFV Local",
-   "We Like LA",
    "Secret Los Angeles",
    "Discover LA",
-   "LAMag",
    "The Comedy Store",
    "Hollywood Improv",
+   "Laugh Factory",
    "Largo",
-   "Dynasty Typewriter",
-   "UCB",
    "Troubadour",
    "The Bellwether",
    "Hammer Museum",
-   "The Broad",
-   "Vroman's",
+   "Chevalier's Books",
    "New Beverly",
-   "Meetup",
    "Newsletters (email)"
   ],
   "partly": [
    {
+    "name": "We Like LA",
+    "why": "No weekend post for Dec 18–20 yet; the newest covers Dec 14–18."
+   },
+   {
     "name": "TimeOut LA",
     "why": "The weekend page is still the Dec 11–13 edition."
-   },
-   {
-    "name": "DoLA",
-    "why": "Only the first 20 listings load."
-   },
-   {
-    "name": "Laugh Factory",
-    "why": "Only lists shows through Dec 20."
-   },
-   {
-    "name": "LACMA",
-    "why": "Only two gallery tours listed for these dates."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
-   },
-   {
-    "name": "Skylight Books",
-    "why": "The events page returned a site error."
-   },
-   {
-    "name": "Manhattan Beach",
-    "why": "The events calendar returned a site error."
    },
    {
     "name": "Ticketmaster",
