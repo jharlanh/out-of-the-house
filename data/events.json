@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "scoring": 1,
  "headline": "Today through Dec 27",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Fri Dec 18, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Dec 19, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w6",
-   "name": "Dec 18–20",
-   "range": "Fri Dec 18 – Sun Dec 20",
-   "note": "Lucius at Largo is the one to book (Dec 18–20); the Griffith star party you both hearted Saturday, the TreePeople moonlight hike tonight, Stevie Wonder, Venna at the Bellwether, goats and a sound bath in Valley Glen Sunday, and reduced-fee adoptions in Van Nuys all weekend."
+   "name": "Dec 19–20",
+   "range": "Sat Dec 19 – Sun Dec 20",
+   "note": "Lucius at Largo tonight or Sunday is the one to book; the Griffith star party you both hearted is tonight, plus Stevie Wonder, Venna at the Bellwether, Elfton’s final weekend in Burbank, goats and a sound bath in Valley Glen Sunday, and reduced-fee adoptions in Van Nuys."
   },
   {
    "id": "w7",
    "name": "Christmas week (midweek)",
    "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. Tuesday brings Sebastian Maniscalco at the Improv, the Glen Hansard tribute and Pentatonix, then a moonlight hike in Burbank Wednesday."
+   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. Tuesday brings Sebastian Maniscalco and the Glen Hansard tribute, then Iliza Shlesinger at the Improv and a moonlight hike in Burbank Wednesday."
   },
   {
    "id": "w8",
@@ -33,12 +33,7 @@
   {
    "title": "Griffith Observatory Public Star Party",
    "tag": "Free stargazing",
-   "why": "You both hearted this one, and stargazing is on your Love doing list: free telescopes on the lawn with the local astronomy clubs, a week from today."
-  },
-  {
-   "title": "TreePeople Moonlight Hike with Sonoda",
-   "tag": "Night hike",
-   "why": "You hearted it, and you both love hiking: live music, then a guided night hike ten minutes from home."
+   "why": "You both hearted this one, and stargazing is on your Love doing list: free telescopes on the lawn with the local astronomy clubs, 2 to 9:45 PM."
   },
   {
    "title": "L.A. Zoo Lights",
@@ -63,7 +58,6 @@
   {
    "title": "Stevie Wonder",
    "tag": "Big night",
-   "spare": true,
    "why": "Stevie Wonder the week before Christmas. Emily’s Motown favorite, and every song is a singalong."
   },
   {
@@ -108,17 +102,17 @@
    "wk": "w6",
    "cat": "stage",
    "title": "Elfton (the Troubies)",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · 8 PM (also Sat Dec 19, 4 PM & 8 PM; final show Sun Dec 20, 4 PM)",
+   "when": "Sat Dec 19 · 4 PM & 8 PM (final show Sun Dec 20, 4 PM)",
    "venue": "Colony Theatre",
    "hood": "Burbank",
    "drive": "~15 min",
    "price": "$65.99",
    "sub": "incl. fees",
    "ok": true,
-   "why": "A rowdy holiday spoof and a Valley institution.",
+   "why": "A rowdy holiday spoof and a Valley institution, in its final weekend (last show Sunday at 4).",
    "url": "https://www.colonytheatre.org/elfton",
    "valley": true,
    "id": "w2-elfton-the-troubies",
@@ -135,10 +129,10 @@
    "wk": "w6",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · 3–10 PM (weekends from noon)",
+   "when": "Sat Dec 19 · noon–10 PM (weekdays from 3 PM)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -164,10 +158,10 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · daily to Jan 3",
+   "when": "Sat Dec 19 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -196,10 +190,10 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · evenings, timed entry",
+   "when": "Sat Dec 19 · evenings, timed entry",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -228,10 +222,10 @@
    "wk": "w6",
    "cat": "pets",
    "title": "L.A. Zoo Lights",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · after dark (closed Dec 14–16; nightly through Jan 10)",
+   "when": "Sat Dec 19 · after dark (nightly through Jan 10)",
    "venue": "Los Angeles Zoo",
    "hood": "Griffith Park",
    "drive": "~20 min",
@@ -287,15 +281,15 @@
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
-   "when": "Fri Dec 18 · on view to Mar 14",
+   "when": "Sat Dec 19 · on view to Mar 14",
    "venue": "Getty Center, Research Institute Galleries",
    "hood": "Brentwood",
    "why": "The architect who shaped the look of mid-century LA, from Beverly Hills homes to the LAX Theme Building team. Design history in the Getty’s galleries, with the gardens and the sunset view after.",
    "url": "https://www.getty.edu/exhibitions/paul-r-williams/",
    "ok": true,
    "wk": "w6",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
    "end": "2027-03-14",
    "drive": "~20 min",
@@ -365,11 +359,11 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Las Posadas on Olvera Street",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
    "end": "2026-12-24",
-   "when": "Fri Dec 18 · 6:30 PM (nightly through Dec 24)",
+   "when": "Sat Dec 19 · 6:30 PM (nightly through Dec 24)",
    "venue": "Olvera Street, by the Avila Adobe",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -401,14 +395,14 @@
    "day": "SAT",
    "d": "19",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (doors 7; also Fri Dec 18 and Sun Dec 20)",
+   "when": "Sat Dec 19 · 8 PM (doors 7; also Sun Dec 20)",
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "drive": "~25 min",
    "price": "$45",
-   "sub": "+ fees · also Fri Dec 18 and Sun Dec 20",
+   "sub": "+ fees · also Sun Dec 20",
    "ok": true,
-   "why": "Lucius’s two voices in Largo’s 280-seat room, telling the stories behind the songs over three nights. You’ve played “Two of Us on the Run” 32 times.",
+   "why": "Lucius’s two voices in Largo’s 280-seat room, telling the stories behind the songs tonight and Sunday. You’ve played “Two of Us on the Run” 32 times.",
    "url": "https://wl.eventim.us/event/a-history-worth-repeating-songs-and-stories-from-lucius/706014?afflky=LargoAtTheCoronet",
    "names": [
     "Lucius"
@@ -573,10 +567,10 @@
    "wk": "w6",
    "cat": "museum",
    "title": "Paul McCarthy’s Chocolate Factory",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · 2–7 PM (Wed–Sat to Dec 26)",
+   "when": "Sat Dec 19 · 2–7 PM (Wed–Sat to Dec 26)",
    "venue": "Performance Art Museum",
    "hood": "Chinatown",
    "drive": "~30 min",
@@ -595,32 +589,6 @@
    },
    "new": "2026-12-08",
    "id": "w4-paul-mccarthy-s-chocolate-factory"
-  },
-  {
-   "wk": "w6",
-   "cat": "comedy",
-   "title": "Tim Allen LIVE",
-   "day": "FRI",
-   "d": "18",
-   "mon": "DEC",
-   "when": "Fri Dec 18 · 8 PM",
-   "venue": "Laugh Factory",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Tim Allen doing a full set in the Laugh Factory’s small room, the club where he started out in LA. He plays theaters on tour, so this is a rare close-up. 21+.",
-   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002823268310",
-   "valley": false,
-   "names": [
-    "Tim Allen"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 2
-   },
-   "new": "2026-12-09",
-   "id": "w6-tim-allen-live"
   },
   {
    "wk": "w6",
@@ -657,10 +625,10 @@
    "wk": "w6",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "FRI",
-   "d": "18",
+   "day": "SAT",
+   "d": "19",
    "mon": "DEC",
-   "when": "Fri Dec 18 · from 4 PM (weekends from noon, to Jan 3)",
+   "when": "Sat Dec 19 · from noon (weekdays from 4 PM, to Jan 3)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -714,45 +682,12 @@
   },
   {
    "wk": "w6",
-   "cat": "outdoors",
-   "title": "TreePeople Moonlight Hike with Sonoda",
-   "day": "FRI",
-   "d": "18",
-   "mon": "DEC",
-   "when": "Fri Dec 18 · 7 PM music, then the hike",
-   "venue": "TreePeople, Coldwater Canyon Park",
-   "hood": "Studio City",
-   "drive": "~10 min",
-   "price": "$10–20 (TBC)",
-   "ok": false,
-   "why": "A short live set from the meditative pop band Sonoda, then a guided night hike above Studio City. Bring a picnic and carpool; parking is tight. Listed for Dec 18; TreePeople’s own page only says “fourth Fridays”, so check before you go.",
-   "url": "https://sfvlocal.com/events/e/moonlight-hike-sonoda-28053c",
-   "valley": true,
-   "find": true,
-   "names": [
-    "Sonoda"
-   ],
-   "new": "2026-12-11",
-   "match": {
-    "t": "liked",
-    "why": "Hiking is on your Love doing list.",
-    "src": "Activities: Hiking"
-   },
-   "ematch": {
-    "t": "liked",
-    "why": "Hiking is on her Love doing list.",
-    "src": "Activities: Hiking"
-   },
-   "id": "w6-treepeople-moonlight-hike-with-sonoda"
-  },
-  {
-   "wk": "w6",
    "cat": "music",
    "title": "Gracie Abrams: The Look at My Life Tour",
    "day": "SAT",
    "d": "19",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (also Dec 14, 18, 20)",
+   "when": "Sat Dec 19 · 8 PM (also Sun Dec 20)",
    "venue": "Kia Forum",
    "hood": "Inglewood",
    "drive": "~35 min",
@@ -965,34 +900,6 @@
    "when": "Sat Dec 26 · 7:30 PM",
    "id": "w8-melissa-villasen-or-workin-on-bits",
    "new": "2026-12-14"
-  },
-  {
-   "wk": "w6",
-   "cat": "books",
-   "title": "Judy Sandler in conversation with Annabelle Gurwitch",
-   "day": "FRI",
-   "d": "18",
-   "mon": "DEC",
-   "when": "Fri Dec 18 · 7–8:30 PM",
-   "venue": "Chevalier’s Books",
-   "hood": "Larchmont",
-   "drive": "~25 min",
-   "price": "Free, RSVP",
-   "ok": true,
-   "why": "A bookstore night with a humorist at the mic: Annabelle Gurwitch (I See You Made an Effort, the original Dinner and a Movie) moderates Judy Sandler’s memoir about raising a son through addiction. Funny and frank, in LA’s oldest bookstore.",
-   "url": "https://chevaliersbooks.com/event/2026-12-18/what-kind-mother-judy-sandler-conversation-annabelle-gurwitch",
-   "valley": false,
-   "names": [
-    "Judy Sandler",
-    "Annabelle Gurwitch"
-   ],
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "find": true,
-   "new": "2026-12-15",
-   "id": "w6-judy-sandler-in-conversation-with-annabelle-gurwitch"
   },
   {
    "wk": "w6",
@@ -1301,16 +1208,46 @@
    "discover": true,
    "discoverWhy": "Nothing in your profile points here, but it’s a properly odd, very-Valley hour with animals, close to home, and a calm reset before Christmas week.",
    "id": "w6-holiday-sound-bath-snuggle-party-with-goats-sheep"
+  },
+  {
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "Tonight at the Improv: Iliza Shlesinger, Jeff Dye, Finesse Mitchell, Laurie Kilmartin",
+   "day": "WED",
+   "d": "23",
+   "mon": "DEC",
+   "when": "Wed Dec 23 · 8 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "From $29.34",
+   "ok": true,
+   "midweek": true,
+   "why": "Iliza Shlesinger, a Netflix-special headliner who plays theaters, in the Improv’s 400-seat room the night before Christmas Eve, with Jeff Dye and Laurie Kilmartin on the bill.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+iliza+shlesinger%2c+jeff+dye%2c+finesse+mitchell%2c+laurie+kilmartin%2c+oliver+polak%2c+saul+trujillo+and+more+tba/15086633/",
+   "valley": false,
+   "names": [
+    "Iliza Shlesinger",
+    "Jeff Dye",
+    "Finesse Mitchell",
+    "Laurie Kilmartin"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "new": "2026-12-19",
+   "id": "w7-tonight-at-the-improv-iliza-shlesinger-jeff-dye-finesse-mitchell-laurie-kilma"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (a 2027 Las Vegas run was announced Dec 7). Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Modest Mouse:</b> Bandsintown says a presale is live with the code <b>NARC</b>. The only LA date we know is iHeartRadio ALTer EGO on Jan 16 (in Further out); Isaac Brock’s 2027 solo tour with Kevin Morby skips the West Coast.</li>\n<li><b>The Last Bookstore says it’s at risk of closing</b> (LAMag, Dec 15). If it matters to you, a visit or a gift card this month is the most direct help.</li>\n<li><b>Still going fast:</b> Shimmy Shimmy Ya Sunday, the Comedy Store’s Dec 21 bill and Marc Maron’s Christmas-night show all flag low tickets. Billy Gibbons’ Troubadour nights are sold out, then the Troubadour is dark Dec 20–23.</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect the priciest ticket of the season.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (a 2027 Las Vegas run was announced Dec 7). Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Modest Mouse:</b> Bandsintown says a presale is live with the code <b>NARC</b>. The only LA date we know is iHeartRadio ALTer EGO on Jan 16 (in Further out); Isaac Brock’s 2027 solo tour with Kevin Morby skips the West Coast.</li>\n<li><b>Still going fast:</b> Shimmy Shimmy Ya Sunday, the Comedy Store’s Dec 21 bill and Marc Maron’s Christmas-night show all flag low tickets. Billy Gibbons’ last Troubadour night (tonight) is sold out, then the Troubadour is dark through Christmas Eve.</li>\n<li><b>Bayonne:</b> posted a new “Filters” tour announcement on Bandsintown Friday; we found no new LA date yet (the last LA stop was the Lodge Room on Nov 21).</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect the priciest ticket of the season.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 18–20 weekend post), Secret LA, TimeOut. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter, UCB. Music: Troubadour, The Bellwether, Hollywood Palladium. Museums: LACMA, The Broad, MOCA, Getty. Books: Chevalier’s, Vroman’s, Book Soup. Animals: LA Animal Services. Movies: New Beverly. Meetup group calendars. Bill Burr search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, Skylight Books (site error), Manhattan Beach calendar (site error), Flappers (calendar shows no December dates), Thrillist, BucketListers. Wiltern, Roxy and the Academy Museum calendar didn’t render. <b>Not re-read today:</b> LAMag, DoLA, Discover LA, Hammer, The Last Bookstore, other shelters, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 18–20 weekend post), Secret LA, TimeOut. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter. Music: Troubadour, The Bellwether, Hollywood Palladium, Lodge Room. Museums: LACMA, The Broad, MOCA, Hammer, Getty. Books: Chevalier’s, Vroman’s. Animals: LA Animal Services. Movies: New Beverly. Newsletters (email), Meetup group calendars. Bill Burr search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, Flappers (calendar shows no December dates), The Starlight (no readable calendar), Sierra Club (no dated outings on the page), Thrillist, BucketListers. <b>Not re-read today:</b> LAMag, DoLA, Discover LA, UCB, Wiltern, Roxy, Academy Museum, Book Soup, Skylight, The Last Bookstore, other shelters, beach-city calendars, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -3820,7 +3757,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "through": "2026-12-27",
   "theaters": [
    {
@@ -4536,16 +4473,6 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-18",
-    "times": [
-     "7 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-18-the-further-mis-adventures-of-cliff-booth/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-19",
     "times": [
      "7 PM"
@@ -4562,28 +4489,6 @@
     ],
     "fmt": "35mm",
     "url": "https://thenewbev.com/program/december-20-the-further-mis-adventures-of-cliff-booth/"
-   },
-   {
-    "film": "hateful-eight",
-    "th": "newbev",
-    "date": "2026-12-18",
-    "times": [
-     "11:59 PM"
-    ],
-    "tag": "Midnight",
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-18-the-hateful-eight-midnight-show/"
-   },
-   {
-    "film": "the-shining",
-    "th": "newbev",
-    "date": "2026-12-18",
-    "times": [
-     "2 PM"
-    ],
-    "tag": "Matinee",
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-18-the-shining-friday-matinee/"
    },
    {
     "film": "the-shining",
@@ -4697,7 +4602,7 @@
     "url": "https://thenewbev.com/schedule/"
    }
   ],
-  "note": "New Beverly re-read Fri Dec 18 (now through Dec 27; Muppet Christmas Carol and Die Hard sold out online, some at the door). Vista times are from the Wed Dec 9 read. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "New Beverly re-read Sat Dec 19 (through Dec 27; Muppet Christmas Carol sold out online today and Sunday, Die Hard on Christmas Eve too, some tickets at the door). Vista times are from the Wed Dec 9 read. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -4760,7 +4665,7 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-18",
+  "at": "2026-12-19",
   "ok": [
    "SFV Local",
    "We Like LA",
@@ -4771,20 +4676,20 @@
    "Laugh Factory",
    "Largo",
    "Dynasty Typewriter",
-   "UCB",
    "Troubadour",
    "The Bellwether",
    "Hollywood Palladium",
    "LACMA",
    "The Broad",
    "MOCA",
+   "Hammer Museum",
    "Getty",
    "Chevalier's Books",
    "Vroman's",
-   "Book Soup",
    "LA Animal Services",
    "New Beverly",
-   "Meetup"
+   "Meetup",
+   "Newsletters (email)"
   ],
   "partly": [
    {
@@ -4792,16 +4697,8 @@
     "why": "The calendar showed no December dates."
    },
    {
-    "name": "The Wiltern",
-    "why": "The show list loads with script and came back empty."
-   },
-   {
-    "name": "The Roxy",
-    "why": "The upcoming list was empty; only the Jingle Bell series page shows."
-   },
-   {
-    "name": "Academy Museum",
-    "why": "The calendar loads with script and came back empty."
+    "name": "The Starlight",
+    "why": "No readable calendar; search found no listings."
    }
   ],
   "failed": [
@@ -4812,14 +4709,6 @@
    {
     "name": "Ticketmaster",
     "why": "Event pages fail; dates come from the venue instead."
-   },
-   {
-    "name": "Skylight Books",
-    "why": "The events page returned a site error."
-   },
-   {
-    "name": "Manhattan Beach",
-    "why": "The events calendar returned a site error."
    }
   ]
  }
