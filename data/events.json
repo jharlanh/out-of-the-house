@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "scoring": 1,
  "headline": "Today through Dec 27",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Sat Dec 19, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sun Dec 20, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w6",
-   "name": "Dec 19–20",
-   "range": "Sat Dec 19 – Sun Dec 20",
-   "note": "Lucius at Largo tonight or Sunday is the one to book; the Griffith star party you both hearted is tonight, plus Stevie Wonder, Venna at the Bellwether, Elfton’s final weekend in Burbank, goats and a sound bath in Valley Glen Sunday, and reduced-fee adoptions in Van Nuys."
+   "name": "Today, Sun Dec 20",
+   "range": "Sun Dec 20",
+   "note": "Lucius’s last Largo night is the one to book today; Shimmy Shimmy Ya (low tickets) at the Comedy Store, Elfton’s final show in Burbank, goats and a sound bath in Valley Glen, and the last day of reduced-fee adoptions in Van Nuys."
   },
   {
    "id": "w7",
    "name": "Christmas week (midweek)",
    "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. Tuesday brings Sebastian Maniscalco and the Glen Hansard tribute, then Iliza Shlesinger at the Improv and a moonlight hike in Burbank Wednesday."
+   "note": "Monday is the comedy night: Sarah Silverman at Largo, a stacked Comedy Store bill, and Anthony Jeselnik at the Improv. Tuesday brings Sebastian Maniscalco and the Glen Hansard tribute, Wednesday Iliza Shlesinger and a moonlight hike in Burbank, and Jay Leno plays the Improv on Christmas Eve."
   },
   {
    "id": "w8",
@@ -29,11 +29,6 @@
    "title": "Lucius: “A History Worth Repeating”, songs and stories",
    "tag": "Intimate show",
    "why": "You’ve played “Two of Us on the Run” 32 times. Here they are in Largo’s small room, telling the stories behind the songs."
-  },
-  {
-   "title": "Griffith Observatory Public Star Party",
-   "tag": "Free stargazing",
-   "why": "You both hearted this one, and stargazing is on your Love doing list: free telescopes on the lawn with the local astronomy clubs, 2 to 9:45 PM."
   },
   {
    "title": "L.A. Zoo Lights",
@@ -56,20 +51,13 @@
    "why": "You hearted this one: Nikki Glaser, Craig Robinson and David Spade on one Sunday Main Room bill at the Comedy Store."
   },
   {
-   "title": "Stevie Wonder",
-   "tag": "Big night",
-   "why": "Stevie Wonder the week before Christmas. Emily’s Motown favorite, and every song is a singalong."
-  },
-  {
    "title": "The Comedy Store Presents: Nikki Glaser, David Spade, Whitney Cummings",
    "tag": "Comedy",
-   "spare": true,
    "why": "Three big names on one Monday Main Room bill, and the Store already flags low tickets."
   },
   {
    "title": "Sarah Silverman and Friends",
    "tag": "Comedy",
-   "spare": true,
    "why": "Sarah Silverman working out new material in Largo’s 280-seat room. $40."
   },
   {
@@ -102,17 +90,17 @@
    "wk": "w6",
    "cat": "stage",
    "title": "Elfton (the Troubies)",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 4 PM & 8 PM (final show Sun Dec 20, 4 PM)",
+   "when": "Sun Dec 20 · 4 PM (final show)",
    "venue": "Colony Theatre",
    "hood": "Burbank",
    "drive": "~15 min",
    "price": "$65.99",
    "sub": "incl. fees",
    "ok": true,
-   "why": "A rowdy holiday spoof and a Valley institution, in its final weekend (last show Sunday at 4).",
+   "why": "A rowdy holiday spoof and a Valley institution: today’s 4 PM show is the last one.",
    "url": "https://www.colonytheatre.org/elfton",
    "valley": true,
    "id": "w2-elfton-the-troubies",
@@ -123,16 +111,17 @@
    "names": [
     "The Troubies"
    ],
-   "end": "2026-12-20"
+   "end": "2026-12-20",
+   "oneoff": true
   },
   {
    "wk": "w6",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · noon–10 PM (weekdays from 3 PM)",
+   "when": "Sun Dec 20 · noon–10 PM (weekdays from 3 PM)",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -158,10 +147,10 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · daily to Jan 3",
+   "when": "Sun Dec 20 · daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -190,10 +179,10 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · evenings, timed entry",
+   "when": "Sun Dec 20 · evenings, timed entry",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -222,10 +211,10 @@
    "wk": "w6",
    "cat": "pets",
    "title": "L.A. Zoo Lights",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · after dark (nightly through Jan 10)",
+   "when": "Sun Dec 20 · after dark (nightly through Jan 10)",
    "venue": "Los Angeles Zoo",
    "hood": "Griffith Park",
    "drive": "~20 min",
@@ -254,10 +243,10 @@
    "wk": "w6",
    "cat": "comedy",
    "title": "Deon Cole: Does This Work?",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 9:45 PM",
+   "when": "Sun Dec 20 · 9 PM (more Lab shows nightly through Dec 27)",
    "venue": "Hollywood Improv, The Lab",
    "hood": "Melrose",
    "drive": "~25 min",
@@ -281,15 +270,15 @@
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
-   "when": "Sat Dec 19 · on view to Mar 14",
+   "when": "Sun Dec 20 · on view to Mar 14",
    "venue": "Getty Center, Research Institute Galleries",
    "hood": "Brentwood",
    "why": "The architect who shaped the look of mid-century LA, from Beverly Hills homes to the LAX Theme Building team. Design history in the Getty’s galleries, with the gardens and the sunset view after.",
    "url": "https://www.getty.edu/exhibitions/paul-r-williams/",
    "ok": true,
    "wk": "w6",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "end": "2027-03-14",
    "drive": "~20 min",
@@ -301,33 +290,6 @@
     "e": 1
    },
    "new": "2026-12-07"
-  },
-  {
-   "id": "later-2026-12-19-griffith-observatory-public-star-party",
-   "cat": "outdoors",
-   "title": "Griffith Observatory Public Star Party",
-   "when": "Sat Dec 19 · 2–9:45 PM",
-   "venue": "Griffith Observatory",
-   "hood": "Griffith Park",
-   "why": "Free telescopes on the lawn with the local astronomy clubs. Stargazing is on your Love doing list.",
-   "url": "https://griffithobservatory.lacity.gov/event/public-star-party-december-19-2026/",
-   "ok": true,
-   "names": [],
-   "match": {
-    "t": "liked",
-    "why": "Stargazing is on your Love doing list.",
-    "src": "Activities: Stargazing"
-   },
-   "wk": "w6",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "drive": "~20 min",
-   "price": "Free",
-   "valley": false,
-   "guess": {
-    "e": 1
-   }
   },
   {
    "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
@@ -359,11 +321,11 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Las Posadas on Olvera Street",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "end": "2026-12-24",
-   "when": "Sat Dec 19 · 6:30 PM (nightly through Dec 24)",
+   "when": "Sun Dec 20 · 6:30 PM (nightly through Dec 24)",
    "venue": "Olvera Street, by the Avila Adobe",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -392,10 +354,10 @@
    "wk": "w6",
    "cat": "music",
    "title": "Lucius: “A History Worth Repeating”, songs and stories",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (doors 7; also Sun Dec 20)",
+   "when": "Sun Dec 20 · 8 PM (doors 7)",
    "venue": "Largo at the Coronet",
    "hood": "Beverly Grove",
    "drive": "~25 min",
@@ -425,112 +387,6 @@
    "valley": false,
    "new": "2026-12-07",
    "id": "w6-lucius-a-history-worth-repeating-songs-and-stories"
-  },
-  {
-   "wk": "w6",
-   "cat": "music",
-   "title": "Nochebuena: A Christmas Spectacular, with Aida Cuevas",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 7 PM",
-   "sub": "also Fri Dec 18 7 PM, Sat 1 PM, Sun Dec 20 1 PM",
-   "venue": "The Soraya",
-   "hood": "Northridge",
-   "drive": "~20 min",
-   "valley": true,
-   "price": "$42–$95",
-   "ok": true,
-   "why": "Mariachi Pueblo Viejo and Ballet Folklórico de Los Ángeles with Aida Cuevas, the queen of ranchera, in a Christmas show twenty minutes away.",
-   "url": "https://thesoraya.org/whats-on/en/nochebuena/",
-   "names": [
-    "Aida Cuevas",
-    "Mariachi Pueblo Viejo"
-   ],
-   "match": {
-    "t": "liked",
-    "why": "Christmas is on your Holidays list.",
-    "src": "Taste Profile · Holidays: Christmas"
-   },
-   "ematch": {
-    "t": "liked",
-    "why": "Christmas is one of her holidays.",
-    "src": "Taste Profile · Holidays: Christmas"
-   },
-   "spotify": {
-    "song": "Te Vas a Quedar Con las Ganas",
-    "artist": "Aida Cuevas",
-    "url": "https://open.spotify.com/track/79TYYf7UcdU6eWJ9dDV0JH",
-    "src": "top"
-   },
-   "new": "2026-12-07",
-   "id": "w6-nochebuena-a-christmas-spectacular-with-aida-cuevas",
-   "guess": {}
-  },
-  {
-   "wk": "w6",
-   "cat": "music",
-   "title": "Stevie Wonder",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM",
-   "venue": "Intuit Dome",
-   "hood": "Inglewood",
-   "drive": "~35 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Stevie Wonder, the week before Christmas, in the new arena. A once-in-a-while show, and every song is one you both know.",
-   "url": "https://www.intuitdome.com/events/event-schedule/4627",
-   "names": [
-    "Stevie Wonder"
-   ],
-   "guess": {
-    "h": 1
-   },
-   "ematch": {
-    "t": "liked",
-    "why": "Motown and K-Earth 101 classics are her favorite lane.",
-    "src": "Emily’s music: oldies, Motown"
-   },
-   "spotify": {
-    "song": "What Christmas Means To Me",
-    "artist": "Stevie Wonder",
-    "url": "https://open.spotify.com/track/0Cm9tD9xlYNCgW3UeHioq2",
-    "src": "played",
-    "plays": 3
-   },
-   "valley": false,
-   "new": "2026-12-07",
-   "id": "w6-stevie-wonder"
-  },
-  {
-   "wk": "w6",
-   "cat": "pets",
-   "title": "LA Chargers Community Tailgate & Pet Adoption",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 10 AM–2 PM",
-   "venue": "LA Animal Services North Central shelter",
-   "hood": "Lincoln Heights",
-   "drive": "~30 min",
-   "price": "Free to visit",
-   "ok": true,
-   "why": "Dogs and cats looking for homes, plus a Chargers tailgate. The same weekend, every city shelter (Van Nuys included) has reduced fees for “Whisker Wonderland.”",
-   "url": "https://www.laanimalservices.com/la-chargers-community-tailgate-pet-adoption-event-0",
-   "match": {
-    "t": "liked",
-    "why": "Dogs and cats are on your Animals list.",
-    "src": "Taste Profile · Animals"
-   },
-   "guess": {
-    "e": 1
-   },
-   "valley": false,
-   "new": "2026-12-07",
-   "names": [],
-   "id": "w6-la-chargers-community-tailgate-pet-adoption"
   },
   {
    "wk": "w6",
@@ -564,13 +420,13 @@
    }
   },
   {
-   "wk": "w6",
+   "wk": "w7",
    "cat": "museum",
    "title": "Paul McCarthy’s Chocolate Factory",
-   "day": "SAT",
-   "d": "19",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 2–7 PM (Wed–Sat to Dec 26)",
+   "when": "Wed Dec 23 · 2–7 PM (Wed–Sat to Dec 26)",
    "venue": "Performance Art Museum",
    "hood": "Chinatown",
    "drive": "~30 min",
@@ -588,7 +444,8 @@
     "e": 1
    },
    "new": "2026-12-08",
-   "id": "w4-paul-mccarthy-s-chocolate-factory"
+   "id": "w4-paul-mccarthy-s-chocolate-factory",
+   "midweek": true
   },
   {
    "wk": "w6",
@@ -625,10 +482,10 @@
    "wk": "w6",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink opens",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · from noon (weekdays from 4 PM, to Jan 3)",
+   "when": "Sun Dec 20 · from noon (weekdays from 4 PM, to Jan 3)",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -654,10 +511,10 @@
    "wk": "w6",
    "cat": "pets",
    "title": "Whisker Wonderland adoption weekend at the East Valley shelter",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 11 AM–5 PM (also Sun)",
+   "when": "Sun Dec 20 · 11 AM–5 PM (last day)",
    "venue": "LA Animal Services East Valley shelter, 14409 Vanowen St",
    "hood": "Van Nuys",
    "drive": "~15 min",
@@ -684,10 +541,10 @@
    "wk": "w6",
    "cat": "music",
    "title": "Gracie Abrams: The Look at My Life Tour",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (also Sun Dec 20)",
+   "when": "Sun Dec 20 · 8 PM",
    "venue": "Kia Forum",
    "hood": "Inglewood",
    "drive": "~35 min",
@@ -905,10 +762,10 @@
    "wk": "w6",
    "cat": "museum",
    "title": "Hidden Worlds: The Films of LAIKA",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 10 AM–6 PM (closed Tuesdays; runs to Sep 9)",
+   "when": "Sun Dec 20 · 10 AM–6 PM (closed Tuesdays; runs to Sep 9)",
    "end": "2027-09-09",
    "venue": "Academy Museum of Motion Pictures",
    "hood": "Miracle Mile",
@@ -925,35 +782,6 @@
    },
    "new": "2026-12-15",
    "id": "w6-hidden-worlds-the-films-of-laika"
-  },
-  {
-   "wk": "w6",
-   "cat": "comedy",
-   "title": "Hollywood’s Hottest with Dane Cook",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 7:30 PM",
-   "venue": "Laugh Factory",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Dane Cook, who still headlines arenas, in the Laugh Factory’s small room with Orny Adams, Ron G and Justine Marino. He’s on the 9:45 PM show too.",
-   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002824230187",
-   "valley": false,
-   "names": [
-    "Dane Cook",
-    "Orny Adams",
-    "Ron G",
-    "Justine Marino"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "new": "2026-12-16",
-   "id": "w6-hollywood-s-hottest-with-dane-cook"
   },
   {
    "wk": "w7",
@@ -994,10 +822,10 @@
    "wk": "w6",
    "cat": "outdoors",
    "title": "Frost on Fifth ice rink",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · noon–10 PM (weekdays from 3 PM)",
+   "when": "Sun Dec 20 · noon–10 PM (weekdays from 3 PM)",
    "venue": "Frost on Fifth, 1324 5th St",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -1149,41 +977,6 @@
   },
   {
    "wk": "w6",
-   "cat": "music",
-   "title": "KCRW Presents: Venna, with Liim",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 8 PM (doors 7)",
-   "venue": "The Bellwether",
-   "hood": "Hollywood",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "London saxophonist and producer (Jorja Smith, Kojey Radical) who blends jazz, house and soul into something warm and danceable. An all-ages room on a quiet Saturday.",
-   "url": "https://thebellwetherla.com/events/venna-261219",
-   "valley": false,
-   "names": [
-    "Venna"
-   ],
-   "guess": {
-    "h": 1,
-    "e": 1
-   },
-   "new": "2026-12-18",
-   "find": true,
-   "discover": true,
-   "discoverWhy": "Nothing in your profile points here, but Venna’s live sax over house beats is the kind of night that surprises people, and KCRW picked this tour.",
-   "spotify": {
-    "song": "Lo Life",
-    "artist": "Venna",
-    "url": "https://open.spotify.com/track/7sCpLpIQ11hhAPwEXgyAwM",
-    "src": "top"
-   },
-   "id": "w6-kcrw-presents-venna-with-liim"
-  },
-  {
-   "wk": "w6",
    "cat": "pets",
    "title": "Holiday Sound Bath & Snuggle Party with Goats & Sheep",
    "day": "SUN",
@@ -1238,16 +1031,46 @@
    },
    "new": "2026-12-19",
    "id": "w7-tonight-at-the-improv-iliza-shlesinger-jeff-dye-finesse-mitchell-laurie-kilma"
+  },
+  {
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "Christmas Eve with Jay Leno",
+   "day": "THU",
+   "d": "24",
+   "mon": "DEC",
+   "when": "Thu Dec 24 · 7:30 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "midweek": true,
+   "why": "Most of LA goes dark on Christmas Eve; Jay Leno spends it in the Improv’s 400-seat room, with Trevor Wallace and surprise guests. An easy night out if you’re in town.",
+   "url": "https://improv.com/hollywood/event/christmas+eve+with+jay+leno%2c+trevor+wallace%2c+brian+monarch%2c+eric+freedman%2c+and+very+special+guests/14390464/",
+   "valley": false,
+   "names": [
+    "Jay Leno",
+    "Trevor Wallace",
+    "Brian Monarch",
+    "Eric Freedman"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "new": "2026-12-20",
+   "id": "w7-christmas-eve-with-jay-leno"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (a 2027 Las Vegas run was announced Dec 7). Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Modest Mouse:</b> Bandsintown says a presale is live with the code <b>NARC</b>. The only LA date we know is iHeartRadio ALTer EGO on Jan 16 (in Further out); Isaac Brock’s 2027 solo tour with Kevin Morby skips the West Coast.</li>\n<li><b>Still going fast:</b> Shimmy Shimmy Ya Sunday, the Comedy Store’s Dec 21 bill and Marc Maron’s Christmas-night show all flag low tickets. Billy Gibbons’ last Troubadour night (tonight) is sold out, then the Troubadour is dark through Christmas Eve.</li>\n<li><b>Bayonne:</b> posted a new “Filters” tour announcement on Bandsintown Friday; we found no new LA date yet (the last LA stop was the Lodge Room on Nov 21).</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect the priciest ticket of the season.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date (a 2027 Las Vegas run was announced Dec 7). Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Modest Mouse:</b> Bandsintown says a presale is live with the code <b>NARC</b>. The only LA date we know is iHeartRadio ALTer EGO on Jan 16 (in Further out); Isaac Brock’s 2027 solo tour with Kevin Morby skips the West Coast.</li>\n<li><b>Still going fast:</b> Shimmy Shimmy Ya tonight, the Comedy Store’s Dec 21 bill and Marc Maron’s Christmas-night show all flag low tickets. Conan O’Brien & The Vigodas at the Bellwether (Jan 9, in Further out) is now sold out, and El Vez’s Mex-Mas at the Lodge Room Monday is too.</li>\n<li><b>Bayonne:</b> posted a new “Filters” tour announcement on Bandsintown Friday; we found no new LA date yet (the last LA stop was the Lodge Room on Nov 21).</li>\n<li><b>Lakers on Christmas Day:</b> LeBron’s first game back in LA, now with the Sixers, 2 PM at Crypto.com Arena. Expect the priciest ticket of the season.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 18–20 weekend post), Secret LA, TimeOut. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter. Music: Troubadour, The Bellwether, Hollywood Palladium, Lodge Room. Museums: LACMA, The Broad, MOCA, Hammer, Getty. Books: Chevalier’s, Vroman’s. Animals: LA Animal Services. Movies: New Beverly. Newsletters (email), Meetup group calendars. Bill Burr search.</p>\n<p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, Flappers (calendar shows no December dates), The Starlight (no readable calendar), Sierra Club (no dated outings on the page), Thrillist, BucketListers. <b>Not re-read today:</b> LAMag, DoLA, Discover LA, UCB, Wiltern, Roxy, Academy Museum, Book Soup, Skylight, The Last Bookstore, other shelters, beach-city calendars, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA (Dec 18–20 weekend post), Secret LA, TimeOut, LAMag, Discover LA. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, Largo, Dynasty Typewriter. Music: The Bellwether, Lodge Room, Hollywood Forever. Books: Skylight. Animals: LA Animal Services. Newsletters (email), Meetup group calendars. Bill Burr search.</p><p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, The Wiltern (calendar loads by script). <b>Not re-read today:</b> DoLA, UCB, Troubadour (dark through Christmas Eve), Roxy, Palladium, Flappers, The Starlight, museums (LACMA, Broad, MOCA, Hammer, Getty, Academy Museum), Book Soup, Vroman’s, Chevalier’s, The Last Bookstore, other shelters, beach-city calendars, New Beverly, Vista and Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -1412,8 +1235,8 @@
    "hood": "Downtown",
    "why": "Conan fronting his own band in a club. Rare, loose and funny, and nothing like seeing him on a screen.",
    "url": "https://thebellwetherla.com/events/conan-obrien-the-vigodas-270109",
-   "onsale": "Seen on a ticket listing; check the venue",
-   "ok": false,
+   "onsale": "Sold out",
+   "ok": true,
    "names": [
     "Conan O’Brien"
    ]
@@ -4473,48 +4296,12 @@
    {
     "film": "cliff-booth",
     "th": "newbev",
-    "date": "2026-12-19",
-    "times": [
-     "7 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-19-the-further-mis-adventures-of-cliff-booth/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
     "date": "2026-12-20",
     "times": [
      "6:30 PM"
     ],
     "fmt": "35mm",
     "url": "https://thenewbev.com/program/december-20-the-further-mis-adventures-of-cliff-booth/"
-   },
-   {
-    "film": "the-shining",
-    "th": "newbev",
-    "date": "2026-12-19",
-    "times": [
-     "11:59 PM"
-    ],
-    "tag": "Midnight",
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-19-the-shining-midnight-show/"
-   },
-   {
-    "film": "muppet-christmas-carol",
-    "th": "newbev",
-    "date": "2026-12-19",
-    "times": [
-     "2 PM"
-    ],
-    "tag": "Family matinee",
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/program/december-19-the-muppet-christmas-carol-family-matinee/",
-    "sold": [
-     "2 PM"
-    ],
-    "note": "Sold out online; some tickets at the door."
    },
    {
     "film": "muppet-christmas-carol",
@@ -4665,50 +4452,35 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-19",
+  "at": "2026-12-20",
   "ok": [
    "SFV Local",
    "We Like LA",
    "Secret Los Angeles",
    "TimeOut LA",
+   "LAMag",
+   "Discover LA",
    "The Comedy Store",
    "Hollywood Improv",
    "Laugh Factory",
    "Largo",
    "Dynasty Typewriter",
-   "Troubadour",
    "The Bellwether",
-   "Hollywood Palladium",
-   "LACMA",
-   "The Broad",
-   "MOCA",
-   "Hammer Museum",
-   "Getty",
-   "Chevalier's Books",
-   "Vroman's",
+   "Hollywood Forever Cemetery",
+   "Skylight Books",
    "LA Animal Services",
-   "New Beverly",
    "Meetup",
    "Newsletters (email)"
   ],
-  "partly": [
-   {
-    "name": "Flappers",
-    "why": "The calendar showed no December dates."
-   },
-   {
-    "name": "The Starlight",
-    "why": "No readable calendar; search found no listings."
-   }
-  ],
+  "partly": [],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
    },
    {
-    "name": "Ticketmaster",
-    "why": "Event pages fail; dates come from the venue instead."
+    "name": "The Wiltern",
+    "why": "The show list loads by script, so nothing was readable."
    }
   ]
  }
