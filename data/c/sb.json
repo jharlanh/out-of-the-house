@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Sat Dec 19, 2026, 4:50 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sun Dec 20, 2026, 4:50 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2026-12-27",
  "weeks": [
   {
    "id": "w4",
-   "name": "This weekend (Dec 19–20)",
-   "range": "Sat Dec 19 – Sun Dec 20",
-   "note": "Holiday stage weekend: The Nutcracker at the Granada, the Christmas Revels at the Lobero, RENT at the New Vic, stand-up on State Street tonight, and a free light-up costume street party for the solstice. Solvang’s Julefest is the day trip. The zoo lights and the Miracle bar run all week."
+   "name": "Today (Sun Dec 20)",
+   "range": "Sun Dec 20",
+   "note": "Last day of the holiday stage weekend: the Christmas Revels’ final show at the Lobero, a candlelit-feeling choir concert in St. Anthony’s Chapel, and RENT at the New Vic. The Nutcracker’s last show is sold out. Solvang’s Julefest, the zoo lights and the Miracle bar run all week."
   },
   {
    "id": "w5",
@@ -27,9 +27,9 @@
  ],
  "curated": [
   {
-   "title": "The Nutcracker: State Street Ballet",
-   "tag": "Holiday ballet",
-   "why": "State Street Ballet’s Nutcracker at the Granada: the city’s holiday ballet, four shows only, Dec 18 to 20."
+   "title": "Quire of Voyces: Mysteries of Christmas",
+   "tag": "Chapel Christmas choir",
+   "why": "A one-afternoon a cappella Christmas concert in a historic stone chapel."
   },
   {
    "title": "The Christmas Revels: A Victorian Winter Solstice",
@@ -42,11 +42,6 @@
    "why": "A one-night holiday show at the Lobero: carols, Irish dance and storytelling."
   },
   {
-   "title": "Carol’s Comedy Cabaret",
-   "tag": "Stand-up night",
-   "why": "A one-night stand-up lineup in a small State Street room."
-  },
-  {
    "title": "Headliners, Touring Comedians & Local Favorites",
    "tag": "Stand-up night",
    "why": "A one-night stand-up lineup in a small State Street room, a 5-minute drive."
@@ -57,8 +52,8 @@
    "wk": "w4",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "when": "Nightly through Jan 10 · evening hours",
    "venue": "Santa Barbara Zoo",
@@ -81,8 +76,8 @@
    "wk": "w4",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "when": "Daily · 3–11 PM",
    "venue": "Pearl Social",
@@ -102,11 +97,36 @@
    "new": "2026-12-04"
   },
   {
+   "id": "w4-quire-of-voyces-mysteries-of-christmas",
+   "wk": "w4",
+   "cat": "music",
+   "title": "Quire of Voyces: Mysteries of Christmas",
+   "day": "SUN",
+   "d": "20",
+   "mon": "DEC",
+   "when": "Sun Dec 20 · 3 PM",
+   "venue": "St. Anthony’s Chapel",
+   "hood": "Upper East (2300 Garden St)",
+   "drive": "~5 min",
+   "price": "$15–$20 (tickets at the door from 2:30)",
+   "ok": true,
+   "why": "A one-afternoon a cappella Christmas concert in a historic stone chapel.",
+   "url": "https://quireofvoyces.org/concerts",
+   "src": "SB Independent",
+   "guess": {
+    "h": 2
+   },
+   "names": [],
+   "iso": "2026-12-20",
+   "new": "2026-12-20",
+   "oneoff": true
+  },
+  {
    "wk": "w4",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "when": "Through Sun Jan 3",
    "venue": "Santa Barbara Museum of Art",
@@ -129,43 +149,18 @@
    "new": "2026-12-04"
   },
   {
-   "id": "w4-the-nutcracker-state-street-ballet",
-   "wk": "w4",
-   "cat": "stage",
-   "title": "The Nutcracker: State Street Ballet",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 2 & 7:30 PM; Sun Dec 20 · 2 PM",
-   "venue": "The Granada Theatre",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "$25–$145 (incl. $7 facility fee)",
-   "ok": true,
-   "why": "The town’s Nutcracker in the restored 1920s Granada, four shows only.",
-   "url": "https://ticketing.granadasb.org/overview/22603",
-   "src": "The Granada Theatre",
-   "guess": {
-    "h": 2
-   },
-   "names": [],
-   "end": "2026-12-20",
-   "iso": "2026-12-19",
-   "new": "2026-12-07"
-  },
-  {
    "id": "later-2026-12-19-the-christmas-revels-a-victorian-winter-solstice",
    "wk": "w4",
    "cat": "stage",
    "title": "The Christmas Revels: A Victorian Winter Solstice",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 2:30 & 7:30 PM; Sun Dec 20 · 2:30 PM",
+   "when": "Sun Dec 20 · 2:30 PM (final show)",
    "venue": "Lobero Theatre",
    "hood": "Downtown",
    "drive": "~5 min",
-   "price": "See page",
+   "price": "$26–$86 (+ $3 fee online)",
    "ok": true,
    "why": "Carols, dance and theater in costume at the Lobero: a local tradition with audience singing, three shows only.",
    "url": "https://www.lobero.org/events/revels-2026/",
@@ -175,7 +170,7 @@
    },
    "names": [],
    "end": "2026-12-20",
-   "iso": "2026-12-19",
+   "iso": "2026-12-20",
    "new": "2026-12-07"
   },
   {
@@ -183,10 +178,10 @@
    "wk": "w4",
    "cat": "stage",
    "title": "RENT: Ensemble Theatre Company",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
-   "when": "Sat Dec 19 · 3 & 8 PM; Sun Dec 20 · 2 PM; Tue Dec 22 · 7:30 PM; Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "when": "Sun Dec 20 · 2 PM; Tue Dec 22 · 7:30 PM; Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
    "venue": "The New Vic",
    "hood": "Downtown",
    "drive": "~5 min",
@@ -202,93 +197,17 @@
     "RENT"
    ],
    "end": "2026-12-27",
-   "iso": "2026-12-19",
+   "iso": "2026-12-20",
    "limited": true,
    "new": "2026-12-19"
-  },
-  {
-   "id": "w4-carols-comedy-cabaret",
-   "wk": "w4",
-   "cat": "comedy",
-   "title": "Carol’s Comedy Cabaret",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 7–9 PM",
-   "venue": "Speakeasy Santa Barbara",
-   "hood": "Lower State",
-   "drive": "~5 min",
-   "price": "$20",
-   "ok": true,
-   "why": "A one-night stand-up lineup in a small State Street room.",
-   "url": "https://sbcomedyshows.com/shows/carol-s-comedy-cabaret-2026-12-19-51137618-107f-4fb2-bfe2-3829d9d3cbd0",
-   "src": "SB Comedy Shows (Speakeasy)",
-   "guess": {
-    "h": 2
-   },
-   "names": [],
-   "iso": "2026-12-19",
-   "new": "2026-12-14",
-   "oneoff": true,
-   "find": true
-  },
-  {
-   "id": "w4-the-good-good-show",
-   "wk": "w4",
-   "cat": "comedy",
-   "title": "The Good Good Show",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 7:30–9 PM",
-   "venue": "Night Lizard Brewing Company",
-   "hood": "Lower State",
-   "drive": "~5 min",
-   "price": "$10 presale, $15 door (unconfirmed)",
-   "ok": false,
-   "why": "A cheap stand-up night in a State Street brewery taproom, 21+. Listed on Visit Santa Barbara; the ticket page wouldn’t load, so check before you go.",
-   "url": "https://santabarbaraca.com/events/the-good-good-show/",
-   "src": "Visit Santa Barbara",
-   "guess": {
-    "h": 1
-   },
-   "names": [],
-   "iso": "2026-12-19",
-   "new": "2026-12-17",
-   "oneoff": true
-  },
-  {
-   "id": "w4-winter-solstice-light-up-street-party",
-   "wk": "w4",
-   "cat": "holiday",
-   "title": "Winter Solstice Celebration: Light-Up Costume Street Party",
-   "day": "SAT",
-   "d": "19",
-   "mon": "DEC",
-   "when": "Sat Dec 19 · 5–10 PM",
-   "venue": "State Street (700 block)",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "Free",
-   "ok": false,
-   "oneoff": true,
-   "iso": "2026-12-19",
-   "new": "2026-12-18",
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "src": "Visit Santa Barbara",
-   "url": "https://santabarbaraca.com/events/winter-solstice-celebration/",
-   "why": "A free, distinctly Santa Barbara night: the Solstice parade crew lights up the 700 block of State Street and everyone comes in glowing costumes. Listed by Visit Santa Barbara and the Independent; the organizer’s own site shows only a poster, so it’s marked unconfirmed."
   },
   {
    "id": "w4-solvang-julefest",
    "wk": "w4",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "SAT",
-   "d": "19",
+   "day": "SUN",
+   "d": "20",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -304,7 +223,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-19",
+   "iso": "2026-12-20",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -868,14 +787,13 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-19",
+  "at": "2026-12-20",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
    "SB Independent",
    "SB Comedy Shows (Speakeasy)",
-   "Ensemble Theatre Company",
-   "Solvang (official site)",
+   "Quire of Voyces",
    "Visit Santa Barbara"
   ],
   "partly": [],
@@ -909,6 +827,6 @@
     "why": "Site didn’t answer automated readers."
    }
   ],
-  "ts": "2026-12-19T04:42:00-08:00"
+  "ts": "2026-12-20T04:37:33-08:00"
  }
 }
