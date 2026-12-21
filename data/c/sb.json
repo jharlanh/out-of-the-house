@@ -1,40 +1,51 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Sun Dec 20, 2026, 4:50 AM. Check the event’s own page before you go, since plans change.",
- "windowEnd": "2026-12-27",
+ "footer": "Compiled Mon Dec 21, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "windowEnd": "2027-01-03",
  "weeks": [
-  {
-   "id": "w4",
-   "name": "Today (Sun Dec 20)",
-   "range": "Sun Dec 20",
-   "note": "Last day of the holiday stage weekend: the Christmas Revels’ final show at the Lobero, a candlelit-feeling choir concert in St. Anthony’s Chapel, and RENT at the New Vic. The Nutcracker’s last show is sold out. Solvang’s Julefest, the zoo lights and the Miracle bar run all week."
-  },
   {
    "id": "w5",
    "name": "Weeknights (Dec 21–24)",
    "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Quiet Christmas week: An Irish Christmas at the Lobero Tuesday is the one to plan around, and RENT plays a Christmas Eve sing-along."
+   "note": "Christmas week: An Irish Christmas at the Lobero Tuesday is the one to plan around, a small local-band holiday show at SOhO the same night, and RENT’s Christmas Eve sing-along."
   },
   {
    "id": "w6",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
    "note": "Thin, as expected over Christmas: one stand-up night Saturday and RENT’s closing weekend, plus the zoo lights and Julefest."
+  },
+  {
+   "id": "w7",
+   "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
+   "range": "Mon Dec 28 – Thu Dec 31",
+   "note": "New Year’s Eve is a Thursday: a disco night with the Symphony, a 20-piece dance party at SOhO, or an early comedy show."
+  },
+  {
+   "id": "w8",
+   "name": "Jan 1–3",
+   "range": "Fri Jan 1 – Sun Jan 3",
+   "note": "Start the year in the ocean (Polar Dip) or on the waterfront (Resolution Run), then Swan Lake at the Granada Sunday. Julefest and the Cassatt show close Jan 3."
   }
  ],
  "curated": [
   {
-   "title": "Quire of Voyces: Mysteries of Christmas",
-   "tag": "Chapel Christmas choir",
-   "why": "A one-afternoon a cappella Christmas concert in a historic stone chapel."
+   "title": "Headliners, Touring Comedians & Local Favorites",
+   "tag": "Stand-up night",
+   "why": "A one-night stand-up lineup in a small State Street room, and the one dated night out of a quiet Christmas weekend."
   },
   {
-   "title": "The Christmas Revels: A Victorian Winter Solstice",
-   "tag": "Holiday show",
-   "why": "Carols, dance and theater in costume at the Lobero, three shows only."
+   "title": "New Year’s Eve Comedy Show",
+   "tag": "NYE stand-up",
+   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9."
+  },
+  {
+   "title": "Swan Lake Symphony of Lights",
+   "tag": "Touring ballet",
+   "why": "Grand Kyiv Ballet’s touring Swan Lake, one afternoon only at the Granada."
   },
   {
    "title": "An Irish Christmas",
@@ -42,18 +53,23 @@
    "why": "A one-night holiday show at the Lobero: carols, Irish dance and storytelling."
   },
   {
-   "title": "Headliners, Touring Comedians & Local Favorites",
-   "tag": "Stand-up night",
-   "why": "A one-night stand-up lineup in a small State Street room, a 5-minute drive."
+   "title": "New Year’s Eve with the Symphony: Boogie Night!",
+   "tag": "NYE disco symphony",
+   "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included."
+  },
+  {
+   "title": "Whatever Forever: New Year’s Eve Time Warp",
+   "tag": "NYE dance party",
+   "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+."
   }
  ],
  "events": [
   {
-   "wk": "w4",
+   "wk": "w5",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "SUN",
-   "d": "20",
+   "day": "MON",
+   "d": "21",
    "mon": "DEC",
    "when": "Nightly through Jan 10 · evening hours",
    "venue": "Santa Barbara Zoo",
@@ -73,11 +89,11 @@
    "new": "2026-12-04"
   },
   {
-   "wk": "w4",
+   "wk": "w5",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "SUN",
-   "d": "20",
+   "day": "MON",
+   "d": "21",
    "mon": "DEC",
    "when": "Daily · 3–11 PM",
    "venue": "Pearl Social",
@@ -97,36 +113,11 @@
    "new": "2026-12-04"
   },
   {
-   "id": "w4-quire-of-voyces-mysteries-of-christmas",
-   "wk": "w4",
-   "cat": "music",
-   "title": "Quire of Voyces: Mysteries of Christmas",
-   "day": "SUN",
-   "d": "20",
-   "mon": "DEC",
-   "when": "Sun Dec 20 · 3 PM",
-   "venue": "St. Anthony’s Chapel",
-   "hood": "Upper East (2300 Garden St)",
-   "drive": "~5 min",
-   "price": "$15–$20 (tickets at the door from 2:30)",
-   "ok": true,
-   "why": "A one-afternoon a cappella Christmas concert in a historic stone chapel.",
-   "url": "https://quireofvoyces.org/concerts",
-   "src": "SB Independent",
-   "guess": {
-    "h": 2
-   },
-   "names": [],
-   "iso": "2026-12-20",
-   "new": "2026-12-20",
-   "oneoff": true
-  },
-  {
-   "wk": "w4",
+   "wk": "w5",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "SUN",
-   "d": "20",
+   "day": "MON",
+   "d": "21",
    "mon": "DEC",
    "when": "Through Sun Jan 3",
    "venue": "Santa Barbara Museum of Art",
@@ -149,65 +140,12 @@
    "new": "2026-12-04"
   },
   {
-   "id": "later-2026-12-19-the-christmas-revels-a-victorian-winter-solstice",
-   "wk": "w4",
-   "cat": "stage",
-   "title": "The Christmas Revels: A Victorian Winter Solstice",
-   "day": "SUN",
-   "d": "20",
-   "mon": "DEC",
-   "when": "Sun Dec 20 · 2:30 PM (final show)",
-   "venue": "Lobero Theatre",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "$26–$86 (+ $3 fee online)",
-   "ok": true,
-   "why": "Carols, dance and theater in costume at the Lobero: a local tradition with audience singing, three shows only.",
-   "url": "https://www.lobero.org/events/revels-2026/",
-   "src": "Lobero Theatre",
-   "guess": {
-    "h": 2
-   },
-   "names": [],
-   "end": "2026-12-20",
-   "iso": "2026-12-20",
-   "new": "2026-12-07"
-  },
-  {
-   "id": "w4-rent-ensemble-theatre",
-   "wk": "w4",
-   "cat": "stage",
-   "title": "RENT: Ensemble Theatre Company",
-   "day": "SUN",
-   "d": "20",
-   "mon": "DEC",
-   "when": "Sun Dec 20 · 2 PM; Tue Dec 22 · 7:30 PM; Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
-   "venue": "The New Vic",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "See page",
-   "ok": true,
-   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house, with extra shows added by demand. Closes Dec 27, and the Christmas Eve show is a sing-along.",
-   "url": "https://etcsb.org/production/rent",
-   "src": "SB Independent",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "RENT"
-   ],
-   "end": "2026-12-27",
-   "iso": "2026-12-20",
-   "limited": true,
-   "new": "2026-12-19"
-  },
-  {
    "id": "w4-solvang-julefest",
-   "wk": "w4",
+   "wk": "w5",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "SUN",
-   "d": "20",
+   "day": "MON",
+   "d": "21",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -223,10 +161,38 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-20",
+   "iso": "2026-12-21",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
+  },
+  {
+   "id": "w4-rent-ensemble-theatre",
+   "wk": "w5",
+   "cat": "stage",
+   "title": "RENT: Ensemble Theatre Company",
+   "day": "TUE",
+   "d": "22",
+   "mon": "DEC",
+   "when": "Tue Dec 22 · 7:30 PM; Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "venue": "The New Vic",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "See page",
+   "ok": true,
+   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house, with extra shows added by demand. Closes Dec 27, and the Christmas Eve show is a sing-along.",
+   "url": "https://etcsb.org/production/rent",
+   "src": "SB Independent",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "RENT"
+   ],
+   "end": "2026-12-27",
+   "iso": "2026-12-22",
+   "limited": true,
+   "new": "2026-12-19"
   },
   {
    "id": "w5-an-irish-christmas",
@@ -254,6 +220,58 @@
    "oneoff": true
   },
   {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-21",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "w5-mendeleyev-pocket-fox-soho",
+   "wk": "w5",
+   "cat": "music",
+   "title": "Mendeleyev & Pocket Fox Holiday Show",
+   "day": "TUE",
+   "d": "22",
+   "mon": "DEC",
+   "iso": "2026-12-22",
+   "when": "Tue Dec 22 · doors 6 PM, show 7 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "price": "$15",
+   "ok": false,
+   "why": "Two local bands’ holiday show in SOhO’s upstairs room, all ages, $15. Unconfirmed on SOhO’s own page.",
+   "url": "https://www.independent.com/events/mendeleyev-pocket-fox-holiday-show",
+   "src": "SB Independent",
+   "oneoff": true,
+   "find": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-21",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "w5-christmas-ghost-hunt-supermoon",
+   "wk": "w5",
+   "cat": "tour",
+   "title": "Christmas Ghost Hunt Under a Supermoon",
+   "day": "THU",
+   "d": "24",
+   "mon": "DEC",
+   "iso": "2026-12-24",
+   "when": "Thu Dec 24 · 5:30 PM",
+   "venue": "Meets at the Downtown Post Office",
+   "price": "$58",
+   "ok": false,
+   "why": "A one-night haunted walking tour of downtown under the Christmas Eve full moon. From the Independent’s listing; organizer page not checked.",
+   "url": "https://www.independent.com/events/christmas-ghost-hunt-under-a-rare-christmas-eve-supermoon",
+   "src": "SB Independent",
+   "oneoff": true,
+   "find": true
+  },
+  {
    "id": "w6-headliners-comedy-dec-26",
    "wk": "w6",
    "cat": "comedy",
@@ -278,51 +296,160 @@
    "new": "2026-12-14",
    "oneoff": true,
    "find": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 2
+   },
+   "new": "2026-12-04",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "later-2026-12-31-new-year-s-eve-with-the-symphony",
+   "wk": "w7",
+   "cat": "music",
+   "title": "New Year’s Eve with the Symphony: Boogie Night!",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 8:30 PM",
+   "venue": "The Granada Theatre",
+   "price": "From $71",
+   "ok": true,
+   "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included.",
+   "url": "https://ticketing.granadasb.org/21752",
+   "src": "Santa Barbara Symphony",
+   "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 2
+   },
+   "new": "2026-12-21",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "w7-nye-time-warp-soho",
+   "wk": "w7",
+   "cat": "music",
+   "title": "Whatever Forever: New Year’s Eve Time Warp",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · dinner 7 PM, dance set 9:45 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "price": "$51.95 GA; $138.80 dinner + show",
+   "ok": true,
+   "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
+   "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
+   "src": "Visit Santa Barbara",
+   "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 2
+   },
+   "new": "2026-12-14",
+   "hood": "Lower State",
+   "drive": "~5 min",
+   "id": "later-2026-12-31-new-years-eve-comedy-show",
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "New Year’s Eve Comedy Show",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 7–9 PM",
+   "venue": "Speakeasy Santa Barbara",
+   "price": "$25; $200 VIP couch",
+   "ok": true,
+   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9.",
+   "url": "https://sbcomedyshows.com/shows/new-years-eve-comedy-show-2026-12-31-34efb9fa-bf6f-427d-8003-52038e4499f4",
+   "src": "SB Comedy Shows (Speakeasy)",
+   "oneoff": true,
+   "find": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-21",
+   "hood": "Waterfront",
+   "drive": "~5 min",
+   "id": "w8-polar-dip-2027",
+   "wk": "w8",
+   "cat": "beach",
+   "title": "New Year’s Day Polar Dip",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "iso": "2027-01-01",
+   "when": "Fri Jan 1 · 11 AM, dip at 11:30",
+   "venue": "Leadbetter Beach",
+   "price": "Free",
+   "ok": false,
+   "why": "Hundreds start the year with a cold ocean plunge. Per the Independent; the organizer’s own site still shows last year.",
+   "url": "https://www.independent.com/posts/polar-dip-2027-new-years-day-ocean-plunge",
+   "src": "SB Independent",
+   "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-21",
+   "hood": "Waterfront",
+   "drive": "~5 min",
+   "id": "w8-resolution-run-2027",
+   "wk": "w8",
+   "cat": "fitness",
+   "title": "Resolution Run (5K & 10K)",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "iso": "2027-01-01",
+   "when": "Fri Jan 1 · 9 AM (5K), 9:45 AM (10K)",
+   "venue": "Leadbetter Beach",
+   "price": "$54",
+   "ok": false,
+   "why": "The running association’s New Year’s Day race along the waterfront. Price from Visit Santa Barbara; registration page not checked.",
+   "url": "https://santabarbaraca.com/events/santa-barbara-running-association-resolution-run/",
+   "src": "Visit Santa Barbara",
+   "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 2
+   },
+   "new": "2026-12-04",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "later-2027-01-03-swan-lake-symphony-of-lights",
+   "wk": "w8",
+   "cat": "stage",
+   "title": "Swan Lake Symphony of Lights",
+   "day": "SUN",
+   "d": "3",
+   "mon": "JAN",
+   "iso": "2027-01-03",
+   "when": "Sun Jan 3 · 4 PM",
+   "venue": "The Granada Theatre",
+   "price": "See page",
+   "ok": true,
+   "why": "Grand Kyiv Ballet’s touring Swan Lake, one afternoon only at the Granada.",
+   "url": "https://ticketing.granadasb.org/23064",
+   "src": "The Granada Theatre",
+   "oneoff": true
   }
  ],
  "later": [
-  {
-   "id": "later-2026-12-31-new-year-s-eve-with-the-symphony",
-   "cat": "music",
-   "title": "New Year’s Eve with the Symphony",
-   "date": "2026-12-31",
-   "when": "Thu · 8:30 PM",
-   "venue": "The Granada Theatre",
-   "hood": "Downtown",
-   "why": "A dressed-up way to ring in the new year, then State Street after.",
-   "url": "https://ticketing.granadasb.org/21752",
-   "src": "Santa Barbara Symphony",
-   "ok": true,
-   "names": []
-  },
-  {
-   "id": "later-2026-12-31-new-years-eve-comedy-show",
-   "cat": "comedy",
-   "title": "New Year’s Eve Comedy Show",
-   "date": "2026-12-31",
-   "when": "Thu · 7–9 PM",
-   "venue": "Speakeasy Santa Barbara",
-   "hood": "Lower State",
-   "why": "An early, cheap laugh before midnight: $25, or a $200 VIP couch.",
-   "url": "https://sbcomedyshows.com/shows/new-years-eve-comedy-show-2026-12-31-34efb9fa-bf6f-427d-8003-52038e4499f4",
-   "src": "SB Comedy Shows (Speakeasy)",
-   "ok": true,
-   "names": []
-  },
-  {
-   "id": "later-2027-01-03-swan-lake-symphony-of-lights",
-   "cat": "stage",
-   "title": "Swan Lake Symphony of Lights",
-   "date": "2027-01-03",
-   "when": "Sun · 4 PM",
-   "venue": "The Granada Theatre",
-   "hood": "Downtown",
-   "why": "A touring Swan Lake with a light show, one afternoon only.",
-   "url": "https://ticketing.granadasb.org/23064",
-   "src": "The Granada Theatre",
-   "ok": true,
-   "names": []
-  },
   {
    "id": "later-2027-01-08-big-bad-voodoo-daddy",
    "cat": "music",
@@ -410,6 +537,34 @@
    ]
   },
   {
+   "names": [],
+   "ok": false,
+   "hood": "Waterfront",
+   "id": "later-2027-01-16-underwater-parks-day",
+   "cat": "animals",
+   "title": "Underwater Parks Day: free admission",
+   "date": "2027-01-16",
+   "when": "Sat · 10 AM–4 PM",
+   "venue": "Sea Center, Stearns Wharf",
+   "why": "Free entry to the wharf’s touch-tank aquarium for one day.",
+   "url": "https://santabarbaraca.com/events/underwater-parks-day-free-admission/",
+   "src": "Visit Santa Barbara"
+  },
+  {
+   "names": [],
+   "ok": false,
+   "hood": "Downtown",
+   "id": "later-2027-01-21-nikolai-lugansky",
+   "cat": "music",
+   "title": "Nikolai Lugansky, piano",
+   "date": "2027-01-21",
+   "when": "Thu Jan 21",
+   "venue": "Lobero Theatre",
+   "why": "A major Russian pianist in a 600-seat historic room.",
+   "url": "https://www.lobero.org/",
+   "src": "Visit Santa Barbara"
+  },
+  {
    "id": "later-2027-01-22-lara-downes-with-imani-perry-sounds-like-america",
    "cat": "books",
    "title": "Lara Downes with Imani Perry: “Sounds Like America”",
@@ -458,6 +613,20 @@
     "Pico Iyer"
    ],
    "midweek": true
+  },
+  {
+   "names": [],
+   "ok": true,
+   "hood": "Downtown",
+   "id": "later-2027-01-28-an-evening-with-alysa-liu",
+   "cat": "talks",
+   "title": "An Evening with Alysa Liu",
+   "date": "2027-01-28",
+   "when": "Thu · 7 PM",
+   "venue": "Arlington Theatre",
+   "why": "The figure skating world champion in conversation at the Arlington.",
+   "url": "https://www.arlingtontheatresb.com/event-details/an-evening-with-alysa-liu",
+   "src": "Arlington Theatre"
   },
   {
    "id": "later-2027-01-30-pete-holmes",
@@ -654,100 +823,20 @@
   }
  ],
  "sources": [
-  [
-   "Theaters & venues",
-   [
-    [
-     "Lobero Theatre",
-     "lobero.org"
-    ],
-    [
-     "The Granada Theatre",
-     "granadasb.org"
-    ],
-    [
-     "Santa Barbara Symphony",
-     "thesymphony.org"
-    ],
-    [
-     "SOhO Music Club (via Songkick)",
-     "songkick.com"
-    ],
-    [
-     "Santa Barbara Bowl (via Songkick)",
-     "songkick.com"
-    ],
-    [
-     "Ventura Music Hall (via Songkick)",
-     "songkick.com"
-    ],
-    [
-     "Majestic Ventura Theater (via Songkick)",
-     "songkick.com"
-    ],
-    [
-     "SB Comedy Shows (Speakeasy)",
-     "sbcomedyshows.com"
-    ],
-    [
-     "Ensemble Theatre Company",
-     "etcsb.org"
-    ]
-   ]
-  ],
-  [
-   "Calendars",
-   [
-    [
-     "Visit Santa Barbara",
-     "santabarbaraca.com"
-    ],
-    [
-     "City of Santa Barbara",
-     "santabarbaraca.gov"
-    ],
-    [
-     "SB Independent",
-     "independent.com"
-    ]
-   ]
-  ],
-  [
-   "Books & talks",
-   [
-    [
-     "Chaucer’s Books",
-     "chaucersbooks.com"
-    ]
-   ]
-  ],
-  [
-   "Museums",
-   [
-    [
-     "Santa Barbara Museum of Art",
-     "sbma.net"
-    ]
-   ]
-  ],
-  [
-   "Sports",
-   [
-    [
-     "UCSB Athletics (ESPN schedule)",
-     "espn.com"
-    ]
-   ]
-  ],
-  [
-   "Outdoors",
-   [
-    [
-     "Sierra Club Santa Barbara (Meetup)",
-     "meetup.com"
-    ]
-   ]
-  ]
+  "Visit Santa Barbara",
+  "Lobero Theatre",
+  "SB Independent",
+  "The Granada Theatre",
+  "SB Comedy Shows (Speakeasy)",
+  "Santa Barbara Symphony",
+  "City of Santa Barbara",
+  "Chaucer’s Books",
+  "Santa Barbara Museum of Art",
+  "SOhO Music Club (via Songkick)",
+  "Ventura Music Hall (via Songkick)",
+  "UCSB Athletics (ESPN schedule)",
+  "Sierra Club Santa Barbara (Meetup)",
+  "Arlington Theatre"
  ],
  "sourcesOther": [
   [
@@ -787,16 +876,19 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-20",
+  "at": "2026-12-21",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
    "SB Independent",
    "SB Comedy Shows (Speakeasy)",
-   "Quire of Voyces",
-   "Visit Santa Barbara"
+   "Visit Santa Barbara",
+   "Arlington Theatre",
+   "SOhO ticketing"
   ],
-  "partly": [],
+  "partly": [
+   "Funk Zone (no dated events in window)"
+  ],
   "failed": [
    {
     "name": "Edhat",
@@ -825,8 +917,12 @@
    {
     "name": "SBIFF",
     "why": "Site didn’t answer automated readers."
+   },
+   {
+    "name": "Santa Barbara Polar Dip site",
+    "why": "Still shows last year’s event."
    }
   ],
-  "ts": "2026-12-20T04:37:33-08:00"
+  "ts": "2026-12-21T04:40:20-08:00"
  }
 }
