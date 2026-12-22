@@ -1,87 +1,87 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "scoring": 1,
  "headline": "This week through Jan 3",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Mon Dec 21, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Tue Dec 22, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w7",
    "name": "Christmas week (midweek)",
-   "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Comedy carries the week: Sarah Silverman at Largo and a Comedy Store bill tonight (14 tickets left), the Glen Hansard tribute Tuesday, Iliza Shlesinger and a Burbank moonlight hike Wednesday, Jay Leno on Christmas Eve; the rinks and lights run all week."
+   "range": "Tue Dec 22 – Thu Dec 24",
+   "note": "Cold and windy with little rain, so indoor plans win: the Glen Hansard tribute tonight, then Iliza Shlesinger, a Burbank supermoon hike and a free NoHo sound bath Wednesday, and Jay Leno or a Santa Monica tasting menu on Christmas Eve."
   },
   {
    "id": "w8",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "A thin weekend, honestly: Marc Maron’s Christmas-night show (low tickets) is the one to book, plus Lakers vs. the Sixers on Christmas Day, Kings hockey Saturday, Deon Cole, a dog adoption day and a wildlife walk in Burbank."
+   "note": "Still a thin weekend: Marc Maron’s Christmas-night show (low tickets) is the one to book, plus Lakers vs. the Sixers on Christmas Day, Kings hockey Saturday, dog and cat adoption days, and the Small Wonders art show in Burbank."
   },
   {
    "id": "w9",
    "name": "New Year’s week (midweek)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve leads: Horribly Funny at the Comedy Store, the free NYELA party at Grand Park, or Ozomatli at the Mint; earlier in the week, Marc Maron and Iliza Shlesinger at the Store Monday, John Mulaney all four nights and EquestFest in Burbank Tuesday."
+   "note": "New Year’s Eve leads: Horribly Funny at the Comedy Store (the 7 PM show is low), Yacht Rock at Disney Hall, or free fireworks in Marina del Rey; earlier, Marc Maron at the Store Monday, and EquestFest and Sebastian Maniscalco Tuesday."
   },
   {
    "id": "w10",
    "name": "New Year’s weekend",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Quiet and outdoorsy: Floatfest in Pasadena is the one to book, with a docent night hike at Malibu Creek, a New Year’s Day sound bath, Kings vs. the Devils Saturday and the Getty’s Chicano photography show closing Sunday."
+   "note": "Quiet and outdoorsy: Floatfest in Pasadena is the one to book, with a docent night hike Friday, a bird walk Saturday morning, a director Q&A in NoHo Saturday afternoon, and the Getty’s Chicano photography show closing Sunday."
   }
  ],
  "curated": [
   {
-   "title": "Horribly Funny: New Year’s Eve at the Comedy Store",
-   "tag": "New Year’s Eve",
-   "why": "New Year’s Eve is on Emily’s list and the Store is one of her clubs: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt, with the 7 PM show done before midnight."
+   "title": "New Year’s night hike at Malibu Creek with a park docent",
+   "tag": "First hike of 2027",
+   "why": "Start the year on the trail together: owls, bats and a mostly flat walk with a docent, from the hiking group you joined."
+  },
+  {
+   "title": "Kitten Rescue cat adoption in Sherman Oaks",
+   "tag": "Cats, 5 min away",
+   "why": "Cats are on both your lists, and this is five minutes from home the day after Christmas. Check that it’s on."
+  },
+  {
+   "title": "Moonlight Hike at Stough Canyon",
+   "tag": "Supermoon hike",
+   "why": "Hiking is on both your lists, and Wednesday’s full moon is the biggest of the year, over the Valley, fifteen minutes away."
+  },
+  {
+   "title": "Christmas Eve tasting at Crudo e Nudo",
+   "tag": "Christmas Eve dinner",
+   "why": "Seven courses of crudo near the beach: a tasting menu for you, Italian for Emily. Call to book."
   },
   {
    "title": "L.A. Zoo Lights",
    "tag": "Christmas + animals",
-   "why": "The zoo lit for the holidays, twenty minutes away. Christmas and animals, both on your lists, with a cash bar on weekends."
+   "why": "The zoo lit for the holidays, twenty minutes away. Christmas and animals, both on your lists. Closed Dec 24, 25 and 31."
   },
   {
-   "title": "For the Love of Glen: a Glen Hansard tribute",
-   "tag": "One-night benefit",
-   "why": "A one-night Largo benefit of Glen Hansard songs with very special guests, in a 280-seat room with no phones."
+   "title": "Horribly Funny: New Year’s Eve at the Comedy Store",
+   "tag": "New Year’s Eve",
+   "why": "New Year’s Eve is on Emily’s list and the Store is one of her clubs: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt. The 7 PM show is down to low tickets."
   },
   {
    "title": "Swiss Winter Village on the Santa Monica Pier",
    "tag": "Christmas by the sea",
-   "why": "Christmas on the pier at Emily’s favorite beach town: skating, fondue and the ocean, through Jan 3."
+   "why": "Christmas on the pier at Emily’s favorite beach town: skating, fondue and the ocean, through Jan 3. Bring layers this week."
   },
   {
-   "title": "The Comedy Store Presents: Nikki Glaser, David Spade, Whitney Cummings",
-   "tag": "Comedy",
-   "why": "Three big names on tonight’s Main Room bill, and the Store shows 14 tickets left."
+   "title": "For the Love of Glen: a Glen Hansard tribute",
+   "tag": "One-night benefit",
+   "why": "A one-night Largo benefit of Glen Hansard songs with very special guests, in a 280-seat room with no phones.",
+   "spare": true
   },
   {
-   "title": "The Comedy Store Presents: Iliza Shlesinger, Nikki Glaser, Marc Maron, Jay Leno",
-   "tag": "Comedy",
-   "why": "Four headliners on one Monday bill in the dead week between the holidays."
-  },
-  {
-   "title": "Sarah Silverman and Friends",
-   "tag": "Comedy",
-   "why": "Sarah Silverman workshopping with Atsuko Okatsuka and a very special guest, in Largo’s small room tonight."
-  },
-  {
-   "title": "EquestFest: the Rose Parade horses, up close",
-   "tag": "Horses, 15 min away",
-   "why": "Horses are on Emily’s Animals list: the parade’s drill teams and trick riders rehearse in Burbank three days before New Year’s.",
+   "title": "Guided bird walk at King Gillette Ranch",
+   "tag": "Saturday morning walk",
+   "why": "A docent-led morning among the oaks twenty minutes away, from the Encino hiking group you joined.",
    "spare": true
   },
   {
    "title": "A Very Jewish Christmas: Marc Maron, Moshe Kasher, Frankie Quiñones",
    "tag": "Christmas-night comedy",
    "why": "The Christmas-night tradition in the Main Room, and the Store flags low tickets.",
-   "spare": true
-  },
-  {
-   "title": "Floatfest: the Rose Parade floats up close",
-   "tag": "New Year’s Day",
-   "why": "The floats parked in a row the afternoon after the parade: flowers, seeds and no 4 AM curb.",
    "spare": true
   }
  ],
@@ -90,16 +90,16 @@
    "wk": "w7",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · from 3 PM weekdays, noon weekends, to Jan 3",
+   "when": "Tue Dec 22 · noon–10 PM daily, to Jan 3",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
-   "price": "$23 with skates",
+   "price": "$23.32 with skates",
    "ok": true,
-   "why": "A holiday-only outdoor rink downtown (runs to Jan 3). Weekend sessions start at noon; weeknights from 3 PM.",
+   "why": "A holiday-only outdoor rink downtown, open noon to 10 PM every day through Jan 3. If weather cancels a session, the ticket works for any other session this season.",
    "url": "https://holidayicerinkdowntownla.com/ice-skating-downtown-la/",
    "valley": false,
    "end": "2027-01-03",
@@ -120,16 +120,16 @@
    "wk": "w7",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · daily to Jan 3",
+   "when": "Tue Dec 22 · 3–9 PM, daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
-   "price": "$15.90 adults",
+   "price": "From $9.90",
    "ok": true,
-   "why": "A Christmas market of 60-plus chalets with raclette and a little rink, out on the pier. Christmas and Santa Monica are both on your lists, and it runs to Jan 3.",
+   "why": "A Christmas market of 60-plus chalets with raclette and a little rink, out on the pier. Christmas and Santa Monica are both on your lists. It runs rain or shine, and it’s cold and windy by the water this week, so bring layers.",
    "url": "https://feverup.com/m/713749",
    "valley": false,
    "names": [],
@@ -153,10 +153,10 @@
    "wk": "w7",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · evenings, timed entry (to Jan 9)",
+   "when": "Tue Dec 22 · evenings, timed entry (to Jan 9)",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -186,16 +186,16 @@
    "wk": "w7",
    "cat": "pets",
    "title": "L.A. Zoo Lights",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · after dark (nightly through Jan 10)",
+   "when": "Tue Dec 22 · after dark (select nights to Jan 10)",
    "venue": "Los Angeles Zoo",
    "hood": "Griffith Park",
    "drive": "~20 min",
    "price": "From $19",
    "ok": true,
-   "why": "The zoo lit up for the holidays, with a cash bar on weekends. Animals and Christmas in one night, twenty minutes away. Open most nights to Jan 10 (closed Dec 7 and Dec 14–16).",
+   "why": "The zoo lit up for the holidays, with a cash bar on weekends. Animals and Christmas in one night, twenty minutes away. Closed Dec 24, 25 and 31, so go before Christmas Eve or from Dec 26.",
    "url": "https://lazoo.org/plan-your-visit/special-experiences/zoolights",
    "valley": false,
    "names": [],
@@ -245,15 +245,15 @@
    "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
    "cat": "museum",
    "title": "Roberto Gil de Montes: Water Drops on Burning Rocks",
-   "when": "Mon Dec 21 · on view to Jun 20",
+   "when": "Tue Dec 22 · on view to Jun 20",
    "venue": "LACMA",
    "hood": "Miracle Mile",
    "why": "Dreamlike, color-soaked paintings from a Mexican-born LA artist, in LACMA's first big survey of his work. An easy add before a nice dinner on the Miracle Mile.",
    "url": "https://www.lacma.org/art/exhibition/roberto-gil-de-montes-water-drops-burning-rocks",
    "ok": true,
    "wk": "w7",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "end": "2027-06-20",
    "drive": "~25 min",
@@ -265,24 +265,23 @@
     "e": 1
    },
    "discover": true,
-   "discoverWhy": "Nothing in your profile points here, but a big survey of an LA painter who mixes Mexican folk symbols with dreamlike landscapes opens at LACMA that Sunday, and opening week is the calm time to see it.",
+   "discoverWhy": "Nothing in your profile points here, but this is a big survey of an LA painter who mixes Mexican folk symbols with dreamlike landscapes, and it’s an easy indoor plan in a cold, windy week.",
    "midweek": true
   },
   {
    "wk": "w7",
    "cat": "holiday",
    "title": "Las Posadas on Olvera Street",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "end": "2026-12-24",
-   "when": "Mon Dec 21 · 6:30 PM (nightly through Dec 24)",
+   "when": "Tue Dec 22 · 6:30 PM (nightly through Dec 24)",
    "venue": "Olvera Street, by the Avila Adobe",
    "hood": "DTLA",
    "drive": "~30 min",
    "price": "Free",
    "ok": true,
-   "find": true,
    "why": "A candlelit procession through Olvera Street, nine nights running, with Christmas songs in Spanish, then free pan dulce and champurrado for everyone. Procession starts 7:15 PM.",
    "url": "https://www.olveraevents.com/olvera-street-las-posadas",
    "match": {
@@ -333,17 +332,17 @@
   {
    "wk": "w7",
    "cat": "outdoors",
-   "title": "WeHo Winter Ice Rink opens",
-   "day": "MON",
-   "d": "21",
+   "title": "WeHo Winter Ice Rink",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · from 4 PM weekdays, noon weekends, to Jan 3",
+   "when": "Tue Dec 22 · from 4 PM weekdays, noon weekends, to Jan 3",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
    "price": "TBC",
    "ok": false,
-   "why": "A holiday-only outdoor rink, closer than downtown’s, opening Friday with a grand-opening ceremony and the Rainbow District Winter Market (4–9 PM). Runs daily to Jan 3. (Weekday hours from a roundup; the rink’s page doesn’t list them yet.)",
+   "why": "A holiday-only outdoor rink, closer than downtown’s, on the Great Lawn in West Hollywood Park. Runs daily to Jan 3. (Weekday hours come from a roundup; the rink’s page doesn’t list them yet.)",
    "url": "https://wehoicerink.simpletix.com",
    "valley": false,
    "end": "2027-01-03",
@@ -359,33 +358,6 @@
    "new": "2026-12-09",
    "id": "w4-weho-winter-ice-rink-opens",
    "midweek": true
-  },
-  {
-   "cat": "comedy",
-   "title": "Sarah Silverman and Friends",
-   "when": "Mon Dec 21 · 8 PM",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "why": "Sarah Silverman working out new material in Largo’s 280-seat room, the Monday before Christmas. No phones, no drink minimum.",
-   "url": "https://wl.eventim.us/event/sarah-silverman-and-friends/713623?afflky=LargoAtTheCoronet",
-   "ok": true,
-   "midweek": true,
-   "names": [
-    "Sarah Silverman"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "new": "2026-12-07",
-   "id": "later-2026-12-21-sarah-silverman-and-friends",
-   "day": "MON",
-   "d": "21",
-   "mon": "DEC",
-   "wk": "w7",
-   "price": "$40",
-   "valley": false
   },
   {
    "cat": "music",
@@ -443,37 +415,6 @@
     "h": 1,
     "e": 1
    },
-   "new": "2026-12-14"
-  },
-  {
-   "cat": "comedy",
-   "title": "The Comedy Store Presents: Nikki Glaser, David Spade, Whitney Cummings",
-   "venue": "The Comedy Store, Main Room",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Three big names on one Monday Main Room bill the week of Christmas, and the Store already flags low tickets.",
-   "url": "https://thecomedystore.com/calendar/show/4608/2026-12-21t200000-0800-the-comedy-store-presents",
-   "valley": false,
-   "limited": true,
-   "names": [
-    "Nikki Glaser",
-    "David Spade",
-    "Whitney Cummings",
-    "Shapel Lacey"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "day": "MON",
-   "d": "21",
-   "mon": "DEC",
-   "wk": "w7",
-   "when": "Mon Dec 21 · 8 PM",
-   "midweek": true,
-   "id": "w7-the-comedy-store-presents-nikki-glaser-david-spade-whitney-cummings",
    "new": "2026-12-14"
   },
   {
@@ -547,17 +488,17 @@
    "wk": "w7",
    "cat": "museum",
    "title": "Hidden Worlds: The Films of LAIKA",
-   "day": "MON",
-   "d": "21",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Mon Dec 21 · 10 AM–6 PM (closed Tuesdays; runs to Sep 9)",
+   "when": "Wed Dec 23 · 10 AM–6 PM (closed Tuesdays; runs to Sep 9)",
    "end": "2027-09-09",
    "venue": "Academy Museum of Motion Pictures",
    "hood": "Miracle Mile",
    "drive": "~25 min",
    "price": "Free with museum admission",
    "ok": true,
-   "why": "The Academy Museum’s new big show, opened Dec 12: the real puppets, sets and props from Coraline, ParaNorman, Kubo and the Two Strings and more. First weekend after the opening crowds, and a good rainy-day pairing with dinner on the Miracle Mile.",
+   "why": "The Academy Museum’s big new show: the real puppets, sets and props from Coraline, ParaNorman, Kubo and the Two Strings and more. A warm indoor plan in a cold week, with dinner on the Miracle Mile after.",
    "url": "https://www.academymuseum.org/exhibitions/hidden-worlds-the-films-of-laika",
    "valley": false,
    "names": [],
@@ -571,47 +512,12 @@
   },
   {
    "wk": "w7",
-   "cat": "comedy",
-   "title": "Tonight at the Improv: Nikki Glaser, Anthony Jeselnik, Jay Leno",
-   "day": "MON",
-   "d": "21",
-   "mon": "DEC",
-   "when": "Mon Dec 21 · 7:15 PM",
-   "venue": "Hollywood Improv, Main Room",
-   "hood": "Melrose",
-   "drive": "~25 min",
-   "price": "TBC",
-   "ok": true,
-   "why": "Anthony Jeselnik a month before the Palahniuk talk you hearted, on a Main Room bill with Nikki Glaser and Jay Leno.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+anthony+jeselnik%2c+jay+leno%2c+brian+monarch+and+very+special+guests/14430074/",
-   "valley": false,
-   "names": [
-    "Anthony Jeselnik",
-    "Nikki Glaser",
-    "Jay Leno",
-    "Brian Monarch"
-   ],
-   "new": "2026-12-16",
-   "midweek": true,
-   "match": {
-    "t": "like",
-    "n": 2,
-    "why": "You hearted Chuck Palahniuk with Anthony Jeselnik (Jan 20); this is Jeselnik’s own set.",
-    "src": "Your hearts: Anthony Jeselnik"
-   },
-   "guess": {
-    "e": 1
-   },
-   "id": "w7-tonight-at-the-improv-nikki-glaser-anthony-jeselnik-jay-leno"
-  },
-  {
-   "wk": "w7",
    "cat": "outdoors",
    "title": "Frost on Fifth ice rink",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
-   "when": "Mon Dec 21 · from 3 PM weekdays, noon weekends, to Jan 18",
+   "when": "Tue Dec 22 · from 3 PM weekdays, noon weekends and holidays, to Jan 18",
    "venue": "Frost on Fifth, 1324 5th St",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -650,7 +556,7 @@
    "drive": "~15 min",
    "price": "TBC (sign up on burbankparks.com)",
    "ok": true,
-   "why": "A staff-led night hike up to “the view” over the Valley, fifteen minutes from home, two nights before Christmas. Bring a headlamp; Burbank asks you to sign up and call to confirm the start time.",
+   "why": "A staff-led night hike up to “the view” over the Valley, fifteen minutes from home, on the night of the Cold Moon, the biggest supermoon of 2026. It will be cold (upper 30s to 40s), so layer up; sign up first and call to confirm.",
    "url": "https://www.burbankca.gov/calendar/-/calendar/event/4426753/0",
    "valley": true,
    "find": true,
@@ -659,8 +565,8 @@
    "new": "2026-12-17",
    "match": {
     "t": "liked",
-    "why": "Hiking is on your Love doing list.",
-    "src": "Activities: Hiking"
+    "why": "Hiking and stargazing are both on your Love doing list.",
+    "src": "Activities: Hiking, Stargazing"
    },
    "ematch": {
     "t": "liked",
@@ -747,7 +653,7 @@
    "ok": true,
    "limited": true,
    "why": "The Christmas-night tradition in the Main Room: Marc Maron, Moshe Kasher, Frankie Quiñones and Taylor Williamson. The best thing on in a quiet holiday weekend, and the Store already flags low tickets.",
-   "url": "https://thecomedystore.com/calendar/by-month/2026-12",
+   "url": "https://thecomedystore.com/calendar/show/3447/2026-12-25t193000-0800-a-very-jewish-christmas",
    "valley": false,
    "names": [
     "Marc Maron",
@@ -894,9 +800,7 @@
     "why": "Hiking is on your Love doing list, and stargazing too.",
     "src": "Activities: Hiking"
    },
-   "guess": {
-    "e": 1
-   },
+   "guess": {},
    "names": [],
    "find": true,
    "new": "2026-12-10",
@@ -904,7 +808,12 @@
    "wk": "w10",
    "day": "FRI",
    "d": "1",
-   "mon": "JAN"
+   "mon": "JAN",
+   "ematch": {
+    "t": "liked",
+    "why": "Hiking is on her Love doing list.",
+    "src": "Activities: Hiking"
+   }
   },
   {
    "wk": "w9",
@@ -949,7 +858,7 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Ring in 2027 at the Store: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt on both shows, Arsenio Hall early and Iliza Shlesinger late. The 7 PM show gets you home by midnight.",
+   "why": "Ring in 2027 at the Store: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt on both shows, Arsenio Hall early and Iliza Shlesinger late. The Store now flags low tickets for the 7 PM show, the one that gets you home by midnight.",
    "url": "https://thecomedystore.com/calendar/day-at-a-glance/2026-12-31",
    "names": [
     "Nikki Glaser",
@@ -968,7 +877,8 @@
     "h": 3
    },
    "new": "2026-12-21",
-   "id": "w9-horribly-funny-new-year-s-eve-at-the-comedy-store"
+   "id": "w9-horribly-funny-new-year-s-eve-at-the-comedy-store",
+   "limited": true
   },
   {
    "wk": "w9",
@@ -1131,7 +1041,7 @@
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "Sat Dec 26 · 9:45 PM (more Lab shows Dec 27–29 and into January)",
+   "when": "Sat Dec 26 · 9:45 PM (more Lab shows this week, Dec 27–29 and into January)",
    "venue": "Hollywood Improv, The Lab",
    "hood": "Melrose",
    "drive": "~25 min",
@@ -1150,16 +1060,331 @@
    ],
    "new": "2026-12-06",
    "id": "w4-deon-cole-does-this-work"
+  },
+  {
+   "wk": "w7",
+   "cat": "fitness",
+   "title": "Be the Light: a free sound bath in NoHo",
+   "day": "WED",
+   "d": "23",
+   "mon": "DEC",
+   "when": "Wed Dec 23 · 7–8 PM",
+   "venue": "NoHo Oneness Center, 6161 Whitsett Ave",
+   "hood": "North Hollywood",
+   "drive": "~15 min",
+   "price": "Free",
+   "ok": false,
+   "valley": true,
+   "find": true,
+   "midweek": true,
+   "why": "Sound baths are on your list, and this one is a free, hour-long year-end reset fifteen minutes away. Found on SFV Local; the center’s own site doesn’t show it yet, so check before you go.",
+   "url": "https://www.nhcrs.org/",
+   "match": {
+    "t": "liked",
+    "why": "Meditation and sound baths are on your Health & fitness list.",
+    "src": "Taste Profile · Health & fitness: Meditation and sound baths"
+   },
+   "guess": {
+    "e": 1
+   },
+   "names": [],
+   "new": "2026-12-22",
+   "id": "w7-be-the-light-a-free-sound-bath-in-noho"
+  },
+  {
+   "wk": "w7",
+   "cat": "food",
+   "title": "Christmas Eve tasting at Crudo e Nudo",
+   "day": "THU",
+   "d": "24",
+   "mon": "DEC",
+   "when": "Thu Dec 24 · dinner, time TBC",
+   "venue": "Crudo e Nudo, 2724 Main St",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "$95 (7 courses)",
+   "ok": false,
+   "midweek": true,
+   "why": "A seven-course seafood tasting at a tiny Italian crudo bar near the beach: tasting menus for you, Italian and Santa Monica for Emily. We Like LA lists it; the restaurant’s site doesn’t show the holiday menu, so call 310-310-2120 to book.",
+   "url": "https://www.crudoenudo.com/",
+   "match": {
+    "t": "liked",
+    "why": "Tasting menus are on your Food & drink list.",
+    "src": "Taste Profile · Food & drink: Tasting menus"
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "Italian is on her Food & drink list, and Santa Monica is one of her beaches.",
+    "src": "Taste Profile · Food & drink: Italian"
+   },
+   "valley": false,
+   "names": [],
+   "guess": {},
+   "new": "2026-12-22",
+   "id": "w7-christmas-eve-tasting-at-crudo-e-nudo"
+  },
+  {
+   "wk": "w8",
+   "cat": "pets",
+   "title": "Kitten Rescue cat adoption in Sherman Oaks",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "Sat Dec 26 · 12–3 PM",
+   "venue": "PetSmart, 13720 Riverside Dr",
+   "hood": "Sherman Oaks",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": false,
+   "valley": true,
+   "find": true,
+   "why": "Cats are on both your Animals lists, and this is five minutes from home. Kitten Rescue is there Saturdays; its page doesn’t say whether the day after Christmas is on, so check first.",
+   "url": "https://kittenrescue.org/weekly-adoption-events",
+   "match": {
+    "t": "liked",
+    "why": "Cats are on your Animals list.",
+    "src": "Taste Profile · Animals: Cats"
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "Cats are on her Animals list.",
+    "src": "Taste Profile · Animals: Cats"
+   },
+   "names": [],
+   "guess": {},
+   "new": "2026-12-22",
+   "id": "w8-kitten-rescue-cat-adoption-in-sherman-oaks"
+  },
+  {
+   "wk": "w8",
+   "cat": "museum",
+   "title": "Small Wonders art show & sale (final days)",
+   "id": "w2-small-wonders-art-show-sale",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "end": "2027-01-03",
+   "when": "Sat Dec 26 · 12–5 PM (also Sun Dec 27, Sat Jan 2, Sun Jan 3)",
+   "venue": "Mag Park Studio, 3108 W Magnolia Blvd",
+   "hood": "Burbank",
+   "drive": "~15 min",
+   "price": "Free to browse",
+   "ok": true,
+   "valley": true,
+   "find": true,
+   "why": "You hearted this when it opened, and it closes Jan 3: more than 180 small original works, each under $250, on Magnolia Park’s main strip. Closed Christmas Day and New Year’s Day.",
+   "url": "https://magparkstudio.com/small-wonders-2026",
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "names": [],
+   "new": "2026-12-22"
+  },
+  {
+   "wk": "w9",
+   "cat": "comedy",
+   "title": "Tonight at the Improv: Sebastian Maniscalco, Nikki Glaser, David Spade, Jay Leno",
+   "day": "TUE",
+   "d": "29",
+   "mon": "DEC",
+   "when": "Tue Dec 29 · 7:30 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "midweek": true,
+   "why": "Sebastian Maniscalco a week after his Dec 22 set, with an even stronger bill: Nikki Glaser, David Spade and Jay Leno in the Improv’s main room.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+sebastian+maniscalco%2c+nikki+glaser%2c+david+spade%2c+jay+leno%2c+brian+monarch%2c+julia+jasunas+and+more+tbd/14390474/",
+   "names": [
+    "Sebastian Maniscalco",
+    "Nikki Glaser",
+    "David Spade",
+    "Jay Leno"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "valley": false,
+   "new": "2026-12-22",
+   "id": "w9-tonight-at-the-improv-sebastian-maniscalco-nikki-glaser-david-spade-jay-leno"
+  },
+  {
+   "wk": "w9",
+   "cat": "comedy",
+   "title": "New Year’s Eve Countdown Comedy Bash at the Laugh Factory",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "when": "Thu Dec 31 · 7 PM and 10:30 PM",
+   "venue": "Laugh Factory Hollywood",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "midweek": true,
+   "why": "The backup if the Comedy Store sells out: Nikki Glaser, Dane Cook, Patton Oswalt and Tony Rock at 7 PM, with Moshe Kasher and Natasha Leggero on the late show. The Laugh Factory is one of Emily’s clubs.",
+   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2003936613355",
+   "names": [
+    "Nikki Glaser",
+    "Dane Cook",
+    "Patton Oswalt",
+    "Tony Rock",
+    "Moshe Kasher",
+    "Natasha Leggero"
+   ],
+   "guess": {
+    "h": 3
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "New Year’s Eve is one of her holidays, at a club on her favorites list.",
+    "src": "Taste Profile · Holidays: New Year’s Eve"
+   },
+   "valley": false,
+   "new": "2026-12-22",
+   "id": "w9-new-year-s-eve-countdown-comedy-bash-at-the-laugh-factory"
+  },
+  {
+   "wk": "w9",
+   "cat": "music",
+   "title": "Yacht Rock New Year’s Eve with Christopher Cross",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "when": "Thu Dec 31 · 7 PM (lobby party 6 PM)",
+   "venue": "Walt Disney Concert Hall",
+   "hood": "DTLA",
+   "drive": "~30 min",
+   "price": "From $112",
+   "ok": true,
+   "midweek": true,
+   "why": "Christopher Cross with the full Pacific Jazz Orchestra in the best-sounding room in LA: Emily’s K-Earth oldies with strings. Free champagne for the first 350 people at 6 PM, and you’re out by about 9.",
+   "url": "https://www.laphil.com/events/instances/a7cmq0ay/2026-12-31/a-yacht-rock-nye-with-christopher-cross",
+   "names": [
+    "Christopher Cross"
+   ],
+   "guess": {
+    "h": 1
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "New Year’s Eve is one of her holidays, and this is soft-rock radio right next to her K-Earth 101 oldies.",
+    "src": "Taste Profile · Holidays: New Year’s Eve; Music: K-Earth 101 oldies"
+   },
+   "spotify": {
+    "song": "Arthur's Theme (Best That You Can Do)",
+    "artist": "Christopher Cross",
+    "url": "https://open.spotify.com/track/5fnOrhQ4KgT5irGCjIccGH",
+    "src": "top"
+   },
+   "valley": false,
+   "new": "2026-12-22",
+   "id": "w9-yacht-rock-new-year-s-eve-with-christopher-cross"
+  },
+  {
+   "wk": "w9",
+   "cat": "holiday",
+   "title": "Marina del Rey New Year’s Eve fireworks and Glow Party",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "when": "Thu Dec 31 · 7 PM–midnight (fireworks 11:59 PM)",
+   "venue": "Burton Chace Park, 13650 Mindanao Way",
+   "hood": "Marina del Rey",
+   "drive": "~35 min",
+   "price": "Free (RSVP) · parking $11–$20",
+   "ok": true,
+   "midweek": true,
+   "why": "New Year’s Eve by the water for Emily: a free party with music and food trucks at the harbor, then fireworks over the boats at midnight. RSVP on Eventbrite from the county’s page.",
+   "url": "https://beaches.lacounty.gov/?p=26386",
+   "guess": {
+    "h": 1
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "New Year’s Eve is one of her holidays, with food trucks and the water, both on her lists.",
+    "src": "Taste Profile · Holidays: New Year’s Eve; Food & drink: Food trucks"
+   },
+   "valley": false,
+   "names": [],
+   "new": "2026-12-22",
+   "id": "w9-marina-del-rey-new-year-s-eve-fireworks-and-glow-party"
+  },
+  {
+   "wk": "w10",
+   "cat": "outdoors",
+   "title": "Guided bird walk at King Gillette Ranch",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Sat Jan 2 · 8:30–10:30 AM",
+   "venue": "King Gillette Ranch Visitor Center (meet at the flagpole)",
+   "hood": "Calabasas",
+   "drive": "~20 min",
+   "price": "Free",
+   "ok": true,
+   "find": true,
+   "why": "A slow Saturday morning walk through oaks and meadows with a Malibu Creek docent who knows the birds, from the Encino hiking group you joined.",
+   "url": "https://www.meetup.com/a-guided-walk-in-the-woods/events/317828742/",
+   "match": {
+    "t": "like",
+    "n": 2,
+    "why": "A guided nature walk, close to the hiking on your Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "A guided nature walk, close to the hiking on her Love doing list.",
+    "src": "Activities: Hiking"
+   },
+   "valley": false,
+   "names": [],
+   "guess": {},
+   "new": "2026-12-22",
+   "id": "w10-guided-bird-walk-at-king-gillette-ranch"
+  },
+  {
+   "wk": "w10",
+   "cat": "film",
+   "title": "Minotaur: Q&A with director Andrey Zvyagintsev",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Sat Jan 2 · 3 PM",
+   "venue": "Laemmle NoHo 7",
+   "hood": "North Hollywood",
+   "drive": "~15 min",
+   "price": "TBC",
+   "ok": true,
+   "valley": true,
+   "oneoff": true,
+   "find": true,
+   "discover": true,
+   "why": "The Russian director behind Leviathan and Loveless in person after a matinee of his new drama, set in the first months of the Ukraine war. One screening only, fifteen minutes away.",
+   "discoverWhy": "Nothing in your profile points to Russian drama, but a director of this level doing a Q&A in North Hollywood is rare, and it’s an easy Saturday matinee.",
+   "url": "https://www.laemmle.com/film/minotaur",
+   "names": [
+    "Andrey Zvyagintsev"
+   ],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-22",
+   "id": "w10-minotaur-q-a-with-director-andrey-zvyagintsev"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date. His 2027 run starts in Las Vegas, Fri–Sat Feb 5–6 at the Encore Theater at Wynn, about 4 hours away. Shane Gillis, Geoffrey Asmus, Pete Holmes, Jeff Arcuri: nothing new for LA.</li>\n<li><b>Dune: Part Three</b> opened Dec 18 and wasn’t on the site until today. It’s now the top movie pick; Cliff Booth comes off the picks since you booked it Dec 5.</li>\n<li><b>Still going fast:</b> tonight’s Comedy Store bill (14 tickets left) and Marc Maron’s Christmas-night show both flag low tickets. Sammy Obeid at the Store Dec 29 sold out (no card).</li>\n<li><b>New Year’s Eve logistics:</b> Metro is free on NYE, the easy way to Grand Park. On Jan 1 Pasadena closes Colorado Blvd and nearby streets for the parade until early afternoon; Floatfest tickets are sold online only.</li>\n<li><b>Music is dark for the holidays:</b> the Troubadour is closed through Dec 27 and the Bellwether’s next show is Jan 9, so concert picks pick up again in January.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date in today’s search. His 2027 run starts in Las Vegas in February. Shane Gillis, Geoffrey Asmus, Jeff Arcuri: nothing new for LA. Pete Holmes is still Jan 6 at Largo.</li>\n<li><b>Weather:</b> strong northwest winds and light rain today, then highs in the 50s and low 60s and nights in the upper 30s and 40s. High surf and very high tides are forecast around Christmas, so keep off the sand and check before any outdoor plan. It warms up slightly by the weekend.</li>\n<li><b>Changed:</b> the Comedy Store’s 7 PM New Year’s Eve show now flags low tickets. Tig Has Friends moved to Mon Feb 1 on Largo’s calendar. Paper Tiger has left Laemmle NoHo, so it’s off the movie picks.</li>\n<li><b>Closed days:</b> Zoo Lights is dark Dec 24, 25 and 31. The Getty Center is closed Christmas Day and New Year’s Day.</li>\n<li><b>New Year’s logistics:</b> Metro is free on New Year’s Eve, the easy way to Grand Park or Disney Hall. On Jan 1 Pasadena closes Colorado Blvd and nearby streets until early afternoon; Floatfest tickets are sold online only.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA (no post for this week yet), Secret LA (still the Dec 18–20 page), TimeOut (weekend page plus its New Year’s Eve guide), LAMag (New Year’s Eve guide), Discover LA (week-ahead page). Comedy: The Comedy Store (December and January), Hollywood Improv, Largo, Dynasty Typewriter. Music: The Bellwether, Troubadour (closed through Dec 27), Lodge Room, Grimy Goods. Museums: Getty. Movies: New Beverly, Vista. Grand Park, Visit Pasadena. Newsletters (email). Bill Burr and tracked-comic search.</p><p><b>Not reached:</b> Reddit (no screenshots this week), Ticketmaster, DICE (bot check), the Philosophical Research Society events page (no listings). <b>Not re-read today:</b> Laugh Factory, UCB, Flappers, The Starlight, DoLA, Wiltern, Palladium, Roxy, LACMA, Broad, MOCA, Hammer, Academy Museum, bookstores (Book Soup, Vroman’s, Skylight, Chevalier’s, The Last Bookstore), animal shelters, beach-city calendars, Meetup calendars, Laemmle. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA (Christmas weekend page), TimeOut (weekend page still Dec 18–20, plus its New Year’s Day guide), DoLA, Discover LA. Comedy: The Comedy Store (December and early January), Hollywood Improv, Laugh Factory, UCB, Largo, Dynasty Typewriter. Music: The Bellwether, Troubadour, Blue Note LA, Hollywood Forever, Grimy Goods. Museums: Getty, The Broad, MOCA, Hammer, LACMA. Movies: Vista, New Beverly, Laemmle NoHo and Encino. Books: Chevalier’s, Live Talks LA. Animals: Kitten Rescue, Amazing Dogs Rescue, Best Friends. LA County Beaches, Solvang, Ventura, Meetup calendars, newsletters (email).</p><p><b>Partly or not reached:</b> Reddit (no screenshots this week), Flappers (old listings), the Wiltern, Hollywood Palladium, Roxy and Academy Museum calendars (loaded blank), American Cinematheque (old listings), LAMag (no event posts), LA Animal Services (old listings), VBAS, Skylight Books and The Last Bookstore (pages wouldn’t load). <b>Not read today:</b> The Starlight, Vroman’s, Book Soup, Lodge Room’s full calendar, My Valley Pass, city beach calendars (search only). Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -1657,6 +1882,35 @@
    "midweek": true
   },
   {
+   "cat": "film",
+   "title": "The Prestige in 70mm: 20th anniversary at the Vista",
+   "date": "2027-01-28",
+   "end": "2027-02-11",
+   "when": "Thu · 3 PM and 7:30 PM",
+   "venue": "Vista Theater",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "price": "TBC",
+   "why": "You gave The Prestige a 9, and Nolan is your most-watched director by far. Two weeks on 70mm at Tarantino’s single screen, with late shows at 11:15 PM Jan 29 and 30.",
+   "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+   "onsale": "On sale",
+   "ok": true,
+   "oneoff": true,
+   "names": [
+    "Christopher Nolan"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "You rated The Prestige a 9, and nine Christopher Nolan films in all.",
+    "src": "IMDb 9: The Prestige"
+   },
+   "guess": {
+    "e": 1
+   },
+   "new": "2026-12-22",
+   "id": "later-2027-01-28-the-prestige-in-70mm-at-the-vista"
+  },
+  {
    "id": "later-2027-01-29-atsuko-okatsuka",
    "cat": "comedy",
    "title": "Atsuko Okatsuka",
@@ -1703,7 +1957,7 @@
    "hood": "Beverly Grove",
    "drive": "~25 min",
    "price": "$40",
-   "why": "Megan Mullally’s song-and-dance duo in a 280-seat room, with Nick Offerman as the special guest.",
+   "why": "Megan Mullally’s song-and-dance duo in a 280-seat room, with Nick Offerman as the special guest. Largo has added a second night, Sun Jan 31.",
    "url": "https://wl.seetickets.us/event/megan-mullally-and-her-band-nancy-and-beth/707599?afflky=LargoAtTheCoronet",
    "ok": true,
    "names": [
@@ -1721,7 +1975,8 @@
     "artist": "Nancy And Beth",
     "url": "https://open.spotify.com/track/2DR5aHDKCnXUAO9Wo29zii",
     "src": "top"
-   }
+   },
+   "end": "2027-01-31"
   },
   {
    "cat": "comedy",
@@ -1741,11 +1996,12 @@
    ],
    "new": "2026-12-06",
    "id": "w4-tig-has-friends",
-   "date": "2027-01-31",
-   "when": "Sun · 8 PM (doors 7)",
+   "date": "2027-02-01",
+   "when": "Mon · 8 PM (doors 7)",
    "url": "https://wl.seetickets.us/event/tig-has-friends-moved-from-1211/696628?afflky=LargoAtTheCoronet",
    "why": "Tig Notaro’s own Largo night, moved here from Dec 11. She brings friends up unannounced; a 280-seat room, no phones. $40.",
-   "onsale": "On sale"
+   "onsale": "On sale",
+   "midweek": true
   },
   {
    "id": "later-2027-02-04-mark-lonow-with-paula-poundstone",
@@ -2887,6 +3143,14 @@
   },
   {
    "team": "lakers",
+   "date": "2026-12-29",
+   "opp": "Houston Rockets",
+   "time": "7:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
+  },
+  {
+   "team": "lakers",
    "date": "2027-01-07",
    "opp": "Boston Celtics",
    "time": "TBD",
@@ -3709,7 +3973,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "through": "2027-01-03",
   "theaters": [
    {
@@ -3958,39 +4222,6 @@
     "yt": "RjEZaUBbUvU"
    },
    {
-    "id": "you-can-see-everything",
-    "title": "You Can See Everything",
-    "short": "You Can See Everything",
-    "year": "2026",
-    "dir": "Nathan Fielder & Lance Oppenheim",
-    "runtime": "2h 55m",
-    "rating": "R",
-    "genre": "documentary",
-    "cast": "Elizabeth Holmes, Nathan Fielder",
-    "tag": "Tech-world doc",
-    "why": "Nathan Fielder follows Elizabeth Holmes through her last 34 days before prison. His deadpan meets Silicon Valley’s biggest flameout, which sits right in your tech-curious lane. It’s nearly three hours, so make it a lazy Sunday matinee 15 minutes away in NoHo.",
-    "url": "https://www.laemmle.com/film/you-can-see-everything",
-    "match": {
-     "t": "liked",
-     "why": "You've already seen it and rated it 9.",
-     "because": [
-      {
-       "who": "You rated it",
-       "role": "Seen",
-       "films": [
-        [
-         "You Can See Everything",
-         9
-        ]
-       ]
-      }
-     ]
-    },
-    "seen": 9,
-    "imdb": "tt45368240",
-    "yt": "HvW_N5p1q44"
-   },
-   {
     "id": "wild-horse-nine",
     "title": "Wild Horse Nine",
     "short": "Wild Horse Nine",
@@ -4037,57 +4268,9 @@
       }
      ]
     },
-    "pick": 3,
+    "pick": 2,
     "imdb": "tt15799564",
     "yt": "kqxuamKxRTo"
-   },
-   {
-    "id": "hateful-eight",
-    "title": "The Hateful Eight (Multiplex Version)",
-    "year": "2015",
-    "dir": "Quentin Tarantino",
-    "runtime": "2h 48m",
-    "rating": "R",
-    "genre": "western",
-    "match": {
-     "t": "might",
-     "why": "Tarantino, whose films you rate 8 to 9 every time, with Samuel L. Jackson from Pulp Fiction. A rare chance to see it on 35mm.",
-     "because": [
-      {
-       "who": "Quentin Tarantino",
-       "role": "Director",
-       "films": [
-        [
-         "Once Upon a Time in Hollywood",
-         9
-        ],
-        [
-         "Pulp Fiction",
-         8
-        ],
-        [
-         "Reservoir Dogs",
-         8
-        ],
-        [
-         "Kill Bill: Vol. 1",
-         8
-        ]
-       ]
-      },
-      {
-       "who": "Samuel L. Jackson",
-       "role": "Star",
-       "films": [
-        [
-         "Pulp Fiction",
-         8
-        ]
-       ]
-      }
-     ]
-    },
-    "imdb": "tt3460252"
    },
    {
     "id": "hunger-games-sunrise",
@@ -4149,52 +4332,6 @@
     "yt": "vyISuWUWcFs"
    },
    {
-    "id": "paper-tiger",
-    "title": "Paper Tiger",
-    "year": "2026",
-    "dir": "James Gray",
-    "runtime": "1h 54m",
-    "rating": "R",
-    "genre": "crime drama",
-    "cast": "Adam Driver, Scarlett Johansson, Miles Teller",
-    "url": "https://www.laemmle.com/film/paper-tiger",
-    "match": {
-     "t": "might",
-     "why": "Miles Teller from Whiplash, your 10, opposite Adam Driver as brothers in over their heads in a James Gray crime drama. Crime and thriller are two of your top genres, like The Departed (9) and Mystic River (8).",
-     "because": [
-      {
-       "who": "Miles Teller",
-       "role": "Star",
-       "films": [
-        [
-         "Whiplash",
-         10
-        ]
-       ]
-      },
-      {
-       "who": "Crime drama",
-       "role": "Theme",
-       "films": [
-        [
-         "The Departed",
-         9
-        ],
-        [
-         "Mystic River",
-         8
-        ]
-       ]
-      }
-     ]
-    },
-    "pick": 2,
-    "tag": "Whiplash’s Miles Teller",
-    "why": "Miles Teller from Whiplash, your 10, and Adam Driver play brothers pulled into a crime they can't control, from James Gray (The Lost City of Z). It's at Laemmle NoHo, 15 minutes away.",
-    "imdb": "tt34385689",
-    "yt": "MLwTyQOhBkw"
-   },
-   {
     "id": "club-kid",
     "title": "Club Kid",
     "year": "2026",
@@ -4218,20 +4355,6 @@
     "cast": "Andrew Scott, Olivia Colman",
     "url": "https://www.laemmle.com/film/elsinore",
     "imdb": "tt37363222"
-   },
-   {
-    "id": "bitter-christmas",
-    "title": "Bitter Christmas",
-    "year": "2026",
-    "dir": "Pedro Almodóvar",
-    "runtime": "1h 51m",
-    "rating": "R",
-    "genre": "drama",
-    "cast": "Bárbara Lennie, Leonardo Sbaraglia",
-    "lang": "Spanish",
-    "url": "https://www.laemmle.com/film/bitter-christmas",
-    "imdb": "tt28088049",
-    "yt": "YTe1-7MVTmg"
    },
    {
     "id": "minotaur",
@@ -4282,92 +4405,6 @@
     "yt": "SVirX5zqK7s"
    },
    {
-    "title": "Black Christmas",
-    "year": "1974",
-    "dir": "Bob Clark",
-    "runtime": "1h 38m",
-    "rating": "R",
-    "genre": "horror",
-    "imdb": "tt0071222",
-    "id": "black-christmas"
-   },
-   {
-    "title": "Elf",
-    "year": "2003",
-    "dir": "Jon Favreau",
-    "runtime": "1h 37m",
-    "rating": "PG",
-    "genre": "comedy",
-    "imdb": "tt0319343",
-    "id": "elf"
-   },
-   {
-    "title": "Tight Lettuce",
-    "year": "2026",
-    "runtime": "",
-    "rating": "",
-    "genre": "comedy",
-    "id": "tight-lettuce"
-   },
-   {
-    "title": "The Lord of the Rings: The Fellowship of the Ring",
-    "year": "2001",
-    "dir": "Peter Jackson",
-    "runtime": "2h 58m",
-    "rating": "PG-13",
-    "genre": "fantasy",
-    "imdb": "tt0120737",
-    "id": "lotr-fellowship"
-   },
-   {
-    "id": "the-shining",
-    "title": "The Shining",
-    "year": "1980",
-    "dir": "Stanley Kubrick",
-    "runtime": "2h 26m",
-    "rating": "R",
-    "genre": "horror",
-    "seen": 9
-   },
-   {
-    "id": "muppet-christmas-carol",
-    "title": "The Muppet Christmas Carol",
-    "year": "1992",
-    "dir": "Brian Henson",
-    "runtime": "1h 25m",
-    "rating": "G",
-    "genre": "family"
-   },
-   {
-    "id": "kill-bill-2",
-    "title": "Kill Bill: Vol. 2",
-    "year": "2004",
-    "dir": "Quentin Tarantino",
-    "runtime": "2h 17m",
-    "rating": "R",
-    "genre": "action",
-    "match": {
-     "t": "might",
-     "why": "Tarantino on 35mm, late night at the Vista. You rated Kill Bill: Vol. 1 an 8.",
-     "because": [
-      {
-       "who": "Quentin Tarantino",
-       "role": "Director",
-       "films": [
-        [
-         "Once Upon a Time in Hollywood",
-         9
-        ],
-        [
-         "Kill Bill: Vol. 1",
-         8
-        ]
-       ]
-      }
-     ]
-    }
-   },
-   {
     "id": "girl-with-the-dragon-tattoo",
     "title": "The Girl with the Dragon Tattoo",
     "short": "Dragon Tattoo",
@@ -4404,63 +4441,87 @@
        ]
       }
      ]
+    },
+    "pick": 3
+   },
+   {
+    "id": "avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "year": "2026",
+    "dir": "Anthony and Joe Russo",
+    "genre": "action",
+    "cast": "Robert Downey Jr., Pedro Pascal, Chris Hemsworth",
+    "url": "https://www.imdb.com/title/tt21357150/",
+    "imdb": "tt21357150"
+   },
+   {
+    "id": "behemoth",
+    "title": "Behemoth!",
+    "year": "2026",
+    "dir": "Tony Gilroy",
+    "genre": "drama",
+    "cast": "Pedro Pascal, Olivia Wilde",
+    "url": "https://www.laemmle.com/theaters/noho-7",
+    "imdb": "tt36415529",
+    "yt": "I6tMFYT9s7E"
+   },
+   {
+    "id": "ink",
+    "title": "Ink",
+    "year": "2026",
+    "dir": "Danny Boyle",
+    "genre": "drama",
+    "cast": "Jack O’Connell, Guy Pearce, Claire Foy",
+    "url": "https://www.laemmle.com/theaters/noho-7",
+    "imdb": "tt37967547",
+    "yt": "_LE1L4Huyys"
+   },
+   {
+    "id": "mr-irrelevant",
+    "title": "Mr. Irrelevant",
+    "year": "2026",
+    "genre": "sports drama",
+    "cast": "David Corenswet, Isabel May, Michael Shannon",
+    "url": "https://www.imdb.com/title/tt30093348/",
+    "imdb": "tt30093348",
+    "yt": "cwVE1qf6Ixs",
+    "when": "Opens Fri Dec 25",
+    "tag": "Opens Christmas Day",
+    "match": {
+     "t": "might",
+     "why": "The true story of John Tuggle, the last pick of the NFL draft. You gave Warrior a 10 and The Fighter an 8, so underdog sports stories land.",
+     "because": [
+      {
+       "who": "Underdog sports story",
+       "role": "Theme",
+       "films": [
+        [
+         "Warrior",
+         10
+        ],
+        [
+         "The Fighter",
+         8
+        ]
+       ]
+      }
+     ]
     }
+   },
+   {
+    "id": "jumanji-open-world",
+    "title": "Jumanji: Open World",
+    "year": "2026",
+    "genre": "adventure",
+    "cast": "Dwayne Johnson, Jack Black, Karen Gillan",
+    "url": "https://www.imdb.com/title/tt26735127/",
+    "imdb": "tt26735127",
+    "when": "Opens Fri Dec 25",
+    "tag": "Opens Christmas Day"
    }
   ],
   "shows": [
    {
-    "film": "club-kid",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "hunger-games-sunrise",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "i-play-rocky",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "paper-tiger",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "wild-horse-nine",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "you-can-see-everything",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "elsinore",
-    "th": "laemmle-noho"
-   },
-   {
-    "film": "bitter-christmas",
-    "th": "laemmle-tc"
-   },
-   {
-    "film": "elsinore",
-    "th": "laemmle-tc"
-   },
-   {
-    "film": "focker-in-law",
-    "th": "laemmle-tc"
-   },
-   {
-    "film": "i-play-rocky",
-    "th": "laemmle-tc"
-   },
-   {
-    "film": "minotaur",
-    "th": "laemmle-tc"
-   },
-   {
-    "film": "wild-horse-nine",
-    "th": "laemmle-tc"
-   },
-   {
     "film": "hunger-games-sunrise",
     "th": "regal-galleria"
    },
@@ -4499,16 +4560,6 @@
    {
     "film": "hexed",
     "th": "amc-citywalk"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-21",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/schedule/"
    },
    {
     "film": "cliff-booth",
@@ -4613,17 +4664,6 @@
    {
     "film": "cliff-booth",
     "th": "vista",
-    "date": "2026-12-21",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
     "date": "2026-12-22",
     "times": [
      "3 PM",
@@ -4704,9 +4744,96 @@
    {
     "film": "dune-part-three",
     "th": "amc-citywalk"
+   },
+   {
+    "film": "avengers-doomsday",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "behemoth",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "club-kid",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "dune-part-three",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "elsinore",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "ink",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "wild-horse-nine",
+    "th": "laemmle-noho"
+   },
+   {
+    "film": "dune-part-three",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "elsinore",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "cliff-booth",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "ink",
+    "th": "laemmle-tc"
+   },
+   {
+    "film": "avengers-doomsday",
+    "th": "regal-galleria"
+   },
+   {
+    "film": "avengers-doomsday",
+    "th": "amc-citywalk"
+   },
+   {
+    "film": "mr-irrelevant",
+    "th": "regal-galleria",
+    "tag": "Opens Dec 25"
+   },
+   {
+    "film": "mr-irrelevant",
+    "th": "amc-citywalk",
+    "tag": "Opens Dec 25"
+   },
+   {
+    "film": "jumanji-open-world",
+    "th": "regal-galleria",
+    "tag": "Opens Dec 25"
+   },
+   {
+    "film": "jumanji-open-world",
+    "th": "amc-citywalk",
+    "tag": "Opens Dec 25"
+   },
+   {
+    "film": "minotaur",
+    "th": "laemmle-noho",
+    "date": "2027-01-02",
+    "times": [
+     "3 PM"
+    ],
+    "tag": "Q&A",
+    "note": "Q&A with director Andrey Zvyagintsev after the 3 PM show.",
+    "url": "https://www.laemmle.com/film/minotaur"
    }
   ],
-  "note": "New Beverly and the Vista (Veezi session list) re-read Mon Dec 21; the New Bev has posted through Dec 31 and the Vista through Jan 3. Laemmle, Regal and AMC load their times live, so those link out instead. Dune: Part Three opened Dec 18.",
+  "note": "The Vista (Veezi session list), New Beverly and both Laemmle theaters were re-read Tue Dec 22. The New Bev has posted through Dec 31 and the Vista into February. Laemmle, Regal and AMC load their times live, so those link out instead. The American Cinematheque’s page only showed old listings.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -4773,47 +4900,83 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-21",
+  "at": "2026-12-22",
   "ok": [
    "SFV Local",
+   "We Like LA",
    "Discover LA",
    "The Comedy Store",
    "Hollywood Improv",
+   "Laugh Factory",
+   "UCB",
    "Largo",
    "Dynasty Typewriter",
    "The Bellwether",
-   "Lodge Room",
+   "Troubadour",
+   "Hollywood Forever",
    "Getty",
+   "The Broad",
+   "MOCA",
+   "Hammer",
+   "LACMA",
    "New Beverly",
    "Vista Theater",
    "Newsletters (email)"
   ],
   "partly": [
    {
-    "name": "We Like LA",
-    "why": "No post for this week yet; the newest is the Dec 18–20 weekend."
+    "name": "TimeOut LA",
+    "why": "The weekend page still shows Dec 18–20; its New Year’s Day guide was current."
    },
    {
     "name": "Secret Los Angeles",
-    "why": "The weekend page still shows Dec 18–20."
+    "why": "Updated for Christmas weekend, but many entries have no date."
    },
    {
-    "name": "TimeOut LA",
-    "why": "The weekend page still shows Dec 18–20; its New Year’s Eve guide was current."
+    "name": "Do LA",
+    "why": "Only the first page of listings could be read."
    },
    {
     "name": "LAMag",
-    "why": "Only the New Year’s Eve party guide was read."
+    "why": "The feed had no event posts this week."
    },
    {
-    "name": "Troubadour",
-    "why": "Closed for the holidays through Dec 27."
+    "name": "Laemmle",
+    "why": "Films and Q&As read fine; showtimes load live and can’t be read."
    }
   ],
   "failed": [
    {
     "name": "Reddit",
     "why": "No screenshots this week (Reddit blocks automated readers)."
+   },
+   {
+    "name": "Flappers",
+    "why": "The page only showed old listings."
+   },
+   {
+    "name": "The Wiltern",
+    "why": "The calendar loaded blank."
+   },
+   {
+    "name": "Hollywood Palladium",
+    "why": "The calendar loaded blank."
+   },
+   {
+    "name": "The Roxy",
+    "why": "The show list loaded blank."
+   },
+   {
+    "name": "Academy Museum",
+    "why": "The calendar loaded blank."
+   },
+   {
+    "name": "Skylight Books",
+    "why": "The events page wouldn’t load."
+   },
+   {
+    "name": "The Last Bookstore",
+    "why": "The events page wouldn’t load."
    }
   ]
  }
