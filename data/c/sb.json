@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Mon Dec 21, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Tue Dec 22, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
    "id": "w5",
-   "name": "Weeknights (Dec 21–24)",
-   "range": "Mon Dec 21 – Thu Dec 24",
-   "note": "Christmas week: An Irish Christmas at the Lobero Tuesday is the one to plan around, a small local-band holiday show at SOhO the same night, and RENT’s Christmas Eve sing-along."
+   "name": "Weeknights (Dec 22–24)",
+   "range": "Tue Dec 22 – Thu Dec 24",
+   "note": "Tuesday is the full night: An Irish Christmas at the Lobero, a local-band holiday show at SOhO, or the free Living Nativity. RENT has a Christmas Eve sing-along."
   },
   {
    "id": "w6",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "Thin, as expected over Christmas: one stand-up night Saturday and RENT’s closing weekend, plus the zoo lights and Julefest."
+   "note": "Quiet, as expected over Christmas: stand-up Saturday, a drag and comedy night Sunday, and RENT’s closing weekend, plus the zoo lights and Julefest."
   },
   {
    "id": "w7",
    "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve is a Thursday: a disco night with the Symphony, a 20-piece dance party at SOhO, or an early comedy show."
+   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, an early comedy show, a disco night with the Symphony, or a 20-piece dance party at SOhO."
   },
   {
    "id": "w8",
@@ -61,6 +61,11 @@
    "title": "Whatever Forever: New Year’s Eve Time Warp",
    "tag": "NYE dance party",
    "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+."
+  },
+  {
+   "title": "Copenhagen Countdown",
+   "tag": "Early New Year’s",
+   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Rain or shine."
   }
  ],
  "events": [
@@ -68,8 +73,8 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "when": "Nightly through Jan 10 · evening hours",
    "venue": "Santa Barbara Zoo",
@@ -92,8 +97,8 @@
    "wk": "w5",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "when": "Daily · 3–11 PM",
    "venue": "Pearl Social",
@@ -116,8 +121,8 @@
    "wk": "w5",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "when": "Through Sun Jan 3",
    "venue": "Santa Barbara Museum of Art",
@@ -135,7 +140,6 @@
     "Mary Cassatt"
    ],
    "end": "2027-01-03",
-   "limited": true,
    "id": "w1-cassatt-friends-at-sbma",
    "new": "2026-12-04"
   },
@@ -144,8 +148,8 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "MON",
-   "d": "21",
+   "day": "TUE",
+   "d": "22",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -153,7 +157,7 @@
    "drive": "~45 min",
    "price": "Free to wander (some tours ticketed)",
    "ok": true,
-   "why": "The Danish village in full Christmas mode: an hourly light-and-music show in the park, carolers Saturday night, food trucks, and a final makers market Wed Dec 23. An easy day trip over the pass.",
+   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, food trucks on Saturday, and a final makers market Wed Dec 23. An easy day trip over the pass.",
    "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
    "src": "SB Independent",
    "guess": {
@@ -161,7 +165,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-21",
+   "iso": "2026-12-22",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -191,7 +195,6 @@
    ],
    "end": "2026-12-27",
    "iso": "2026-12-22",
-   "limited": true,
    "new": "2026-12-19"
   },
   {
@@ -246,6 +249,57 @@
    "find": true
   },
   {
+   "id": "w5-rubicon-christmas-carol",
+   "wk": "w5",
+   "cat": "stage",
+   "title": "Dickens’ A Christmas Carol: A Ghost Story, with Jefferson Mays",
+   "day": "TUE",
+   "d": "22",
+   "mon": "DEC",
+   "iso": "2026-12-22",
+   "when": "Tue Dec 22 · 7 PM (listings also show Wed Dec 23 and Thu Dec 24, 2 PM)",
+   "venue": "Rubicon Theatre Company",
+   "hood": "Ventura",
+   "drive": "~35 min",
+   "price": "$30–$95",
+   "ok": false,
+   "why": "Tony winner Jefferson Mays plays more than 50 roles, from Scrooge to all three ghosts, in 80 minutes. The theater’s page and the listings disagree on whether it closes Dec 22 or 24, so check before driving down.",
+   "url": "https://rubicontheatre.org/events/a-christmas-carol-a-ghost-story/",
+   "names": [
+    "Jefferson Mays"
+   ],
+   "src": "SB Independent",
+   "new": "2026-12-22",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w5-living-nativity",
+   "wk": "w5",
+   "cat": "holiday",
+   "title": "Living Nativity",
+   "day": "TUE",
+   "d": "22",
+   "mon": "DEC",
+   "iso": "2026-12-22",
+   "when": "Tue Dec 22 · 5:30–7:30 PM",
+   "venue": "First United Methodist Church",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": false,
+   "why": "The last of two evenings: an outdoor nativity with live animals (camels included), hot cider, and a look inside the 1927 sanctuary. The date comes from the Independent; the church’s own page doesn’t show it.",
+   "url": "https://www.independent.com/events/annual-living-nativity",
+   "names": [],
+   "find": true,
+   "src": "SB Independent",
+   "new": "2026-12-22",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
    "names": [],
    "guess": {
     "h": 1
@@ -261,14 +315,13 @@
    "d": "24",
    "mon": "DEC",
    "iso": "2026-12-24",
-   "when": "Thu Dec 24 · 5:30 PM",
+   "when": "Thu Dec 24 · 5:30–7 PM",
    "venue": "Meets at the Downtown Post Office",
    "price": "$58",
    "ok": false,
-   "why": "A one-night haunted walking tour of downtown under the Christmas Eve full moon. From the Independent’s listing; organizer page not checked.",
-   "url": "https://www.independent.com/events/christmas-ghost-hunt-under-a-rare-christmas-eve-supermoon",
+   "why": "A haunted walking tour of downtown under the Christmas Eve supermoon. The organizer runs it on several dates, so pick Dec 24 when you book; the time and price come from the Independent.",
+   "url": "https://www.tickettailor.com/events/soltisproductions/784987",
    "src": "SB Independent",
-   "oneoff": true,
    "find": true
   },
   {
@@ -296,6 +349,33 @@
    "new": "2026-12-14",
    "oneoff": true,
    "find": true
+  },
+  {
+   "id": "w6-comedy-is-a-drag-dec-27",
+   "wk": "w6",
+   "cat": "comedy",
+   "title": "Comedy is a Drag! Holiday Hilarity!",
+   "day": "SUN",
+   "d": "27",
+   "mon": "DEC",
+   "iso": "2026-12-27",
+   "when": "Sun Dec 27 · 7:30–9 PM",
+   "venue": "Wildcat Lounge",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$14–$27",
+   "ok": true,
+   "why": "The holiday edition of a monthly show that mixes drag numbers with stand-up sets, in a downtown bar. The Independent lists it as 21+.",
+   "url": "https://www.simpletix.com/e/comedy-is-a-drag-holiday-hilarity-tickets-304422",
+   "names": [],
+   "find": true,
+   "discover": true,
+   "discoverWhy": "Drag and stand-up on one bill: a local monthly night that’s easy to miss.",
+   "src": "SB Independent",
+   "new": "2026-12-22",
+   "guess": {
+    "h": 1
+   }
   },
   {
    "names": [],
@@ -372,6 +452,31 @@
    "src": "SB Comedy Shows (Speakeasy)",
    "oneoff": true,
    "find": true
+  },
+  {
+   "id": "w7-copenhagen-countdown",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "Copenhagen Countdown",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 2–4 PM, countdown at 3",
+   "venue": "Solvang Park",
+   "hood": "Solvang",
+   "drive": "~45 min",
+   "price": "No price listed",
+   "ok": true,
+   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Rain or shine.",
+   "url": "https://solvangusa.com/solvang-events-calendar/copenhagen-countdown/",
+   "names": [],
+   "oneoff": true,
+   "src": "Solvang (official site)",
+   "new": "2026-12-22",
+   "guess": {
+    "h": 2
+   }
   },
   {
    "names": [],
@@ -459,12 +564,13 @@
    "venue": "Lobero Theatre",
    "hood": "Downtown",
    "why": "Swing revival at full volume. Hard to sit still.",
-   "url": "https://www.independent.com/event-category/music-live/",
-   "src": "SB Independent",
-   "ok": false,
+   "url": "https://www.lobero.org/events/big-bad-voodoo-daddy-2/",
+   "src": "Lobero Theatre",
+   "ok": true,
    "names": [
     "Big Bad Voodoo Daddy"
-   ]
+   ],
+   "price": "$55–$100 (+ fees)"
   },
   {
    "id": "later-2027-01-09-konrad-kono",
@@ -521,6 +627,25 @@
    "names": []
   },
   {
+   "id": "later-2027-01-15-ian-stanley-unrelatable",
+   "cat": "comedy",
+   "title": "Ian Stanley: UNRELATABLE",
+   "date": "2027-01-15",
+   "when": "Fri · 7 PM (also Sat Jan 16, 7 PM)",
+   "venue": "Speakeasy Santa Barbara",
+   "hood": "Lower State",
+   "why": "A touring stand-up’s two-night stop in a small State Street room.",
+   "url": "https://sbcomedyshows.com/shows/ian-stanley-unrelatable-2027-01-15-5de00720-b363-4387-ab24-72e4b79bedf0",
+   "src": "SB Comedy Shows (Speakeasy)",
+   "names": [
+    "Ian Stanley"
+   ],
+   "price": "$25; $35 priority",
+   "ok": true,
+   "new": "2026-12-22",
+   "end": "2027-01-16"
+  },
+  {
    "id": "later-2027-01-16-the-record-company",
    "cat": "music",
    "title": "The Record Company",
@@ -551,18 +676,37 @@
    "src": "Visit Santa Barbara"
   },
   {
+   "id": "later-2027-01-20-the-surge-sinead-o-connor",
+   "cat": "stage",
+   "title": "The Surge: An Ode to Sinéad O’Connor",
+   "date": "2027-01-20",
+   "when": "Wed · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Ten women dance to Sinéad O’Connor’s music and words, from Tony-winning choreographer Sonya Tayeh.",
+   "url": "https://www.lobero.org/events/thesurge/",
+   "src": "Lobero Theatre",
+   "names": [
+    "Sonya Tayeh",
+    "Sinéad O’Connor"
+   ],
+   "price": "$52–$67 (+ fees)",
+   "ok": true,
+   "new": "2026-12-22"
+  },
+  {
    "names": [],
-   "ok": false,
+   "ok": true,
    "hood": "Downtown",
    "id": "later-2027-01-21-nikolai-lugansky",
    "cat": "music",
    "title": "Nikolai Lugansky, piano",
    "date": "2027-01-21",
-   "when": "Thu Jan 21",
+   "when": "Thu · 7:30 PM",
    "venue": "Lobero Theatre",
    "why": "A major Russian pianist in a 600-seat historic room.",
-   "url": "https://www.lobero.org/",
-   "src": "Visit Santa Barbara"
+   "url": "https://www.lobero.org/events/nikolailugansky26/",
+   "src": "Lobero Theatre"
   },
   {
    "id": "later-2027-01-22-lara-downes-with-imani-perry-sounds-like-america",
@@ -580,6 +724,24 @@
     "Lara Downes",
     "Imani Perry"
    ]
+  },
+  {
+   "id": "later-2027-01-22-jesse-cook",
+   "cat": "music",
+   "title": "Jesse Cook: Forever Live Tour",
+   "date": "2027-01-22",
+   "when": "Fri · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Rumba flamenco guitar with a full quintet, in a 600-seat room.",
+   "url": "https://www.lobero.org/events/jesse-cook-2/",
+   "src": "Lobero Theatre",
+   "names": [
+    "Jesse Cook"
+   ],
+   "price": "$34–$69 (+ fees)",
+   "ok": true,
+   "new": "2026-12-22"
   },
   {
    "id": "later-2027-01-23-the-planets",
@@ -649,12 +811,12 @@
    "cat": "books",
    "title": "Anne Applebaum: History, Memory and Power",
    "date": "2027-01-31",
-   "when": "Sun · 7:30 PM",
+   "when": "Sun · 4 PM",
    "venue": "The Granada Theatre",
    "hood": "Downtown",
    "why": "The Pulitzer-winning historian on democracy and autocracy, from Arts & Lectures.",
-   "url": "https://chaucersbooks.com/event/2027-01-31/anne-applebaum-presented-ucsb-arts-lectures",
-   "src": "Chaucer’s Books",
+   "url": "https://ticketing.granadasb.org/22741",
+   "src": "The Granada Theatre",
    "ok": true,
    "names": [
     "Anne Applebaum"
@@ -836,7 +998,8 @@
   "Ventura Music Hall (via Songkick)",
   "UCSB Athletics (ESPN schedule)",
   "Sierra Club Santa Barbara (Meetup)",
-  "Arlington Theatre"
+  "Arlington Theatre",
+  "Solvang (official site)"
  ],
  "sourcesOther": [
   [
@@ -876,18 +1039,20 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-21",
+  "at": "2026-12-22",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
    "SB Independent",
    "SB Comedy Shows (Speakeasy)",
    "Visit Santa Barbara",
-   "Arlington Theatre",
-   "SOhO ticketing"
+   "SOhO ticketing",
+   "Solvang (official site)",
+   "Sierra Club Santa Barbara (Meetup)"
   ],
   "partly": [
-   "Funk Zone (no dated events in window)"
+   "Edhat newsletter (no readable events)",
+   "UCSB Athletics (stored copy of the schedule)"
   ],
   "failed": [
    {
@@ -917,12 +1082,8 @@
    {
     "name": "SBIFF",
     "why": "Site didn’t answer automated readers."
-   },
-   {
-    "name": "Santa Barbara Polar Dip site",
-    "why": "Still shows last year’s event."
    }
   ],
-  "ts": "2026-12-21T04:40:20-08:00"
+  "ts": "2026-12-22T04:37:39-08:00"
  }
 }
