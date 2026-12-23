@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "scoring": 1,
  "headline": "This week through Jan 3",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Tue Dec 22, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Wed Dec 23, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w7",
    "name": "Christmas week (midweek)",
-   "range": "Tue Dec 22 – Thu Dec 24",
-   "note": "Cold and windy with little rain, so indoor plans win: the Glen Hansard tribute tonight, then Iliza Shlesinger, a Burbank supermoon hike and a free NoHo sound bath Wednesday, and Jay Leno or a Santa Monica tasting menu on Christmas Eve."
+   "range": "Wed Dec 23 – Thu Dec 24",
+   "note": "Cold and dry, with two strong options tonight: the Burbank supermoon hike, or Howie Mandel and Iliza Shlesinger at the Laugh Factory; Christmas Eve is Jay Leno at the Improv or a Santa Monica tasting menu."
   },
   {
    "id": "w8",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "Still a thin weekend: Marc Maron’s Christmas-night show (low tickets) is the one to book, plus Lakers vs. the Sixers on Christmas Day, Kings hockey Saturday, dog and cat adoption days, and the Small Wonders art show in Burbank."
+   "note": "Still a thin weekend: Marc Maron’s Christmas-night show (low tickets) is the one to book, plus Lakers vs. the Sixers on Christmas Day, Punch-Drunk Love on 35mm Saturday, Nikki Glaser Sunday, and dog and cat adoption days."
   },
   {
    "id": "w9",
    "name": "New Year’s week (midweek)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve leads: Horribly Funny at the Comedy Store (the 7 PM show is low), Yacht Rock at Disney Hall, or free fireworks in Marina del Rey; earlier, Marc Maron at the Store Monday, and EquestFest and Sebastian Maniscalco Tuesday."
+   "note": "New Year’s Eve leads: Horribly Funny at the Comedy Store (low tickets), Seth MacFarlane’s orchestra at Blue Note, Boogie Nights in 70mm, or free fireworks in Marina del Rey; Monday has Marc Maron at the Store and Tuesday has EquestFest."
   },
   {
    "id": "w10",
    "name": "New Year’s weekend",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Quiet and outdoorsy: Floatfest in Pasadena is the one to book, with a docent night hike Friday, a bird walk Saturday morning, a director Q&A in NoHo Saturday afternoon, and the Getty’s Chicano photography show closing Sunday."
+   "note": "Quiet and outdoorsy: Floatfest in Pasadena is the one to book, with a docent night hike and a Marx Brothers double feature Friday, a bird walk Saturday, and closing weekends at LACMA and the Getty."
   }
  ],
  "curated": [
@@ -44,7 +44,7 @@
   {
    "title": "Moonlight Hike at Stough Canyon",
    "tag": "Supermoon hike",
-   "why": "Hiking is on both your lists, and Wednesday’s full moon is the biggest of the year, over the Valley, fifteen minutes away."
+   "why": "Hiking is on both your lists, and this full moon is the biggest of the year, over the Valley, fifteen minutes away."
   },
   {
    "title": "Christmas Eve tasting at Crudo e Nudo",
@@ -59,18 +59,12 @@
   {
    "title": "Horribly Funny: New Year’s Eve at the Comedy Store",
    "tag": "New Year’s Eve",
-   "why": "New Year’s Eve is on Emily’s list and the Store is one of her clubs: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt. The 7 PM show is down to low tickets."
+   "why": "New Year’s Eve is on Emily’s list and the Store is one of her clubs: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt. Both shows are down to low tickets."
   },
   {
    "title": "Swiss Winter Village on the Santa Monica Pier",
    "tag": "Christmas by the sea",
    "why": "Christmas on the pier at Emily’s favorite beach town: skating, fondue and the ocean, through Jan 3. Bring layers this week."
-  },
-  {
-   "title": "For the Love of Glen: a Glen Hansard tribute",
-   "tag": "One-night benefit",
-   "why": "A one-night Largo benefit of Glen Hansard songs with very special guests, in a 280-seat room with no phones.",
-   "spare": true
   },
   {
    "title": "Guided bird walk at King Gillette Ranch",
@@ -83,6 +77,24 @@
    "tag": "Christmas-night comedy",
    "why": "The Christmas-night tradition in the Main Room, and the Store flags low tickets.",
    "spare": true
+  },
+  {
+   "title": "Boogie Nights in 70mm at the Aero",
+   "tag": "One night, 70mm",
+   "why": "A rare 70mm print from the director of There Will Be Blood, one of your 9s, on New Year’s Eve near the beach.",
+   "spare": true
+  },
+  {
+   "title": "New Year’s with Seth MacFarlane & His Orchestra",
+   "tag": "New Year’s Eve",
+   "why": "Big-band standards, dinner and cocktails in a small jazz club, for the holiday on Emily’s list.",
+   "spare": true
+  },
+  {
+   "title": "Punch-Drunk Love on 35mm at the Aero",
+   "tag": "One screening, 35mm",
+   "why": "Offbeat romance from the director of There Will Be Blood, one of your 9s, on film the night after Christmas.",
+   "spare": true
   }
  ],
  "events": [
@@ -90,10 +102,10 @@
    "wk": "w7",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · noon–10 PM daily, to Jan 3",
+   "when": "Wed Dec 23 · noon–10 PM daily, to Jan 3",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -120,10 +132,10 @@
    "wk": "w7",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · 3–9 PM, daily to Jan 3",
+   "when": "Wed Dec 23 · 3–9 PM, daily to Jan 3",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -153,10 +165,10 @@
    "wk": "w7",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · evenings, timed entry (to Jan 9)",
+   "when": "Wed Dec 23 · evenings, timed entry (to Jan 9)",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -186,10 +198,10 @@
    "wk": "w7",
    "cat": "pets",
    "title": "L.A. Zoo Lights",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · after dark (select nights to Jan 10)",
+   "when": "Wed Dec 23 · after dark (select nights to Jan 10)",
    "venue": "Los Angeles Zoo",
    "hood": "Griffith Park",
    "drive": "~20 min",
@@ -219,15 +231,15 @@
    "id": "later-2026-12-15-paul-r-williams-architecture-across-the-",
    "cat": "museum",
    "title": "Paul R. Williams: Architecture Across the Color Line",
-   "when": "Tue Dec 22 · on view to Mar 14 (Getty is closed Mondays)",
+   "when": "Wed Dec 23 · on view to Mar 14 (Getty is closed Mondays)",
    "venue": "Getty Center, Research Institute Galleries",
    "hood": "Brentwood",
    "why": "The architect who shaped the look of mid-century LA, from Beverly Hills homes to the LAX Theme Building team. Design history in the Getty’s galleries, with the gardens and the sunset view after.",
    "url": "https://www.getty.edu/exhibitions/paul-r-williams/",
    "ok": true,
    "wk": "w7",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
    "end": "2027-03-14",
    "drive": "~20 min",
@@ -245,15 +257,15 @@
    "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
    "cat": "museum",
    "title": "Roberto Gil de Montes: Water Drops on Burning Rocks",
-   "when": "Tue Dec 22 · on view to Jun 20",
+   "when": "Sat Dec 26 · 10 AM–7 PM (on view to Jun 20; closed Wednesdays)",
    "venue": "LACMA",
    "hood": "Miracle Mile",
    "why": "Dreamlike, color-soaked paintings from a Mexican-born LA artist, in LACMA's first big survey of his work. An easy add before a nice dinner on the Miracle Mile.",
    "url": "https://www.lacma.org/art/exhibition/roberto-gil-de-montes-water-drops-burning-rocks",
    "ok": true,
-   "wk": "w7",
-   "day": "TUE",
-   "d": "22",
+   "wk": "w8",
+   "day": "SAT",
+   "d": "26",
    "mon": "DEC",
    "end": "2027-06-20",
    "drive": "~25 min",
@@ -265,18 +277,17 @@
     "e": 1
    },
    "discover": true,
-   "discoverWhy": "Nothing in your profile points here, but this is a big survey of an LA painter who mixes Mexican folk symbols with dreamlike landscapes, and it’s an easy indoor plan in a cold, windy week.",
-   "midweek": true
+   "discoverWhy": "Nothing in your profile points here, but this is a big survey of an LA painter who mixes Mexican folk symbols with dreamlike landscapes, and it’s an easy indoor plan for the slow weekend after Christmas."
   },
   {
    "wk": "w7",
    "cat": "holiday",
    "title": "Las Posadas on Olvera Street",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
    "end": "2026-12-24",
-   "when": "Tue Dec 22 · 6:30 PM (nightly through Dec 24)",
+   "when": "Wed Dec 23 · 6:30 PM (nightly through Dec 24)",
    "venue": "Olvera Street, by the Avila Adobe",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -333,10 +344,10 @@
    "wk": "w7",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · from 4 PM weekdays, noon weekends, to Jan 3",
+   "when": "Wed Dec 23 · from 4 PM weekdays, noon weekends, to Jan 3",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -360,40 +371,6 @@
    "midweek": true
   },
   {
-   "cat": "music",
-   "title": "For the Love of Glen: a Glen Hansard tribute",
-   "when": "Tue Dec 22 · 8 PM (doors 7)",
-   "venue": "Largo at the Coronet",
-   "hood": "Beverly Grove",
-   "drive": "~25 min",
-   "price": "$50",
-   "why": "A one-night benefit for Glen Hansard’s Simon Community, with very special guests, in Largo’s 280-seat room: hushed Irish folk in the Damien Rice lane.",
-   "url": "https://wl.seetickets.us/event/for-the-love-of-glen/713502?afflky=LargoAtTheCoronet",
-   "ok": true,
-   "midweek": true,
-   "oneoff": true,
-   "names": [
-    "Glen Hansard"
-   ],
-   "guess": {
-    "h": 2,
-    "e": 1
-   },
-   "new": "2026-12-13",
-   "id": "later-2026-12-22-for-the-love-of-glen-a-glen-hansard-tribute",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "wk": "w7",
-   "valley": false,
-   "spotify": {
-    "song": "Falling Slowly",
-    "artist": "Glen Hansard",
-    "url": "https://open.spotify.com/track/6EIVLz5xM1xE29r0OmIkWt",
-    "src": "top"
-   }
-  },
-  {
    "cat": "pets",
    "title": "Amazing Dogs Rescue adoption day",
    "when": "Sat Dec 26 · 11 AM–1 PM",
@@ -415,47 +392,6 @@
     "h": 1,
     "e": 1
    },
-   "new": "2026-12-14"
-  },
-  {
-   "cat": "music",
-   "title": "Pentatonix: Christmas in the City Tour",
-   "venue": "Kia Forum",
-   "hood": "Inglewood",
-   "drive": "~35 min",
-   "price": "TBC",
-   "ok": false,
-   "why": "The a cappella Christmas show, three days before Christmas. The Forum lists the date but not the start time yet.",
-   "url": "https://thekiaforum.com/event/pentatonix/",
-   "valley": false,
-   "names": [
-    "Pentatonix"
-   ],
-   "match": {
-    "t": "like",
-    "n": 1,
-    "why": "Christmas is on your Holidays list, and you’ve played their “When You Believe” remix 3 times.",
-    "src": "Taste Profile · Holidays: Christmas"
-   },
-   "ematch": {
-    "t": "liked",
-    "why": "Christmas is on your Holidays list: an arena full of carols, a cappella.",
-    "src": "Taste Profile · Holidays: Christmas"
-   },
-   "spotify": {
-    "song": "When You Believe - Dave Audé Remix",
-    "artist": "Pentatonix",
-    "url": "https://open.spotify.com/track/6X8da0wuvO2APeVDreFIPp",
-    "src": "played",
-    "plays": 3
-   },
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "wk": "w7",
-   "when": "Tue Dec 22 · time TBC",
-   "midweek": true,
-   "id": "w7-pentatonix-christmas-in-the-city-tour",
    "new": "2026-12-14"
   },
   {
@@ -514,10 +450,10 @@
    "wk": "w7",
    "cat": "outdoors",
    "title": "Frost on Fifth ice rink",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · from 3 PM weekdays, noon weekends and holidays, to Jan 18",
+   "when": "Wed Dec 23 · from 3 PM weekdays, noon weekends and holidays, to Jan 18",
    "venue": "Frost on Fifth, 1324 5th St",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -556,7 +492,7 @@
    "drive": "~15 min",
    "price": "TBC (sign up on burbankparks.com)",
    "ok": true,
-   "why": "A staff-led night hike up to “the view” over the Valley, fifteen minutes from home, on the night of the Cold Moon, the biggest supermoon of 2026. It will be cold (upper 30s to 40s), so layer up; sign up first and call to confirm.",
+   "why": "A staff-led night hike up to “the view” over the Valley, fifteen minutes from home, on the night of the Cold Moon, the biggest supermoon of 2026. It will be cold (lows around 39), so layer up; sign up first and call to confirm.",
    "url": "https://www.burbankca.gov/calendar/-/calendar/event/4426753/0",
    "valley": true,
    "find": true,
@@ -609,36 +545,6 @@
    "id": "w8-wild-creatures-walk-in-the-verdugos"
   },
   {
-   "wk": "w7",
-   "cat": "comedy",
-   "title": "Tonight at the Improv: Sebastian Maniscalco, Arsenio Hall, Craig Robinson, Jay Leno",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "when": "Tue Dec 22 · 7:30 PM",
-   "venue": "Hollywood Improv, Main Room",
-   "hood": "Melrose",
-   "drive": "~25 min",
-   "price": "From $65.39",
-   "ok": true,
-   "midweek": true,
-   "why": "Sebastian Maniscalco, an arena headliner with a recent Netflix hour, working a 400-seat club two days before Christmas, with Arsenio Hall and Craig Robinson on the bill. Rare to see him this close.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+sebastian+maniscalco%2c+jay+leno%2c+arsenio+hall%2c+craig+robinson%2c+brian+monarch%2c+maxi+witrak+and+very+special+guests/14390454/",
-   "valley": false,
-   "names": [
-    "Sebastian Maniscalco",
-    "Arsenio Hall",
-    "Craig Robinson",
-    "Jay Leno"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "new": "2026-12-18",
-   "id": "w7-tonight-at-the-improv-sebastian-maniscalco-arsenio-hall-craig-robinson-jay-le"
-  },
-  {
    "wk": "w8",
    "cat": "comedy",
    "title": "A Very Jewish Christmas: Marc Maron, Moshe Kasher, Frankie Quiñones",
@@ -682,12 +588,14 @@
    "price": "From $29.34",
    "ok": true,
    "midweek": true,
-   "why": "Iliza Shlesinger, a Netflix-special headliner who plays theaters, in the Improv’s 400-seat room the night before Christmas Eve, with Jeff Dye and Laurie Kilmartin on the bill.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+iliza+shlesinger%2c+jeff+dye%2c+finesse+mitchell%2c+laurie+kilmartin%2c+oliver+polak%2c+saul+trujillo+and+more+tba/15086633/",
+   "why": "Iliza Shlesinger, a Netflix-special headliner who plays theaters, in the Improv’s 400-seat room the night before Christmas Eve, now with Caroline Rhea and Brett Gelman added to Jeff Dye and Laurie Kilmartin.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+iliza+shlesinger%2c+jeff+dye%2c+caroline+rhea%2c+brett+gelman%2c+finesse+mitchell%2c+laurie+kilmartin%2c+oliver+polak%2c+saul+trujillo+and+more+tba/15086633/",
    "valley": false,
    "names": [
     "Iliza Shlesinger",
     "Jeff Dye",
+    "Caroline Rhea",
+    "Brett Gelman",
     "Finesse Mitchell",
     "Laurie Kilmartin"
    ],
@@ -712,14 +620,13 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Most of LA goes dark on Christmas Eve; Jay Leno spends it in the Improv’s 400-seat room, with Trevor Wallace and surprise guests. An easy night out if you’re in town.",
-   "url": "https://improv.com/hollywood/event/christmas+eve+with+jay+leno%2c+trevor+wallace%2c+brian+monarch%2c+eric+freedman%2c+and+very+special+guests/14390464/",
+   "why": "Most of LA goes dark on Christmas Eve; Jay Leno spends it in the Improv’s 400-seat room, with Donnell Rawlings, Trevor Wallace and surprise guests. An easy night out if you’re in town.",
+   "url": "https://improv.com/hollywood/event/christmas+eve+with+jay+leno%2c+donnell+rawlings%2c+trevor+wallace%2c+brian+monarch%2c+eric+freedman%2c+and+very+special+guests/14390464/",
    "valley": false,
    "names": [
     "Jay Leno",
-    "Trevor Wallace",
-    "Brian Monarch",
-    "Eric Freedman"
+    "Donnell Rawlings",
+    "Trevor Wallace"
    ],
    "guess": {
     "h": 3,
@@ -829,7 +736,7 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Four headliners on the Monday Main Room bill between the holidays, with Marc Maron back a few days after his Christmas-night show.",
+   "why": "Four headliners on the Monday Main Room bill between the holidays, with Marc Maron back a few days after his Christmas-night show. The Store now flags low tickets.",
    "url": "https://thecomedystore.com/calendar/show/4609/2026-12-28t200000-0800-the-comedy-store-presents",
    "names": [
     "Iliza Shlesinger",
@@ -842,7 +749,8 @@
     "e": 1
    },
    "new": "2026-12-21",
-   "id": "w9-the-comedy-store-presents-iliza-shlesinger-nikki-glaser-marc-maron-jay-leno"
+   "id": "w9-the-comedy-store-presents-iliza-shlesinger-nikki-glaser-marc-maron-jay-leno",
+   "limited": true
   },
   {
    "wk": "w9",
@@ -858,7 +766,7 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Ring in 2027 at the Store: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt on both shows, Arsenio Hall early and Iliza Shlesinger late. The Store now flags low tickets for the 7 PM show, the one that gets you home by midnight.",
+   "why": "Ring in 2027 at the Store: Nikki Glaser, David Spade, Jim Jefferies and Patton Oswalt on both shows, Arsenio Hall early and Iliza Shlesinger late. The Store now flags low tickets for both shows; the 7 PM gets you home by midnight.",
    "url": "https://thecomedystore.com/calendar/day-at-a-glance/2026-12-31",
    "names": [
     "Nikki Glaser",
@@ -1258,7 +1166,7 @@
    "venue": "Walt Disney Concert Hall",
    "hood": "DTLA",
    "drive": "~30 min",
-   "price": "From $112",
+   "price": "From $101",
    "ok": true,
    "midweek": true,
    "why": "Christopher Cross with the full Pacific Jazz Orchestra in the best-sounding room in LA: Emily’s K-Earth oldies with strings. Free champagne for the first 350 people at 6 PM, and you’re out by about 9.",
@@ -1375,16 +1283,265 @@
    },
    "new": "2026-12-22",
    "id": "w10-minotaur-q-a-with-director-andrey-zvyagintsev"
+  },
+  {
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "Laugh Factory All-Stars: Howie Mandel, Iliza Shlesinger, Kevin Nealon",
+   "day": "WED",
+   "d": "23",
+   "mon": "DEC",
+   "when": "Wed Dec 23 · 7:30 PM",
+   "venue": "Laugh Factory Hollywood",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "valley": false,
+   "midweek": true,
+   "why": "Howie Mandel, Iliza Shlesinger and SNL’s Kevin Nealon on one 90-minute bill at one of Emily’s favorite clubs, a strong last-minute night out before Christmas Eve.",
+   "url": "https://www.laughfactory.com/clubs/hollywood/shows/2002761316009",
+   "names": [
+    "Howie Mandel",
+    "Iliza Shlesinger",
+    "Learnmore Jonasi",
+    "Kevin Nealon",
+    "Gary Cannon"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "id": "w7-laugh-factory-all-stars-howie-mandel-iliza-shlesinger-kevin-nealon",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w8",
+   "cat": "film",
+   "title": "Punch-Drunk Love on 35mm at the Aero",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "Sat Dec 26 · 7:30 PM",
+   "venue": "Aero Theatre",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "$17",
+   "ok": true,
+   "valley": false,
+   "oneoff": true,
+   "find": true,
+   "why": "Paul Thomas Anderson’s strange, tender love story on a 35mm print, one screening only. He made There Will Be Blood, one of your 9s, and it has the offbeat romance you loved in 500 Days of Summer.",
+   "url": "https://www.americancinematheque.com/now-showing/punch-drunk-love-12-26-2026/",
+   "names": [
+    "Paul Thomas Anderson"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "Paul Thomas Anderson directed There Will Be Blood, one of your 9s.",
+    "src": "IMDb 9: There Will Be Blood"
+   },
+   "guess": {
+    "e": 1
+   },
+   "id": "w8-punch-drunk-love-on-35mm-at-the-aero",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w8",
+   "cat": "comedy",
+   "title": "The Comedy Spotlight: Nikki Glaser, Jesus Trejo, Damon Wayans Jr.",
+   "day": "SUN",
+   "d": "27",
+   "mon": "DEC",
+   "when": "Sun Dec 27 · 7 PM",
+   "venue": "Hollywood Improv, Main Room",
+   "hood": "Melrose",
+   "drive": "~25 min",
+   "price": "From $34.49",
+   "ok": true,
+   "valley": false,
+   "why": "Nikki Glaser, with an HBO special and theater tours behind this set, in the Improv’s 400-seat room on a quiet Sunday, with Jesus Trejo and Damon Wayans Jr. Early enough for a work night.",
+   "url": "https://improv.com/hollywood/event/the+comedy+spotlight+ft.+nikki+glaser%2c+jesus+trejo%2c+damon+wayans+jr.%2c+chris+millhouse%2c+gary+cannon+and+more+tba/14384584/",
+   "names": [
+    "Nikki Glaser",
+    "Jesus Trejo",
+    "Damon Wayans Jr.",
+    "Chris Millhouse",
+    "Gary Cannon"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "id": "w8-the-comedy-spotlight-nikki-glaser-jesus-trejo-damon-wayans-jr",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w9",
+   "cat": "music",
+   "title": "yasiin bey: BeyYE (bey rhymes, Ye beats)",
+   "day": "MON",
+   "d": "28",
+   "mon": "DEC",
+   "when": "Mon Dec 28 · 9:30 PM (doors 9)",
+   "venue": "Blue Note Los Angeles",
+   "hood": "Hollywood",
+   "drive": "~20 min",
+   "price": "TBC, plus $20 minimum",
+   "ok": true,
+   "valley": false,
+   "midweek": true,
+   "why": "The rapper you may know as Mos Def, rhyming over Kanye West beats in a seated jazz club. Kanye is one of your most-played artists, and bey rapped on his first album.",
+   "url": "https://www.bluenotejazz.com/la/tm-event/yasiin-bey-beyye-bey-rhymes-ye-beats/",
+   "names": [
+    "yasiin bey"
+   ],
+   "match": {
+    "t": "like",
+    "n": 3,
+    "why": "A set built on Kanye West beats (469 plays), by a rapper who recorded with him on “Two Words.”",
+    "src": "Spotify: Kanye West, 469 plays"
+   },
+   "guess": {
+    "e": 1
+   },
+   "spotify": {
+    "song": "Famous",
+    "artist": "Kanye West",
+    "url": "https://open.spotify.com/track/19a3JfW8BQwqHWUMbcqSx8",
+    "src": "played",
+    "plays": 39
+   },
+   "id": "w9-yasiin-bey-beyye-bey-rhymes-ye-beats",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w9",
+   "cat": "music",
+   "title": "New Year’s with Seth MacFarlane & His Orchestra",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "when": "Thu Dec 31 · 8 PM and 11 PM (also Wed Dec 30, 7 and 9:30 PM)",
+   "venue": "Blue Note Los Angeles",
+   "hood": "Hollywood",
+   "drive": "~20 min",
+   "price": "TBC, plus $20 minimum",
+   "ok": true,
+   "valley": false,
+   "midweek": true,
+   "why": "A dressed-up New Year’s Eve with dinner and cocktails: the Family Guy creator singing the Great American Songbook with his orchestra in a small jazz club. The 11 PM set carries you past midnight.",
+   "url": "https://www.bluenotejazz.com/la/tm-event/a-new-years-celebration-with-seth-macfarlane-his-orchestra/",
+   "names": [
+    "Seth MacFarlane"
+   ],
+   "guess": {
+    "h": 2
+   },
+   "ematch": {
+    "t": "liked",
+    "why": "New Year’s Eve is one of her holidays, with cocktails, also on her list.",
+    "src": "Taste Profile · Holidays: New Year’s Eve; Food & drink: Cocktails"
+   },
+   "id": "w9-new-year-s-with-seth-macfarlane-his-orchestra",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w9",
+   "cat": "film",
+   "title": "Boogie Nights in 70mm at the Aero",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "when": "Thu Dec 31 · 7:30 PM",
+   "venue": "Aero Theatre",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "$19",
+   "ok": true,
+   "valley": false,
+   "midweek": true,
+   "oneoff": true,
+   "find": true,
+   "why": "Paul Thomas Anderson’s Valley epic on a rare 70mm print, one night only, on New Year’s Eve. He made There Will Be Blood, one of your 9s. A great night out if you don’t want a party.",
+   "url": "https://www.americancinematheque.com/now-showing/boogie-nights-in-70mm-12-31-2026/",
+   "names": [
+    "Paul Thomas Anderson"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "Paul Thomas Anderson directed There Will Be Blood, one of your 9s.",
+    "src": "IMDb 9: There Will Be Blood"
+   },
+   "guess": {
+    "e": 1
+   },
+   "id": "w9-boogie-nights-in-70mm-at-the-aero",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w10",
+   "cat": "film",
+   "title": "Marx Brothers New Year’s Day double feature",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "when": "Fri Jan 1 · 2 PM",
+   "venue": "Aero Theatre",
+   "hood": "Santa Monica",
+   "drive": "~35 min",
+   "price": "$17",
+   "ok": true,
+   "valley": false,
+   "find": true,
+   "why": "An Aero tradition in its 22nd year: Horse Feathers and A Night in Casablanca, introduced by Groucho’s grandson Andy Marx. An easy, funny first afternoon of 2027, with the beach a short drive away.",
+   "url": "https://www.americancinematheque.com/now-showing/horse-feathers-a-day-at-the-races-01-01-2027/",
+   "names": [
+    "Andy Marx"
+   ],
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "id": "w10-marx-brothers-new-year-s-day-double-feature",
+   "new": "2026-12-23"
+  },
+  {
+   "wk": "w10",
+   "cat": "museum",
+   "title": "Collecting Impressionism at LACMA (last weekend)",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Sat Jan 2 · 10 AM–7 PM (closes Sun Jan 3)",
+   "end": "2027-01-03",
+   "venue": "LACMA, Resnick Pavilion",
+   "hood": "Miracle Mile",
+   "drive": "~25 min",
+   "price": "Museum admission",
+   "ok": true,
+   "valley": false,
+   "oneoff": true,
+   "why": "Final weekend of a year-long show on how Hollywood collectors brought Degas and Pissarro to LA, with fashion, prints and photographs from the same Paris.",
+   "url": "https://www.lacma.org/art/exhibition/collecting-impressionism-lacma",
+   "names": [],
+   "guess": {
+    "h": 1,
+    "e": 1
+   },
+   "id": "w10-collecting-impressionism-at-lacma-last-weekend",
+   "new": "2026-12-23"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date in today’s search. His 2027 run starts in Las Vegas in February. Shane Gillis, Geoffrey Asmus, Jeff Arcuri: nothing new for LA. Pete Holmes is still Jan 6 at Largo.</li>\n<li><b>Weather:</b> strong northwest winds and light rain today, then highs in the 50s and low 60s and nights in the upper 30s and 40s. High surf and very high tides are forecast around Christmas, so keep off the sand and check before any outdoor plan. It warms up slightly by the weekend.</li>\n<li><b>Changed:</b> the Comedy Store’s 7 PM New Year’s Eve show now flags low tickets. Tig Has Friends moved to Mon Feb 1 on Largo’s calendar. Paper Tiger has left Laemmle NoHo, so it’s off the movie picks.</li>\n<li><b>Closed days:</b> Zoo Lights is dark Dec 24, 25 and 31. The Getty Center is closed Christmas Day and New Year’s Day.</li>\n<li><b>New Year’s logistics:</b> Metro is free on New Year’s Eve, the easy way to Grand Park or Disney Hall. On Jan 1 Pasadena closes Colorado Blvd and nearby streets until early afternoon; Floatfest tickets are sold online only.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Bill Burr:</b> still no LA date in today’s search. Shane Gillis, Geoffrey Asmus, Jeff Arcuri: nothing new for LA. Pete Holmes is still Jan 6 at Largo.</li>\n<li><b>Changed:</b> the Comedy Store now flags low tickets on Mon Dec 28 and on both New Year’s Eve shows. The Lakers list now has every remaining home game, including tonight vs. Denver and Sun Dec 27 vs. Memphis.</li>\n<li><b>Weather:</b> cold and dry through Christmas, with a high near 63 and a low near 39 today, a small chance of rain Saturday, and storms possible Mon night Dec 28 and around Wed Dec 30 into New Year’s Eve. Tides are very high through Christmas Day, so keep off the sand.</li>\n<li><b>Closed days:</b> Zoo Lights is dark Dec 24, 25 and 31. The Getty Center is closed Christmas Day and New Year’s Day. The Troubadour is dark through Dec 28.</li>\n<li><b>New Year’s logistics:</b> Metro is free on New Year’s Eve, the easy way to Grand Park or Disney Hall. On Jan 1 Pasadena closes Colorado Blvd and nearby streets until early afternoon; Floatfest tickets are sold online only.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA (Christmas weekend page), TimeOut (weekend page still Dec 18–20, plus its New Year’s Day guide), DoLA, Discover LA. Comedy: The Comedy Store (December and early January), Hollywood Improv, Laugh Factory, UCB, Largo, Dynasty Typewriter. Music: The Bellwether, Troubadour, Blue Note LA, Hollywood Forever, Grimy Goods. Museums: Getty, The Broad, MOCA, Hammer, LACMA. Movies: Vista, New Beverly, Laemmle NoHo and Encino. Books: Chevalier’s, Live Talks LA. Animals: Kitten Rescue, Amazing Dogs Rescue, Best Friends. LA County Beaches, Solvang, Ventura, Meetup calendars, newsletters (email).</p><p><b>Partly or not reached:</b> Reddit (no screenshots this week), Flappers (old listings), the Wiltern, Hollywood Palladium, Roxy and Academy Museum calendars (loaded blank), American Cinematheque (old listings), LAMag (no event posts), LA Animal Services (old listings), VBAS, Skylight Books and The Last Bookstore (pages wouldn’t load). <b>Not read today:</b> The Starlight, Vroman’s, Book Soup, Lodge Room’s full calendar, My Valley Pass, city beach calendars (search only). Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA, Secret LA (Christmas weekend page), DoLA (first page), Discover LA (this weekend and coming soon), LAMag (New Year’s Eve guide). Comedy: The Comedy Store (December and January), Hollywood Improv, Laugh Factory, UCB, Largo, Dynasty Typewriter. Music: The Bellwether, Troubadour, Blue Note LA, Hollywood Forever. Museums: LACMA, MOCA, The Broad, Hammer. Movies: Vista, New Beverly, American Cinematheque, Laemmle NoHo and Encino. Books: Chevalier’s, Vroman’s, Live Talks LA. Animals: Kitten Rescue, Amazing Dogs Rescue, LA Animal Services (nothing posted). Solvang, Meetup calendars, newsletters (email, nothing for LA).</p><p><b>Partly or not reached:</b> Reddit (no screenshots this week), TimeOut (page still Dec 18–20), LA Literature (last post Dec 14–20), Flappers (blocks automated readers), the Wiltern, Hollywood Palladium, Roxy, Getty and Academy Museum calendars (loaded blank), Burbank’s city calendar (blank), Philosophical Research Society (no listings), Book Soup and Lodge Room (pages wouldn’t load). <b>Not read today:</b> The Starlight, Skylight, The Last Bookstore, My Valley Pass, Sierra Club, Ventura, other shelters, city beach calendars (search only). Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -3041,12 +3198,12 @@
  "laterIntro": "The longer view, about 12 months out, grouped by month. \"Book now\" means it’s likely to sell out or needs action soon. \"On the radar\" means it’s seen on a listings site but not yet confirmed on the official page.",
  "games": [
   {
-   "team": "ducks",
-   "date": "2026-12-22",
-   "opp": "Vegas Golden Knights",
-   "time": "7 PM",
-   "venue": "Honda Center, Anaheim",
-   "url": "https://www.nhl.com/ducks/schedule"
+   "team": "lakers",
+   "date": "2026-12-23",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Denver Nuggets",
+   "time": "7 PM"
   },
   {
    "team": "lakers",
@@ -3076,12 +3233,28 @@
    "url": "https://www.nhl.com/ducks/schedule"
   },
   {
+   "team": "lakers",
+   "date": "2026-12-27",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Memphis Grizzlies",
+   "time": "6 PM"
+  },
+  {
    "team": "ducks",
    "date": "2026-12-29",
    "opp": "Toronto Maple Leafs",
    "time": "7 PM",
    "venue": "Honda Center, Anaheim",
    "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2026-12-29",
+   "opp": "Houston Rockets",
+   "time": "7:30 PM",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule"
   },
   {
    "team": "kings",
@@ -3143,17 +3316,9 @@
   },
   {
    "team": "lakers",
-   "date": "2026-12-29",
-   "opp": "Houston Rockets",
-   "time": "7:30 PM",
-   "venue": "Crypto.com Arena, DTLA",
-   "url": "https://www.nba.com/lakers/schedule"
-  },
-  {
-   "team": "lakers",
    "date": "2027-01-07",
    "opp": "Boston Celtics",
-   "time": "TBD",
+   "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule",
    "note": "Celtics rivalry, on national TV."
@@ -3165,6 +3330,14 @@
    "time": "7 PM",
    "venue": "Honda Center, Anaheim",
    "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-01-08",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Detroit Pistons",
+   "time": "7 PM"
   },
   {
    "team": "kings",
@@ -3215,6 +3388,22 @@
    "url": "https://www.nhl.com/ducks/schedule"
   },
   {
+   "team": "lakers",
+   "date": "2027-01-14",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Orlando Magic",
+   "time": "7 PM"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-01-17",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Milwaukee Bucks",
+   "time": "6 PM"
+  },
+  {
    "team": "kings",
    "date": "2027-01-19",
    "opp": "Seattle Kraken",
@@ -3232,12 +3421,45 @@
    "note": "Connor McDavid and the Oilers, the Kings’ playoff rival."
   },
   {
+   "team": "lakers",
+   "date": "2027-01-22",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Sacramento Kings",
+   "time": "7 PM"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-01-24",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Washington Wizards",
+   "time": "1 PM"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-01-26",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Oklahoma City Thunder",
+   "time": "8 PM"
+  },
+  {
    "team": "ducks",
    "date": "2027-02-09",
    "opp": "Detroit Red Wings",
    "time": "7 PM",
    "venue": "Honda Center, Anaheim",
    "url": "https://www.nhl.com/ducks/schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-02-10",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "LA Clippers",
+   "time": "7 PM",
+   "note": "The crosstown rivalry, Lakers vs. Clippers."
   },
   {
    "team": "ducks",
@@ -3254,6 +3476,14 @@
    "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-02-12",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Denver Nuggets",
+   "time": "7:30 PM"
   },
   {
    "team": "kings",
@@ -3271,6 +3501,22 @@
    "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-02-16",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Chicago Bulls",
+   "time": "7 PM"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-02-18",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Houston Rockets",
+   "time": "7 PM"
   },
   {
    "team": "galaxy",
@@ -3374,6 +3620,14 @@
    "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
   },
   {
+   "team": "lakers",
+   "date": "2027-03-06",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Oklahoma City Thunder",
+   "time": "5:30 PM"
+  },
+  {
    "team": "ducks",
    "date": "2027-03-07",
    "opp": "Columbus Blue Jackets",
@@ -3391,17 +3645,25 @@
   },
   {
    "team": "lakers",
+   "date": "2027-03-07",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Brooklyn Nets",
+   "time": "7:30 PM"
+  },
+  {
+   "team": "lakers",
    "date": "2027-03-11",
-   "opp": "Knicks or Cavaliers",
-   "time": "TBD",
+   "opp": "New York Knicks",
+   "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule"
   },
   {
    "team": "lakers",
    "date": "2027-03-12",
-   "opp": "Cavaliers or Knicks",
-   "time": "TBD",
+   "opp": "Cleveland Cavaliers",
+   "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule"
   },
@@ -3417,7 +3679,7 @@
    "team": "lakers",
    "date": "2027-03-14",
    "opp": "Golden State Warriors",
-   "time": "TBD",
+   "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule",
    "note": "Warriors and Steph Curry."
@@ -3451,7 +3713,7 @@
    "team": "lakers",
    "date": "2027-03-17",
    "opp": "Phoenix Suns",
-   "time": "TBD",
+   "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule"
   },
@@ -3473,6 +3735,14 @@
    "note": "The defending Stanley Cup champion Hurricanes."
   },
   {
+   "team": "lakers",
+   "date": "2027-03-19",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Atlanta Hawks",
+   "time": "7 PM"
+  },
+  {
    "team": "ducks",
    "date": "2027-03-20",
    "opp": "Vegas Golden Knights",
@@ -3488,6 +3758,14 @@
    "time": "7 PM",
    "venue": "Dignity Health Sports Park, Carson",
    "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-03-21",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Dallas Mavericks",
+   "time": "7 PM"
   },
   {
    "team": "ducks",
@@ -3605,6 +3883,14 @@
    "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
   },
   {
+   "team": "lakers",
+   "date": "2027-04-04",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "San Antonio Spurs",
+   "time": "7 PM"
+  },
+  {
    "team": "ducks",
    "date": "2027-04-06",
    "opp": "Los Angeles Kings",
@@ -3614,12 +3900,36 @@
    "note": "Freeway Faceoff, the Ducks’ last home game of the season."
   },
   {
+   "team": "lakers",
+   "date": "2027-04-06",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Dallas Mavericks",
+   "time": "7 PM"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-04-07",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Minnesota Timberwolves",
+   "time": "7 PM"
+  },
+  {
    "team": "kings",
    "date": "2027-04-08",
    "opp": "Vegas Golden Knights",
    "time": "7 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nhl.com/kings/tickets"
+  },
+  {
+   "team": "lakers",
+   "date": "2027-04-09",
+   "venue": "Crypto.com Arena, DTLA",
+   "url": "https://www.nba.com/lakers/schedule",
+   "opp": "Minnesota Timberwolves",
+   "time": "7 PM"
   },
   {
    "team": "galaxy",
@@ -3635,7 +3945,7 @@
    "team": "lakers",
    "date": "2027-04-11",
    "opp": "Phoenix Suns",
-   "time": "TBD",
+   "time": "5:30 PM",
    "venue": "Crypto.com Arena, DTLA",
    "url": "https://www.nba.com/lakers/schedule"
   },
@@ -3967,13 +4277,13 @@
  ],
  "windowEnd": "2027-01-03",
  "teamNotes": {
-  "lakers": "Partial list: these are the home games named in team and press announcements. The full schedule is on the Lakers site.",
+  "lakers": "Full remaining home schedule from ESPN’s listing, since the Lakers’ own page loads live and can’t be read. Check the time on the Lakers site before you go.",
   "dodgers": "Preliminary 2027 schedule (subject to MLB's new labor deal). Only the home series the Dodgers have announced are listed; times, promos and the rest of April through September fill in when the club itemizes them.",
   "lafc": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8.",
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "through": "2027-01-03",
   "theaters": [
    {
@@ -4518,6 +4828,77 @@
     "imdb": "tt26735127",
     "when": "Opens Fri Dec 25",
     "tag": "Opens Christmas Day"
+   },
+   {
+    "id": "boogie-nights",
+    "title": "Boogie Nights",
+    "year": "1997",
+    "dir": "Paul Thomas Anderson",
+    "genre": "drama",
+    "url": "https://www.americancinematheque.com/now-showing/boogie-nights-in-70mm-12-31-2026/",
+    "match": {
+     "t": "liked",
+     "why": "Paul Thomas Anderson directed There Will Be Blood, one of your 9s.",
+     "because": [
+      {
+       "who": "Paul Thomas Anderson",
+       "role": "Director",
+       "films": [
+        [
+         "There Will Be Blood",
+         9
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "punch-drunk-love",
+    "title": "Punch-Drunk Love",
+    "year": "2002",
+    "dir": "Paul Thomas Anderson",
+    "genre": "romance",
+    "url": "https://www.americancinematheque.com/now-showing/punch-drunk-love-12-26-2026/",
+    "match": {
+     "t": "liked",
+     "why": "Paul Thomas Anderson directed There Will Be Blood, one of your 9s.",
+     "because": [
+      {
+       "who": "Paul Thomas Anderson",
+       "role": "Director",
+       "films": [
+        [
+         "There Will Be Blood",
+         9
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "uncut-gems",
+    "title": "Uncut Gems",
+    "year": "2019",
+    "dir": "Josh and Benny Safdie",
+    "genre": "thriller",
+    "url": "https://www.americancinematheque.com/now-showing/uncut-gems-12-27-2026/",
+    "runtime": "2h 15m"
+   },
+   {
+    "id": "werwulf",
+    "title": "Werwulf",
+    "year": "2026",
+    "dir": "Robert Eggers",
+    "runtime": "1h 54m",
+    "rating": "R",
+    "genre": "horror",
+    "cast": "Aaron Taylor-Johnson, Lily-Rose Depp, Willem Dafoe",
+    "tag": "Opens Christmas Day",
+    "url": "https://www.imdb.com/title/tt35514120/",
+    "imdb": "tt35514120",
+    "yt": "CL1EFACsWag"
    }
   ],
   "shows": [
@@ -4560,16 +4941,6 @@
    {
     "film": "hexed",
     "th": "amc-citywalk"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-22",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/schedule/"
    },
    {
     "film": "cliff-booth",
@@ -4660,17 +5031,6 @@
     ],
     "fmt": "35mm",
     "url": "https://thenewbev.com/schedule/"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-22",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
     "film": "cliff-booth",
@@ -4831,9 +5191,49 @@
     "tag": "Q&A",
     "note": "Q&A with director Andrey Zvyagintsev after the 3 PM show.",
     "url": "https://www.laemmle.com/film/minotaur"
+   },
+   {
+    "film": "boogie-nights",
+    "th": "aero",
+    "date": "2026-12-31",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "70mm",
+    "url": "https://www.americancinematheque.com/now-showing/boogie-nights-in-70mm-12-31-2026/"
+   },
+   {
+    "film": "punch-drunk-love",
+    "th": "aero",
+    "date": "2026-12-26",
+    "times": [
+     "7:30 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://www.americancinematheque.com/now-showing/punch-drunk-love-12-26-2026/"
+   },
+   {
+    "film": "uncut-gems",
+    "th": "egyptian",
+    "date": "2026-12-27",
+    "times": [
+     "7 PM"
+    ],
+    "fmt": "35mm",
+    "url": "https://www.americancinematheque.com/now-showing/uncut-gems-12-27-2026/"
+   },
+   {
+    "film": "werwulf",
+    "th": "regal-galleria",
+    "tag": "Opens Dec 25"
+   },
+   {
+    "film": "werwulf",
+    "th": "amc-citywalk",
+    "tag": "Opens Dec 25"
    }
   ],
-  "note": "The Vista (Veezi session list), New Beverly and both Laemmle theaters were re-read Tue Dec 22. The New Bev has posted through Dec 31 and the Vista into February. Laemmle, Regal and AMC load their times live, so those link out instead. The American Cinematheque’s page only showed old listings.",
+  "note": "The Vista (Veezi session list), New Beverly, both Laemmle theaters and the American Cinematheque homepage were re-read Wed Dec 23. The New Bev has posted through Dec 31 and the Vista into February. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -4900,7 +5300,7 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-22",
+  "at": "2026-12-23",
   "ok": [
    "SFV Local",
    "We Like LA",
@@ -4914,19 +5314,19 @@
    "The Bellwether",
    "Troubadour",
    "Hollywood Forever",
-   "Getty",
    "The Broad",
    "MOCA",
-   "Hammer",
    "LACMA",
    "New Beverly",
    "Vista Theater",
+   "American Cinematheque",
+   "Vroman’s",
    "Newsletters (email)"
   ],
   "partly": [
    {
     "name": "TimeOut LA",
-    "why": "The weekend page still shows Dec 18–20; its New Year’s Day guide was current."
+    "why": "The weekend page still shows Dec 18–20."
    },
    {
     "name": "Secret Los Angeles",
@@ -4938,7 +5338,15 @@
    },
    {
     "name": "LAMag",
-    "why": "The feed had no event posts this week."
+    "why": "No weekend guide this week; its New Year’s Eve guide was current."
+   },
+   {
+    "name": "Hammer",
+    "why": "Only programs from Jan 6 on were listed."
+   },
+   {
+    "name": "LA Literature",
+    "why": "The newest roundup covers Dec 14–20."
    },
    {
     "name": "Laemmle",
@@ -4952,7 +5360,7 @@
    },
    {
     "name": "Flappers",
-    "why": "The page only showed old listings."
+    "why": "The site blocks automated readers."
    },
    {
     "name": "The Wiltern",
@@ -4967,16 +5375,20 @@
     "why": "The show list loaded blank."
    },
    {
+    "name": "Getty",
+    "why": "The calendar loaded blank."
+   },
+   {
     "name": "Academy Museum",
     "why": "The calendar loaded blank."
    },
    {
-    "name": "Skylight Books",
+    "name": "Book Soup",
     "why": "The events page wouldn’t load."
    },
    {
-    "name": "The Last Bookstore",
-    "why": "The events page wouldn’t load."
+    "name": "Lodge Room",
+    "why": "The calendar wouldn’t load."
    }
   ]
  }
