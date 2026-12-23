@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Tue Dec 22, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Wed Dec 23, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
    "id": "w5",
-   "name": "Weeknights (Dec 22–24)",
-   "range": "Tue Dec 22 – Thu Dec 24",
-   "note": "Tuesday is the full night: An Irish Christmas at the Lobero, a local-band holiday show at SOhO, or the free Living Nativity. RENT has a Christmas Eve sing-along."
+   "name": "Weeknights (Dec 23–24)",
+   "range": "Wed Dec 23 – Thu Dec 24",
+   "note": "Quiet: RENT plays twice Wednesday and does a Christmas Eve sing-along, and Solvang holds its last makers market Wednesday."
   },
   {
    "id": "w6",
    "name": "Dec 25–27",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "Quiet, as expected over Christmas: stand-up Saturday, a drag and comedy night Sunday, and RENT’s closing weekend, plus the zoo lights and Julefest."
+   "note": "A free contra dance on Christmas night, stand-up Saturday, then a free early jam at SOhO or a drag and comedy night Sunday. RENT closes Sunday."
   },
   {
    "id": "w7",
    "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, an early comedy show, a disco night with the Symphony, or a 20-piece dance party at SOhO."
+   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, stand-up downtown early or late, a disco night with the Symphony, or a 20-piece dance party at SOhO."
   },
   {
    "id": "w8",
@@ -33,9 +33,9 @@
  ],
  "curated": [
   {
-   "title": "Headliners, Touring Comedians & Local Favorites",
+   "title": "The Last Comedy Weekend of 2026",
    "tag": "Stand-up night",
-   "why": "A one-night stand-up lineup in a small State Street room, and the one dated night out of a quiet Christmas weekend."
+   "why": "A one-night stand-up bill with Skip Clark and Amanda Cohen in a small State Street room."
   },
   {
    "title": "New Year’s Eve Comedy Show",
@@ -46,11 +46,6 @@
    "title": "Swan Lake Symphony of Lights",
    "tag": "Touring ballet",
    "why": "Grand Kyiv Ballet’s touring Swan Lake, one afternoon only at the Granada."
-  },
-  {
-   "title": "An Irish Christmas",
-   "tag": "Irish holiday show",
-   "why": "A one-night holiday show at the Lobero: carols, Irish dance and storytelling."
   },
   {
    "title": "New Year’s Eve with the Symphony: Boogie Night!",
@@ -73,17 +68,17 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Nightly through Jan 10 · evening hours",
+   "when": "5–9 PM through Sun Jan 10 · closed Dec 24 and 25",
    "venue": "Santa Barbara Zoo",
    "hood": "East Beach",
    "drive": "~10 min",
    "price": "$29.95–$39.95",
-   "ok": false,
-   "why": "The zoo after dark, lit up with a coastal theme, on any night through Jan 10. Check the zoo’s page for that night’s hours.",
-   "url": "https://www.sbzoo.org/events-calendar/event/6491273",
+   "ok": true,
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. It’s closed Christmas Eve and Christmas Day, so go Wednesday or from Saturday on.",
+   "url": "https://www.sbzoo.org/illumanature",
    "src": "Visit Santa Barbara",
    "guess": {
     "h": 1
@@ -97,8 +92,8 @@
    "wk": "w5",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
    "when": "Daily · 3–11 PM",
    "venue": "Pearl Social",
@@ -121,8 +116,8 @@
    "wk": "w5",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
    "when": "Through Sun Jan 3",
    "venue": "Santa Barbara Museum of Art",
@@ -148,8 +143,8 @@
    "wk": "w5",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -165,7 +160,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-22",
+   "iso": "2026-12-23",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -175,10 +170,10 @@
    "wk": "w5",
    "cat": "stage",
    "title": "RENT: Ensemble Theatre Company",
-   "day": "TUE",
-   "d": "22",
+   "day": "WED",
+   "d": "23",
    "mon": "DEC",
-   "when": "Tue Dec 22 · 7:30 PM; Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "when": "Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
    "venue": "The New Vic",
    "hood": "Downtown",
    "drive": "~5 min",
@@ -194,110 +189,8 @@
     "RENT"
    ],
    "end": "2026-12-27",
-   "iso": "2026-12-22",
+   "iso": "2026-12-23",
    "new": "2026-12-19"
-  },
-  {
-   "id": "w5-an-irish-christmas",
-   "wk": "w5",
-   "cat": "holiday",
-   "title": "An Irish Christmas",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "when": "Tue Dec 22 · 7:30 PM",
-   "venue": "Lobero Theatre",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "$43–$85 (+ fees)",
-   "ok": true,
-   "why": "A one-night holiday show at the Lobero: carols, Irish dance and storytelling.",
-   "url": "https://www.lobero.org/events/an-irish-christmas-2026/",
-   "src": "Lobero Theatre",
-   "guess": {
-    "h": 2
-   },
-   "names": [],
-   "iso": "2026-12-22",
-   "new": "2026-12-14",
-   "oneoff": true
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-21",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "id": "w5-mendeleyev-pocket-fox-soho",
-   "wk": "w5",
-   "cat": "music",
-   "title": "Mendeleyev & Pocket Fox Holiday Show",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "iso": "2026-12-22",
-   "when": "Tue Dec 22 · doors 6 PM, show 7 PM",
-   "venue": "SOhO Restaurant & Music Club",
-   "price": "$15",
-   "ok": false,
-   "why": "Two local bands’ holiday show in SOhO’s upstairs room, all ages, $15. Unconfirmed on SOhO’s own page.",
-   "url": "https://www.independent.com/events/mendeleyev-pocket-fox-holiday-show",
-   "src": "SB Independent",
-   "oneoff": true,
-   "find": true
-  },
-  {
-   "id": "w5-rubicon-christmas-carol",
-   "wk": "w5",
-   "cat": "stage",
-   "title": "Dickens’ A Christmas Carol: A Ghost Story, with Jefferson Mays",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "iso": "2026-12-22",
-   "when": "Tue Dec 22 · 7 PM (listings also show Wed Dec 23 and Thu Dec 24, 2 PM)",
-   "venue": "Rubicon Theatre Company",
-   "hood": "Ventura",
-   "drive": "~35 min",
-   "price": "$30–$95",
-   "ok": false,
-   "why": "Tony winner Jefferson Mays plays more than 50 roles, from Scrooge to all three ghosts, in 80 minutes. The theater’s page and the listings disagree on whether it closes Dec 22 or 24, so check before driving down.",
-   "url": "https://rubicontheatre.org/events/a-christmas-carol-a-ghost-story/",
-   "names": [
-    "Jefferson Mays"
-   ],
-   "src": "SB Independent",
-   "new": "2026-12-22",
-   "guess": {
-    "h": 1
-   }
-  },
-  {
-   "id": "w5-living-nativity",
-   "wk": "w5",
-   "cat": "holiday",
-   "title": "Living Nativity",
-   "day": "TUE",
-   "d": "22",
-   "mon": "DEC",
-   "iso": "2026-12-22",
-   "when": "Tue Dec 22 · 5:30–7:30 PM",
-   "venue": "First United Methodist Church",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "Free",
-   "ok": false,
-   "why": "The last of two evenings: an outdoor nativity with live animals (camels included), hot cider, and a look inside the 1927 sanctuary. The date comes from the Independent; the church’s own page doesn’t show it.",
-   "url": "https://www.independent.com/events/annual-living-nativity",
-   "names": [],
-   "find": true,
-   "src": "SB Independent",
-   "new": "2026-12-22",
-   "guess": {
-    "h": 1
-   }
   },
   {
    "names": [],
@@ -325,10 +218,34 @@
    "find": true
   },
   {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-23",
+   "drive": "~5 min",
+   "hood": "Downtown",
+   "id": "w6-christmas-contra-dance",
+   "wk": "w6",
+   "cat": "music",
+   "title": "Christmas Day Contra Dance with Raven & Goose",
+   "day": "FRI",
+   "d": "25",
+   "mon": "DEC",
+   "iso": "2026-12-25",
+   "when": "Fri Dec 25 · lesson 5:45 PM, dancing 6–9 PM",
+   "venue": "Carrillo Ballroom",
+   "price": "Free",
+   "ok": false,
+   "why": "A free Christmas night dance to a live band. Beginners are welcome, no partner needed, and there’s a lesson first. The date and time come from the Independent; the dance society’s own schedule page wasn’t updated when we checked.",
+   "url": "https://www.independent.com/events/free-annual-christmas-day-contra-dance-with-raven-goose",
+   "src": "SB Independent"
+  },
+  {
    "id": "w6-headliners-comedy-dec-26",
    "wk": "w6",
    "cat": "comedy",
-   "title": "Headliners, Touring Comedians & Local Favorites",
+   "title": "The Last Comedy Weekend of 2026",
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
@@ -338,13 +255,16 @@
    "drive": "~5 min",
    "price": "$20",
    "ok": true,
-   "why": "A one-night stand-up lineup in a small State Street room, and the one dated night out of a quiet Christmas weekend.",
-   "url": "https://sbcomedyshows.com/shows/headliners-touring-comedians-local-favorites-2026-12-26-80f2a7bc-8ba3-4957-b195-7da7955a03ef",
+   "why": "A one-night stand-up bill with Skip Clark and Amanda Cohen in a small State Street room.",
+   "url": "https://sbcomedyshows.com/shows/the-last-comedy-weekend-of-2026-2026-12-26-80f2a7bc-8ba3-4957-b195-7da7955a03ef",
    "src": "SB Comedy Shows (Speakeasy)",
    "guess": {
     "h": 2
    },
-   "names": [],
+   "names": [
+    "Skip Clark",
+    "Amanda Cohen"
+   ],
    "iso": "2026-12-26",
    "new": "2026-12-14",
    "oneoff": true,
@@ -376,6 +296,31 @@
    "guess": {
     "h": 1
    }
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-23",
+   "drive": "~5 min",
+   "hood": "Downtown",
+   "id": "w6-heads-all-jingle-jam-soho",
+   "wk": "w6",
+   "cat": "music",
+   "title": "Heads All Happy Hour Jingle Jam",
+   "day": "SUN",
+   "d": "27",
+   "mon": "DEC",
+   "iso": "2026-12-27",
+   "when": "Sun Dec 27 · doors 4:30 PM, music 5–8 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "price": "Free",
+   "ok": false,
+   "oneoff": true,
+   "why": "Local players mark the 40th anniversary of a 1986 Grateful Dead and Neville Brothers show by playing much of its set, free and early. Details come from the Independent; SOhO’s own page didn’t show them.",
+   "url": "https://www.independent.com/events/heads-all-happy-hour-jingle-jam-soho-restaurant-music-club-12272026-5-8pm-gratef",
+   "src": "SB Independent"
   },
   {
    "names": [],
@@ -477,6 +422,30 @@
    "guess": {
     "h": 2
    }
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-23",
+   "drive": "~5 min",
+   "hood": "Downtown",
+   "id": "w7-comedy-hideaway-nye-new-vic",
+   "wk": "w7",
+   "cat": "comedy",
+   "title": "New Year’s Eve with SB Comedy Hideaway",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 7 PM and 10 PM",
+   "venue": "The New Vic",
+   "price": "$50–$100",
+   "ok": true,
+   "why": "Two stand-up shows in a downtown theater. The 10 PM one includes a champagne toast. Prices rise as the night gets closer.",
+   "url": "https://www.sbcomedy.com/",
+   "src": "SB Comedy Hideaway (official site)"
   },
   {
    "names": [],
@@ -589,6 +558,25 @@
    ]
   },
   {
+   "id": "later-2027-01-09-serial-killer-of-comedy",
+   "cat": "comedy",
+   "title": "The Serial Killer of Comedy",
+   "date": "2027-01-09",
+   "when": "Sat · 7 PM",
+   "venue": "Speakeasy Santa Barbara",
+   "hood": "Lower State",
+   "why": "Mike Muratore and Nishy Acsell share a stand-up bill in a small State Street room. Tickets were marked “soon” when we checked.",
+   "url": "https://sbcomedyshows.com/shows/the-serial-killer-of-comedy-2027-01-09-c7a6135c-3799-49e3-b6a8-dc4382d4fb25",
+   "src": "SB Comedy Shows (Speakeasy)",
+   "names": [
+    "Mike Muratore",
+    "Nishy Acsell"
+   ],
+   "price": "$20",
+   "ok": true,
+   "new": "2026-12-23"
+  },
+  {
    "id": "later-2027-01-12-mountain-goats-solo",
    "cat": "music",
    "title": "The Mountain Goats (solo show)",
@@ -674,6 +662,24 @@
    "why": "Free entry to the wharf’s touch-tank aquarium for one day.",
    "url": "https://santabarbaraca.com/events/underwater-parks-day-free-admission/",
    "src": "Visit Santa Barbara"
+  },
+  {
+   "id": "later-2027-01-16-shen-yun",
+   "cat": "stage",
+   "title": "Shen Yun",
+   "date": "2027-01-16",
+   "when": "Sat · 7 PM (also Sun Jan 17, 2 PM)",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The touring Chinese dance production with a live orchestra, two performances only.",
+   "url": "https://ticketing.granadasb.org/overview/22932",
+   "src": "The Granada Theatre",
+   "names": [
+    "Shen Yun"
+   ],
+   "ok": true,
+   "end": "2027-01-17",
+   "new": "2026-12-23"
   },
   {
    "id": "later-2027-01-20-the-surge-sinead-o-connor",
@@ -999,7 +1005,8 @@
   "UCSB Athletics (ESPN schedule)",
   "Sierra Club Santa Barbara (Meetup)",
   "Arlington Theatre",
-  "Solvang (official site)"
+  "Solvang (official site)",
+  "SB Comedy Hideaway (official site)"
  ],
  "sourcesOther": [
   [
@@ -1039,7 +1046,7 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-22",
+  "at": "2026-12-23",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1048,42 +1055,21 @@
    "Visit Santa Barbara",
    "SOhO ticketing",
    "Solvang (official site)",
-   "Sierra Club Santa Barbara (Meetup)"
+   "Sierra Club Santa Barbara (Meetup)",
+   "SB Comedy Hideaway (official site)"
   ],
   "partly": [
-   "Edhat newsletter (no readable events)",
-   "UCSB Athletics (stored copy of the schedule)"
+   {
+    "name": "Newsletters (email)",
+    "why": "Edhat’s newsletter had no readable events."
+   }
   ],
   "failed": [
    {
-    "name": "Edhat",
-    "why": "Blocks automated readers."
-   },
-   {
     "name": "SOhO’s own site",
-    "why": "Its calendar is drawn by JavaScript, so it’s read through Songkick instead."
-   },
-   {
-    "name": "UCSB Arts & Lectures",
-    "why": "Blocks automated readers; its events come through Chaucer’s Books."
-   },
-   {
-    "name": "Land Trust for Santa Barbara County",
-    "why": "Its calendar is drawn by JavaScript."
-   },
-   {
-    "name": "The Scout Guide",
-    "why": "Page errors."
-   },
-   {
-    "name": "Tock (winery events)",
-    "why": "Blocks automated readers."
-   },
-   {
-    "name": "SBIFF",
-    "why": "Site didn’t answer automated readers."
+    "why": "Its event page showed no date or time."
    }
   ],
-  "ts": "2026-12-22T04:37:39-08:00"
+  "ts": "2026-12-23T04:37:55-08:00"
  }
 }
