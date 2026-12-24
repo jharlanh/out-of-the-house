@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Wed Dec 23, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Thu Dec 24, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
    "id": "w5",
-   "name": "Weeknights (Dec 23–24)",
-   "range": "Wed Dec 23 – Thu Dec 24",
-   "note": "Quiet: RENT plays twice Wednesday and does a Christmas Eve sing-along, and Solvang holds its last makers market Wednesday."
+   "name": "Christmas Eve (Thu Dec 24)",
+   "range": "Thu Dec 24",
+   "note": "One evening, a few choices: free snowfall at Paseo Nuevo, a RENT sing-along, or a ghost walk under a supermoon. The zoo lights and the art museum are closed today and tomorrow."
   },
   {
    "id": "w6",
@@ -66,36 +66,12 @@
  "events": [
   {
    "wk": "w5",
-   "cat": "holiday",
-   "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "WED",
-   "d": "23",
-   "mon": "DEC",
-   "when": "5–9 PM through Sun Jan 10 · closed Dec 24 and 25",
-   "venue": "Santa Barbara Zoo",
-   "hood": "East Beach",
-   "drive": "~10 min",
-   "price": "$29.95–$39.95",
-   "ok": true,
-   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. It’s closed Christmas Eve and Christmas Day, so go Wednesday or from Saturday on.",
-   "url": "https://www.sbzoo.org/illumanature",
-   "src": "Visit Santa Barbara",
-   "guess": {
-    "h": 1
-   },
-   "names": [],
-   "end": "2027-01-10",
-   "id": "w1-illumanature-california-coastin-at-the-zoo",
-   "new": "2026-12-04"
-  },
-  {
-   "wk": "w5",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "WED",
-   "d": "23",
+   "day": "THU",
+   "d": "24",
    "mon": "DEC",
-   "when": "Daily · 3–11 PM",
+   "when": "Through Thu Dec 31 · hours vary, closed Christmas Day",
    "venue": "Pearl Social",
    "hood": "Funk Zone",
    "drive": "~5 min",
@@ -113,38 +89,12 @@
    "new": "2026-12-04"
   },
   {
-   "wk": "w5",
-   "cat": "museum",
-   "title": "Cassatt & Friends at SBMA",
-   "day": "WED",
-   "d": "23",
-   "mon": "DEC",
-   "when": "Through Sun Jan 3",
-   "venue": "Santa Barbara Museum of Art",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "Museum admission",
-   "ok": true,
-   "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.",
-   "url": "https://www.sbma.net/exhibitions/cassatt-friends",
-   "src": "Santa Barbara Museum of Art",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "Mary Cassatt"
-   ],
-   "end": "2027-01-03",
-   "id": "w1-cassatt-friends-at-sbma",
-   "new": "2026-12-04"
-  },
-  {
    "id": "w4-solvang-julefest",
    "wk": "w5",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "WED",
-   "d": "23",
+   "day": "THU",
+   "d": "24",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -152,7 +102,7 @@
    "drive": "~45 min",
    "price": "Free to wander (some tours ticketed)",
    "ok": true,
-   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, food trucks on Saturday, and a final makers market Wed Dec 23. An easy day trip over the pass.",
+   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, with a New Year’s soundtrack from Saturday on, and food trucks Sat Jan 2. An easy day trip over the pass.",
    "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
    "src": "SB Independent",
    "guess": {
@@ -160,7 +110,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-23",
+   "iso": "2026-12-24",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -170,10 +120,10 @@
    "wk": "w5",
    "cat": "stage",
    "title": "RENT: Ensemble Theatre Company",
-   "day": "WED",
-   "d": "23",
+   "day": "THU",
+   "d": "24",
    "mon": "DEC",
-   "when": "Wed Dec 23 · 2 & 7:30 PM; Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "when": "Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
    "venue": "The New Vic",
    "hood": "Downtown",
    "drive": "~5 min",
@@ -189,7 +139,7 @@
     "RENT"
    ],
    "end": "2026-12-27",
-   "iso": "2026-12-23",
+   "iso": "2026-12-24",
    "new": "2026-12-19"
   },
   {
@@ -218,6 +168,30 @@
    "find": true
   },
   {
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "new": "2026-12-24",
+   "ok": false,
+   "src": "SB Independent",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "w5-snowfall-paseo-nuevo",
+   "wk": "w5",
+   "cat": "holiday",
+   "title": "Let It Snow! Snowfall at Paseo Nuevo",
+   "day": "THU",
+   "d": "24",
+   "mon": "DEC",
+   "iso": "2026-12-24",
+   "when": "Thu Dec 24 · 6 PM and 7 PM, about 15 minutes each",
+   "venue": "Paseo Nuevo, Center Court",
+   "price": "Free",
+   "why": "The last snowfall of the season, by the Christmas tree on State Street. An easy stop before or after a Christmas Eve dinner. Date and times come from the Independent.",
+   "url": "https://www.independent.com/events/let-it-snow-snowfall-at-paseo-nuevo-1"
+  },
+  {
    "names": [],
    "guess": {
     "h": 1
@@ -240,6 +214,56 @@
    "why": "A free Christmas night dance to a live band. Beginners are welcome, no partner needed, and there’s a lesson first. The date and time come from the Independent; the dance society’s own schedule page wasn’t updated when we checked.",
    "url": "https://www.independent.com/events/free-annual-christmas-day-contra-dance-with-raven-goose",
    "src": "SB Independent"
+  },
+  {
+   "wk": "w6",
+   "cat": "holiday",
+   "title": "IllumaNature: California Coastin’ at the Zoo",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "5–9 PM through Sun Jan 10 · closed Dec 24 and 25",
+   "venue": "Santa Barbara Zoo",
+   "hood": "East Beach",
+   "drive": "~10 min",
+   "price": "$29.95–$39.95",
+   "ok": true,
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. It’s closed Christmas Eve and Christmas Day, so Saturday is the next night.",
+   "url": "https://www.sbzoo.org/illumanature",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2027-01-10",
+   "id": "w1-illumanature-california-coastin-at-the-zoo",
+   "new": "2026-12-04"
+  },
+  {
+   "wk": "w6",
+   "cat": "museum",
+   "title": "Cassatt & Friends at SBMA",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays, Dec 24–25 and Jan 1 · closes 3 PM Dec 31",
+   "venue": "Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "From $15",
+   "ok": true,
+   "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.",
+   "url": "https://www.sbma.net/exhibitions/cassatt-friends",
+   "src": "Santa Barbara Museum of Art",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Mary Cassatt"
+   ],
+   "end": "2027-01-03",
+   "id": "w1-cassatt-friends-at-sbma",
+   "new": "2026-12-04"
   },
   {
    "id": "w6-headliners-comedy-dec-26",
@@ -443,9 +467,34 @@
    "venue": "The New Vic",
    "price": "$50–$100",
    "ok": true,
-   "why": "Two stand-up shows in a downtown theater. The 10 PM one includes a champagne toast. Prices rise as the night gets closer.",
+   "why": "Two stand-up shows in a downtown theater. The 10 PM one includes a champagne toast, and its early-bird tickets were almost gone when we checked. Prices rise as the night gets closer.",
    "url": "https://www.sbcomedy.com/",
    "src": "SB Comedy Hideaway (official site)"
+  },
+  {
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "new": "2026-12-24",
+   "ok": false,
+   "src": "SB Independent",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "id": "w7-puttin-on-the-ritz-house-of-beau",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "Puttin’ on the Ritz: New Year’s Eve at the House of Beau",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 8 PM–midnight",
+   "venue": "House of Beau",
+   "price": "$25; $50 with champagne",
+   "oneoff": true,
+   "why": "A dress-up New Year’s Eve party on State Street, and one of the cheaper ways to stay out until midnight. Details come from the Independent; the venue’s own events page didn’t show them.",
+   "url": "https://www.independent.com/events/puttin-on-the-ritz-new-years-eve-at-the-house-of-beau"
   },
   {
    "names": [],
@@ -973,7 +1022,7 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>Christmas week is quiet</b>: most venues go dark Dec 23 to 27, so the list is short on purpose.</li></ol>"
+   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>Christmas week is quiet</b>: most venues go dark Dec 24 to 27, so the list is short on purpose.</li></ol>"
   }
  ],
  "booknow": [
@@ -1046,7 +1095,7 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-23",
+  "at": "2026-12-24",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1056,20 +1105,21 @@
    "SOhO ticketing",
    "Solvang (official site)",
    "Sierra Club Santa Barbara (Meetup)",
-   "SB Comedy Hideaway (official site)"
+   "SB Comedy Hideaway (official site)",
+   "Santa Barbara Museum of Art"
   ],
   "partly": [
    {
     "name": "Newsletters (email)",
-    "why": "Edhat’s newsletter had no readable events."
+    "why": "Edhat’s had no readable events; the Land Trust’s was a year in review with no dates."
    }
   ],
   "failed": [
    {
-    "name": "SOhO’s own site",
-    "why": "Its event page showed no date or time."
+    "name": "House of Beau",
+    "why": "Its events page showed no dates."
    }
   ],
-  "ts": "2026-12-23T04:37:55-08:00"
+  "ts": "2026-12-24T04:37:43-08:00"
  }
 }
