@@ -1,28 +1,22 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Thu Dec 24, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Fri Dec 25, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
-   "id": "w5",
-   "name": "Christmas Eve (Thu Dec 24)",
-   "range": "Thu Dec 24",
-   "note": "One evening, a few choices: free snowfall at Paseo Nuevo, a RENT sing-along, or a ghost walk under a supermoon. The zoo lights and the art museum are closed today and tomorrow."
-  },
-  {
    "id": "w6",
-   "name": "Dec 25–27",
+   "name": "Christmas weekend (Dec 25–27)",
    "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "A free contra dance on Christmas night, stand-up Saturday, then a free early jam at SOhO or a drag and comedy night Sunday. RENT closes Sunday."
+   "note": "Christmas Day itself: a Sierra Club hike, the Solvang lights, or a free contra dance at night. Then stand-up or an open mic Saturday, and free live music in Goleta and at SOhO Sunday. RENT closes Sunday."
   },
   {
    "id": "w7",
    "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, stand-up downtown early or late, a disco night with the Symphony, or a 20-piece dance party at SOhO."
+   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, stand-up downtown early or late, a disco night with the Symphony, or dress-up parties at SOhO, on the wharf and at Hotel Californian."
   },
   {
    "id": "w8",
@@ -60,41 +54,22 @@
   {
    "title": "Copenhagen Countdown",
    "tag": "Early New Year’s",
-   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Rain or shine."
+   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts."
+  },
+  {
+   "title": "NYE Speakeasy Party on Stearns Wharf",
+   "tag": "1920s wharf party",
+   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+."
   }
  ],
  "events": [
   {
-   "wk": "w5",
-   "cat": "food",
-   "title": "Miracle at Pearl Social",
-   "day": "THU",
-   "d": "24",
-   "mon": "DEC",
-   "when": "Through Thu Dec 31 · hours vary, closed Christmas Day",
-   "venue": "Pearl Social",
-   "hood": "Funk Zone",
-   "drive": "~5 min",
-   "price": "$10 entry",
-   "ok": true,
-   "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended.",
-   "url": "https://www.pearlsocialsb.com/",
-   "src": "Visit Santa Barbara",
-   "guess": {
-    "h": 1
-   },
-   "names": [],
-   "end": "2026-12-31",
-   "id": "w1-miracle-at-pearl-social",
-   "new": "2026-12-04"
-  },
-  {
    "id": "w4-solvang-julefest",
-   "wk": "w5",
+   "wk": "w6",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "THU",
-   "d": "24",
+   "day": "FRI",
+   "d": "25",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -110,86 +85,10 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-24",
+   "iso": "2026-12-25",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
-  },
-  {
-   "id": "w4-rent-ensemble-theatre",
-   "wk": "w5",
-   "cat": "stage",
-   "title": "RENT: Ensemble Theatre Company",
-   "day": "THU",
-   "d": "24",
-   "mon": "DEC",
-   "when": "Thu Dec 24 · 6 PM sing-along; Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
-   "venue": "The New Vic",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "See page",
-   "ok": true,
-   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house, with extra shows added by demand. Closes Dec 27, and the Christmas Eve show is a sing-along.",
-   "url": "https://etcsb.org/production/rent",
-   "src": "SB Independent",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "RENT"
-   ],
-   "end": "2026-12-27",
-   "iso": "2026-12-24",
-   "new": "2026-12-19"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-21",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "id": "w5-christmas-ghost-hunt-supermoon",
-   "wk": "w5",
-   "cat": "tour",
-   "title": "Christmas Ghost Hunt Under a Supermoon",
-   "day": "THU",
-   "d": "24",
-   "mon": "DEC",
-   "iso": "2026-12-24",
-   "when": "Thu Dec 24 · 5:30–7 PM",
-   "venue": "Meets at the Downtown Post Office",
-   "price": "$58",
-   "ok": false,
-   "why": "A haunted walking tour of downtown under the Christmas Eve supermoon. The organizer runs it on several dates, so pick Dec 24 when you book; the time and price come from the Independent.",
-   "url": "https://www.tickettailor.com/events/soltisproductions/784987",
-   "src": "SB Independent",
-   "find": true
-  },
-  {
-   "guess": {
-    "h": 1
-   },
-   "names": [],
-   "new": "2026-12-24",
-   "ok": false,
-   "src": "SB Independent",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "id": "w5-snowfall-paseo-nuevo",
-   "wk": "w5",
-   "cat": "holiday",
-   "title": "Let It Snow! Snowfall at Paseo Nuevo",
-   "day": "THU",
-   "d": "24",
-   "mon": "DEC",
-   "iso": "2026-12-24",
-   "when": "Thu Dec 24 · 6 PM and 7 PM, about 15 minutes each",
-   "venue": "Paseo Nuevo, Center Court",
-   "price": "Free",
-   "why": "The last snowfall of the season, by the Christmas tree on State Street. An easy stop before or after a Christmas Eve dinner. Date and times come from the Independent.",
-   "url": "https://www.independent.com/events/let-it-snow-snowfall-at-paseo-nuevo-1"
   },
   {
    "names": [],
@@ -216,19 +115,94 @@
    "src": "SB Independent"
   },
   {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-25",
+   "id": "w6-sierra-club-friday-hike-dec-25",
+   "wk": "w6",
+   "cat": "outdoors",
+   "title": "Christmas Day Social Hike with the Sierra Club",
+   "day": "FRI",
+   "d": "25",
+   "mon": "DEC",
+   "iso": "2026-12-25",
+   "when": "Fri Dec 25 · 9:30 AM–noon, or 6:15–8:30 PM",
+   "venue": "Meets at the Old Mission fountain",
+   "hood": "Mission",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "The club’s Friday hikes are still on its calendar for Christmas Day: about 4 miles on the front country trails, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go. Bring a headlamp for the evening one.",
+   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317715214/",
+   "src": "Sierra Club Santa Barbara (Meetup)"
+  },
+  {
+   "wk": "w6",
+   "cat": "food",
+   "title": "Miracle at Pearl Social",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "Through Thu Dec 31 · hours vary, closed Christmas Day",
+   "venue": "Pearl Social",
+   "hood": "Funk Zone",
+   "drive": "~5 min",
+   "price": "$10 entry",
+   "ok": true,
+   "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended.",
+   "url": "https://www.pearlsocialsb.com/",
+   "src": "Visit Santa Barbara",
+   "guess": {
+    "h": 1
+   },
+   "names": [],
+   "end": "2026-12-31",
+   "id": "w1-miracle-at-pearl-social",
+   "new": "2026-12-04"
+  },
+  {
+   "id": "w4-rent-ensemble-theatre",
+   "wk": "w6",
+   "cat": "stage",
+   "title": "RENT: Ensemble Theatre Company",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "when": "Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "venue": "The New Vic",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "See page",
+   "ok": true,
+   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house, with extra shows added by demand. Last three performances: it closes Sunday.",
+   "url": "https://etcsb.org/production/rent",
+   "src": "SB Independent",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "RENT"
+   ],
+   "end": "2026-12-27",
+   "iso": "2026-12-26",
+   "new": "2026-12-19"
+  },
+  {
    "wk": "w6",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "5–9 PM through Sun Jan 10 · closed Dec 24 and 25",
+   "when": "5–9 PM through Sun Jan 10 · closed Dec 25",
    "venue": "Santa Barbara Zoo",
    "hood": "East Beach",
    "drive": "~10 min",
    "price": "$29.95–$39.95",
    "ok": true,
-   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. It’s closed Christmas Eve and Christmas Day, so Saturday is the next night.",
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. The lights are off Christmas Day, so Saturday is the next night.",
    "url": "https://www.sbzoo.org/illumanature",
    "src": "Visit Santa Barbara",
    "guess": {
@@ -246,7 +220,7 @@
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays, Dec 24–25 and Jan 1 · closes 3 PM Dec 31",
+   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays, Dec 25 and Jan 1 · closes 3 PM Dec 31",
    "venue": "Santa Barbara Museum of Art",
    "hood": "Downtown",
    "drive": "~5 min",
@@ -293,6 +267,30 @@
    "new": "2026-12-14",
    "oneoff": true,
    "find": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-25",
+   "id": "w6-christmas-is-over-open-mic",
+   "wk": "w6",
+   "cat": "music",
+   "title": "Christmas is Over: The Mic is Open",
+   "day": "SAT",
+   "d": "26",
+   "mon": "DEC",
+   "iso": "2026-12-26",
+   "when": "Sat Dec 26 · 7 PM",
+   "venue": "House of Beau",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free, one-drink minimum",
+   "ok": false,
+   "why": "A post-Christmas open mic on State Street: sing, play or just watch. 21+. Details come from the Independent; the venue’s own events page didn’t show them.",
+   "url": "https://www.independent.com/events/christmas-is-over-the-mic-is-open-open-mic-night",
+   "src": "SB Independent"
   },
   {
    "id": "w6-comedy-is-a-drag-dec-27",
@@ -344,6 +342,30 @@
    "oneoff": true,
    "why": "Local players mark the 40th anniversary of a 1986 Grateful Dead and Neville Brothers show by playing much of its set, free and early. Details come from the Independent; SOhO’s own page didn’t show them.",
    "url": "https://www.independent.com/events/heads-all-happy-hour-jingle-jam-soho-restaurant-music-club-12272026-5-8pm-gratef",
+   "src": "SB Independent"
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-25",
+   "id": "w6-music-and-mags-samsara-dec-27",
+   "wk": "w6",
+   "cat": "music",
+   "title": "Music and Mags at SAMsARA",
+   "day": "SUN",
+   "d": "27",
+   "mon": "DEC",
+   "iso": "2026-12-27",
+   "when": "Sun Dec 27 · 3–6 PM",
+   "venue": "SAMsARA Wine Co.",
+   "hood": "Goleta",
+   "drive": "~15 min",
+   "price": "Free",
+   "ok": false,
+   "why": "Live local music at a Goleta winery on the last Sunday of the month, with a library magnum opened to pour by the glass. Date and time come from the Independent; we didn’t check the winery’s own page.",
+   "url": "https://www.independent.com/events/music-and-mags-at-samsara-2",
    "src": "SB Independent"
   },
   {
@@ -435,9 +457,9 @@
    "venue": "Solvang Park",
    "hood": "Solvang",
    "drive": "~45 min",
-   "price": "No price listed",
+   "price": "Free",
    "ok": true,
-   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Rain or shine.",
+   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Weather permitting.",
    "url": "https://solvangusa.com/solvang-events-calendar/copenhagen-countdown/",
    "names": [],
    "oneoff": true,
@@ -495,6 +517,55 @@
    "oneoff": true,
    "why": "A dress-up New Year’s Eve party on State Street, and one of the cheaper ways to stay out until midnight. Details come from the Independent; the venue’s own events page didn’t show them.",
    "url": "https://www.independent.com/events/puttin-on-the-ritz-new-years-eve-at-the-house-of-beau"
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 2
+   },
+   "new": "2026-12-25",
+   "id": "w7-nye-speakeasy-party-stearns-wharf",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "NYE Speakeasy Party on Stearns Wharf",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 9 PM–12:30 AM",
+   "venue": "Upstairs at Longboard’s Grill",
+   "hood": "Waterfront",
+   "drive": "~5 min",
+   "price": "$50, with a drink and midnight toast",
+   "ok": true,
+   "find": true,
+   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+.",
+   "url": "https://www.labohemedance.com/labohemeboutique/p/nye-party",
+   "src": "SB Independent"
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-25",
+   "id": "w7-roaring-affair-hotel-californian",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "A Roaring Affair: New Year’s Eve at Hotel Californian",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 9 PM–1 AM",
+   "venue": "Hotel Californian",
+   "hood": "Funk Zone",
+   "drive": "~5 min",
+   "price": "$75; $100 VIP",
+   "ok": true,
+   "why": "Live music on the hotel lawn until 11, then DJs and a late taco bar a block from the beach. VIP adds the rooftop and a midnight toast. 21+.",
+   "url": "https://hotelcalifornian.ticketsauce.com/e/newyearseve",
+   "src": "Visit Santa Barbara"
   },
   {
    "names": [],
@@ -1095,7 +1166,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-24",
+  "at": "2026-12-25",
+  "ts": "2026-12-25T04:37:52-08:00",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1105,21 +1177,27 @@
    "SOhO ticketing",
    "Solvang (official site)",
    "Sierra Club Santa Barbara (Meetup)",
-   "SB Comedy Hideaway (official site)",
    "Santa Barbara Museum of Art"
   ],
   "partly": [
    {
+    "name": "SB Comedy Hideaway (official site)",
+    "why": "Only an old copy of its page loaded; its New Year’s Eve times and venue were checked on Visit Santa Barbara."
+   },
+   {
     "name": "Newsletters (email)",
-    "why": "Edhat’s had no readable events; the Land Trust’s was a year in review with no dates."
+    "why": "Edhat’s had no readable events; the Land Trust’s had nothing upcoming."
    }
   ],
   "failed": [
    {
+    "name": "Ensemble Theatre Company",
+    "why": "Its site didn’t answer; RENT times are from yesterday’s check."
+   },
+   {
     "name": "House of Beau",
     "why": "Its events page showed no dates."
    }
-  ],
-  "ts": "2026-12-24T04:37:43-08:00"
+  ]
  }
 }
