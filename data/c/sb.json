@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Fri Dec 25, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Dec 26, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
    "id": "w6",
-   "name": "Christmas weekend (Dec 25–27)",
-   "range": "Fri Dec 25 – Sun Dec 27",
-   "note": "Christmas Day itself: a Sierra Club hike, the Solvang lights, or a free contra dance at night. Then stand-up or an open mic Saturday, and free live music in Goleta and at SOhO Sunday. RENT closes Sunday."
+   "name": "This weekend (Dec 26–27)",
+   "range": "Sat Dec 26 – Sun Dec 27",
+   "note": "Stand-up, an open mic or RENT tonight, then free live music in Goleta and at SOhO on Sunday. RENT closes Sunday afternoon."
   },
   {
    "id": "w7",
    "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve is a Thursday: a 3 PM Danish countdown in Solvang, stand-up downtown early or late, a disco night with the Symphony, or dress-up parties at SOhO, on the wharf and at Hotel Californian."
+   "note": "A sparkling wine class Monday, then it all lands on Thursday: a 3 PM Danish countdown in Solvang, a champagne cruise, stand-up early or late, a disco night with the Symphony, or a party on the wharf."
   },
   {
    "id": "w8",
    "name": "Jan 1–3",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Start the year in the ocean (Polar Dip) or on the waterfront (Resolution Run), then Swan Lake at the Granada Sunday. Julefest and the Cassatt show close Jan 3."
+   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run) or on a trail with the Sierra Club, then Swan Lake at the Granada Sunday. Julefest and the Cassatt show close Jan 3."
   }
  ],
  "curated": [
@@ -68,8 +68,8 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "FRI",
-   "d": "25",
+   "day": "SAT",
+   "d": "26",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -77,7 +77,7 @@
    "drive": "~45 min",
    "price": "Free to wander (some tours ticketed)",
    "ok": true,
-   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, with a New Year’s soundtrack from Saturday on, and food trucks Sat Jan 2. An easy day trip over the pass.",
+   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, now with a New Year’s soundtrack, and food trucks Sat Dec 26 and Jan 2. An easy day trip over the pass.",
    "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
    "src": "SB Independent",
    "guess": {
@@ -85,58 +85,10 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-25",
+   "iso": "2026-12-26",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-23",
-   "drive": "~5 min",
-   "hood": "Downtown",
-   "id": "w6-christmas-contra-dance",
-   "wk": "w6",
-   "cat": "music",
-   "title": "Christmas Day Contra Dance with Raven & Goose",
-   "day": "FRI",
-   "d": "25",
-   "mon": "DEC",
-   "iso": "2026-12-25",
-   "when": "Fri Dec 25 · lesson 5:45 PM, dancing 6–9 PM",
-   "venue": "Carrillo Ballroom",
-   "price": "Free",
-   "ok": false,
-   "why": "A free Christmas night dance to a live band. Beginners are welcome, no partner needed, and there’s a lesson first. The date and time come from the Independent; the dance society’s own schedule page wasn’t updated when we checked.",
-   "url": "https://www.independent.com/events/free-annual-christmas-day-contra-dance-with-raven-goose",
-   "src": "SB Independent"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-25",
-   "id": "w6-sierra-club-friday-hike-dec-25",
-   "wk": "w6",
-   "cat": "outdoors",
-   "title": "Christmas Day Social Hike with the Sierra Club",
-   "day": "FRI",
-   "d": "25",
-   "mon": "DEC",
-   "iso": "2026-12-25",
-   "when": "Fri Dec 25 · 9:30 AM–noon, or 6:15–8:30 PM",
-   "venue": "Meets at the Old Mission fountain",
-   "hood": "Mission",
-   "drive": "~5 min",
-   "price": "Free",
-   "ok": true,
-   "why": "The club’s Friday hikes are still on its calendar for Christmas Day: about 4 miles on the front country trails, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go. Bring a headlamp for the evening one.",
-   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317715214/",
-   "src": "Sierra Club Santa Barbara (Meetup)"
   },
   {
    "wk": "w6",
@@ -145,7 +97,7 @@
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "Through Thu Dec 31 · hours vary, closed Christmas Day",
+   "when": "Through Thu Dec 31 · hours vary, see page",
    "venue": "Pearl Social",
    "hood": "Funk Zone",
    "drive": "~5 min",
@@ -196,13 +148,13 @@
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "5–9 PM through Sun Jan 10 · closed Dec 25",
+   "when": "5–9 PM through Sun Jan 10",
    "venue": "Santa Barbara Zoo",
    "hood": "East Beach",
    "drive": "~10 min",
    "price": "$29.95–$39.95",
    "ok": true,
-   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. The lights are off Christmas Day, so Saturday is the next night.",
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine.",
    "url": "https://www.sbzoo.org/illumanature",
    "src": "Visit Santa Barbara",
    "guess": {
@@ -220,7 +172,7 @@
    "day": "SAT",
    "d": "26",
    "mon": "DEC",
-   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays, Dec 25 and Jan 1 · closes 3 PM Dec 31",
+   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays and Jan 1 · closes 3 PM Dec 31",
    "venue": "Santa Barbara Museum of Art",
    "hood": "Downtown",
    "drive": "~5 min",
@@ -371,6 +323,29 @@
   {
    "names": [],
    "guess": {
+    "h": 1
+   },
+   "new": "2026-12-26",
+   "id": "w7-a-wine-class-sparkling",
+   "wk": "w7",
+   "cat": "food",
+   "title": "A Wine Class: Community Sparkling Tasting",
+   "day": "MON",
+   "d": "28",
+   "mon": "DEC",
+   "iso": "2026-12-28",
+   "when": "Mon Dec 28 · 6–8 PM",
+   "venue": "Bodega Flower Girl",
+   "hood": "Santa Barbara",
+   "price": "$80",
+   "ok": true,
+   "why": "Taste and learn with wine educator Lindsey Reed, and the theme is sparkling, just in time for New Year’s Eve. The booking page doesn’t give a street address, so check it when you book.",
+   "url": "https://awineclass.com/book",
+   "src": "SB Independent"
+  },
+  {
+   "names": [],
+   "guess": {
     "h": 2
    },
    "new": "2026-12-04",
@@ -411,7 +386,7 @@
    "iso": "2026-12-31",
    "when": "Thu Dec 31 · dinner 7 PM, dance set 9:45 PM",
    "venue": "SOhO Restaurant & Music Club",
-   "price": "$51.95 GA; $138.80 dinner + show",
+   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show",
    "ok": true,
    "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
    "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
@@ -572,6 +547,54 @@
    "guess": {
     "h": 1
    },
+   "new": "2026-12-26",
+   "id": "w7-nye-champagne-cruise-double-dolphin",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "New Year’s Eve Champagne Cruise",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 3:10–5:10 PM",
+   "venue": "Double Dolphin, Santa Barbara Sailing Center",
+   "hood": "Harbor",
+   "drive": "~5 min",
+   "price": "$110",
+   "ok": false,
+   "why": "Two late-afternoon hours on the water with bottomless champagne, leaving the evening free. The date and price come from Visit Santa Barbara; the Sailing Center’s own page lists the cruise but not the date.",
+   "url": "https://santabarbaraca.com/events/new-years-eve-bottomless-bubbles-cruise/",
+   "src": "Visit Santa Barbara"
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-26",
+   "id": "w7-la-noche-roja-paloma",
+   "wk": "w7",
+   "cat": "holiday",
+   "title": "La Noche Roja: New Year’s Eve at Paloma",
+   "day": "THU",
+   "d": "31",
+   "mon": "DEC",
+   "iso": "2026-12-31",
+   "when": "Thu Dec 31 · 10 PM–1 AM",
+   "venue": "Paloma",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$51",
+   "ok": false,
+   "why": "A late DJ party with a red-and-gold dress code, a welcome cocktail and a midnight toast. Details come from Visit Santa Barbara; we didn’t check the restaurant’s own page.",
+   "url": "https://santabarbaraca.com/events/la-noche-roja-new-years-eve-at-paloma/",
+   "src": "Visit Santa Barbara"
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
    "new": "2026-12-21",
    "hood": "Waterfront",
    "drive": "~5 min",
@@ -616,6 +639,30 @@
    "url": "https://santabarbaraca.com/events/santa-barbara-running-association-resolution-run/",
    "src": "Visit Santa Barbara",
    "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-26",
+   "id": "w8-sierra-club-friday-hike-jan-1",
+   "wk": "w8",
+   "cat": "outdoors",
+   "title": "New Year’s Day Social Hike with the Sierra Club",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "iso": "2027-01-01",
+   "when": "Fri Jan 1 · 9:30–11:30 AM, or 6:15–8:15 PM",
+   "venue": "Meets at the Old Mission fountain",
+   "hood": "Mission",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "The club’s Friday hikes are on its calendar for New Year’s Day: about 4 miles in the morning, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go.",
+   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317801855/",
+   "src": "Sierra Club Santa Barbara (Meetup)"
   },
   {
    "names": [],
@@ -1093,7 +1140,7 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>Christmas week is quiet</b>: most venues go dark Dec 24 to 27, so the list is short on purpose.</li></ol>"
+   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>New Year’s Eve</b> is a Thursday this year, and most of the week’s events land on it. Many venues are quiet until then.</li></ol>"
   }
  ],
  "booknow": [
@@ -1166,8 +1213,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-25",
-  "ts": "2026-12-25T04:37:52-08:00",
+  "at": "2026-12-26",
+  "ts": "2026-12-26T04:37:58-08:00",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1175,28 +1222,25 @@
    "SB Comedy Shows (Speakeasy)",
    "Visit Santa Barbara",
    "SOhO ticketing",
+   "Ensemble Theatre Company",
+   "SB Comedy Hideaway (official site)",
    "Solvang (official site)",
-   "Sierra Club Santa Barbara (Meetup)",
-   "Santa Barbara Museum of Art"
+   "Sierra Club Santa Barbara (Meetup)"
   ],
   "partly": [
    {
-    "name": "SB Comedy Hideaway (official site)",
-    "why": "Only an old copy of its page loaded; its New Year’s Eve times and venue were checked on Visit Santa Barbara."
+    "name": "UCSB Athletics (ESPN schedule)",
+    "why": "Only an early-December copy loaded; no home games before Jan 7 on it."
    },
    {
     "name": "Newsletters (email)",
-    "why": "Edhat’s had no readable events; the Land Trust’s had nothing upcoming."
+    "why": "Edhat’s had no readable events; nothing new from the Land Trust."
    }
   ],
   "failed": [
    {
-    "name": "Ensemble Theatre Company",
-    "why": "Its site didn’t answer; RENT times are from yesterday’s check."
-   },
-   {
-    "name": "House of Beau",
-    "why": "Its events page showed no dates."
+    "name": "Santa Barbara Sailing Center booking page",
+    "why": "It came back blank, so the New Year’s Eve cruise is marked unconfirmed."
    }
   ]
  }
