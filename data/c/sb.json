@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Sat Dec 26, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sun Dec 27, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-03",
  "weeks": [
   {
    "id": "w6",
-   "name": "This weekend (Dec 26–27)",
-   "range": "Sat Dec 26 – Sun Dec 27",
-   "note": "Stand-up, an open mic or RENT tonight, then free live music in Goleta and at SOhO on Sunday. RENT closes Sunday afternoon."
+   "name": "Today (Sun Dec 27)",
+   "range": "Sun Dec 27",
+   "note": "RENT closes with a 2 PM matinee. After that it’s free live music in Goleta or at SOhO, then drag and stand-up at the Wildcat."
   },
   {
    "id": "w7",
@@ -22,15 +22,10 @@
    "id": "w8",
    "name": "Jan 1–3",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run) or on a trail with the Sierra Club, then Swan Lake at the Granada Sunday. Julefest and the Cassatt show close Jan 3."
+   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run), on a trail with the Sierra Club or over bubbles in Santa Ynez. Sunday is Swan Lake at the Granada, then Joni Mitchell songs at SOhO. Julefest and the Cassatt show close Jan 3."
   }
  ],
  "curated": [
-  {
-   "title": "The Last Comedy Weekend of 2026",
-   "tag": "Stand-up night",
-   "why": "A one-night stand-up bill with Skip Clark and Amanda Cohen in a small State Street room."
-  },
   {
    "title": "New Year’s Eve Comedy Show",
    "tag": "NYE stand-up",
@@ -60,6 +55,11 @@
    "title": "NYE Speakeasy Party on Stearns Wharf",
    "tag": "1920s wharf party",
    "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+."
+  },
+  {
+   "title": "New Year’s Eve with SB Comedy Hideaway",
+   "tag": "NYE theater stand-up",
+   "why": "One-night New Year’s Eve stand-up in a downtown theater. The 10 PM show comes with a champagne toast."
   }
  ],
  "events": [
@@ -68,8 +68,8 @@
    "wk": "w6",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "SAT",
-   "d": "26",
+   "day": "SUN",
+   "d": "27",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -77,7 +77,7 @@
    "drive": "~45 min",
    "price": "Free to wander (some tours ticketed)",
    "ok": true,
-   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, now with a New Year’s soundtrack, and food trucks Sat Dec 26 and Jan 2. An easy day trip over the pass.",
+   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, now with a New Year’s soundtrack, and food trucks Sat Jan 2. An easy day trip over the pass.",
    "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
    "src": "SB Independent",
    "guess": {
@@ -85,7 +85,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-26",
+   "iso": "2026-12-27",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -94,8 +94,8 @@
    "wk": "w6",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "SAT",
-   "d": "26",
+   "day": "SUN",
+   "d": "27",
    "mon": "DEC",
    "when": "Through Thu Dec 31 · hours vary, see page",
    "venue": "Pearl Social",
@@ -112,23 +112,24 @@
    "names": [],
    "end": "2026-12-31",
    "id": "w1-miracle-at-pearl-social",
-   "new": "2026-12-04"
+   "new": "2026-12-04",
+   "iso": "2026-12-27"
   },
   {
    "id": "w4-rent-ensemble-theatre",
    "wk": "w6",
    "cat": "stage",
    "title": "RENT: Ensemble Theatre Company",
-   "day": "SAT",
-   "d": "26",
+   "day": "SUN",
+   "d": "27",
    "mon": "DEC",
-   "when": "Sat Dec 26 · 3 & 8 PM; Sun Dec 27 · 2 PM",
+   "when": "Sun Dec 27 · 2 PM",
    "venue": "The New Vic",
    "hood": "Downtown",
    "drive": "~5 min",
    "price": "See page",
    "ok": true,
-   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house, with extra shows added by demand. Last three performances: it closes Sunday.",
+   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house. This matinee is the last performance.",
    "url": "https://etcsb.org/production/rent",
    "src": "SB Independent",
    "guess": {
@@ -138,15 +139,15 @@
     "RENT"
    ],
    "end": "2026-12-27",
-   "iso": "2026-12-26",
+   "iso": "2026-12-27",
    "new": "2026-12-19"
   },
   {
    "wk": "w6",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "SAT",
-   "d": "26",
+   "day": "SUN",
+   "d": "27",
    "mon": "DEC",
    "when": "5–9 PM through Sun Jan 10",
    "venue": "Santa Barbara Zoo",
@@ -163,14 +164,15 @@
    "names": [],
    "end": "2027-01-10",
    "id": "w1-illumanature-california-coastin-at-the-zoo",
-   "new": "2026-12-04"
+   "new": "2026-12-04",
+   "iso": "2026-12-27"
   },
   {
    "wk": "w6",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "SAT",
-   "d": "26",
+   "day": "SUN",
+   "d": "27",
    "mon": "DEC",
    "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays and Jan 1 · closes 3 PM Dec 31",
    "venue": "Santa Barbara Museum of Art",
@@ -189,60 +191,8 @@
    ],
    "end": "2027-01-03",
    "id": "w1-cassatt-friends-at-sbma",
-   "new": "2026-12-04"
-  },
-  {
-   "id": "w6-headliners-comedy-dec-26",
-   "wk": "w6",
-   "cat": "comedy",
-   "title": "The Last Comedy Weekend of 2026",
-   "day": "SAT",
-   "d": "26",
-   "mon": "DEC",
-   "when": "Sat Dec 26 · 7–9 PM",
-   "venue": "Speakeasy Santa Barbara",
-   "hood": "Lower State",
-   "drive": "~5 min",
-   "price": "$20",
-   "ok": true,
-   "why": "A one-night stand-up bill with Skip Clark and Amanda Cohen in a small State Street room.",
-   "url": "https://sbcomedyshows.com/shows/the-last-comedy-weekend-of-2026-2026-12-26-80f2a7bc-8ba3-4957-b195-7da7955a03ef",
-   "src": "SB Comedy Shows (Speakeasy)",
-   "guess": {
-    "h": 2
-   },
-   "names": [
-    "Skip Clark",
-    "Amanda Cohen"
-   ],
-   "iso": "2026-12-26",
-   "new": "2026-12-14",
-   "oneoff": true,
-   "find": true
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-25",
-   "id": "w6-christmas-is-over-open-mic",
-   "wk": "w6",
-   "cat": "music",
-   "title": "Christmas is Over: The Mic is Open",
-   "day": "SAT",
-   "d": "26",
-   "mon": "DEC",
-   "iso": "2026-12-26",
-   "when": "Sat Dec 26 · 7 PM",
-   "venue": "House of Beau",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "Free, one-drink minimum",
-   "ok": false,
-   "why": "A post-Christmas open mic on State Street: sing, play or just watch. 21+. Details come from the Independent; the venue’s own events page didn’t show them.",
-   "url": "https://www.independent.com/events/christmas-is-over-the-mic-is-open-open-mic-night",
-   "src": "SB Independent"
+   "new": "2026-12-04",
+   "iso": "2026-12-27"
   },
   {
    "id": "w6-comedy-is-a-drag-dec-27",
@@ -386,7 +336,7 @@
    "iso": "2026-12-31",
    "when": "Thu Dec 31 · dinner 7 PM, dance set 9:45 PM",
    "venue": "SOhO Restaurant & Music Club",
-   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show",
+   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show, 7 PM seating sold out",
    "ok": true,
    "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
    "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
@@ -447,7 +397,7 @@
   {
    "names": [],
    "guess": {
-    "h": 1
+    "h": 2
    },
    "new": "2026-12-23",
    "drive": "~5 min",
@@ -464,7 +414,7 @@
    "venue": "The New Vic",
    "price": "$50–$100",
    "ok": true,
-   "why": "Two stand-up shows in a downtown theater. The 10 PM one includes a champagne toast, and its early-bird tickets were almost gone when we checked. Prices rise as the night gets closer.",
+   "why": "One night only. There’s a 7 PM show and a 10 PM one with a champagne toast, whose early-bird tickets were almost gone when we checked. Prices rise as the night gets closer.",
    "url": "https://www.sbcomedy.com/",
    "src": "SB Comedy Hideaway (official site)"
   },
@@ -688,6 +638,57 @@
    "url": "https://ticketing.granadasb.org/23064",
    "src": "The Granada Theatre",
    "oneoff": true
+  },
+  {
+   "names": [],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-27",
+   "id": "w8-sunstone-bubbles-caviar",
+   "wk": "w8",
+   "cat": "food",
+   "title": "New Year’s Day at Sunstone: Bubbles & Caviar",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "iso": "2027-01-01",
+   "when": "Fri Jan 1 · 11 AM–5 PM",
+   "venue": "Sunstone Winery",
+   "hood": "Santa Ynez",
+   "drive": "~45 min",
+   "price": "See page",
+   "ok": true,
+   "oneoff": true,
+   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book.",
+   "url": "https://sunstonewinery.com/event/new-years-day-bubbles-caviar-mimosas/",
+   "src": "SB Independent"
+  },
+  {
+   "names": [
+    "Joni Mitchell"
+   ],
+   "guess": {
+    "h": 1
+   },
+   "new": "2026-12-27",
+   "id": "w8-dreamland-joni-mitchell-soho",
+   "wk": "w8",
+   "cat": "music",
+   "title": "Dreamland: A Celebration of Joni Mitchell",
+   "day": "SUN",
+   "d": "3",
+   "mon": "JAN",
+   "iso": "2027-01-03",
+   "when": "Sun Jan 3 · doors 6:30 PM, show 7:30 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$25",
+   "ok": false,
+   "why": "Kimberly Ford and her band play Joni Mitchell, the hits and the deeper cuts, with part of the proceeds going to aid Ukraine. All ages. Details come from the Independent; SOhO’s own page didn’t show them.",
+   "url": "https://www.independent.com/events/dreamland-a-celebration-of-joni-mitchell-featuring-kimberly-ford",
+   "src": "SB Independent"
   }
  ],
  "later": [
@@ -707,6 +708,20 @@
     "Big Bad Voodoo Daddy"
    ],
    "price": "$55–$100 (+ fees)"
+  },
+  {
+   "id": "later-2027-01-08-solvang-christmas-tree-burn",
+   "cat": "holiday",
+   "title": "Solvang Christmas Tree Burn",
+   "date": "2027-01-08",
+   "when": "Fri · 5 PM",
+   "venue": "Solvang",
+   "hood": "Solvang",
+   "why": "Firefighters set a mountain of Christmas trees alight to close out Julefest. A real local oddity, about 45 minutes away.",
+   "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
+   "src": "Solvang (official site)",
+   "ok": true,
+   "names": []
   },
   {
    "id": "later-2027-01-09-konrad-kono",
@@ -1213,8 +1228,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-26",
-  "ts": "2026-12-26T04:37:58-08:00",
+  "at": "2026-12-27",
+  "ts": "2026-12-27T04:37:58-08:00",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1225,13 +1240,10 @@
    "Ensemble Theatre Company",
    "SB Comedy Hideaway (official site)",
    "Solvang (official site)",
+   "Santa Barbara Zoo",
    "Sierra Club Santa Barbara (Meetup)"
   ],
   "partly": [
-   {
-    "name": "UCSB Athletics (ESPN schedule)",
-    "why": "Only an early-December copy loaded; no home games before Jan 7 on it."
-   },
    {
     "name": "Newsletters (email)",
     "why": "Edhat’s had no readable events; nothing new from the Land Trust."
@@ -1239,8 +1251,8 @@
   ],
   "failed": [
    {
-    "name": "Santa Barbara Sailing Center booking page",
-    "why": "It came back blank, so the New Year’s Eve cruise is marked unconfirmed."
+    "name": "SOhO’s own event page",
+    "why": "It didn’t show a date or price for the Joni Mitchell night, so that card is marked unconfirmed."
    }
   ]
  }
