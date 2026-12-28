@@ -1,31 +1,41 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Sun Dec 27, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
- "windowEnd": "2027-01-03",
+ "footer": "Compiled Mon Dec 28, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "windowEnd": "2027-01-10",
  "weeks": [
-  {
-   "id": "w6",
-   "name": "Today (Sun Dec 27)",
-   "range": "Sun Dec 27",
-   "note": "RENT closes with a 2 PM matinee. After that it’s free live music in Goleta or at SOhO, then drag and stand-up at the Wildcat."
-  },
   {
    "id": "w7",
    "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
    "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "A sparkling wine class Monday, then it all lands on Thursday: a 3 PM Danish countdown in Solvang, a champagne cruise, stand-up early or late, a disco night with the Symphony, or a party on the wharf."
+   "note": "A sparkling wine class tonight, then it all lands on Thursday: a 3 PM Danish countdown in Solvang, a champagne cruise, stand-up early or late, a disco night with the Symphony, or a party on the wharf."
   },
   {
    "id": "w8",
    "name": "Jan 1–3",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run), on a trail with the Sierra Club or over bubbles in Santa Ynez. Sunday is Swan Lake at the Granada, then Joni Mitchell songs at SOhO. Julefest and the Cassatt show close Jan 3."
+   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run), on a trail with the Sierra Club or over bubbles in Santa Ynez. Saturday is a comedy roast, Sunday is Swan Lake at the Granada, then Joni Mitchell songs at SOhO. Julefest and the Cassatt show close Jan 3."
+  },
+  {
+   "id": "w9",
+   "name": "Jan 4–10",
+   "range": "Mon Jan 4 – Sun Jan 10",
+   "note": "Quiet until Thursday, then the Lobero carries the weekend: Big Bad Voodoo Daddy Friday, Konrad Kono Saturday and a free dance tribute Sunday."
   }
  ],
  "curated": [
+  {
+   "title": "A Show of Appreciation for Dianne Vapnek",
+   "tag": "Free dance tribute",
+   "why": "A 90-minute dance tribute to the founder of DANCEworks. The Lobero says most of the choreographers are coming out of retirement to dance in it, and a reception follows."
+  },
+  {
+   "title": "A Stand-Up Comedy Roast: No Jokes Left Behind",
+   "tag": "Saturday comedy roast",
+   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room."
+  },
   {
    "title": "New Year’s Eve Comedy Show",
    "tag": "NYE stand-up",
@@ -37,39 +47,29 @@
    "why": "Grand Kyiv Ballet’s touring Swan Lake, one afternoon only at the Granada."
   },
   {
-   "title": "New Year’s Eve with the Symphony: Boogie Night!",
-   "tag": "NYE disco symphony",
-   "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included."
+   "title": "Big Bad Voodoo Daddy",
+   "tag": "Swing at the Lobero",
+   "why": "Swing revival at full volume from a seven-piece band out of Ventura. Hard to sit still."
   },
   {
-   "title": "Whatever Forever: New Year’s Eve Time Warp",
-   "tag": "NYE dance party",
-   "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+."
-  },
-  {
-   "title": "Copenhagen Countdown",
-   "tag": "Early New Year’s",
-   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts."
+   "title": "Konrad Kono",
+   "tag": "Local big-band night",
+   "why": "A longtime local music teacher’s second annual concert: swing, jazz, pop and soul with an LA brass section and a string quartet."
   },
   {
    "title": "NYE Speakeasy Party on Stearns Wharf",
    "tag": "1920s wharf party",
    "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+."
-  },
-  {
-   "title": "New Year’s Eve with SB Comedy Hideaway",
-   "tag": "NYE theater stand-up",
-   "why": "One-night New Year’s Eve stand-up in a downtown theater. The 10 PM show comes with a champagne toast."
   }
  ],
  "events": [
   {
    "id": "w4-solvang-julefest",
-   "wk": "w6",
+   "wk": "w7",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "SUN",
-   "d": "27",
+   "day": "MON",
+   "d": "28",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -85,17 +85,17 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-27",
+   "iso": "2026-12-28",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
   },
   {
-   "wk": "w6",
+   "wk": "w7",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "SUN",
-   "d": "27",
+   "day": "MON",
+   "d": "28",
    "mon": "DEC",
    "when": "Through Thu Dec 31 · hours vary, see page",
    "venue": "Pearl Social",
@@ -113,41 +113,14 @@
    "end": "2026-12-31",
    "id": "w1-miracle-at-pearl-social",
    "new": "2026-12-04",
-   "iso": "2026-12-27"
+   "iso": "2026-12-28"
   },
   {
-   "id": "w4-rent-ensemble-theatre",
-   "wk": "w6",
-   "cat": "stage",
-   "title": "RENT: Ensemble Theatre Company",
-   "day": "SUN",
-   "d": "27",
-   "mon": "DEC",
-   "when": "Sun Dec 27 · 2 PM",
-   "venue": "The New Vic",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "See page",
-   "ok": true,
-   "why": "A full-scale revival of the Tony winner in a 300-seat downtown house. This matinee is the last performance.",
-   "url": "https://etcsb.org/production/rent",
-   "src": "SB Independent",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "RENT"
-   ],
-   "end": "2026-12-27",
-   "iso": "2026-12-27",
-   "new": "2026-12-19"
-  },
-  {
-   "wk": "w6",
+   "wk": "w7",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "SUN",
-   "d": "27",
+   "day": "MON",
+   "d": "28",
    "mon": "DEC",
    "when": "5–9 PM through Sun Jan 10",
    "venue": "Santa Barbara Zoo",
@@ -165,110 +138,7 @@
    "end": "2027-01-10",
    "id": "w1-illumanature-california-coastin-at-the-zoo",
    "new": "2026-12-04",
-   "iso": "2026-12-27"
-  },
-  {
-   "wk": "w6",
-   "cat": "museum",
-   "title": "Cassatt & Friends at SBMA",
-   "day": "SUN",
-   "d": "27",
-   "mon": "DEC",
-   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays and Jan 1 · closes 3 PM Dec 31",
-   "venue": "Santa Barbara Museum of Art",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "From $15",
-   "ok": true,
-   "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.",
-   "url": "https://www.sbma.net/exhibitions/cassatt-friends",
-   "src": "Santa Barbara Museum of Art",
-   "guess": {
-    "h": 1
-   },
-   "names": [
-    "Mary Cassatt"
-   ],
-   "end": "2027-01-03",
-   "id": "w1-cassatt-friends-at-sbma",
-   "new": "2026-12-04",
-   "iso": "2026-12-27"
-  },
-  {
-   "id": "w6-comedy-is-a-drag-dec-27",
-   "wk": "w6",
-   "cat": "comedy",
-   "title": "Comedy is a Drag! Holiday Hilarity!",
-   "day": "SUN",
-   "d": "27",
-   "mon": "DEC",
-   "iso": "2026-12-27",
-   "when": "Sun Dec 27 · 7:30–9 PM",
-   "venue": "Wildcat Lounge",
-   "hood": "Downtown",
-   "drive": "~5 min",
-   "price": "$14–$27",
-   "ok": true,
-   "why": "The holiday edition of a monthly show that mixes drag numbers with stand-up sets, in a downtown bar. The Independent lists it as 21+.",
-   "url": "https://www.simpletix.com/e/comedy-is-a-drag-holiday-hilarity-tickets-304422",
-   "names": [],
-   "find": true,
-   "discover": true,
-   "discoverWhy": "Drag and stand-up on one bill: a local monthly night that’s easy to miss.",
-   "src": "SB Independent",
-   "new": "2026-12-22",
-   "guess": {
-    "h": 1
-   }
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-23",
-   "drive": "~5 min",
-   "hood": "Downtown",
-   "id": "w6-heads-all-jingle-jam-soho",
-   "wk": "w6",
-   "cat": "music",
-   "title": "Heads All Happy Hour Jingle Jam",
-   "day": "SUN",
-   "d": "27",
-   "mon": "DEC",
-   "iso": "2026-12-27",
-   "when": "Sun Dec 27 · doors 4:30 PM, music 5–8 PM",
-   "venue": "SOhO Restaurant & Music Club",
-   "price": "Free",
-   "ok": false,
-   "oneoff": true,
-   "why": "Local players mark the 40th anniversary of a 1986 Grateful Dead and Neville Brothers show by playing much of its set, free and early. Details come from the Independent; SOhO’s own page didn’t show them.",
-   "url": "https://www.independent.com/events/heads-all-happy-hour-jingle-jam-soho-restaurant-music-club-12272026-5-8pm-gratef",
-   "src": "SB Independent"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-25",
-   "id": "w6-music-and-mags-samsara-dec-27",
-   "wk": "w6",
-   "cat": "music",
-   "title": "Music and Mags at SAMsARA",
-   "day": "SUN",
-   "d": "27",
-   "mon": "DEC",
-   "iso": "2026-12-27",
-   "when": "Sun Dec 27 · 3–6 PM",
-   "venue": "SAMsARA Wine Co.",
-   "hood": "Goleta",
-   "drive": "~15 min",
-   "price": "Free",
-   "ok": false,
-   "why": "Live local music at a Goleta winery on the last Sunday of the month, with a library magnum opened to pour by the glass. Date and time come from the Independent; we didn’t check the winery’s own page.",
-   "url": "https://www.independent.com/events/music-and-mags-at-samsara-2",
-   "src": "SB Independent"
+   "iso": "2026-12-28"
   },
   {
    "names": [],
@@ -294,9 +164,36 @@
    "src": "SB Independent"
   },
   {
+   "wk": "w7",
+   "cat": "museum",
+   "title": "Cassatt & Friends at SBMA",
+   "day": "TUE",
+   "d": "29",
+   "mon": "DEC",
+   "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays and Jan 1 · closes 3 PM Dec 31",
+   "venue": "Santa Barbara Museum of Art",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "From $15",
+   "ok": true,
+   "why": "Rare prints and drawings by Mary Cassatt and her circle. It closes Jan 3, so this is the window.",
+   "url": "https://www.sbma.net/exhibitions/cassatt-friends",
+   "src": "Santa Barbara Museum of Art",
+   "guess": {
+    "h": 1
+   },
+   "names": [
+    "Mary Cassatt"
+   ],
+   "end": "2027-01-03",
+   "id": "w1-cassatt-friends-at-sbma",
+   "new": "2026-12-04",
+   "iso": "2026-12-29"
+  },
+  {
    "names": [],
    "guess": {
-    "h": 2
+    "h": 1
    },
    "new": "2026-12-04",
    "hood": "Downtown",
@@ -315,13 +212,12 @@
    "ok": true,
    "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included.",
    "url": "https://ticketing.granadasb.org/21752",
-   "src": "Santa Barbara Symphony",
-   "oneoff": true
+   "src": "Santa Barbara Symphony"
   },
   {
    "names": [],
    "guess": {
-    "h": 2
+    "h": 1
    },
    "new": "2026-12-21",
    "hood": "Downtown",
@@ -336,12 +232,11 @@
    "iso": "2026-12-31",
    "when": "Thu Dec 31 · dinner 7 PM, dance set 9:45 PM",
    "venue": "SOhO Restaurant & Music Club",
-   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show, 7 PM seating sold out",
+   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show, only the 7:30 PM seating left",
    "ok": true,
    "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
    "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
-   "src": "Visit Santa Barbara",
-   "oneoff": true
+   "src": "Visit Santa Barbara"
   },
   {
    "names": [],
@@ -366,7 +261,6 @@
    "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9.",
    "url": "https://sbcomedyshows.com/shows/new-years-eve-comedy-show-2026-12-31-34efb9fa-bf6f-427d-8003-52038e4499f4",
    "src": "SB Comedy Shows (Speakeasy)",
-   "oneoff": true,
    "find": true
   },
   {
@@ -387,17 +281,16 @@
    "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Weather permitting.",
    "url": "https://solvangusa.com/solvang-events-calendar/copenhagen-countdown/",
    "names": [],
-   "oneoff": true,
    "src": "Solvang (official site)",
    "new": "2026-12-22",
    "guess": {
-    "h": 2
+    "h": 1
    }
   },
   {
    "names": [],
    "guess": {
-    "h": 2
+    "h": 1
    },
    "new": "2026-12-23",
    "drive": "~5 min",
@@ -439,7 +332,6 @@
    "when": "Thu Dec 31 · 8 PM–midnight",
    "venue": "House of Beau",
    "price": "$25; $50 with champagne",
-   "oneoff": true,
    "why": "A dress-up New Year’s Eve party on State Street, and one of the cheaper ways to stay out until midnight. Details come from the Independent; the venue’s own events page didn’t show them.",
    "url": "https://www.independent.com/events/puttin-on-the-ritz-new-years-eve-at-the-house-of-beau"
   },
@@ -463,7 +355,6 @@
    "drive": "~5 min",
    "price": "$50, with a drink and midnight toast",
    "ok": true,
-   "find": true,
    "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+.",
    "url": "https://www.labohemedance.com/labohemeboutique/p/nye-party",
    "src": "SB Independent"
@@ -559,11 +450,10 @@
    "when": "Fri Jan 1 · 11 AM, dip at 11:30",
    "venue": "Leadbetter Beach",
    "price": "Free",
-   "ok": false,
-   "why": "Hundreds start the year with a cold ocean plunge. Per the Independent; the organizer’s own site still shows last year.",
-   "url": "https://www.independent.com/posts/polar-dip-2027-new-years-day-ocean-plunge",
-   "src": "SB Independent",
-   "oneoff": true
+   "ok": true,
+   "why": "Start the year with a cold ocean plunge, or just watch. Sign up and you get a wristband, and skipping the wetsuit earns a certificate.",
+   "url": "https://www.sbpolardip.com/",
+   "src": "SB Independent"
   },
   {
    "names": [],
@@ -587,8 +477,7 @@
    "ok": false,
    "why": "The running association’s New Year’s Day race along the waterfront. Price from Visit Santa Barbara; registration page not checked.",
    "url": "https://santabarbaraca.com/events/santa-barbara-running-association-resolution-run/",
-   "src": "Visit Santa Barbara",
-   "oneoff": true
+   "src": "Visit Santa Barbara"
   },
   {
    "names": [],
@@ -617,6 +506,58 @@
   {
    "names": [],
    "guess": {
+    "h": 1
+   },
+   "new": "2026-12-27",
+   "id": "w8-sunstone-bubbles-caviar",
+   "wk": "w8",
+   "cat": "food",
+   "title": "New Year’s Day at Sunstone: Bubbles & Caviar",
+   "day": "FRI",
+   "d": "1",
+   "mon": "JAN",
+   "iso": "2027-01-01",
+   "when": "Fri Jan 1 · 11 AM–5 PM",
+   "venue": "Sunstone Winery",
+   "hood": "Santa Ynez",
+   "drive": "~45 min",
+   "price": "See page",
+   "ok": true,
+   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book.",
+   "url": "https://sunstonewinery.com/event/new-years-day-bubbles-caviar-mimosas/",
+   "src": "SB Independent"
+  },
+  {
+   "id": "w8-comedy-roast-speakeasy",
+   "wk": "w8",
+   "cat": "comedy",
+   "title": "A Stand-Up Comedy Roast: No Jokes Left Behind",
+   "iso": "2027-01-02",
+   "when": "Sat Jan 2 · 7–9 PM",
+   "venue": "Speakeasy Santa Barbara",
+   "hood": "Lower State",
+   "drive": "~5 min",
+   "price": "$20",
+   "ok": true,
+   "find": true,
+   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room.",
+   "url": "https://sbcomedyshows.com/shows/a-stand-up-comedy-roast-no-jokes-left-behind-2027-01-02-a0647a31-70f7-41d2-96d0-266abf8af643",
+   "src": "SB Comedy Shows (Speakeasy)",
+   "names": [
+    "Luis Moro",
+    "Mike Muratore"
+   ],
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 2
+   }
+  },
+  {
+   "names": [],
+   "guess": {
     "h": 2
    },
    "new": "2026-12-04",
@@ -636,33 +577,7 @@
    "ok": true,
    "why": "Grand Kyiv Ballet’s touring Swan Lake, one afternoon only at the Granada.",
    "url": "https://ticketing.granadasb.org/23064",
-   "src": "The Granada Theatre",
-   "oneoff": true
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-27",
-   "id": "w8-sunstone-bubbles-caviar",
-   "wk": "w8",
-   "cat": "food",
-   "title": "New Year’s Day at Sunstone: Bubbles & Caviar",
-   "day": "FRI",
-   "d": "1",
-   "mon": "JAN",
-   "iso": "2027-01-01",
-   "when": "Fri Jan 1 · 11 AM–5 PM",
-   "venue": "Sunstone Winery",
-   "hood": "Santa Ynez",
-   "drive": "~45 min",
-   "price": "See page",
-   "ok": true,
-   "oneoff": true,
-   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book.",
-   "url": "https://sunstonewinery.com/event/new-years-day-bubbles-caviar-mimosas/",
-   "src": "SB Independent"
+   "src": "The Granada Theatre"
   },
   {
    "names": [
@@ -689,65 +604,168 @@
    "why": "Kimberly Ford and her band play Joni Mitchell, the hits and the deeper cuts, with part of the proceeds going to aid Ukraine. All ages. Details come from the Independent; SOhO’s own page didn’t show them.",
    "url": "https://www.independent.com/events/dreamland-a-celebration-of-joni-mitchell-featuring-kimberly-ford",
    "src": "SB Independent"
-  }
- ],
- "later": [
+  },
+  {
+   "id": "w9-indigenous-systems-talk-sbnature",
+   "wk": "w9",
+   "cat": "books",
+   "title": "Restoring Indigenous Socio-Environmental Systems",
+   "iso": "2027-01-04",
+   "when": "Mon Jan 4 · 7–8:30 PM",
+   "venue": "Farrand Auditorium, Santa Barbara Museum of Natural History",
+   "hood": "Mission Canyon",
+   "drive": "~10 min",
+   "price": "Free",
+   "ok": true,
+   "why": "UCSB’s Brian Codding on how traditional Indigenous practices can help landscapes cope with a changing climate. No ticket or reservation needed.",
+   "url": "https://www.sbnature.org/visit/calendar/9428/restoring-indigenous-socio-environmental-systems",
+   "src": "SB Independent",
+   "names": [
+    "Brian Codding"
+   ],
+   "discover": true,
+   "discoverWhy": "A free evening with a working scientist in the Natural History Museum’s auditorium: easy to miss, and a good reason to leave the house on a Monday.",
+   "day": "MON",
+   "d": "4",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-lois-mahalia-grand-on-state",
+   "wk": "w9",
+   "cat": "music",
+   "title": "Lois Mahalia at The Grand: First Thursday",
+   "iso": "2027-01-07",
+   "when": "Thu Jan 7 · 7–9:30 PM",
+   "venue": "The Grand On State",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$39–$49",
+   "ok": false,
+   "why": "A local vocalist opens the room’s new year of jazz, with dinner and cocktails if you want them. Details come from the Independent; the venue’s own page can’t be read automatically.",
+   "url": "https://www.independent.com/events/lois-mahalia-at-the-grand-first-thursday",
+   "src": "SB Independent",
+   "names": [
+    "Lois Mahalia"
+   ],
+   "day": "THU",
+   "d": "7",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-ucsb-vs-cal-state-fullerton",
+   "wk": "w9",
+   "cat": "sports",
+   "title": "UCSB men’s basketball vs Cal State Fullerton",
+   "iso": "2027-01-07",
+   "when": "Thu Jan 7 · 6 PM",
+   "venue": "The Thunderdome, UCSB",
+   "hood": "Isla Vista",
+   "drive": "~15 min",
+   "price": "See page",
+   "ok": true,
+   "why": "The first Big West home game of the new year, with an upside-down-hat giveaway.",
+   "url": "https://ucsbgauchos.com/sports/mens-basketball/schedule/2026-27",
+   "src": "UCSB Athletics",
+   "names": [
+    "UCSB Gauchos"
+   ],
+   "day": "THU",
+   "d": "7",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
   {
    "id": "later-2027-01-08-big-bad-voodoo-daddy",
    "cat": "music",
    "title": "Big Bad Voodoo Daddy",
-   "date": "2027-01-08",
-   "when": "Fri · 7:30 PM",
+   "when": "Fri Jan 8 · 7:30 PM",
    "venue": "Lobero Theatre",
    "hood": "Downtown",
-   "why": "Swing revival at full volume. Hard to sit still.",
+   "why": "Swing revival at full volume from a seven-piece band out of Ventura. Hard to sit still.",
    "url": "https://www.lobero.org/events/big-bad-voodoo-daddy-2/",
    "src": "Lobero Theatre",
    "ok": true,
    "names": [
     "Big Bad Voodoo Daddy"
    ],
-   "price": "$55–$100 (+ fees)"
+   "price": "$55–$100 (+ $3 fee online)",
+   "drive": "~5 min",
+   "wk": "w9",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "iso": "2027-01-08",
+   "guess": {
+    "h": 2
+   }
   },
   {
    "id": "later-2027-01-08-solvang-christmas-tree-burn",
    "cat": "holiday",
    "title": "Solvang Christmas Tree Burn",
-   "date": "2027-01-08",
-   "when": "Fri · 5 PM",
+   "when": "Fri Jan 8 · 5 PM, weather permitting",
    "venue": "Solvang",
    "hood": "Solvang",
-   "why": "Firefighters set a mountain of Christmas trees alight to close out Julefest. A real local oddity, about 45 minutes away.",
+   "why": "Firefighters set a mountain of Christmas trees alight to close out the season. The page doesn’t name the exact spot, so check it before you drive.",
    "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
    "src": "Solvang (official site)",
    "ok": true,
-   "names": []
+   "names": [],
+   "drive": "~45 min",
+   "price": "See page",
+   "wk": "w9",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "iso": "2027-01-08",
+   "guess": {
+    "h": 1
+   }
   },
   {
    "id": "later-2027-01-09-konrad-kono",
    "cat": "music",
    "title": "Konrad Kono",
-   "date": "2027-01-09",
-   "when": "Sat · 7 PM",
+   "when": "Sat Jan 9 · 7 PM",
    "venue": "Lobero Theatre",
    "hood": "Downtown",
-   "why": "One night at the Lobero, the best-sounding room in town.",
+   "why": "A longtime local music teacher’s second annual concert: swing, jazz, pop and soul with an LA brass section and a string quartet.",
    "url": "https://www.lobero.org/events/konrad-kono-2/",
    "src": "Lobero Theatre",
    "ok": true,
    "names": [
     "Konrad Kono"
-   ]
+   ],
+   "drive": "~5 min",
+   "price": "$45; $35 students and seniors (+ $3 fee online)",
+   "wk": "w9",
+   "day": "SAT",
+   "d": "9",
+   "mon": "JAN",
+   "iso": "2027-01-09",
+   "guess": {
+    "h": 2
+   }
   },
   {
    "id": "later-2027-01-09-serial-killer-of-comedy",
    "cat": "comedy",
    "title": "The Serial Killer of Comedy",
-   "date": "2027-01-09",
-   "when": "Sat · 7 PM",
+   "when": "Sat Jan 9 · 7 PM",
    "venue": "Speakeasy Santa Barbara",
    "hood": "Lower State",
-   "why": "Mike Muratore and Nishy Acsell share a stand-up bill in a small State Street room. Tickets were marked “soon” when we checked.",
+   "why": "Mike Muratore and Nishy Acsell share a stand-up bill in a small State Street room. The club still says tickets are coming soon.",
    "url": "https://sbcomedyshows.com/shows/the-serial-killer-of-comedy-2027-01-09-c7a6135c-3799-49e3-b6a8-dc4382d4fb25",
    "src": "SB Comedy Shows (Speakeasy)",
    "names": [
@@ -756,8 +774,124 @@
    ],
    "price": "$20",
    "ok": true,
-   "new": "2026-12-23"
+   "new": "2026-12-23",
+   "drive": "~5 min",
+   "wk": "w9",
+   "day": "SAT",
+   "d": "9",
+   "mon": "JAN",
+   "iso": "2027-01-09",
+   "guess": {
+    "h": 1
+   }
   },
+  {
+   "id": "w9-ucsb-vs-long-beach-state",
+   "wk": "w9",
+   "cat": "sports",
+   "title": "UCSB men’s basketball vs Long Beach State",
+   "iso": "2027-01-09",
+   "when": "Sat Jan 9 · 6 PM",
+   "venue": "The Thunderdome, UCSB",
+   "hood": "Isla Vista",
+   "drive": "~15 min",
+   "price": "See page",
+   "ok": true,
+   "why": "A Saturday conference game at the Thunderdome, done early enough for dinner after.",
+   "url": "https://ucsbgauchos.com/sports/mens-basketball/schedule/2026-27",
+   "src": "UCSB Athletics",
+   "names": [
+    "UCSB Gauchos"
+   ],
+   "day": "SAT",
+   "d": "9",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-native-planting-so-hil-xus",
+   "wk": "w9",
+   "cat": "outdoors",
+   "title": "Plant Native Species at the S’o’ Hil Xus Restoration Site",
+   "iso": "2027-01-09",
+   "when": "Sat Jan 9 · 9:30 AM",
+   "venue": "North Campus Open Space",
+   "hood": "Goleta",
+   "drive": "~20 min",
+   "price": "Free, RSVP",
+   "ok": false,
+   "why": "A volunteer morning digging and planting with UCSB’s Cheadle Center. Allow about 30 minutes to walk in from the parking lot. Details come from the Independent; we didn’t check the RSVP page.",
+   "url": "https://www.independent.com/events/volunteer-to-plant-native-species-at-the-so-hil-xus-restoration-site",
+   "src": "SB Independent",
+   "names": [],
+   "day": "SAT",
+   "d": "9",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-arroyo-burro-beach-cleanup",
+   "wk": "w9",
+   "cat": "beach",
+   "title": "Explore Ecology Beach Cleanup",
+   "iso": "2027-01-10",
+   "when": "Sun Jan 10 · 10 AM–noon",
+   "venue": "Arroyo Burro Beach",
+   "hood": "Mesa",
+   "drive": "~10 min",
+   "price": "Free",
+   "ok": true,
+   "why": "Second-Sunday cleanup you do at your own pace, supplies provided. The Independent says volunteers get a coupon for a cup of chowder.",
+   "url": "https://exploreecology.org/watershed-resource-center/",
+   "src": "SB Independent",
+   "names": [],
+   "day": "SUN",
+   "d": "10",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-dianne-vapnek-tribute",
+   "wk": "w9",
+   "cat": "stage",
+   "title": "A Show of Appreciation for Dianne Vapnek",
+   "iso": "2027-01-10",
+   "when": "Sun Jan 10 · 3 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free, reservation required",
+   "ok": true,
+   "find": true,
+   "oneoff": true,
+   "booknow": true,
+   "why": "A 90-minute dance tribute to the founder of DANCEworks. The Lobero says most of the choreographers are coming out of retirement to dance in it, and a reception follows.",
+   "url": "https://www.lobero.org/events/a-show-of-appreciation-for-dianne-vapnek/",
+   "src": "Lobero Theatre",
+   "names": [
+    "Dianne Vapnek",
+    "Doug Varone",
+    "Aszure Barton"
+   ],
+   "day": "SUN",
+   "d": "10",
+   "mon": "JAN",
+   "new": "2026-12-28",
+   "guess": {
+    "h": 2
+   }
+  }
+ ],
+ "later": [
   {
    "id": "later-2027-01-12-mountain-goats-solo",
    "cat": "music",
@@ -836,7 +970,7 @@
    "ok": false,
    "hood": "Waterfront",
    "id": "later-2027-01-16-underwater-parks-day",
-   "cat": "animals",
+   "cat": "pets",
    "title": "Underwater Parks Day: free admission",
    "date": "2027-01-16",
    "when": "Sat · 10 AM–4 PM",
@@ -947,6 +1081,23 @@
    "end": "2027-01-24"
   },
   {
+   "id": "later-2027-01-23-ucsb-mens-basketball-disco-night-vs-bakersfield",
+   "cat": "sports",
+   "title": "UCSB men’s basketball: Disco Night vs Bakersfield",
+   "date": "2027-01-23",
+   "when": "Sat · 6 PM",
+   "venue": "The Thunderdome, UCSB",
+   "hood": "Isla Vista",
+   "why": "A theme night with a lava lamp giveaway.",
+   "url": "https://ucsbgauchos.com/sports/mens-basketball/schedule/2026-27",
+   "src": "UCSB Athletics",
+   "ok": true,
+   "names": [
+    "UCSB Gauchos"
+   ],
+   "new": "2026-12-28"
+  },
+  {
    "id": "later-2027-01-26-yiyun-li-in-conversation-with-pico-iyer",
    "cat": "books",
    "title": "Yiyun Li in conversation with Pico Iyer",
@@ -969,7 +1120,7 @@
    "ok": true,
    "hood": "Downtown",
    "id": "later-2027-01-28-an-evening-with-alysa-liu",
-   "cat": "talks",
+   "cat": "books",
    "title": "An Evening with Alysa Liu",
    "date": "2027-01-28",
    "when": "Thu · 7 PM",
@@ -986,7 +1137,7 @@
    "when": "Sat · time TBC",
    "venue": "Majestic Ventura Theater",
    "hood": "Ventura",
-   "why": "Joyful, silly stand-up in a grand old theater.",
+   "why": "Joyful, silly stand-up in a grand old theater. He also plays the Lobero on Apr 3.",
    "url": "https://www.songkick.com/concerts/43438885-pete-holmes-at-majestic-ventura-theater",
    "src": "Majestic Ventura Theater (via Songkick)",
    "ok": false,
@@ -1011,11 +1162,76 @@
    ]
   },
   {
+   "id": "later-2027-02-03-santa-barbara-international-film-festival",
+   "cat": "film",
+   "title": "Santa Barbara International Film Festival",
+   "date": "2027-02-03",
+   "when": "Feb 3–13",
+   "venue": "Arlington Theatre and around downtown",
+   "hood": "Downtown",
+   "why": "Eleven days of films and big-name tributes downtown. The Anne Hathaway, Andrew Garfield and John Malkovich nights are already sold out.",
+   "url": "https://www.independent.com/2026/04/14/santa-barbara-international-film-festival-sets-dates-for-2027-edition-42nd-annual-festival-to-run-february-3-13-2027/",
+   "src": "SB Independent",
+   "ok": true,
+   "names": [],
+   "onsale": "On sale",
+   "end": "2027-02-13"
+  },
+  {
+   "id": "later-2027-02-03-the-last-used-car-lot-in-america",
+   "cat": "stage",
+   "title": "The Last Used Car Lot in America",
+   "date": "2027-02-03",
+   "when": "Feb 3–21 · opens Sat Feb 6",
+   "venue": "The New Vic",
+   "hood": "Downtown",
+   "why": "A world-premiere musical about a small-town car dealership, in a 300-seat house. Feb 3 is pay-what-you-can.",
+   "url": "https://etcsb.org/production/the-last-used-car-lot-in-america/",
+   "src": "Ensemble Theatre Company",
+   "ok": true,
+   "names": [],
+   "new": "2026-12-28",
+   "end": "2027-02-21"
+  },
+  {
+   "id": "later-2027-02-04-ballet-folklorico-de-mexico-de-amalia-hernandez",
+   "cat": "stage",
+   "title": "Ballet Folklórico de México de Amalia Hernández",
+   "date": "2027-02-04",
+   "when": "Thu · 7:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The company’s 75th-anniversary tour, with live music and full costume, for one night.",
+   "url": "https://ticketing.granadasb.org/22744",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [],
+   "new": "2026-12-28"
+  },
+  {
+   "id": "later-2027-02-05-trae-crowder",
+   "cat": "comedy",
+   "title": "Trae Crowder",
+   "date": "2027-02-05",
+   "when": "Fri · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "The “Liberal Redneck” comic in a 600-seat room, rescheduled from October.",
+   "url": "https://www.lobero.org/events/trae-crowder-2026/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Trae Crowder"
+   ],
+   "new": "2026-12-28",
+   "price": "$31–$55"
+  },
+  {
    "id": "later-2027-01-31-here-there-nowhere-landscape-variations",
    "cat": "museum",
    "title": "Here, There, Nowhere: Landscape Variations",
-   "date": "2027-01-31",
-   "when": "Opens Sun Jan 31",
+   "date": "2027-02-07",
+   "when": "Opens Sun Feb 7",
    "venue": "Santa Barbara Museum of Art",
    "hood": "Downtown",
    "why": "A new landscape show at SBMA, through May 30.",
@@ -1024,22 +1240,6 @@
    "ok": true,
    "names": [],
    "end": "2027-05-30"
-  },
-  {
-   "id": "later-2027-02-03-santa-barbara-international-film-festival",
-   "cat": "film",
-   "title": "Santa Barbara International Film Festival",
-   "date": "2027-02-03",
-   "when": "Feb 3–13",
-   "venue": "Arlington Theatre and around downtown",
-   "hood": "Downtown",
-   "why": "Eleven days of films and big-name tributes downtown. The lineup lands in January.",
-   "url": "https://www.independent.com/2026/04/14/santa-barbara-international-film-festival-sets-dates-for-2027-edition-42nd-annual-festival-to-run-february-3-13-2027/",
-   "src": "SB Independent",
-   "ok": true,
-   "names": [],
-   "onsale": "Passes on sale now",
-   "end": "2027-02-13"
   },
   {
    "id": "later-2027-02-09-death-from-above-1979",
@@ -1059,6 +1259,59 @@
    "midweek": true
   },
   {
+   "id": "later-2027-02-10-andrew-scott-cinema-vanguard-award-sbiff",
+   "cat": "film",
+   "title": "Andrew Scott: Cinema Vanguard Award (SBIFF)",
+   "date": "2027-02-10",
+   "when": "Wed · 8 PM",
+   "venue": "Arlington Theatre",
+   "hood": "Downtown",
+   "why": "A film festival tribute night, in person at the Arlington.",
+   "url": "https://www.arlingtontheatresb.com/event-details/hammond-cinema-vanguard-award-honoring-andrew-scott",
+   "src": "Arlington Theatre",
+   "ok": true,
+   "names": [
+    "Andrew Scott"
+   ],
+   "new": "2026-12-28",
+   "booknow": true
+  },
+  {
+   "id": "later-2027-02-11-penelope-cruz-arlington-artist-award-sbiff",
+   "cat": "film",
+   "title": "Penélope Cruz: Arlington Artist Award (SBIFF)",
+   "date": "2027-02-11",
+   "when": "Thu · 8 PM",
+   "venue": "Arlington Theatre",
+   "hood": "Downtown",
+   "why": "Penélope Cruz in person for a career retrospective at the film festival.",
+   "url": "https://www.arlingtontheatresb.com/event-details/penelope-cruz-arlington-artist-award",
+   "src": "Arlington Theatre",
+   "ok": true,
+   "names": [
+    "Penélope Cruz"
+   ],
+   "new": "2026-12-28",
+   "booknow": true
+  },
+  {
+   "id": "later-2027-02-11-jake-adelstein-code-blue",
+   "cat": "books",
+   "title": "Jake Adelstein: “Code Blue”",
+   "date": "2027-02-11",
+   "when": "Thu · 6 PM",
+   "venue": "Chaucer’s Books",
+   "hood": "Upper State",
+   "why": "The Tokyo Vice author on a string of suspicious deaths at a veterans’ hospital, and the investigation his father began.",
+   "url": "https://chaucersbooks.com/event/2027-02-11/true-crime-author-talk-jake-adelstein",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "Jake Adelstein"
+   ],
+   "new": "2026-12-28"
+  },
+  {
    "id": "later-2027-02-13-john-williams-more-star-wars-50",
    "cat": "music",
    "title": "John Williams & More! STAR WARS @50",
@@ -1072,6 +1325,23 @@
    "ok": true,
    "names": [],
    "end": "2027-02-14"
+  },
+  {
+   "id": "later-2027-02-15-david-gelles-dirtbag-billionaire",
+   "cat": "books",
+   "title": "David Gelles: “Dirtbag Billionaire”",
+   "date": "2027-02-15",
+   "when": "Mon · 6 PM",
+   "venue": "Chaucer’s Books",
+   "hood": "Upper State",
+   "why": "A New York Times reporter on Yvon Chouinard and Patagonia, a story with roots just down the coast in Ventura.",
+   "url": "https://chaucersbooks.com/event/2027-02-15/author-talk-and-signing-david-gelles-dirtbag-billionaire",
+   "src": "Chaucer’s Books",
+   "ok": true,
+   "names": [
+    "David Gelles"
+   ],
+   "new": "2026-12-28"
   },
   {
    "id": "later-2027-02-19-michael-pollan-with-pico-iyer",
@@ -1091,6 +1361,39 @@
    ]
   },
   {
+   "id": "later-2027-02-19-the-barber-of-seville-opera-santa-barbara",
+   "cat": "stage",
+   "title": "The Barber of Seville: Opera Santa Barbara",
+   "date": "2027-02-19",
+   "when": "Fri · 7:30 PM (also Sun Feb 21, 2:30 PM and Wed Feb 24, 7:30 PM)",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "The most approachable of the great comic operas, in a small historic theater.",
+   "url": "https://www.lobero.org/events/barber-of-seville-osb-26-27/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [],
+   "new": "2026-12-28",
+   "end": "2027-02-24"
+  },
+  {
+   "id": "later-2027-02-20-george-lopez",
+   "cat": "comedy",
+   "title": "George Lopez",
+   "date": "2027-02-20",
+   "when": "Sat · time TBC",
+   "venue": "Majestic Ventura Theater",
+   "hood": "Ventura",
+   "why": "A big stand-up name in a grand old theater, about 35 minutes away.",
+   "url": "https://www.songkick.com/concerts/43116557-george-lopez-at-majestic-ventura-theater",
+   "src": "Majestic Ventura Theater (via Songkick)",
+   "ok": false,
+   "names": [
+    "George Lopez"
+   ],
+   "new": "2026-12-28"
+  },
+  {
    "id": "later-2027-02-24-jazz-at-lincoln-center-orchestra-with-wynton-marsalis",
    "cat": "music",
    "title": "Jazz at Lincoln Center Orchestra with Wynton Marsalis",
@@ -1103,6 +1406,131 @@
    "src": "The Granada Theatre",
    "ok": true,
    "names": []
+  },
+  {
+   "id": "later-2027-02-27-the-joffrey-ballet",
+   "cat": "stage",
+   "title": "The Joffrey Ballet",
+   "date": "2027-02-27",
+   "when": "Sat · 7 PM (also Sun Feb 28, 7 PM)",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "Two nights with a different program each night, from one of the country’s major companies.",
+   "url": "https://ticketing.granadasb.org/overview/22753",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [],
+   "new": "2026-12-28",
+   "end": "2027-02-28"
+  },
+  {
+   "id": "later-2027-03-05-joan-osborne-and-christian-mcbride",
+   "cat": "music",
+   "title": "Joan Osborne and Christian McBride",
+   "date": "2027-03-05",
+   "when": "Fri · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Osborne’s album Relish turns 30, reworked with one of jazz’s best bassists.",
+   "url": "https://www.lobero.org/events/joan-osborne-and-christian-mcbride/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Joan Osborne",
+    "Christian McBride"
+   ],
+   "new": "2026-12-28",
+   "price": "$55–$100 (+ fees)",
+   "oneoff": true
+  },
+  {
+   "id": "later-2027-03-10-buena-vista-orchestra",
+   "cat": "music",
+   "title": "Buena Vista Orchestra",
+   "date": "2027-03-10",
+   "when": "Wed · 7 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Cuban classics from musicians tied to the Buena Vista Social Club.",
+   "url": "https://www.lobero.org/events/buena-vista-orchestra/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Buena Vista Orchestra"
+   ],
+   "new": "2026-12-28",
+   "price": "$57–$82 (+ fees)"
+  },
+  {
+   "id": "later-2027-03-31-meshell-ndegeocello",
+   "cat": "music",
+   "title": "Meshell Ndegeocello",
+   "date": "2027-03-31",
+   "when": "Wed · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "A Grammy-winning bassist who moves between soul, jazz and hip-hop.",
+   "url": "https://www.lobero.org/events/meshell-ndegeocello/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Meshell Ndegeocello"
+   ],
+   "new": "2026-12-28",
+   "price": "$57–$107"
+  },
+  {
+   "id": "later-2027-04-02-rising-appalachia",
+   "cat": "music",
+   "title": "Rising Appalachia",
+   "date": "2027-04-02",
+   "when": "Fri · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Two sisters, close harmonies, folk by way of New Orleans.",
+   "url": "https://www.lobero.org/events/rising-appalachia/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Rising Appalachia"
+   ],
+   "new": "2026-12-28",
+   "price": "$45–$85 (+ fees)"
+  },
+  {
+   "id": "later-2027-04-03-pete-holmes-were-having-fun",
+   "cat": "comedy",
+   "title": "Pete Holmes: We’re Having Fun!",
+   "date": "2027-04-03",
+   "when": "Sat · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "Joyful, silly stand-up in the 600-seat Lobero, if you’d rather not drive to his Ventura date in January.",
+   "url": "https://www.lobero.org/events/pete-holmes/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Pete Holmes"
+   ],
+   "new": "2026-12-28",
+   "price": "$37–$87"
+  },
+  {
+   "id": "later-2027-04-08-kara-swisher",
+   "cat": "books",
+   "title": "Kara Swisher",
+   "date": "2027-04-08",
+   "when": "Thu · 7:30 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The tech journalist on longevity science, AI and how far to push both.",
+   "url": "https://ticketing.granadasb.org/22758",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [
+    "Kara Swisher"
+   ],
+   "new": "2026-12-28"
   },
   {
    "id": "later-2027-04-18-friendswithyou-sonarium",
@@ -1134,6 +1562,93 @@
    "names": []
   },
   {
+   "id": "later-2027-04-24-natural-coast-wine-festival",
+   "cat": "food",
+   "title": "Natural Coast Wine Festival",
+   "date": "2027-04-24",
+   "when": "Sat · 12–5 PM",
+   "venue": "The Factory",
+   "hood": "Downtown",
+   "why": "A natural-wine festival’s fifth year. Presale is 100 tickets, Jan 1 to Feb 14. The date comes from Visit Santa Barbara; the festival’s own ticket page doesn’t show it yet.",
+   "url": "https://santabarbaraca.com/events/5th-annual-natural-coast-wine-festival/",
+   "src": "Visit Santa Barbara",
+   "ok": false,
+   "names": [],
+   "new": "2026-12-28",
+   "price": "$45 presale, $65 GA, $85 at the door",
+   "onsale": "Presale Jan 1",
+   "booknow": true
+  },
+  {
+   "id": "later-2027-05-02-gravity-other-myths-ten-thousand-hours",
+   "cat": "stage",
+   "title": "Gravity & Other Myths: Ten Thousand Hours",
+   "date": "2027-05-02",
+   "when": "Sun · 7 PM",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "Eight Australian acrobats and a live percussionist.",
+   "url": "https://ticketing.granadasb.org/22766",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [],
+   "new": "2026-12-28"
+  },
+  {
+   "id": "later-2027-05-08-diiv-with-witch-post",
+   "cat": "music",
+   "title": "DIIV with Witch Post",
+   "date": "2027-05-08",
+   "when": "Sat · doors 9 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "hood": "Downtown",
+   "why": "Shoegaze guitars in a 300-person room.",
+   "url": "https://www.songkick.com/concerts/43490836-diiv-at-soho-restaurant-and-music-club",
+   "src": "SOhO Music Club (via Songkick)",
+   "ok": false,
+   "names": [
+    "DIIV",
+    "Witch Post"
+   ],
+   "new": "2026-12-28"
+  },
+  {
+   "id": "later-2027-05-26-a-beautiful-noise-the-neil-diamond-musical",
+   "cat": "stage",
+   "title": "A Beautiful Noise: The Neil Diamond Musical",
+   "date": "2027-05-26",
+   "when": "Wed · 7:30 PM (also Thu May 27, 7 PM)",
+   "venue": "The Granada Theatre",
+   "hood": "Downtown",
+   "why": "The touring Broadway show about Neil Diamond, two nights only.",
+   "url": "https://ticketing.granadasb.org/overview/22293",
+   "src": "The Granada Theatre",
+   "ok": true,
+   "names": [
+    "Neil Diamond"
+   ],
+   "new": "2026-12-28",
+   "end": "2027-05-27"
+  },
+  {
+   "id": "later-2027-06-02-true-west",
+   "cat": "stage",
+   "title": "True West",
+   "date": "2027-06-02",
+   "when": "Jun 2–20",
+   "venue": "The New Vic",
+   "hood": "Downtown",
+   "why": "Sam Shepard’s two brothers at war over a typewriter, in a 300-seat house.",
+   "url": "https://etcsb.org/production/true-west/",
+   "src": "Ensemble Theatre Company",
+   "ok": true,
+   "names": [
+    "Sam Shepard"
+   ],
+   "new": "2026-12-28",
+   "end": "2027-06-20"
+  },
+  {
    "id": "later-2027-06-04-stewart-copeland",
    "cat": "music",
    "title": "Stewart Copeland",
@@ -1155,21 +1670,33 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Times marked TBC</b> come from Songkick or the UCSB schedule, which don’t show start times. Check the venue before you go.</li><li><b>New Year’s Eve</b> is a Thursday this year, and most of the week’s events land on it. Many venues are quiet until then.</li></ol>"
+   "html": "<ol><li><b>Unconfirmed</b> cards come from listings whose official page didn’t confirm yet. Check the venue before you go.</li><li><b>New Year’s Eve</b> is Thursday. At SOhO’s Time Warp, the 7 and 7:15 PM dinner seatings are sold out; 7:30 and general admission were still on sale this morning.</li><li><b>Changed:</b> SBMA’s landscape show, Here, There, Nowhere, now opens Feb 7, not Jan 31.</li></ol>"
   }
  ],
  "booknow": [
   {
-   "id": "later-2027-02-19-michael-pollan-with-pico-iyer",
-   "title": "Michael Pollan with Pico Iyer",
-   "note": "Arts & Lectures’ big Granada talks are likely to sell out.",
-   "tix": "https://chaucersbooks.com/event/2027-02-19/michael-pollan-pico-iyer-presented-ucsb-arts-lectures"
+   "id": "w9-dianne-vapnek-tribute",
+   "title": "A Show of Appreciation for Dianne Vapnek",
+   "note": "Free, but the Lobero requires a reservation.",
+   "tix": "https://www.lobero.org/events/a-show-of-appreciation-for-dianne-vapnek/"
   },
   {
-   "id": "later-2027-02-13-john-williams-more-star-wars-50",
-   "title": "STAR WARS @50 with the Symphony",
-   "note": "Film-score nights at the Granada tend to sell out early.",
-   "tix": "https://ticketing.granadasb.org/overview/21754"
+   "id": "later-2027-02-10-andrew-scott-cinema-vanguard-award-sbiff",
+   "title": "Andrew Scott: Cinema Vanguard Award (SBIFF)",
+   "note": "Three other festival tribute nights at the Arlington are already sold out.",
+   "tix": "https://www.arlingtontheatresb.com/event-details/hammond-cinema-vanguard-award-honoring-andrew-scott"
+  },
+  {
+   "id": "later-2027-02-11-penelope-cruz-arlington-artist-award-sbiff",
+   "title": "Penélope Cruz: Arlington Artist Award (SBIFF)",
+   "note": "Three other festival tribute nights at the Arlington are already sold out.",
+   "tix": "https://www.arlingtontheatresb.com/event-details/penelope-cruz-arlington-artist-award"
+  },
+  {
+   "id": "later-2027-04-24-natural-coast-wine-festival",
+   "title": "Natural Coast Wine Festival",
+   "note": "The $45 presale opens Jan 1, limited to 100 tickets.",
+   "tix": "https://www.naturalcoastwinefest.com/collections/tickets"
   }
  ],
  "sources": [
@@ -1184,11 +1711,12 @@
   "Santa Barbara Museum of Art",
   "SOhO Music Club (via Songkick)",
   "Ventura Music Hall (via Songkick)",
-  "UCSB Athletics (ESPN schedule)",
+  "UCSB Athletics",
   "Sierra Club Santa Barbara (Meetup)",
   "Arlington Theatre",
   "Solvang (official site)",
-  "SB Comedy Hideaway (official site)"
+  "SB Comedy Hideaway (official site)",
+  "Ensemble Theatre Company"
  ],
  "sourcesOther": [
   [
@@ -1228,8 +1756,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-27",
-  "ts": "2026-12-27T04:37:58-08:00",
+  "at": "2026-12-28",
+  "ts": "2026-12-28T04:37:56-08:00",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1237,23 +1765,30 @@
    "SB Comedy Shows (Speakeasy)",
    "Visit Santa Barbara",
    "SOhO ticketing",
+   "SOhO Music Club (via Songkick)",
    "Ensemble Theatre Company",
    "SB Comedy Hideaway (official site)",
    "Solvang (official site)",
    "Santa Barbara Zoo",
-   "Sierra Club Santa Barbara (Meetup)"
+   "Santa Barbara Museum of Art",
+   "Chaucer’s Books",
+   "Arlington Theatre",
+   "UCSB Athletics",
+   "Majestic Ventura Theater (via Songkick)",
+   "Santa Barbara Bowl (via Songkick)",
+   "Sierra Club Santa Barbara (Meetup)",
+   "City of Santa Barbara"
   ],
   "partly": [
+   {
+    "name": "Ventura Music Hall (via Songkick)",
+    "why": "Only an older copy of its calendar was readable, so nothing new was added from it."
+   },
    {
     "name": "Newsletters (email)",
     "why": "Edhat’s had no readable events; nothing new from the Land Trust."
    }
   ],
-  "failed": [
-   {
-    "name": "SOhO’s own event page",
-    "why": "It didn’t show a date or price for the Joni Mitchell night, so that card is marked unconfirmed."
-   }
-  ]
+  "failed": []
  }
 }
