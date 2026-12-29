@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Mon Dec 28, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Tue Dec 29, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-10",
  "weeks": [
   {
    "id": "w7",
-   "name": "New Year’s Eve (Mon Dec 28 – Thu Dec 31)",
-   "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "A sparkling wine class tonight, then it all lands on Thursday: a 3 PM Danish countdown in Solvang, a champagne cruise, stand-up early or late, a disco night with the Symphony, or a party on the wharf."
+   "name": "New Year’s Eve (Tue Dec 29 – Thu Dec 31)",
+   "range": "Tue Dec 29 – Thu Dec 31",
+   "note": "A stormy run-up to a busy Thursday: heavy rain is forecast, so the indoor nights are the safer bets, like stand-up at the Speakeasy or the New Vic, or the Symphony’s disco night at the Granada."
   },
   {
    "id": "w8",
    "name": "Jan 1–3",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Start the year in the ocean (Polar Dip), on the waterfront (Resolution Run), on a trail with the Sierra Club or over bubbles in Santa Ynez. Saturday is a comedy roast, Sunday is Swan Lake at the Granada, then Joni Mitchell songs at SOhO. Julefest and the Cassatt show close Jan 3."
+   "note": "The storm is forecast to peak overnight into Friday, so check the Polar Dip and Resolution Run before you go. The rain should ease over the weekend: a comedy roast Saturday, then Swan Lake at the Granada and Joni Mitchell songs at SOhO on Sunday. Julefest and the Cassatt show close Jan 3."
   },
   {
    "id": "w9",
    "name": "Jan 4–10",
    "range": "Mon Jan 4 – Sun Jan 10",
-   "note": "Quiet until Thursday, then the Lobero carries the weekend: Big Bad Voodoo Daddy Friday, Konrad Kono Saturday and a free dance tribute Sunday."
+   "note": "A free song swap Tuesday, three music options Thursday, then the Lobero carries the weekend: Big Bad Voodoo Daddy Friday, Konrad Kono Saturday and a free dance tribute Sunday."
   }
  ],
  "curated": [
@@ -68,8 +68,8 @@
    "wk": "w7",
    "cat": "holiday",
    "title": "Solvang Julefest",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
    "venue": "Solvang Park and downtown Solvang",
@@ -85,7 +85,7 @@
    },
    "names": [],
    "end": "2027-01-03",
-   "iso": "2026-12-28",
+   "iso": "2026-12-29",
    "new": "2026-12-19",
    "discover": true,
    "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
@@ -94,8 +94,8 @@
    "wk": "w7",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "when": "Through Thu Dec 31 · hours vary, see page",
    "venue": "Pearl Social",
@@ -113,14 +113,14 @@
    "end": "2026-12-31",
    "id": "w1-miracle-at-pearl-social",
    "new": "2026-12-04",
-   "iso": "2026-12-28"
+   "iso": "2026-12-29"
   },
   {
    "wk": "w7",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "when": "5–9 PM through Sun Jan 10",
    "venue": "Santa Barbara Zoo",
@@ -128,7 +128,7 @@
    "drive": "~10 min",
    "price": "$29.95–$39.95",
    "ok": true,
-   "why": "The zoo after dark, lit up with a coastal theme, rain or shine.",
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. Heavy rain is forecast through Friday, and tickets can’t be refunded.",
    "url": "https://www.sbzoo.org/illumanature",
    "src": "Visit Santa Barbara",
    "guess": {
@@ -138,30 +138,7 @@
    "end": "2027-01-10",
    "id": "w1-illumanature-california-coastin-at-the-zoo",
    "new": "2026-12-04",
-   "iso": "2026-12-28"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-26",
-   "id": "w7-a-wine-class-sparkling",
-   "wk": "w7",
-   "cat": "food",
-   "title": "A Wine Class: Community Sparkling Tasting",
-   "day": "MON",
-   "d": "28",
-   "mon": "DEC",
-   "iso": "2026-12-28",
-   "when": "Mon Dec 28 · 6–8 PM",
-   "venue": "Bodega Flower Girl",
-   "hood": "Santa Barbara",
-   "price": "$80",
-   "ok": true,
-   "why": "Taste and learn with wine educator Lindsey Reed, and the theme is sparkling, just in time for New Year’s Eve. The booking page doesn’t give a street address, so check it when you book.",
-   "url": "https://awineclass.com/book",
-   "src": "SB Independent"
+   "iso": "2026-12-29"
   },
   {
    "wk": "w7",
@@ -230,9 +207,9 @@
    "d": "31",
    "mon": "DEC",
    "iso": "2026-12-31",
-   "when": "Thu Dec 31 · dinner 7 PM, dance set 9:45 PM",
+   "when": "Thu Dec 31 · doors 9 PM, dance set 9:45 PM",
    "venue": "SOhO Restaurant & Music Club",
-   "price": "$51.95 GA ($57.38 day of show); $138.80 dinner + show, only the 7:30 PM seating left",
+   "price": "$51.95 GA ($57.38 day of show); dinner seatings sold out",
    "ok": true,
    "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
    "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
@@ -278,7 +255,7 @@
    "drive": "~45 min",
    "price": "Free",
    "ok": true,
-   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Weather permitting.",
+   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Weather permitting. Heavy rain is forecast Thursday, so check Solvang’s page before you drive over the pass.",
    "url": "https://solvangusa.com/solvang-events-calendar/copenhagen-countdown/",
    "names": [],
    "src": "Solvang (official site)",
@@ -355,7 +332,7 @@
    "drive": "~5 min",
    "price": "$50, with a drink and midnight toast",
    "ok": true,
-   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+.",
+   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+. A coastal flood advisory covers Thursday night, so check that the wharf is open.",
    "url": "https://www.labohemedance.com/labohemeboutique/p/nye-party",
    "src": "SB Independent"
   },
@@ -379,7 +356,7 @@
    "drive": "~5 min",
    "price": "$75; $100 VIP",
    "ok": true,
-   "why": "Live music on the hotel lawn until 11, then DJs and a late taco bar a block from the beach. VIP adds the rooftop and a midnight toast. 21+.",
+   "why": "Live music on the hotel lawn until 11, then DJs and a late taco bar a block from the beach. VIP adds the rooftop and a midnight toast. 21+. Part of it is on the lawn and heavy rain is forecast, so ask about the rain plan.",
    "url": "https://hotelcalifornian.ticketsauce.com/e/newyearseve",
    "src": "Visit Santa Barbara"
   },
@@ -403,7 +380,7 @@
    "drive": "~5 min",
    "price": "$110",
    "ok": false,
-   "why": "Two late-afternoon hours on the water with bottomless champagne, leaving the evening free. The date and price come from Visit Santa Barbara; the Sailing Center’s own page lists the cruise but not the date.",
+   "why": "Two late-afternoon hours on the water with bottomless champagne, leaving the evening free. The date and price come from Visit Santa Barbara; the Sailing Center’s own page lists the cruise but not the date. Heavy rain and high surf are forecast, so call before you go.",
    "url": "https://santabarbaraca.com/events/new-years-eve-bottomless-bubbles-cruise/",
    "src": "Visit Santa Barbara"
   },
@@ -451,7 +428,7 @@
    "venue": "Leadbetter Beach",
    "price": "Free",
    "ok": true,
-   "why": "Start the year with a cold ocean plunge, or just watch. Sign up and you get a wristband, and skipping the wetsuit earns a certificate.",
+   "why": "Start the year with a cold ocean plunge, or just watch. Sign up and you get a wristband, and skipping the wetsuit earns a certificate. The storm is forecast to peak overnight into Friday, with high surf, so check for a change before you go.",
    "url": "https://www.sbpolardip.com/",
    "src": "SB Independent"
   },
@@ -475,7 +452,7 @@
    "venue": "Leadbetter Beach",
    "price": "$54",
    "ok": false,
-   "why": "The running association’s New Year’s Day race along the waterfront. Price from Visit Santa Barbara; registration page not checked.",
+   "why": "The running association’s New Year’s Day race along the waterfront. Price from Visit Santa Barbara; registration page not checked. The storm is forecast to peak overnight into Friday, so check for a change before you go.",
    "url": "https://santabarbaraca.com/events/santa-barbara-running-association-resolution-run/",
    "src": "Visit Santa Barbara"
   },
@@ -499,7 +476,7 @@
    "drive": "~5 min",
    "price": "Free",
    "ok": true,
-   "why": "The club’s Friday hikes are on its calendar for New Year’s Day: about 4 miles in the morning, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go.",
+   "why": "The club’s Friday hikes are on its calendar for New Year’s Day: about 4 miles in the morning, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go. Heavy rain is forecast too.",
    "url": "https://www.meetup.com/sierraclub-santabarbara/events/317801855/",
    "src": "Sierra Club Santa Barbara (Meetup)"
   },
@@ -523,7 +500,7 @@
    "drive": "~45 min",
    "price": "See page",
    "ok": true,
-   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book.",
+   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book. Heavy rain is forecast Friday, so check the roads first.",
    "url": "https://sunstonewinery.com/event/new-years-day-bubbles-caviar-mimosas/",
    "src": "SB Independent"
   },
@@ -540,7 +517,7 @@
    "price": "$20",
    "ok": true,
    "find": true,
-   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room.",
+   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room. The club still says tickets are coming soon.",
    "url": "https://sbcomedyshows.com/shows/a-stand-up-comedy-roast-no-jokes-left-behind-2027-01-02-a0647a31-70f7-41d2-96d0-266abf8af643",
    "src": "SB Comedy Shows (Speakeasy)",
    "names": [
@@ -634,6 +611,35 @@
    }
   },
   {
+   "id": "w9-americana-song-swap-soho",
+   "wk": "w9",
+   "cat": "music",
+   "title": "Jonathan Clark’s Americana Song Swap",
+   "iso": "2027-01-05",
+   "day": "TUE",
+   "d": "5",
+   "mon": "JAN",
+   "when": "Tue Jan 5 · doors 6 PM, show 7 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": false,
+   "why": "Four songwriters trade original songs in an acoustic circle, with a percussionist behind them. Free and all ages, with dinner if you reserve a time. Details come from the Independent; SOhO’s own page can’t be read automatically.",
+   "url": "https://www.independent.com/events/jonathan-clarks-americana-swap",
+   "src": "SB Independent",
+   "names": [
+    "Jonathan Clark",
+    "Michael Fitzgerald",
+    "Bob Koch",
+    "Christi Clark"
+   ],
+   "new": "2026-12-29",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
    "id": "w9-lois-mahalia-grand-on-state",
    "wk": "w9",
    "cat": "music",
@@ -681,6 +687,62 @@
    "d": "7",
    "mon": "JAN",
    "new": "2026-12-28",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-first-thursday-jazz-jam-blue-owl",
+   "wk": "w9",
+   "cat": "music",
+   "title": "First Thursday Jazz Jam",
+   "iso": "2027-01-07",
+   "day": "THU",
+   "d": "7",
+   "mon": "JAN",
+   "when": "Thu Jan 7 · 5–8 PM",
+   "venue": "The Blue Owl",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": false,
+   "why": "An open jazz jam hosted by Alison Tuma, with Bob Else on piano and Guil Juliao on bass this month. Come to play or just listen; happy hour runs until 6. Details come from Visit Santa Barbara; the venue’s site doesn’t list dates.",
+   "url": "https://santabarbaraca.com/events/first-thursday-jazz-jam/",
+   "src": "Visit Santa Barbara",
+   "names": [
+    "Alison Tuma",
+    "Bob Else",
+    "Guil Juliao"
+   ],
+   "new": "2026-12-29",
+   "guess": {
+    "h": 1
+   }
+  },
+  {
+   "id": "w9-danny-vista-looking-west-hug-soho",
+   "wk": "w9",
+   "cat": "music",
+   "title": "Danny Vista with Looking West & Hug",
+   "iso": "2027-01-07",
+   "day": "THU",
+   "d": "7",
+   "mon": "JAN",
+   "when": "Thu Jan 7 · doors 7:30 PM, show 8 PM",
+   "venue": "SOhO Restaurant & Music Club",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "TBC",
+   "ok": false,
+   "why": "A three-act bill at SOhO, standing room by the stage with seats in the back bar. 18+. Details come from the Independent; SOhO’s own page can’t be read automatically.",
+   "url": "https://www.independent.com/events/danny-vista-with-looking-west-hug",
+   "src": "SB Independent",
+   "names": [
+    "Danny Vista",
+    "Looking West",
+    "Hug"
+   ],
+   "new": "2026-12-29",
    "guess": {
     "h": 1
    }
@@ -1162,6 +1224,25 @@
    ]
   },
   {
+   "id": "later-2027-02-02-kenny-loggins-conviction-of-the-heart",
+   "cat": "film",
+   "title": "Kenny Loggins: Conviction of the Heart",
+   "date": "2027-02-02",
+   "when": "Tue · 7 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "A film screening, not a concert: the documentary on Loggins’s life and music, then a live Q&A with him and director Dori Berinstein.",
+   "url": "https://www.lobero.org/events/conviction-of-the-heart/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Kenny Loggins",
+    "Dori Berinstein"
+   ],
+   "price": "$29 (+ fees)",
+   "new": "2026-12-29"
+  },
+  {
    "id": "later-2027-02-03-santa-barbara-international-film-festival",
    "cat": "film",
    "title": "Santa Barbara International Film Festival",
@@ -1192,6 +1273,25 @@
    "names": [],
    "new": "2026-12-28",
    "end": "2027-02-21"
+  },
+  {
+   "id": "later-2027-02-03-kalani-pea-and-taimane",
+   "cat": "music",
+   "title": "Kalani Pe’a and Taimane",
+   "date": "2027-02-03",
+   "when": "Wed · 7:30 PM",
+   "venue": "Lobero Theatre",
+   "hood": "Downtown",
+   "why": "A Grammy-winning Hawaiian singer and a ukulele player who goes from Bach to flamenco, on their first tour together.",
+   "url": "https://www.lobero.org/events/kalani-pea/",
+   "src": "Lobero Theatre",
+   "ok": true,
+   "names": [
+    "Kalani Pe’a",
+    "Taimane"
+   ],
+   "price": "$57–$72; $107 premium",
+   "new": "2026-12-29"
   },
   {
    "id": "later-2027-02-04-ballet-folklorico-de-mexico-de-amalia-hernandez",
@@ -1670,7 +1770,7 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Unconfirmed</b> cards come from listings whose official page didn’t confirm yet. Check the venue before you go.</li><li><b>New Year’s Eve</b> is Thursday. At SOhO’s Time Warp, the 7 and 7:15 PM dinner seatings are sold out; 7:30 and general admission were still on sale this morning.</li><li><b>Changed:</b> SBMA’s landscape show, Here, There, Nowhere, now opens Feb 7, not Jan 31.</li></ol>"
+   "html": "<ol><li><b>Storm:</b> a flood watch runs Wednesday morning through at least Friday night, with the heaviest rain expected Thursday night into New Year’s Day, plus high surf and possible flooding at low-lying beaches. We found no cancellations as of Tuesday morning, but check anything outdoors, on the water or over the pass.</li><li><b>Unconfirmed</b> cards come from listings whose official page didn’t confirm yet. Check the venue before you go.</li><li><b>New Year’s Eve</b> is Thursday. At SOhO’s Time Warp, dinner seatings are gone; general admission was still listed at last check.</li></ol>"
   }
  ],
  "booknow": [
@@ -1756,8 +1856,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-28",
-  "ts": "2026-12-28T04:37:56-08:00",
+  "at": "2026-12-29",
+  "ts": "2026-12-29T04:37:00-08:00",
   "ok": [
    "Lobero Theatre",
    "The Granada Theatre",
@@ -1765,30 +1865,26 @@
    "SB Comedy Shows (Speakeasy)",
    "Visit Santa Barbara",
    "SOhO ticketing",
-   "SOhO Music Club (via Songkick)",
-   "Ensemble Theatre Company",
-   "SB Comedy Hideaway (official site)",
    "Solvang (official site)",
    "Santa Barbara Zoo",
-   "Santa Barbara Museum of Art",
-   "Chaucer’s Books",
-   "Arlington Theatre",
    "UCSB Athletics",
-   "Majestic Ventura Theater (via Songkick)",
-   "Santa Barbara Bowl (via Songkick)",
-   "Sierra Club Santa Barbara (Meetup)",
-   "City of Santa Barbara"
+   "Sierra Club Santa Barbara (Meetup)"
   ],
   "partly": [
    {
-    "name": "Ventura Music Hall (via Songkick)",
-    "why": "Only an older copy of its calendar was readable, so nothing new was added from it."
+    "name": "SB Comedy Hideaway (official site)",
+    "why": "Only an old copy of its page loaded."
    },
    {
     "name": "Newsletters (email)",
     "why": "Edhat’s had no readable events; nothing new from the Land Trust."
    }
   ],
-  "failed": []
+  "failed": [
+   {
+    "name": "A Wine Class",
+    "why": "Its booking page didn’t load."
+   }
+  ]
  }
 }
