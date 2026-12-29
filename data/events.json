@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "scoring": 1,
  "headline": "This week through Jan 10",
  "intro": "Picks for two, from Sherman Oaks. Vetted for comedy, live music, beach days, museums, books, food and the distinctly LA. Drive times are rough. Tap the heart on anything that looks promising, then filter to your shortlist. Cards marked ♪ match your music taste.",
- "footer": "Compiled Mon Dec 28, 2026. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Tue Dec 29, 2026. Check the event’s own page before you go, since plans change.",
  "weeks": [
   {
    "id": "w9",
    "name": "New Year’s week (midweek)",
-   "range": "Mon Dec 28 – Thu Dec 31",
-   "note": "New Year’s Eve leads: Pete Holmes at the Hollywood Improv is the one to book."
+   "range": "Tue Dec 29 – Thu Dec 31",
+   "note": "New Year’s Eve leads: Pete Holmes at the Hollywood Improv is the one to book, and it’s indoors for the storm."
   },
   {
    "id": "w10",
    "name": "New Year’s weekend",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Friday looks stormy, so the Aero leads: the Marx Brothers at 2 PM, then Phantom Thread in 70mm at 7:30."
+   "note": "A Flood Watch runs to early Saturday, so Friday belongs to the Aero: the Marx Brothers at 2 PM, then Phantom Thread at 7:30. Sunday is the day to be outside."
   },
   {
    "id": "w11",
@@ -39,7 +39,7 @@
   {
    "title": "New Year’s night hike at Malibu Creek with a park docent",
    "tag": "First hike of 2027",
-   "why": "Start the year on the trail together: owls, bats and a mostly flat walk with a docent. The storm may cancel it, so check Meetup first."
+   "why": "Start the year on the trail together: owls, bats and a mostly flat walk with a docent. A Flood Watch covers that night, so check Meetup first."
   },
   {
    "title": "Kitten Rescue cat adoption in Sherman Oaks",
@@ -110,7 +110,7 @@
   {
    "title": "New Year’s Day Polar Bear Plunge at Cabrillo Beach",
    "tag": "New Year’s beach dip",
-   "why": "A 75-year-old LA beach ritual, for Emily’s love of beach days. Swimming optional.",
+   "why": "A 75-year-old LA beach ritual, for Emily’s love of beach days. Big surf and rain are forecast, so check first and maybe just watch.",
    "spare": true
   },
   {
@@ -166,6 +166,12 @@
    "tag": "Jazz club hip-hop",
    "why": "The warm, jazzy hip-hop of A Tribe Called Quest, live, with dinner and cocktails.",
    "spare": true
+  },
+  {
+   "title": "Pulp Fiction in 16mm at the Vista",
+   "tag": "Tarantino’s own theater",
+   "why": "You gave it an 8. A rare 16mm print, in the theater Tarantino owns, once the rain has cleared.",
+   "spare": true
   }
  ],
  "events": [
@@ -173,10 +179,10 @@
    "wk": "w9",
    "cat": "outdoors",
    "title": "Holiday ice rink at Pershing Square",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · noon–10 PM daily, to Jan 3",
+   "when": "Tue Dec 29 · noon–10 PM daily, to Jan 3",
    "venue": "Pershing Square",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -203,10 +209,10 @@
    "wk": "w9",
    "cat": "holiday",
    "title": "Swiss Winter Village on the Santa Monica Pier",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · daily to Sun Jan 3 (hours vary)",
+   "when": "Tue Dec 29 · daily to Sun Jan 3 (hours vary)",
    "venue": "Santa Monica Pier",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -235,10 +241,10 @@
    "wk": "w9",
    "cat": "holiday",
    "title": "Enchanted Forest of Light at Descanso Gardens",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · from 5:30 PM, timed entry (to Jan 9)",
+   "when": "Tue Dec 29 · from 5:30 PM, timed entry (to Jan 9)",
    "venue": "Descanso Gardens",
    "hood": "La Cañada Flintridge",
    "drive": "~20 min",
@@ -267,16 +273,16 @@
    "wk": "w9",
    "cat": "pets",
    "title": "L.A. Zoo Lights",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · after dark (select nights to Jan 10)",
+   "when": "Tue Dec 29 · after dark (select nights to Jan 10)",
    "venue": "Los Angeles Zoo",
    "hood": "Griffith Park",
    "drive": "~20 min",
    "price": "From $19",
    "ok": true,
-   "why": "The zoo lit up for the holidays, with a cash bar on weekends. Animals and Christmas in one night, twenty minutes away. Dark Dec 31 and Jan 4–7, and rain is due most nights to Jan 1, so Sunday Jan 3 looks like the best bet.",
+   "why": "The zoo lit up for the holidays, with a cash bar on weekends. Animals and Christmas in one night, twenty minutes away. Dark Dec 31 and Jan 4–7, and rain is due from this evening to Jan 1, so Sunday Jan 3 looks like the best bet.",
    "url": "https://lazoo.org/plan-your-visit/special-experiences/zoolights",
    "valley": false,
    "names": [],
@@ -325,15 +331,15 @@
    "id": "later-2026-12-20-roberto-gil-de-montes-water-drops-on-bur",
    "cat": "museum",
    "title": "Roberto Gil de Montes: Water Drops on Burning Rocks",
-   "when": "Mon Dec 28 · 11 AM–6 PM (on view to Jun 20; closed Wednesdays)",
+   "when": "Tue Dec 29 · 11 AM–6 PM (on view to Jun 20; closed Wednesdays)",
    "venue": "LACMA",
    "hood": "Miracle Mile",
    "why": "Dreamlike, color-soaked paintings from a Mexican-born LA artist, in LACMA's first big survey of his work. An easy add before a nice dinner on the Miracle Mile.",
    "url": "https://www.lacma.org/art/exhibition/roberto-gil-de-montes-water-drops-burning-rocks",
    "ok": true,
    "wk": "w9",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "end": "2027-06-20",
    "drive": "~25 min",
@@ -352,10 +358,10 @@
    "wk": "w9",
    "cat": "outdoors",
    "title": "WeHo Winter Ice Rink",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · from 4 PM weekdays, noon weekends, to Jan 3",
+   "when": "Tue Dec 29 · from 4 PM weekdays, noon weekends, to Jan 3",
    "venue": "West Hollywood Park, Great Lawn",
    "hood": "West Hollywood",
    "drive": "~25 min",
@@ -382,10 +388,10 @@
    "wk": "w9",
    "cat": "museum",
    "title": "Hidden Worlds: The Films of LAIKA",
-   "day": "MON",
-   "d": "28",
+   "day": "WED",
+   "d": "30",
    "mon": "DEC",
-   "when": "Mon Dec 28 · 10 AM–6 PM (closed Tuesdays; runs to Sep 5)",
+   "when": "Wed Dec 30 · 10 AM–6 PM (closed Tuesdays; runs to Sep 5)",
    "end": "2027-09-05",
    "venue": "Academy Museum of Motion Pictures",
    "hood": "Miracle Mile",
@@ -408,10 +414,10 @@
    "wk": "w9",
    "cat": "outdoors",
    "title": "Frost on Fifth ice rink",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · from 3 PM weekdays, noon weekends and holidays, to Jan 18",
+   "when": "Tue Dec 29 · from 3 PM weekdays, noon weekends and holidays, to Jan 18",
    "venue": "Frost on Fifth, 1324 5th St",
    "hood": "Santa Monica",
    "drive": "~35 min",
@@ -441,16 +447,16 @@
    "wk": "w9",
    "cat": "comedy",
    "title": "Deon Cole: Does This Work?",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
-   "when": "Mon Dec 28 · 9:30 PM (also Dec 29, Jan 2, 3, 4, 6 and 7)",
+   "when": "Tue Dec 29 · 9:30 PM (also Jan 2, 3, 4, 6 and 7)",
    "venue": "Hollywood Improv, The Lab",
    "hood": "Melrose",
    "drive": "~25 min",
    "price": "From $24",
    "ok": true,
-   "why": "Deon Cole testing new material in the Improv’s small Lab room, with dates through the first full week of January. Saturday’s show went to the waitlist, so book ahead.",
+   "why": "Deon Cole testing new material in the Improv’s small Lab room, with dates through the first full week of January. Every night still had tickets this morning, and Tuesday’s 7:30 in the main room is waitlist only, so this is the way in.",
    "url": "https://improv.com/hollywood/event/deon+cole%3a+does+this+work%3f/14411304/",
    "valley": false,
    "find": true,
@@ -463,7 +469,6 @@
    ],
    "new": "2026-12-06",
    "id": "w4-deon-cole-does-this-work",
-   "limited": true,
    "midweek": true
   },
   {
@@ -527,11 +532,11 @@
    "wk": "w9",
    "cat": "museum",
    "title": "Dune: The Experience",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "end": "2027-01-25",
-   "when": "Mon Dec 28 · timed entry (to Jan 25)",
+   "when": "Tue Dec 29 · timed entry (to Jan 25)",
    "venue": "330 S Alameda St",
    "hood": "DTLA",
    "drive": "~30 min",
@@ -590,18 +595,18 @@
   {
    "cat": "comedy",
    "title": "John Mulaney: Mister Whatever",
-   "when": "Mon Dec 28 – Thu Dec 31 · 7:30 PM each night",
+   "when": "Tue Dec 29 – Thu Dec 31 · 7:30 PM each night",
    "venue": "The Wiltern",
    "hood": "Koreatown",
-   "why": "Four nights of his new hour in the Wiltern’s Art Deco room, ending on New Year’s Eve. On sale since Nov 24, so check what’s left before you plan around it.",
-   "url": "https://www.ticketmaster.com/john-mulaney-mister-whatever-los-angeles-california-12-28-2026/event/0900652A0E921C15",
+   "why": "Three nights left of his new hour in the Wiltern’s Art Deco room, ending on New Year’s Eve. On sale since Nov 24, so check what’s left before you plan around it.",
+   "url": "https://www.ticketmaster.com/john-mulaney-mister-whatever-los-angeles-california-12-29-2026/event/0900652A0E951C1B",
    "ok": true,
    "drive": "~25 min",
    "end": "2026-12-31",
    "id": "later-2026-12-28-john-mulaney-mister-whatever",
    "wk": "w9",
-   "day": "MON",
-   "d": "28",
+   "day": "TUE",
+   "d": "29",
    "mon": "DEC",
    "price": "TBC",
    "names": [
@@ -625,7 +630,7 @@
    "ok": true,
    "cat": "pets",
    "valley": true,
-   "why": "The Rose Parade’s equestrian units rehearse in the arena three days before the parade: drill teams, trick riders and costumed horses, fifteen minutes from home. It goes on rain or shine, and Tuesday daytime looks like a gap between storms (about a 30% chance).",
+   "why": "The Rose Parade’s equestrian units rehearse in the arena three days before the parade: drill teams, trick riders and costumed horses, fifteen minutes from home. It goes on rain or shine, and the forecast has a dry gap from about 10 AM to 4 PM.",
    "url": "https://visitpasadena.com/events/equestfest",
    "id": "later-2026-12-29-equestfest-the-rose-parade-horses-up-close",
    "new": "2026-12-11",
@@ -643,39 +648,6 @@
    "mon": "DEC",
    "midweek": true,
    "names": []
-  },
-  {
-   "wk": "w9",
-   "cat": "comedy",
-   "title": "The Comedy Store Presents: Iliza Shlesinger, Nikki Glaser, Marc Maron, Jay Leno",
-   "day": "MON",
-   "d": "28",
-   "mon": "DEC",
-   "when": "Mon Dec 28 · 8 PM",
-   "venue": "The Comedy Store, Main Room",
-   "hood": "Sunset Strip",
-   "drive": "~20 min",
-   "price": "TBC",
-   "ok": true,
-   "midweek": true,
-   "why": "Four headliners on one Monday bill, plus Harland Williams. It sold out overnight. Next Monday’s bill (Spade, Iliza, Leno, Santino) is the one to grab.",
-   "url": "https://thecomedystore.com/calendar/show/4609/2026-12-28t200000-0800-the-comedy-store-presents",
-   "names": [
-    "Iliza Shlesinger",
-    "Nikki Glaser",
-    "Marc Maron",
-    "Jay Leno",
-    "Harland Williams",
-    "Ian Edwards"
-   ],
-   "guess": {
-    "h": 3,
-    "e": 1
-   },
-   "new": "2026-12-21",
-   "id": "w9-the-comedy-store-presents-iliza-shlesinger-nikki-glaser-marc-maron-jay-leno",
-   "valley": false,
-   "soldout": true
   },
   {
    "wk": "w9",
@@ -728,7 +700,7 @@
    "price": "Free (RSVP)",
    "ok": true,
    "midweek": true,
-   "why": "LA’s free New Year’s Eve party: Las Cafeteras and Quitapenas on the countdown stage, then a projection show on City Hall at midnight. The page calls it rain or shine, and the forecast is wet, so bring a poncho. Metro is free that night.",
+   "why": "LA’s free New Year’s Eve party: Las Cafeteras and Quitapenas on the countdown stage, then a projection show on City Hall at midnight. It’s still on, rain or shine, with a Flood Watch that night, so bring a poncho. Metro is free.",
    "url": "https://grandparkla.org/nyela",
    "names": [
     "Las Cafeteras",
@@ -901,7 +873,7 @@
    "price": "Free (RSVP) · parking $11–$20",
    "ok": true,
    "midweek": true,
-   "why": "New Year’s Eve by the water for Emily: a free party with music and food trucks at the harbor, then fireworks over the boats at midnight. RSVP on Eventbrite from the county’s page.",
+   "why": "New Year’s Eve by the water for Emily: a free party with music and food trucks at the harbor, then fireworks over the boats at midnight. The county calls it rain or shine, but community leaders have asked it to cancel the fireworks because of the storm, so check the county’s page before you drive.",
    "url": "https://beaches.lacounty.gov/?p=26386",
    "guess": {
     "h": 1
@@ -915,45 +887,6 @@
    "names": [],
    "new": "2026-12-22",
    "id": "w9-marina-del-rey-new-year-s-eve-fireworks-and-glow-party"
-  },
-  {
-   "wk": "w9",
-   "cat": "music",
-   "title": "yasiin bey: BeyYE (bey rhymes, Ye beats)",
-   "day": "MON",
-   "d": "28",
-   "mon": "DEC",
-   "when": "Mon Dec 28 · 9:30 PM (doors 9)",
-   "venue": "Blue Note Los Angeles",
-   "hood": "Hollywood",
-   "drive": "~20 min",
-   "price": "TBC, plus $20 minimum",
-   "ok": true,
-   "valley": false,
-   "midweek": true,
-   "why": "The rapper you may know as Mos Def, rhyming over Kanye West beats in a seated jazz club. Kanye is one of your most-played artists, and bey rapped on his first album.",
-   "url": "https://www.bluenotejazz.com/la/tm-event/yasiin-bey-beyye-bey-rhymes-ye-beats/",
-   "names": [
-    "yasiin bey"
-   ],
-   "match": {
-    "t": "like",
-    "n": 3,
-    "why": "A set built on Kanye West beats (469 plays), by a rapper who recorded with him on “Two Words.”",
-    "src": "Spotify: Kanye West, 469 plays"
-   },
-   "guess": {
-    "e": 1
-   },
-   "spotify": {
-    "song": "Famous",
-    "artist": "Kanye West",
-    "url": "https://open.spotify.com/track/19a3JfW8BQwqHWUMbcqSx8",
-    "src": "played",
-    "plays": 39
-   },
-   "id": "w9-yasiin-bey-beyye-bey-rhymes-ye-beats",
-   "new": "2026-12-23"
   },
   {
    "wk": "w9",
@@ -1057,7 +990,7 @@
    "hood": "Calabasas",
    "drive": "~20 min",
    "price": "Free (park parking fee)",
-   "why": "Start the year on the trail: a docent-led night walk looking for owls and bats, mostly flat, from the hiking group you joined. Rain is close to certain that day with a flood risk, so it may well be called off. Check the Meetup page first.",
+   "why": "Start the year on the trail: a docent-led night walk looking for owls and bats, mostly flat, from the hiking group you joined. It’s still listed as on, but a Flood Watch covers all of LA County that night, so it may well be called off. Check the Meetup page first.",
    "url": "https://www.meetup.com/a-guided-walk-in-the-woods/events/316861914/",
    "ok": true,
    "match": {
@@ -1095,7 +1028,7 @@
    "valley": true,
    "price": "$26.50 (online only)",
    "ok": true,
-   "why": "Skip the 4 AM curb camping: after the parade the floats park in a row in east Pasadena, and up close every surface is real flowers, seeds and bark. Rain is likely Friday and Saturday, so Sunday may be the drier day.",
+   "why": "Skip the 4 AM curb camping: after the parade the floats park in a row in east Pasadena, and up close every surface is real flowers, seeds and bark. Friday looks soaked and Saturday clears after an early shower, so go Saturday afternoon or Sunday.",
    "url": "https://www.visitpasadena.com/events/annual-events/floatfest",
    "guess": {
     "h": 1,
@@ -1486,7 +1419,7 @@
    "drive": "~45 min",
    "price": "TBC",
    "ok": false,
-   "why": "The Cabrillo Beach Polar Bears’ 75th New Year’s dip: a king and queen are crowned at 11:30, then everyone runs into the Pacific at noon. Rain and high surf are forecast, and details come from a Partiful page, so check before you drive down.",
+   "why": "The Cabrillo Beach Polar Bears’ 75th New Year’s dip: a king and queen are crowned at 11:30, then everyone runs into the Pacific at noon. Surf of 9 to 13 feet and heavy rain are forecast that day, and details come from a Partiful page, so check before you drive down.",
    "url": "https://partiful.com/e/kz57WWUgpBkuyVSLYngi",
    "ematch": {
     "t": "liked",
@@ -1685,11 +1618,13 @@
    "price": "TBC",
    "ok": true,
    "midweek": true,
-   "why": "Nikki Glaser and Iliza Shlesinger at one of Emily’s clubs. Now waitlist only, but both are also on the 9:30 PM show that night, which still had tickets.",
+   "why": "Nikki Glaser, Iliza Shlesinger, Preacher Lawson and Orny Adams at one of Emily’s clubs. Waitlist only. Nikki Glaser is also on the 9:30 PM show that night, which still had tickets.",
    "url": "https://improv.com/hollywood/event/the+comedy+spotlight+ft.+nikki+glaser%2c+iliza+shlesinger%2c+chris+millhouse+and+more+tba/15080763/",
    "names": [
     "Nikki Glaser",
     "Iliza Shlesinger",
+    "Preacher Lawson",
+    "Orny Adams",
     "Chris Millhouse"
    ],
    "guess": {
@@ -1851,7 +1786,7 @@
    ],
    "match": {
     "t": "fav",
-    "why": "Pete Holmes is on your comedy list (you just added him).",
+    "why": "Pete Holmes is on your comedy list.",
     "src": "Taste Profile · Comedy"
    },
    "new": "2026-12-07",
@@ -2143,7 +2078,7 @@
   {
    "wk": "w9",
    "cat": "comedy",
-   "title": "Tonight at the Improv: Nikki Glaser, Iliza Shlesinger, Bassem Youssef",
+   "title": "Tonight at the Improv: Nikki Glaser, Tiffany Haddish, Bassem Youssef",
    "day": "WED",
    "d": "30",
    "mon": "DEC",
@@ -2154,11 +2089,11 @@
    "price": "TBC",
    "ok": true,
    "valley": false,
-   "why": "The late show has the same two headliners as the waitlisted 7:30, plus Bassem Youssef, and it still had tickets. An indoor plan for the wettest night of the week.",
-   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+iliza+shlesinger%2c+bassem+youssef%2c+brittany+furlan%2c+faysal+lawrence%2c+jay+washington%2c+and+more+tba/15086473/",
+   "why": "The bill changed: Tiffany Haddish is on and Iliza Shlesinger is off. Nikki Glaser and Bassem Youssef stay. The 7:30 is waitlist only, but this one still had tickets, and it’s an indoor plan for a very wet night.",
+   "url": "https://improv.com/hollywood/event/tonight+at+the+improv+ft.+nikki+glaser%2c+tiffany+haddish%2c+bassem+youssef%2c+brittany+furlan%2c+faysal+lawrence%2c+jay+washington%2c+and+more+tba/15086473/",
    "names": [
     "Nikki Glaser",
-    "Iliza Shlesinger",
+    "Tiffany Haddish",
     "Bassem Youssef"
    ],
    "id": "w9-tonight-at-the-improv-nikki-glaser-iliza-shlesinger-bassem-youssef",
@@ -2526,16 +2461,173 @@
     "e": 1
    },
    "find": true
+  },
+  {
+   "wk": "w10",
+   "cat": "film",
+   "title": "Pulp Fiction in 16mm at the Vista",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Sat Jan 2 · 8 PM (also Sat Jan 9)",
+   "venue": "Vista Theater",
+   "hood": "Los Feliz",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": true,
+   "valley": false,
+   "find": true,
+   "why": "Tarantino’s own theater showing a 16mm print of Pulp Fiction, which you gave an 8. Grainier and rarer than the usual 35mm, on a Saturday night when the rain should be gone.",
+   "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+   "names": [
+    "Quentin Tarantino"
+   ],
+   "match": {
+    "t": "liked",
+    "why": "You gave Pulp Fiction an 8.",
+    "src": "IMDb 8: Pulp Fiction"
+   },
+   "guess": {
+    "e": 1
+   },
+   "id": "w10-pulp-fiction-in-16mm-at-the-vista",
+   "new": "2026-12-29"
+  },
+  {
+   "wk": "w11",
+   "cat": "pets",
+   "title": "Hidden Gems pop-up dog adoption (January)",
+   "day": "WED",
+   "d": "6",
+   "mon": "JAN",
+   "when": "Wed Jan 6 · 5–7 PM",
+   "venue": "PetSmart Hastings Ranch, 3347 E Foothill Blvd",
+   "hood": "Pasadena",
+   "drive": "~25 min",
+   "price": "Free to visit",
+   "ok": true,
+   "valley": true,
+   "midweek": true,
+   "find": true,
+   "why": "The next round of the dog adoption pop-up you hearted, a week later at the same store. An easy second chance if Wednesday’s storm keeps you home.",
+   "url": "https://pasadenahumane.org/phs-event/hidden-gems-a-pop-up-dog-adoption-event-at-petsmart-hastings-ranch-2/",
+   "names": [],
+   "match": {
+    "t": "liked",
+    "why": "Dogs are on your Animals list.",
+    "src": "Taste Profile · Animals: Dogs"
+   },
+   "guess": {
+    "e": 1
+   },
+   "id": "w11-hidden-gems-pop-up-dog-adoption-january",
+   "new": "2026-12-29"
+  },
+  {
+   "wk": "w11",
+   "cat": "comedy",
+   "title": "Legends: Jay Leno, David Spade, Nikki Glaser, Bill Bellamy",
+   "day": "WED",
+   "d": "6",
+   "mon": "JAN",
+   "when": "Wed Jan 6 · 8 PM",
+   "venue": "The Comedy Store, Main Room",
+   "hood": "Sunset Strip",
+   "drive": "~20 min",
+   "price": "TBC",
+   "ok": true,
+   "valley": false,
+   "midweek": true,
+   "why": "Leno, Spade, Nikki Glaser and Bill Bellamy on one Main Room bill, at one of Emily’s clubs. It’s the same night as Pete Holmes at Largo, so this is the backup if that sells out.",
+   "url": "https://thecomedystore.com/calendar/show/5282/2027-01-06t200000-0800-legends",
+   "names": [
+    "Jay Leno",
+    "David Spade",
+    "Nikki Glaser",
+    "Bill Bellamy"
+   ],
+   "guess": {
+    "h": 3,
+    "e": 1
+   },
+   "id": "w11-legends-jay-leno-david-spade-nikki-glaser-bill-bellamy",
+   "new": "2026-12-29"
+  },
+  {
+   "wk": "w12",
+   "cat": "comedy",
+   "title": "Vanessa Bayer & Jonah Bayer: How Did We Get Weird? Live!",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "when": "Fri Jan 8 · 8 PM (doors 7)",
+   "venue": "Largo at the Coronet",
+   "hood": "Beverly Grove",
+   "drive": "~25 min",
+   "price": "$40",
+   "ok": true,
+   "valley": false,
+   "oneoff": true,
+   "why": "The Saturday Night Live alum and her brother tape their childhood-nostalgia podcast live, with surprise guests promised, in Largo’s 280-seat room.",
+   "url": "https://wl.seetickets.us/event/vanessa-bayer-and-jonah-bayer-how-did-we-get-weird-live/714910?afflky=LargoAtTheCoronet",
+   "names": [
+    "Vanessa Bayer",
+    "Jonah Bayer"
+   ],
+   "guess": {
+    "h": 2,
+    "e": 1
+   },
+   "id": "w12-vanessa-bayer-jonah-bayer-how-did-we-get-weird-live",
+   "new": "2026-12-29"
+  },
+  {
+   "wk": "w12",
+   "cat": "music",
+   "title": "Sasha & John Digweed",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "when": "Fri Jan 8 · time TBC",
+   "venue": "Reframe Studios, 4594 Electronics Pl",
+   "hood": "Atwater Village",
+   "drive": "~25 min",
+   "price": "TBC",
+   "ok": false,
+   "valley": false,
+   "why": "House is on Emily’s music list, and these two helped invent the slow-building, melodic kind. An indoor warehouse night, 21 and over. The promoter’s page has the date and venue but no start time; tickets are on DICE.",
+   "url": "https://thisisframework.com/event/sasha-john-digweed/",
+   "names": [
+    "Sasha",
+    "John Digweed"
+   ],
+   "ematch": {
+    "t": "like",
+    "n": 2,
+    "why": "House is on her music list, and this is progressive house from two of its best-known DJs.",
+    "src": "Taste Profile · Music: House"
+   },
+   "guess": {
+    "h": 2
+   },
+   "spotify": {
+    "song": "Xpander",
+    "artist": "Sasha",
+    "url": "https://open.spotify.com/track/76mh0rcSJpNhoCCqazptWm",
+    "src": "top"
+   },
+   "id": "w12-sasha-john-digweed",
+   "new": "2026-12-29"
   }
  ],
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol>\n<li><b>Storm for New Year’s:</b> the National Weather Service forecast from Sunday evening, as reported by the South Pasadenan, has rain tonight, then 90 percent or higher chances from Wed Dec 30 through Fri Jan 1, with 2 to 5 inches in the valleys, thunderstorms and a flood risk Thursday and Friday. Saturday clears and Sunday looks mostly sunny. High surf is expected on the beaches until Saturday afternoon, so skip the Jan 1 plunges unless the organizers confirm.</li>\n<li><b>Must-know comics:</b> Pete Holmes is at the Improv on New Year’s Eve, Largo on Jan 6 and Feb 24, and Ventura on Jan 30. Jeff Arcuri’s closest shows are El Cajon, Jan 19–21. No LA dates found for Bill Burr, Shane Gillis or Geoffrey Asmus.</li>\n<li><b>Changed:</b> tonight’s Comedy Store bill sold out, and Wednesday’s 7:30 PM Comedy Spotlight at the Improv is now waitlist only. Both New Year’s Eve shows at the Comedy Store are still low on tickets.</li>\n<li><b>Closed days:</b> Zoo Lights is dark Dec 31 and Jan 4–7, the Getty is closed Mondays and New Year’s Day, and the Troubadour is closed through Dec 31.</li>\n<li><b>New Year’s logistics:</b> Metro is free on New Year’s Eve. On Jan 1 Pasadena closes Colorado Blvd and nearby streets until early afternoon; Floatfest tickets are sold online only.</li>\n</ol>"
+   "html": "<ol>\n<li><b>Storm for New Year’s:</b> the National Weather Service has a Flood Watch for all of LA County from 10 PM Wed Dec 30 to 4 AM Sat Jan 2, as reported by LAist and the South Pasadenan. Expect 3 to 8 inches in the valleys and on the coast, wettest from Thursday evening to Friday evening. Today looks dry from about 10 AM to 4 PM, Saturday clears and Sunday looks mostly sunny. Surf of 9 to 13 feet is forecast Friday and Saturday, so skip the Jan 1 plunges unless the organizers confirm.</li>\n<li><b>New Year’s events in the rain:</b> Grand Park, the Rose Parade and the Rose Bowl are going ahead rain or shine, with umbrellas banned along the parade route and in the grandstands. Community leaders have asked the county to cancel the Marina del Rey fireworks; no decision found as of this morning.</li>\n<li><b>Changed:</b> Iliza Shlesinger is off Wednesday’s 9:30 PM Improv show and Tiffany Haddish is on. The 7 PM New Year’s Eve show at the Comedy Store was down to 29 tickets, and the 10 PM is low too.</li>\n<li><b>Must-know comics:</b> Pete Holmes is at the Improv on New Year’s Eve, Largo on Jan 6 and Feb 24, and Ventura on Jan 30. Jeff Arcuri’s closest shows are El Cajon, Jan 19–21. Bill Burr’s closest found are Las Vegas, Feb 5–6. No LA dates found for him, Shane Gillis or Geoffrey Asmus.</li>\n<li><b>Closed days and streets:</b> Zoo Lights is dark Dec 31 and Jan 4–7, and the Getty is closed Mondays and New Year’s Day. Metro is free on New Year’s Eve. On Jan 1 Pasadena closes Colorado Blvd and nearby streets until early afternoon.</li>\n</ol>"
   },
   {
    "title": "Sources",
-   "html": "<p><b>Reached:</b> SFV Local, We Like LA, TimeOut, Discover LA, LAMag. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, UCB, Largo, Dynasty Typewriter. Music: The Wiltern and Hollywood Palladium (through Live Nation), The Bellwether, Troubadour, Blue Note LA, Hollywood Forever, Lodge Room, LA Live. Museums: LACMA, MOCA, The Broad, Academy Museum exhibitions. Movies: Vista, New Beverly, American Cinematheque. Stage: Broadway in Hollywood, Geffen Playhouse, Pasadena Playhouse. Books: Book Club Chat, ALOUD. Animals: Kitten Rescue, Amazing Dogs, Wags &amp; Walks. Also newsletters (email). Some pages were day-old copies.</p><p><b>Partly or not reached:</b> DoLA and Live Talks LA (first page), Secret LA (weekend page only), Hammer (first page), Laemmle (no showtimes), South Bay Weekends (part of the list), Meetup (two of five calendars had events), Griffith Observatory (December only), Reddit (no screenshots this week), the Roxy, Echo and Getty calendars (blank), Center Theatre Group (blocked), LA Animal Services (nothing listed). <b>Not read this time:</b> Flappers, The Starlight, The Last Bookstore, LA Literature, My Valley Pass, Pasadena Humane, Best Friends, Sierra Club, Solvang, Ventura, Santa Anita. Greek, Bowl and Cinespia are off-season.</p>"
+   "html": "<p><b>Reached:</b> SFV Local, We Like LA, TimeOut, Discover LA, South Bay Weekends. Comedy: The Comedy Store, Hollywood Improv, Laugh Factory, UCB, Largo, Dynasty Typewriter. Music: The Wiltern and Hollywood Palladium (through Live Nation), The Bellwether, Troubadour, Blue Note LA, Hollywood Forever, Lodge Room, LA Live. Museums: MOCA, The Broad. Movies: Vista, New Beverly, American Cinematheque, Vidiots. Books: Book Club Chat. Animals: Pasadena Humane, Kitten Rescue, Amazing Dogs. Also newsletters (email). Some pages were day-old copies.</p><p><b>Partly or not reached:</b> DoLA, Hammer and Live Talks LA (first page), Secret LA (Christmas weekend page only), LAMag (Dec 24 copy), LACMA (events through Dec 29), Laemmle (no showtimes), Meetup (two of five calendars had events), Ventura and Solvang (part of the list), LA Literature, My Valley Pass and Best Friends (nothing dated for these two weeks), Reddit (no screenshots this week), the Roxy, Getty and Academy Museum calendars (blank), The Last Bookstore and The Soraya (didn’t load), LA Animal Services and CicLAvia (nothing listed). <b>Not read this time:</b> Flappers, The Starlight, the Echo, Center Theatre Group, the Pantages, Geffen and Pasadena Playhouse, ALOUD, Wags &amp; Walks, Sierra Club, Griffith Observatory, Santa Anita. Greek, Bowl and Cinespia are off-season.</p>"
   }
  ],
  "later": [
@@ -5673,7 +5765,7 @@
   "galaxy": "MLS’s short 2027 “Sprint Season” runs Feb 19–May 8."
  },
  "movies": {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "through": "2027-01-10",
   "theaters": [
    {
@@ -6351,6 +6443,23 @@
       }
      ]
     }
+   },
+   {
+    "id": "pulp-fiction",
+    "title": "Pulp Fiction",
+    "year": "1994",
+    "dir": "Quentin Tarantino",
+    "runtime": "2h 34m",
+    "rating": "R",
+    "genre": "crime",
+    "cast": "John Travolta, Samuel L. Jackson, Uma Thurman",
+    "fmt": "16mm",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww",
+    "match": {
+     "t": "liked",
+     "why": "You gave it an 8.",
+     "because": []
+    }
    }
   ],
   "shows": [
@@ -6393,16 +6502,6 @@
    {
     "film": "hexed",
     "th": "amc-citywalk"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "newbev",
-    "date": "2026-12-28",
-    "times": [
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://thenewbev.com/schedule/"
    },
    {
     "film": "cliff-booth",
@@ -6500,17 +6599,6 @@
     "film": "werwulf",
     "th": "amc-citywalk",
     "tag": "New this week"
-   },
-   {
-    "film": "cliff-booth",
-    "th": "vista",
-    "date": "2026-12-28",
-    "times": [
-     "3 PM",
-     "7:30 PM"
-    ],
-    "fmt": "35mm",
-    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    },
    {
     "film": "cliff-booth",
@@ -6669,9 +6757,29 @@
     ],
     "fmt": "70mm",
     "url": "https://www.americancinematheque.com/now-showing/phantom-thread-in-70mm-01-01-2027/"
+   },
+   {
+    "film": "pulp-fiction",
+    "th": "vista",
+    "date": "2027-01-02",
+    "times": [
+     "8 PM"
+    ],
+    "fmt": "16mm",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
+   },
+   {
+    "film": "pulp-fiction",
+    "th": "vista",
+    "date": "2027-01-09",
+    "times": [
+     "8 PM"
+    ],
+    "fmt": "16mm",
+    "url": "https://ticketing.uswest.veezi.com/sessions/?siteToken=20xhpa3yt2hhkwt4zjvfcwsaww"
    }
   ],
-  "note": "The Vista (Veezi session list), New Beverly, both Laemmle theaters and the American Cinematheque homepage were re-read Mon Dec 28. The New Bev has posted through Dec 31 and the Vista into February. Laemmle, Regal and AMC load their times live, so those link out instead.",
+  "note": "The Vista (Veezi session list), New Beverly, both Laemmle theaters and the American Cinematheque homepage were re-read Tue Dec 29. The New Bev has posted through Dec 31 and the Vista into February. Laemmle, Regal and AMC load their times live, so those link out instead.",
   "imdb": {
    "Brad Pitt": "nm0000093",
    "Coco": "tt2380307",
@@ -6752,13 +6860,12 @@
   }
  ],
  "sourceRun": {
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "ok": [
    "SFV Local",
    "We Like LA",
    "TimeOut LA",
    "Discover LA",
-   "LAMag",
    "The Comedy Store",
    "Hollywood Improv",
    "Laugh Factory",
@@ -6773,39 +6880,43 @@
    "Hollywood Forever",
    "Lodge Room",
    "LA Live",
-   "LACMA",
    "MOCA",
    "The Broad",
-   "Academy Museum",
    "New Beverly",
    "Vista Theater",
    "American Cinematheque",
-   "Broadway in Hollywood",
-   "Geffen Playhouse",
-   "Pasadena Playhouse",
-   "ALOUD",
+   "Vidiots",
    "Book Club Chat",
+   "South Bay Weekends",
+   "Pasadena Humane",
    "Kitten Rescue",
    "Amazing Dogs Rescue",
-   "Wags & Walks",
    "Newsletters (email)"
   ],
   "partly": [
    {
     "name": "Secret Los Angeles",
-    "why": "The weekend page loaded; the January guide didn’t."
+    "why": "Only the Christmas weekend page loaded."
    },
    {
     "name": "Do LA",
     "why": "Only the first page of listings could be read."
    },
    {
-    "name": "Live Talks LA",
-    "why": "Only the first page of events could be read."
+    "name": "LAMag",
+    "why": "The feed’s newest copy was from Dec 24."
+   },
+   {
+    "name": "LACMA",
+    "why": "Events loaded only through Dec 29, plus one January page."
    },
    {
     "name": "Hammer",
     "why": "Only the first page of programs could be read."
+   },
+   {
+    "name": "Live Talks LA",
+    "why": "Only the first page of events could be read."
    },
    {
     "name": "Laemmle",
@@ -6816,12 +6927,28 @@
     "why": "Two of the five group calendars had events."
    },
    {
-    "name": "South Bay Weekends",
-    "why": "Only part of the list loaded."
+    "name": "Descanso Gardens",
+    "why": "The page has dates and prices but no nightly times."
    },
    {
-    "name": "Griffith Observatory",
-    "why": "Only December events were listed."
+    "name": "Ventura",
+    "why": "Only 12 of 107 events loaded."
+   },
+   {
+    "name": "Solvang",
+    "why": "The end of the calendar was cut off."
+   },
+   {
+    "name": "LA Literature",
+    "why": "The newest post covers Dec 14–20."
+   },
+   {
+    "name": "My Valley Pass",
+    "why": "Nothing listed after Dec 19."
+   },
+   {
+    "name": "Best Friends",
+    "why": "No dated LA events on the page."
    }
   ],
   "failed": [
@@ -6834,20 +6961,28 @@
     "why": "The show list loaded blank."
    },
    {
-    "name": "The Echo",
-    "why": "The show list loaded blank."
-   },
-   {
     "name": "Getty",
-    "why": "The exhibitions page had no list."
+    "why": "The calendar loaded blank."
    },
    {
-    "name": "Center Theatre Group",
-    "why": "The site blocks automated readers."
+    "name": "Academy Museum",
+    "why": "The calendar loaded blank."
    },
    {
     "name": "LA Animal Services",
     "why": "No events were listed."
+   },
+   {
+    "name": "The Last Bookstore",
+    "why": "The events page failed to load."
+   },
+   {
+    "name": "The Soraya",
+    "why": "The events page failed to load."
+   },
+   {
+    "name": "CicLAvia",
+    "why": "No 2027 dates posted yet."
    }
   ]
  }
