@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Wed Dec 30, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Thu Dec 31, 2026, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-10",
  "weeks": [
   {
    "id": "w7",
-   "name": "New Year’s Eve (Wed Dec 30 – Thu Dec 31)",
-   "range": "Wed Dec 30 – Thu Dec 31",
-   "note": "A stormy run-up to a busy Thursday: heavy rain is forecast, so the indoor nights are the safer bets, like stand-up at the Speakeasy or the New Vic, or the Symphony’s disco night at the Granada."
+   "name": "New Year’s Eve (Thu Dec 31)",
+   "range": "Thu Dec 31",
+   "note": "The storm is forecast to peak from Thursday night through Friday, and county officials are asking people not to drive until Friday afternoon. A quiet night in is a good plan. If you do go out, stick to indoor places close to home and confirm before you leave."
   },
   {
    "id": "w8",
    "name": "Jan 1–3",
    "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "The Polar Dip is canceled, and the storm is forecast to peak overnight into Friday, so check the Resolution Run and the hikes before you go. The rain should ease over the weekend: a comedy roast Saturday, then Swan Lake at the Granada and Joni Mitchell songs at SOhO on Sunday. Julefest and the Cassatt show close Jan 3."
+   "note": "Nothing for Friday on purpose: it’s the peak of the storm. Rain is forecast into Saturday, when there’s a comedy roast downtown. Sunday has Swan Lake at the Granada and Joni Mitchell songs at SOhO. Julefest and the Cassatt show close Jan 3."
   },
   {
    "id": "w9",
@@ -39,7 +39,7 @@
   {
    "title": "New Year’s Eve Comedy Show",
    "tag": "NYE stand-up",
-   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9."
+   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9. County officials advise against driving Thursday night, so think about how you’d get there and back."
   },
   {
    "title": "Swan Lake Symphony of Lights",
@@ -57,53 +57,26 @@
    "why": "A longtime local music teacher’s second annual concert: swing, jazz, pop and soul with an LA brass section and a string quartet."
   },
   {
-   "title": "NYE Speakeasy Party on Stearns Wharf",
-   "tag": "1920s wharf party",
-   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+."
+   "title": "Restoring Indigenous Socio-Environmental Systems",
+   "tag": "Free museum talk",
+   "why": "UCSB’s Brian Codding on how traditional Indigenous practices can help landscapes cope with a changing climate. No ticket or reservation needed."
   }
  ],
  "events": [
   {
-   "id": "w4-solvang-julefest",
-   "wk": "w7",
-   "cat": "holiday",
-   "title": "Solvang Julefest",
-   "day": "WED",
-   "d": "30",
-   "mon": "DEC",
-   "when": "Daily through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park",
-   "venue": "Solvang Park and downtown Solvang",
-   "hood": "Solvang",
-   "drive": "~45 min",
-   "price": "Free to wander (some tours ticketed)",
-   "ok": true,
-   "why": "The Danish village in full Christmas mode: a light-and-music show in the park every hour from 5 to 9 PM, now with a New Year’s soundtrack, and food trucks Sat Jan 2. An easy day trip over the pass.",
-   "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
-   "src": "SB Independent",
-   "guess": {
-    "h": 1
-   },
-   "names": [],
-   "end": "2027-01-03",
-   "iso": "2026-12-30",
-   "new": "2026-12-19",
-   "discover": true,
-   "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
-  },
-  {
    "wk": "w7",
    "cat": "food",
    "title": "Miracle at Pearl Social",
-   "day": "WED",
-   "d": "30",
+   "day": "THU",
+   "d": "31",
    "mon": "DEC",
-   "when": "Through Thu Dec 31 · hours vary, see page",
+   "when": "Last night, Thu Dec 31 · hours vary, see page",
    "venue": "Pearl Social",
    "hood": "Funk Zone",
    "drive": "~5 min",
    "price": "$10 entry",
    "ok": true,
-   "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended.",
+   "why": "The Funk Zone cocktail bar goes full Christmas pop-up: over-the-top decor, holiday drinks and a light-up beanie with entry. Reservations recommended. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://www.pearlsocialsb.com/",
    "src": "Visit Santa Barbara",
    "guess": {
@@ -113,14 +86,14 @@
    "end": "2026-12-31",
    "id": "w1-miracle-at-pearl-social",
    "new": "2026-12-04",
-   "iso": "2026-12-30"
+   "iso": "2026-12-31"
   },
   {
    "wk": "w7",
    "cat": "holiday",
    "title": "IllumaNature: California Coastin’ at the Zoo",
-   "day": "WED",
-   "d": "30",
+   "day": "THU",
+   "d": "31",
    "mon": "DEC",
    "when": "5–9 PM through Sun Jan 10",
    "venue": "Santa Barbara Zoo",
@@ -128,7 +101,7 @@
    "drive": "~10 min",
    "price": "$29.95–$39.95",
    "ok": true,
-   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. Heavy rain is forecast through Friday, and tickets can’t be refunded.",
+   "why": "The zoo after dark, lit up with a coastal theme, rain or shine. Tickets can’t be refunded and the storm is forecast to last into Saturday, so a night next week is the better bet.",
    "url": "https://www.sbzoo.org/illumanature",
    "src": "Visit Santa Barbara",
    "guess": {
@@ -138,14 +111,14 @@
    "end": "2027-01-10",
    "id": "w1-illumanature-california-coastin-at-the-zoo",
    "new": "2026-12-04",
-   "iso": "2026-12-30"
+   "iso": "2026-12-31"
   },
   {
    "wk": "w7",
    "cat": "museum",
    "title": "Cassatt & Friends at SBMA",
-   "day": "WED",
-   "d": "30",
+   "day": "THU",
+   "d": "31",
    "mon": "DEC",
    "when": "Through Sun Jan 3 · 11 AM–5 PM, closed Mondays and Jan 1 · closes 3 PM Dec 31",
    "venue": "Santa Barbara Museum of Art",
@@ -165,7 +138,7 @@
    "end": "2027-01-03",
    "id": "w1-cassatt-friends-at-sbma",
    "new": "2026-12-04",
-   "iso": "2026-12-30"
+   "iso": "2026-12-31"
   },
   {
    "names": [],
@@ -187,7 +160,7 @@
    "venue": "The Granada Theatre",
    "price": "From $71",
    "ok": true,
-   "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included.",
+   "why": "A one-night disco tribute with the Symphony at the Granada, bubbly included. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://ticketing.granadasb.org/21752",
    "src": "Santa Barbara Symphony"
   },
@@ -209,9 +182,9 @@
    "iso": "2026-12-31",
    "when": "Thu Dec 31 · doors 9 PM, dance set 9:45 PM",
    "venue": "SOhO Restaurant & Music Club",
-   "price": "$51.95 GA ($57.38 day of show); dinner seatings sold out",
+   "price": "$57.38 GA day of show; dinner seatings sold out",
    "ok": true,
-   "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+.",
+   "why": "A 20-musician cabaret through six decades of hits that turns into a dance party. 21+. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://tickets.sohosb.com/e/whatever-forever-new-years-eve-soho-music-club-sb/tickets",
    "src": "Visit Santa Barbara"
   },
@@ -235,34 +208,10 @@
    "venue": "Speakeasy Santa Barbara",
    "price": "$25; $200 VIP couch",
    "ok": true,
-   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9.",
+   "why": "An early New Year’s Eve stand-up show in a small State Street room, done by 9. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://sbcomedyshows.com/shows/new-years-eve-comedy-show-2026-12-31-34efb9fa-bf6f-427d-8003-52038e4499f4",
    "src": "SB Comedy Shows (Speakeasy)",
    "find": true
-  },
-  {
-   "id": "w7-copenhagen-countdown",
-   "wk": "w7",
-   "cat": "holiday",
-   "title": "Copenhagen Countdown",
-   "day": "THU",
-   "d": "31",
-   "mon": "DEC",
-   "iso": "2026-12-31",
-   "when": "Thu Dec 31 · 2–4 PM, countdown at 3",
-   "venue": "Solvang Park",
-   "hood": "Solvang",
-   "drive": "~45 min",
-   "price": "Free",
-   "ok": true,
-   "why": "New Year’s on Denmark time: an 80s tribute band in the park and a countdown at 3 PM, so you’re home before the evening starts. Weather permitting. Heavy rain is forecast Thursday, so check Solvang’s page before you drive over the pass.",
-   "url": "https://solvangusa.com/solvang-events-calendar/copenhagen-countdown/",
-   "names": [],
-   "src": "Solvang (official site)",
-   "new": "2026-12-22",
-   "guess": {
-    "h": 1
-   }
   },
   {
    "names": [],
@@ -284,7 +233,7 @@
    "venue": "The New Vic",
    "price": "$50–$100",
    "ok": true,
-   "why": "One night only. There’s a 7 PM show and a 10 PM one with a champagne toast, whose early-bird tickets were almost gone when we checked. Prices rise as the night gets closer.",
+   "why": "One night only. There’s a 7 PM show and a 10 PM one with a champagne toast, whose early-bird tickets were almost gone when we checked. Prices rise as the night gets closer. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://www.sbcomedy.com/",
    "src": "SB Comedy Hideaway (official site)"
   },
@@ -309,13 +258,13 @@
    "when": "Thu Dec 31 · 8 PM–midnight",
    "venue": "House of Beau",
    "price": "$25; $50 with champagne",
-   "why": "A dress-up New Year’s Eve party on State Street, and one of the cheaper ways to stay out until midnight. Details come from the Independent; the venue’s own events page didn’t show them.",
+   "why": "A dress-up New Year’s Eve party on State Street, and one of the cheaper ways to stay out until midnight. Details come from the Independent; the venue’s own events page didn’t show them. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://www.independent.com/events/puttin-on-the-ritz-new-years-eve-at-the-house-of-beau"
   },
   {
    "names": [],
    "guess": {
-    "h": 2
+    "h": 1
    },
    "new": "2026-12-25",
    "id": "w7-nye-speakeasy-party-stearns-wharf",
@@ -332,7 +281,7 @@
    "drive": "~5 min",
    "price": "$50, with a drink and midnight toast",
    "ok": true,
-   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+. A coastal flood advisory covers Thursday night, so check that the wharf is open.",
+   "why": "A one-night 1920s party on the wharf with a DJ and La Boheme’s dancers, and a champagne toast at midnight. 21+. High surf and coastal flooding are forecast and the city sometimes closes the wharf for that, so confirm it’s open. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://www.labohemedance.com/labohemeboutique/p/nye-party",
    "src": "SB Independent"
   },
@@ -356,32 +305,8 @@
    "drive": "~5 min",
    "price": "$75; $100 VIP",
    "ok": true,
-   "why": "Live music on the hotel lawn until 11, then DJs and a late taco bar a block from the beach. VIP adds the rooftop and a midnight toast. 21+. Part of it is on the lawn and heavy rain is forecast, so ask about the rain plan.",
+   "why": "Live music on the hotel lawn until 11, then DJs and a late taco bar a block from the beach. VIP adds the rooftop and a midnight toast. 21+. Part of it is on the lawn and heavy rain is forecast, so ask about the rain plan. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://hotelcalifornian.ticketsauce.com/e/newyearseve",
-   "src": "Visit Santa Barbara"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-26",
-   "id": "w7-nye-champagne-cruise-double-dolphin",
-   "wk": "w7",
-   "cat": "holiday",
-   "title": "New Year’s Eve Champagne Cruise",
-   "day": "THU",
-   "d": "31",
-   "mon": "DEC",
-   "iso": "2026-12-31",
-   "when": "Thu Dec 31 · 3:10–5:10 PM",
-   "venue": "Double Dolphin, Santa Barbara Sailing Center",
-   "hood": "Harbor",
-   "drive": "~5 min",
-   "price": "$110",
-   "ok": false,
-   "why": "Two late-afternoon hours on the water with bottomless champagne, leaving the evening free. The date and price come from Visit Santa Barbara; the Sailing Center’s own page lists the cruise but not the date. Heavy rain and high surf are forecast, so call before you go.",
-   "url": "https://santabarbaraca.com/events/new-years-eve-bottomless-bubbles-cruise/",
    "src": "Visit Santa Barbara"
   },
   {
@@ -404,105 +329,36 @@
    "drive": "~5 min",
    "price": "$51",
    "ok": false,
-   "why": "A late DJ party with a red-and-gold dress code, a welcome cocktail and a midnight toast. Details come from Visit Santa Barbara; we didn’t check the restaurant’s own page.",
+   "why": "A late DJ party with a red-and-gold dress code, a welcome cocktail and a midnight toast. Details come from Visit Santa Barbara; we didn’t check the restaurant’s own page. County officials advise against driving Thursday night, so think about how you’d get there and back.",
    "url": "https://santabarbaraca.com/events/la-noche-roja-new-years-eve-at-paloma/",
    "src": "Visit Santa Barbara"
   },
   {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-21",
-   "hood": "Waterfront",
-   "drive": "~5 min",
-   "id": "w8-resolution-run-2027",
+   "id": "w4-solvang-julefest",
    "wk": "w8",
-   "cat": "fitness",
-   "title": "Resolution Run (5K & 10K)",
-   "day": "FRI",
-   "d": "1",
+   "cat": "holiday",
+   "title": "Solvang Julefest",
+   "day": "SAT",
+   "d": "2",
    "mon": "JAN",
-   "iso": "2027-01-01",
-   "when": "Fri Jan 1 · 9 AM (5K), 9:45 AM (10K)",
-   "venue": "Leadbetter Beach",
-   "price": "$54",
-   "ok": true,
-   "why": "The running association’s New Year’s Day race along the waterfront. Late registration and packet pickup open at 8 AM. The storm is forecast to peak overnight into Friday, so check for a change before you go.",
-   "url": "https://runsignup.com/Race/CA/SantaBarbara/SantaBarbaraRunningAssociationResolutionRun",
-   "src": "Visit Santa Barbara"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-26",
-   "id": "w8-sierra-club-friday-hike-jan-1",
-   "wk": "w8",
-   "cat": "outdoors",
-   "title": "New Year’s Day Social Hike with the Sierra Club",
-   "day": "FRI",
-   "d": "1",
-   "mon": "JAN",
-   "iso": "2027-01-01",
-   "when": "Fri Jan 1 · 9:30–11:30 AM, or 6:15–8:15 PM",
-   "venue": "Meets at the Old Mission fountain",
-   "hood": "Mission",
-   "drive": "~5 min",
-   "price": "Free",
-   "ok": true,
-   "why": "The club’s Friday hikes are on its calendar for New Year’s Day: about 4 miles in the morning, beginner-friendly, no dogs. It’s a standing weekly hike, so check the page for a holiday change before you go. Heavy rain is forecast too.",
-   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317801855/",
-   "src": "Sierra Club Santa Barbara (Meetup)"
-  },
-  {
-   "names": [],
-   "guess": {
-    "h": 1
-   },
-   "new": "2026-12-27",
-   "id": "w8-sunstone-bubbles-caviar",
-   "wk": "w8",
-   "cat": "food",
-   "title": "New Year’s Day at Sunstone: Bubbles & Caviar",
-   "day": "FRI",
-   "d": "1",
-   "mon": "JAN",
-   "iso": "2027-01-01",
-   "when": "Fri Jan 1 · 11 AM–5 PM",
-   "venue": "Sunstone Winery",
-   "hood": "Santa Ynez",
+   "when": "Through Sun Jan 3 · light shows on the hour 5–9 PM in Solvang Park · food trucks Sat 11 AM–9 PM",
+   "venue": "Solvang Park and downtown Solvang",
+   "hood": "Solvang",
    "drive": "~45 min",
-   "price": "See page",
+   "price": "Free to wander (some tours ticketed)",
    "ok": true,
-   "why": "A slow start to the year in wine country: sparkling wine, mimosas and caviar, with a look at how the bubbles get made. Caviar runs while it lasts, and the page doesn’t list a price, so ask when you book. Heavy rain is forecast Friday, so check the roads first.",
-   "url": "https://sunstonewinery.com/event/new-years-day-bubbles-caviar-mimosas/",
-   "src": "SB Independent"
-  },
-  {
-   "id": "w8-first-day-hike-el-capitan",
-   "wk": "w8",
-   "cat": "outdoors",
-   "title": "First Day Hike at El Capitán State Beach",
-   "iso": "2027-01-01",
-   "day": "FRI",
-   "d": "1",
-   "mon": "JAN",
-   "when": "Fri Jan 1 · 11 AM–noon",
-   "venue": "El Capitán State Beach, near the camp store",
-   "hood": "Gaviota Coast",
-   "drive": "~25 min",
-   "price": "Free ($10 parking)",
-   "ok": false,
-   "why": "A guided walk of a little over a mile on the park’s new nature trail. The park’s page lists the hike, but the time comes from Edhat. Heavy rain is forecast and the walk can be called off, so check the park’s page before you drive.",
-   "url": "https://www.parks.ca.gov/?page_id=601",
-   "src": "Edhat",
-   "names": [],
-   "new": "2026-12-30",
+   "why": "The Danish village in full Christmas mode for one last weekend: a light-and-music show in the park every hour from 5 to 9 PM, and food trucks Saturday. The New Year’s Eve countdown there was canceled for the storm, so check the road over the pass and Solvang’s page before you go.",
+   "url": "https://solvangusa.com/things-to-do/solvang-julefest/",
+   "src": "SB Independent",
    "guess": {
     "h": 1
-   }
+   },
+   "names": [],
+   "end": "2027-01-03",
+   "iso": "2027-01-02",
+   "new": "2026-12-19",
+   "discover": true,
+   "discoverWhy": "A Danish village lit up for Christmas: the classic day trip over the pass."
   },
   {
    "id": "w8-comedy-roast-speakeasy",
@@ -517,7 +373,7 @@
    "price": "$20",
    "ok": true,
    "find": true,
-   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room. The club still says tickets are coming soon.",
+   "why": "Seven local stand-ups take turns roasting comic Luis Moro in a small State Street room. Tickets are on Eventbrite.",
    "url": "https://sbcomedyshows.com/shows/a-stand-up-comedy-roast-no-jokes-left-behind-2027-01-02-a0647a31-70f7-41d2-96d0-266abf8af643",
    "src": "SB Comedy Shows (Speakeasy)",
    "names": [
@@ -531,6 +387,56 @@
    "guess": {
     "h": 2
    }
+  },
+  {
+   "names": [],
+   "new": "2026-12-31",
+   "guess": {
+    "h": 1
+   },
+   "id": "w8-nochebuena-augies",
+   "wk": "w8",
+   "cat": "food",
+   "title": "Nochebuena at Augie’s",
+   "iso": "2027-01-02",
+   "end": "2027-01-10",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Through Sun Jan 10 · 3–10 PM",
+   "venue": "Augie’s",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free entry",
+   "ok": false,
+   "why": "A holiday pop-up on State Street with Latin American-inspired cocktails and a shareable dinner menu, and one of the last chances for Christmas decor. Details come from the Independent, which lists it as daily in one place and Wednesday to Sunday in another, so reserve or call first.",
+   "url": "https://www.independent.com/events/nochebuena-at-augies-santa-barbaras-latin-inspired-holiday-cocktail-cuisine-pop",
+   "src": "SB Independent"
+  },
+  {
+   "names": [],
+   "new": "2026-12-31",
+   "guess": {
+    "h": 1
+   },
+   "id": "w8-bon-appetit-ojai-art-center",
+   "wk": "w8",
+   "cat": "museum",
+   "title": "Bon Appétit at the Ojai Art Center",
+   "iso": "2027-01-02",
+   "end": "2027-01-07",
+   "day": "SAT",
+   "d": "2",
+   "mon": "JAN",
+   "when": "Through Thu Jan 7 · noon–4 PM, closed Mondays",
+   "venue": "Ojai Art Center",
+   "hood": "Ojai",
+   "drive": "~45 min",
+   "price": "Free",
+   "ok": true,
+   "why": "A food-themed group show by 36 local artists, in its last week. Rain is forecast into Saturday, so check the roads to Ojai first.",
+   "url": "https://www.ojaiartcenter.org/art.html",
+   "src": "SB Independent"
   },
   {
    "names": [],
@@ -600,14 +506,12 @@
    "names": [
     "Brian Codding"
    ],
-   "discover": true,
-   "discoverWhy": "A free evening with a working scientist in the Natural History Museum’s auditorium: easy to miss, and a good reason to leave the house on a Monday.",
    "day": "MON",
    "d": "4",
    "mon": "JAN",
    "new": "2026-12-28",
    "guess": {
-    "h": 1
+    "h": 2
    }
   },
   {
@@ -823,7 +727,33 @@
    "iso": "2027-01-08",
    "guess": {
     "h": 1
-   }
+   },
+   "discover": true,
+   "discoverWhy": "A bonfire of Christmas trees with the fire department standing by: a small-town ritual worth seeing once."
+  },
+  {
+   "names": [],
+   "new": "2026-12-31",
+   "guess": {
+    "h": 1
+   },
+   "id": "w9-sierra-club-friday-hike-jan-8",
+   "wk": "w9",
+   "cat": "outdoors",
+   "title": "Friday Social Hike with the Sierra Club",
+   "iso": "2027-01-08",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "when": "Fri Jan 8 · 9:30–11:30 AM, or 6:15–8:15 PM",
+   "venue": "Meets at the Old Mission fountain",
+   "hood": "Mission",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": true,
+   "why": "About 4 miles on the front-country trails in the morning, beginner-friendly, no dogs. It’s a standing weekly hike, and trails may still be closed or muddy after the storm, so check the page.",
+   "url": "https://www.meetup.com/sierraclub-santabarbara/events/317887743/",
+   "src": "Sierra Club Santa Barbara (Meetup)"
   },
   {
    "id": "later-2027-01-09-konrad-kono",
@@ -1088,6 +1018,30 @@
    "ok": true,
    "end": "2027-01-17",
    "new": "2026-12-23"
+  },
+  {
+   "names": [],
+   "new": "2026-12-31",
+   "guess": {
+    "h": 1
+   },
+   "id": "later-2027-01-16-baobabs-leon-olson",
+   "cat": "museum",
+   "title": "Baobabs: New Works by Leon Olson",
+   "date": "2027-01-16",
+   "iso": "2027-01-16",
+   "day": "SAT",
+   "d": "16",
+   "mon": "JAN",
+   "when": "Opening reception Sat Jan 16 · 2–4 PM (then Saturdays 1–4 PM through Mar 13)",
+   "venue": "Architectural Foundation Art Gallery",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free",
+   "ok": false,
+   "why": "Sumi ink and color paintings of ancient baobab trees, with the opening reception as the day to go. Details come from the Independent; we didn’t check the gallery’s own page.",
+   "url": "https://www.independent.com/events/winter-2027-exhibition-baobabs-new-works-by-leon-olson",
+   "src": "SB Independent"
   },
   {
    "id": "later-2027-01-20-the-surge-sinead-o-connor",
@@ -1821,7 +1775,7 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Canceled:</b> the New Year’s Day Polar Dip is off because of the storm. The makeup date is Sunday, March 21, and it’s now in Further out.</li><li><b>Storm:</b> a flood watch runs through at least Friday night, with the heaviest rain expected Thursday night into New Year’s Day, plus high surf and possible flooding at low-lying beaches. The Polar Dip is the only cancellation we found among these cards as of early Wednesday, but check anything outdoors, on the water or over the pass.</li><li><b>Unconfirmed</b> cards come from listings whose official page didn’t confirm yet. Check the venue before you go.</li><li><b>New Year’s Eve</b> is Thursday. At SOhO’s Time Warp, dinner seatings are gone and general admission goes up to $57.38 on the day. Both parties at The Grand on State are listed as sold out.</li></ol>"
+   "html": "<ol><li><b>Storm:</b> a flood watch covers the whole county through late Friday night. Officials are asking people not to drive from Thursday through Friday afternoon, and never through floodwater. Updates are at ReadySBC.org.</li><li><b>Canceled:</b> Solvang’s Copenhagen Countdown on New Year’s Eve, and the New Year’s Day Polar Dip (makeup date Sunday, March 21, in Further out).</li><li><b>Taken off this list for safety, not canceled as far as we could tell:</b> the New Year’s Eve champagne cruise, and on New Year’s Day the Resolution Run, the El Capitán and Sierra Club hikes, and Sunstone’s bubbles and caviar. If you already have plans for one, check with the organizer.</li><li><b>Trains:</b> Amtrak isn’t running between Los Angeles and San Luis Obispo Thursday and Friday.</li><li><b>Unconfirmed</b> cards come from listings whose official page didn’t confirm yet. Check the venue before you go.</li></ol>"
   }
  ],
  "booknow": [
@@ -1903,18 +1857,16 @@
   ]
  ],
  "sourceRun": {
-  "at": "2026-12-30",
-  "ts": "2026-12-30T04:38:00-08:00",
+  "at": "2026-12-31",
+  "ts": "2026-12-31T12:38:11+00:00",
   "ok": [
    "SB Independent",
    "Lobero Theatre",
    "The Granada Theatre",
    "SB Comedy Shows (Speakeasy)",
    "SB Comedy Hideaway (official site)",
-   "SOhO ticketing",
    "Solvang (official site)",
    "Santa Barbara Zoo",
-   "Santa Barbara Museum of Art",
    "UCSB Athletics",
    "Sierra Club Santa Barbara (Meetup)"
   ],
@@ -1925,14 +1877,13 @@
    },
    {
     "name": "Edhat",
-    "why": "News articles loaded; its newsletter had no readable events."
+    "why": "News articles loaded; its event calendar blocks automated readers."
+   },
+   {
+    "name": "SOhO ticketing",
+    "why": "Only the sold-out dinner tickets showed for New Year’s Eve."
    }
   ],
-  "failed": [
-   {
-    "name": "La Boheme",
-    "why": "Its party page didn’t load today, so the wharf party details are from earlier this week."
-   }
-  ]
+  "failed": []
  }
 }
