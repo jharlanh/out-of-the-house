@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "scoring": 1,
  "headline": "This week in Santa Barbara",
  "intro": "The strongest Santa Barbara picks of the next two weeks, chosen on their own merits, while your personal picks are being built.",
- "footer": "Compiled Fri Jan 1, 2027, 5 AM. Check the event’s own page before you go, since plans change.",
+ "footer": "Compiled Sat Jan 2, 2027, 5 AM. Check the event’s own page before you go, since plans change.",
  "windowEnd": "2027-01-10",
  "weeks": [
   {
    "id": "w8",
-   "name": "Jan 1–3",
-   "range": "Fri Jan 1 – Sun Jan 3",
-   "note": "Nothing for Friday on purpose: the storm is still peaking. Saturday looks mostly dry after the morning, with a comedy roast downtown; Sunday has Swan Lake at the Granada, and rain is forecast to return. Julefest and the Cassatt show close Sunday."
+   "name": "Jan 2–3",
+   "range": "Sat Jan 2 – Sun Jan 3",
+   "note": "The storm has mostly moved through. Saturday looks dry, good for the last weekend of the Cassatt show and a comedy roast downtown; Sunday has Swan Lake at the Granada, with rain returning. Julefest closes Sunday too."
   },
   {
    "id": "w9",
@@ -211,7 +211,7 @@
    "drive": "~45 min",
    "price": "Free",
    "ok": true,
-   "why": "A food-themed group show by 36 local artists, in its last week. The Ojai area had evacuation warnings in this storm, so check the roads first.",
+   "why": "A food-themed group show by 36 local artists, in its last week. We couldn’t confirm the roads to Ojai after the storm, so check them first.",
    "url": "https://www.ojaiartcenter.org/art.html",
    "src": "SB Independent"
   },
@@ -281,7 +281,7 @@
    "price": "$10 at the door",
    "ok": true,
    "oneoff": true,
-   "why": "A single showing of a Loretta Young thriller, opening the art center’s winter film series. The Ojai area had evacuation warnings in this storm and more rain is forecast Sunday, so check the roads first.",
+   "why": "A single showing of a Loretta Young thriller, opening the art center’s winter film series. More rain is forecast Sunday and we couldn’t confirm the roads to Ojai, so check them first.",
    "url": "https://www.ojaiartcenter.org/film.html",
    "src": "SB Independent",
    "names": [
@@ -639,6 +639,32 @@
    "new": "2027-01-01"
   },
   {
+   "id": "w9-climate-fridays-fearless-grandmothers",
+   "wk": "w9",
+   "cat": "books",
+   "title": "Climate Fridays: Facing MegaCrises with the Fearless Grandmothers",
+   "iso": "2027-01-08",
+   "day": "FRI",
+   "d": "8",
+   "mon": "JAN",
+   "when": "Fri Jan 8 · 4–5:30 PM",
+   "venue": "CEC’s Environmental Hub",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "Free, RSVP",
+   "ok": true,
+   "why": "A short talk from the Society of Fearless Grandmothers, then small-table conversations about what Santa Barbara can do locally. The Independent lists it as free.",
+   "url": "https://cecsb.org/events/climate-fridays-santa-barbara-jan-2027",
+   "src": "SB Independent",
+   "names": [
+    "Society of Fearless Grandmothers"
+   ],
+   "guess": {
+    "h": 1
+   },
+   "new": "2027-01-02"
+  },
+  {
    "id": "later-2027-01-09-konrad-kono",
    "cat": "music",
    "title": "Konrad Kono",
@@ -766,6 +792,33 @@
     "h": 1
    },
    "new": "2027-01-01"
+  },
+  {
+   "id": "w9-grand-band-grand-on-state-jan-9",
+   "wk": "w9",
+   "cat": "music",
+   "title": "The Grand Band at The Grand on State",
+   "iso": "2027-01-09",
+   "day": "SAT",
+   "d": "9",
+   "mon": "JAN",
+   "when": "Sat Jan 9 · 8–11 PM",
+   "venue": "The Grand On State",
+   "hood": "Downtown",
+   "drive": "~5 min",
+   "price": "$37–$45",
+   "ok": false,
+   "why": "A jazz night in a listening room with Colin Richardson, plus a dinner menu and cocktails. Details come from the Independent; the venue’s own page can’t be read automatically.",
+   "url": "https://www.independent.com/events/the-grand-band-at-the-grand-on-state-1",
+   "src": "SB Independent",
+   "names": [
+    "The Grand Band",
+    "Colin Richardson"
+   ],
+   "guess": {
+    "h": 1
+   },
+   "new": "2027-01-02"
   },
   {
    "id": "w9-arroyo-burro-beach-cleanup",
@@ -1685,7 +1738,7 @@
  "panels": [
   {
    "title": "Good to know",
-   "html": "<ol><li><b>Storm:</b> as of early Friday a flood watch runs until about 4 AM Saturday, with a tornado watch until noon Friday. The heaviest rain is expected through Friday night. Skip driving if you can, and never drive through floodwater. Updates are at ReadySBC.org.</li><li><b>After that:</b> Saturday looks mostly dry after the morning. Lighter rain is forecast from Sunday late morning, with a chance into Tuesday.</li><li><b>Roads:</b> we couldn’t confirm whether Highway 154 over the pass, or the roads to Ojai, are fully open. Check Caltrans QuickMap before Solvang or Ojai.</li><li><b>Trains:</b> Amtrak isn’t running between Los Angeles and San Luis Obispo on Friday.</li><li><b>Canceled:</b> the New Year’s Day Polar Dip (makeup date Sunday, March 21, in Further out). Sunstone’s New Year’s Day event and the Friday hikes aren’t listed as canceled, but we left them off for safety.</li></ol>"
+   "html": "<ol><li><b>Storm:</b> the worst has passed, and the Lake Fire evacuation warning was lifted Friday evening. Parts of Shoreline Drive (Castillo Street to Loma Alta Drive) were closed for flooding as of Friday evening.</li><li><b>Next rain:</b> Saturday looks mostly dry and breezy. Rain returns Sunday, mainly after 10 AM, with a chance into Monday.</li><li><b>Roads:</b> we couldn’t confirm whether Highway 154 over the pass, or the roads to Ojai, are fully open. Check Caltrans QuickMap before Solvang or Ojai.</li><li><b>Trains:</b> Pacific Surfliner isn’t running at all on Saturday and Sunday, January 9 and 10, because of track work. Storm cancellations covered December 31 and January 1; check your train before you go today.</li><li><b>Canceled:</b> the New Year’s Day Polar Dip has a makeup date of Sunday, March 21 (in Further out).</li></ol>"
   }
  ],
  "booknow": [
@@ -1710,7 +1763,7 @@
   {
    "id": "later-2027-04-24-natural-coast-wine-festival",
    "title": "Natural Coast Wine Festival",
-   "note": "The $45 presale was set to open today (Jan 1), limited to 100 tickets.",
+   "note": "The $45 presale is open (regular price $65), limited to 100 tickets, through February 14.",
    "tix": "https://www.naturalcoastwinefest.com/collections/tickets"
   }
  ],
@@ -1767,8 +1820,8 @@
   ]
  ],
  "sourceRun": {
-  "at": "2027-01-01",
-  "ts": "2027-01-01T12:37:50+00:00",
+  "at": "2027-01-02",
+  "ts": "2027-01-02T12:38:01+00:00",
   "ok": [
    "SB Independent",
    "Lobero Theatre",
@@ -1786,12 +1839,8 @@
     "why": "Only a few January dates showed on its page."
    },
    {
-    "name": "SB Comedy Hideaway (official site)",
-    "why": "Only its New Year’s Eve shows are listed."
-   },
-   {
     "name": "Edhat",
-    "why": "Its newsletter arrived but has no readable events."
+    "why": "News articles read; its newsletter has no readable events."
    }
   ],
   "failed": []
